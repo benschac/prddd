@@ -121,7 +121,7 @@ it.effect(
 );
 
 /** The presence the viewer starts with when built for `kind`. */
-const startingPresenceIn = (kind: "demo" | "hosted" | "local") => {
+const startingPresenceIn = (kind: "hosted" | "local") => {
   vi.stubGlobal("__PRDDD_SOURCE__", kind);
   try {
     return init().model.presenceConnection;
@@ -130,9 +130,8 @@ const startingPresenceIn = (kind: "demo" | "hosted" | "local") => {
   }
 };
 
-it("only the prd serve build connects to presence: the demo and the hosted builds have no server for it", () => {
+it("only the prd serve build connects to presence: the hosted build has no server for it", () => {
   assert.deepStrictEqual(startingPresenceIn("local"), PresenceConnection.Connecting());
-  assert.deepStrictEqual(startingPresenceIn("demo"), PresenceConnection.Absent());
   assert.deepStrictEqual(startingPresenceIn("hosted"), PresenceConnection.Absent());
 });
 
@@ -164,7 +163,7 @@ const presenceControls = {
 };
 
 /** How many presence sockets a page of the `kind` build opens while the subscription runs. */
-const socketsOpenedIn = (kind: "demo" | "hosted" | "local") =>
+const socketsOpenedIn = (kind: "hosted" | "local") =>
   Effect.gen(function* () {
     vi.stubGlobal("__PRDDD_SOURCE__", kind);
     const made = stubSockets();
@@ -176,7 +175,7 @@ const socketsOpenedIn = (kind: "demo" | "hosted" | "local") =>
 
 it.live("only a page of the prd serve build opens the presence socket", () =>
   Effect.gen(function* () {
-    const opened = yield* Effect.forEach(["local", "demo", "hosted"] as const, socketsOpenedIn);
-    assert.deepStrictEqual(opened, [1, 0, 0]);
+    const opened = yield* Effect.forEach(["local", "hosted"] as const, socketsOpenedIn);
+    assert.deepStrictEqual(opened, [1, 0]);
   }),
 );

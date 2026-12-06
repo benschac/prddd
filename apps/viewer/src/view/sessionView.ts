@@ -5,7 +5,6 @@ import { VirtualList, VirtualListScrollTarget } from "@effect/ui-kit";
 import { Array, Match, Number, Option, Order, Record, String } from "effect";
 
 import type { CopyLinks } from "../links.ts";
-import { isDemoBuild } from "../load.ts";
 import { renderMarkdown } from "../markdown.ts";
 import { Message } from "../message.ts";
 import { SessionData, type HighlightedTurn } from "../model.ts";
@@ -302,17 +301,15 @@ export const sessionView = (
   Option.match(maybeId, {
     onNone: () => noteView(h, "No session was recorded for this commit."),
     onSome: (id) =>
-      isDemoBuild()
-        ? noteOfSession(h, id, noteView(h, `Session ${id} needs "prd serve".`))
-        : Option.match(Record.get(state.sessions, id), {
-            onNone: () => noteOfSession(h, id, noteView(h, `Loading session ${id}.`)),
-            onSome: (data) =>
-              SessionData.match(data, {
-                Failed: ({ message }) => noteOfSession(h, id, noteView(h, message, true)),
-                Loaded: ({ session }) => sessionBodyView(h, session, state, copy, messages),
-                Loading: () => noteOfSession(h, id, noteView(h, `Loading session ${id}.`)),
-              }),
+      Option.match(Record.get(state.sessions, id), {
+        onNone: () => noteOfSession(h, id, noteView(h, `Loading session ${id}.`)),
+        onSome: (data) =>
+          SessionData.match(data, {
+            Failed: ({ message }) => noteOfSession(h, id, noteView(h, message, true)),
+            Loaded: ({ session }) => sessionBodyView(h, session, state, copy, messages),
+            Loading: () => noteOfSession(h, id, noteView(h, `Loading session ${id}.`)),
           }),
+      }),
   });
 
 /** The detail panel's summary shows the first prompt held to this many lines. */
@@ -380,27 +377,25 @@ export const sessionSummaryView = (
   Option.match(Option.fromNullOr(commit.session), {
     onNone: () => noteView(h, "This commit has no session, so its code is shown alone."),
     onSome: (id) =>
-      isDemoBuild()
-        ? noteView(h, "The demo has no sessions.")
-        : Option.match(Record.get(sessions, id), {
-            onNone: () => noteView(h, `Loading session ${id}.`),
-            onSome: (data) =>
-              SessionData.match(data, {
-                Failed: ({ message }) => noteView(h, message, true),
-                Loading: () => noteView(h, `Loading session ${id}.`),
-                Loaded: ({ session }) =>
-                  h.div.attr("data-session-summary", id).children(
-                    summaryBodyView(h, session),
-                    h.button
-                      .attr("type", "button")
-                      .class("btn")
-                      .attr("data-detail-open-session", "")
-                      .on(
-                        "click",
-                        Message.ClickedOpenCode({ id: taskId, maybeSha: Option.some(commit.sha) }),
-                      )
-                      .children("Open the session"),
-                  ),
-              }),
+      Option.match(Record.get(sessions, id), {
+        onNone: () => noteView(h, `Loading session ${id}.`),
+        onSome: (data) =>
+          SessionData.match(data, {
+            Failed: ({ message }) => noteView(h, message, true),
+            Loading: () => noteView(h, `Loading session ${id}.`),
+            Loaded: ({ session }) =>
+              h.div.attr("data-session-summary", id).children(
+                summaryBodyView(h, session),
+                h.button
+                  .attr("type", "button")
+                  .class("btn")
+                  .attr("data-detail-open-session", "")
+                  .on(
+                    "click",
+                    Message.ClickedOpenCode({ id: taskId, maybeSha: Option.some(commit.sha) }),
+                  )
+                  .children("Open the session"),
+              ),
           }),
+      }),
   });

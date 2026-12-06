@@ -21,7 +21,7 @@ import { LinkNavigation, PresenceConnection, Screen, TraceData } from "./model.t
 import { INITIAL_WIDTHS, Resize } from "./panes.ts";
 import { linkRoute } from "./route.ts";
 import { NO_SEARCH } from "./search.ts";
-import { LoadTrace, type Return } from "./update.ts";
+import type { Return } from "./update.ts";
 import { type Url } from "./url.ts";
 
 /** The hosted build at an address: nobody known yet, on the screen the address names. */
@@ -59,11 +59,9 @@ export const init = (url?: Url): Return => {
     onSome: (address) => (isHosted ? Result.succeed([]) : linkRoute.parse(address)),
   });
   return {
-    // The demo loads its trace once, and the hosted service asks who is signed in once. Under prd
-    // serve the first poll is the first load, so the bundled trace can never arrive after, and
-    // replace, a live one.
+    // The hosted service asks who is signed in once. Under prd serve the first poll is the first
+    // load.
     commands: Match.value(source.kind).pipe(
-      Match.when("demo", () => [LoadTrace.make()]),
       Match.when("hosted", () => [LoadMe.make()]),
       Match.when("local", () => []),
       Match.exhaustive,

@@ -66,7 +66,7 @@ it.layer(NodeServices.layer)("operator support", (t) => {
           );
         const managed = yield* embedded({});
         expect(managed).toContain('src="https://prddd.com/section/prd.viewer"');
-        const own = yield* embedded({ VITE_DEMO_ORIGIN: "https://demo.example.org" });
+        const own = yield* embedded({ VITE_VIEWER_ORIGIN: "https://demo.example.org" });
         expect(own).toContain('src="https://demo.example.org/section/prd.viewer"');
         yield* check({}, "mailto:help@example.org");
         yield* check({ PRDDD_SUPPORT: "https://example.org/team" }, "https://example.org/team");

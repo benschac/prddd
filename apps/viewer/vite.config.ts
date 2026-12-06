@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, import.meta.dirname, ["PRDDD_", "VITEST"]);
   // The same variable and default as the presence server in packages/cli/src/serve.ts.
   const port = Option.getOrElse(Record.get(env, "PRDDD_PRESENCE_PORT"), () => "4310");
-  // The mode names the source: `--mode demo`, `serve` (the local source) or `hosted`. Two modes
+  // The mode names the source: `serve` (the local source) or `hosted`. Two modes
   // are not named that way. Vitest's own, `test`, runs the viewer as `prd serve` serves it. And a
   // build that runs Vite in process under the default mode, as the site's Alchemy resource does,
   // names its source in `PRDDD_SOURCE`. Any other mode, and a default one with no `PRDDD_SOURCE`,
@@ -43,7 +43,7 @@ export default defineConfig(({ mode }) => {
     named,
     () =>
       new Error(
-        `The viewer needs a data source: build it with --mode demo, serve or hosted (got "${mode}")`,
+        `The viewer needs a data source: build it with --mode serve or hosted (got "${mode}")`,
       ),
   );
   // `prd serve` backs the local viewer. The hosted launcher sets `PRDDD_DEV_WORKER` so Vite can
@@ -64,7 +64,6 @@ export default defineConfig(({ mode }) => {
         }),
       }),
     ),
-    Match.when("demo", () => ({})),
     Match.exhaustive,
   );
   return {
@@ -74,8 +73,7 @@ export default defineConfig(({ mode }) => {
     define: { __PRDDD_SOURCE__: `"${source.kind}"` },
     // Both viewers run under `pnpm dev` and optimize dependencies independently.
     cacheDir: source.kind === "hosted" ? "node_modules/.vite-hosted" : "node_modules/.vite",
-    // The demo's patches are static files only the demo serves.
-    publicDir: source.kind === "demo" ? "public" : false,
+    publicDir: false,
     preview: { proxy: proxied },
     server: {
       allowedHosts: [".trycloudflare.com"],

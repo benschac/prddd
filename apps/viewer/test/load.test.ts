@@ -29,7 +29,6 @@ import {
   pollTrace,
 } from "../src/load.ts";
 import { Message } from "../src/message.ts";
-import { traceMessages } from "../src/subscription/trace.ts";
 import { init } from "../src/init.ts";
 import { TraceData } from "../src/model.ts";
 import { byRole, data, readerMounted, viewerScene, type ViewerSteps } from "./fixtures.ts";
@@ -68,7 +67,7 @@ it.effect.prop(
 
 it("a trace that never arrived is described as not loaded", () => {
   assert(describeTraceError(new TraceNotLoaded({ cause: "offline" }))).toBe(
-    "The demo trace did not load: offline",
+    "The trace did not load: offline",
   );
 });
 
@@ -224,10 +223,6 @@ it.effect("a failed poll is sent as the error and the next request starts from n
       Option.none(),
     ]);
   }),
-);
-
-it.effect("the demo build polls nothing", () =>
-  Effect.map(Stream.runCollect(traceMessages(true)), (messages) => assert(messages).toEqual([])),
 );
 
 it.effect("polled messages keep the columns up, and a polled error shows above them", () =>

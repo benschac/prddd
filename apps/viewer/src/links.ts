@@ -42,7 +42,6 @@ import {
   taskOf,
 } from "./codeView.ts";
 import { describePatchNotParsed, parsePatch } from "./diff.ts";
-import { isDemoBuild } from "./load.ts";
 import {
   HighlightedTurn,
   Screen,
@@ -96,7 +95,6 @@ export const MissReason = Schema.Literals([
   "file-not-in-diff",
   "lines-not-in-diff",
   "session-missing",
-  "sessions-unavailable",
   "turn-missing",
   "notes-unavailable",
 ]);
@@ -125,10 +123,9 @@ export type Resolution = typeof Resolution.Type;
 
 /**
  * The data the model has received that steps read. A patch or session still on its way is absent
- * or loading. The demo has no server for sessions, so it fetches none; its patches are static files.
+ * or loading.
  */
 export interface Loaded {
-  readonly isDemo: boolean;
   /** The patches by route path, as the model holds them. */
   readonly patches: Record.ReadonlyRecord<string, PatchData>;
   /** Each session that arrived, or why it could not be fetched, by session ID. */
@@ -532,19 +529,17 @@ const check = (trace: Trace, loaded: Loaded, carry: Carry, step: Step): Outcome 
         (commit) => commit.session === session,
       )
         ? stops("session-missing", `No commit in the trace has session ${session}.`)
-        : loaded.isDemo
-          ? stops("sessions-unavailable", "Sessions need `prd serve`.")
-          : Option.match(Record.get(loaded.sessions, session), {
-              onNone: () => Outcome.Wait({ resource: LinkResource.Session({ id: session }) }),
-              onSome: Result.match({
-                onFailure: (reason) =>
-                  stops("session-missing", `Session ${session} did not load: ${reason}.`),
-                onSuccess: (found) =>
-                  Array.some(found.turns, (candidate) => candidate.id === turn)
-                    ? opens(step, Needs.Nothing())
-                    : stops("turn-missing", `Session ${session} has no turn ${turn}.`),
-              }),
+        : Option.match(Record.get(loaded.sessions, session), {
+            onNone: () => Outcome.Wait({ resource: LinkResource.Session({ id: session }) }),
+            onSome: Result.match({
+              onFailure: (reason) =>
+                stops("session-missing", `Session ${session} did not load: ${reason}.`),
+              onSuccess: (found) =>
+                Array.some(found.turns, (candidate) => candidate.id === turn)
+                  ? opens(step, Needs.Nothing())
+                  : stops("turn-missing", `Session ${session} has no turn ${turn}.`),
             }),
+          }),
   });
 
 /**
@@ -648,7 +643,6 @@ const sectionStep = (id: PrdSectionId | SpecSectionId): Step => ({ id, kind: "se
 
 /** The data a link's steps read, as the model holds it: a session still loading is not there yet. */
 export const loadedOf = (model: Model): Loaded => ({
-  isDemo: isDemoBuild(),
   patches: model.patches,
   sessions: Record.filterMap(
     model.sessions,

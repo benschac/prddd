@@ -1861,7 +1861,7 @@ Defects:
 - A backup's digest is a plain SHA-256, so it finds damage and not tampering: anyone who can edit a stored backup can recompute it (#412, `packages/contract/src/hosted/archive.ts`). The source and the destination share no secret to key it with. The backup guide says so.
 - The admin routes have no rate limit (#412). `OPERATOR_TOKEN` unlocks an export of every private PRD and every email address; it has to be at least 32 characters.
 - The deployment settings accept two paid plans with the same name or the same price ID, and the lookup takes the first without a word (#411, `decodePlans` in `apps/hosted/src/plans.ts`).
-- The viewer embedded in a docs page is an iframe with no `sandbox` and no `referrerpolicy`, so with `VITE_DEMO_ORIGIN` on another origin it can run scripts and navigate the top page (#387, `apps/docs/src/viewerEmbed.ts`). A sandbox was not added because it could not be checked in a browser.
+- The viewer embedded in a docs page is an iframe with no `sandbox` and no `referrerpolicy`, so with `VITE_VIEWER_ORIGIN` on another origin it can run scripts and navigate the top page (#387, `apps/docs/src/viewerEmbed.ts`). A sandbox was not added because it could not be checked in a browser.
 - The embed's "Open this example in the full viewer" label and its iframe title are not in the docs search index (#393, `apps/docs/src/viewerEmbed.ts`).
 - The hosted docs build reads `PRDDD_SUPPORT` only from the shell and `apps/hosted/.env`, so a deploy that gives Alchemy its settings another way publishes a support page that disagrees with the Worker's contact (#427, `apps/docs/scripts/build.ts`).
 
@@ -2006,7 +2006,7 @@ A file written in place is seen half written by anyone who reads it while the wr
   - The agent operations write every file through one function that records what it wrote (see agent access). It is built on the same replace, with a private directory rather than a bare temporary file, so an interrupted operation leaves nothing behind by construction.
   - `prd watch` and `prd serve` watch the `.prddd/` directory, not each file, because a rename replaces the file a watcher held.
   - `prd connect sync` writes a document that changed remotely with the same replace, and `connect.json` too. The conflict copy, `prd.hosted.md` or `spec.hosted.md`, is the latest hosted text, so it is replaced the same way rather than created only if absent.
-  - The demo's patches and the docs' reference pages, written at build time.
+  - The docs' reference pages, written at build time.
   - A form of the replace that takes bytes, for the cached Ratstack documents, which are still written in place because their record holds the hash of their bytes.
 - Where it does not fit, written down here so it is not looked for again:
   - `events.jsonl` is appended to by several writers. Replacing it would drop a line appended between the copy and the rename.

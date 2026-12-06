@@ -39,10 +39,7 @@ const textOf = (directory: string) =>
     "\n",
   );
 
-/**
- * Everything a build of `mode` writes, as one text: its chunks and the files it copies from
- * `public/`, which a bundle's chunks do not show.
- */
+/** Everything a build of `mode` writes, as one text. */
 const bundleOf = (mode: string) =>
   Effect.acquireUseRelease(
     Effect.sync(() => mkdtempSync(join(tmpdir(), "prddd-bundle-"))),
@@ -58,19 +55,18 @@ const bundleOf = (mode: string) =>
     (outDir) => Effect.sync(() => rmSync(outDir, { force: true, recursive: true })),
   );
 
-// A build takes a few seconds, and the three of them run one after another.
+// A build takes a few seconds, and the two of them run one after another.
 const BUILD_TIMEOUT = 120_000;
 
 it.effect(
-  "the demo build holds the demo trace, and the local and hosted builds hold no line of it",
+  "the local and hosted builds hold no line of the demo trace",
   () =>
     Effect.gen(function* () {
       assert(Array.length(demoLines)).toBeGreaterThan(50);
-      const bundles = yield* Effect.forEach(["demo", "serve", "hosted"], bundleOf);
-      const [demo = "", local = "", hosted = ""] = bundles;
+      const bundles = yield* Effect.forEach(["serve", "hosted"], bundleOf);
+      const [local = "", hosted = ""] = bundles;
       const found = (bundle: string) =>
         Array.filter(demoLines, (line) => String.includes(line)(bundle));
-      assert(Array.length(found(demo))).toBe(Array.length(demoLines));
       assert(found(local)).toEqual([]);
       assert(found(hosted)).toEqual([]);
     }),
@@ -81,11 +77,14 @@ it.effect(
   "a source in the environment does not override the mode that names one",
   () =>
     Effect.gen(function* () {
-      vi.stubEnv("PRDDD_SOURCE", "demo");
+      const local = yield* bundleOf("serve");
       const hosted = yield* bundleOf("hosted");
-      assert(Array.filter(demoLines, (line) => String.includes(line)(hosted))).toEqual([]);
+      vi.stubEnv("PRDDD_SOURCE", "hosted");
+      const overridden = yield* bundleOf("serve");
+      assert(local === hosted).toBe(false);
+      assert(overridden === local).toBe(true);
     }),
-  BUILD_TIMEOUT,
+  2 * BUILD_TIMEOUT,
 );
 
 it.effect("a build with a mode that names no source fails", () =>
