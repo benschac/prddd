@@ -320,6 +320,44 @@ it.effect("a PRD ID in a spec section's keys in the detail panel is a button too
   }),
 );
 
+it.effect("a PRD ID in a spec section's summary in the detail panel is a button too", () =>
+  Effect.gen(function* () {
+    const withIds = UiStruct.evolve(reading, {
+      detail: () => [{ id: SectionId.make(STEP_SPEC), kind: "section" as const }],
+      trace: () =>
+        TraceData.Success({
+          data: Struct.evolve(demoTrace, {
+            spec: (spec) =>
+              Struct.evolve(spec, {
+                sections: Array.map((section) =>
+                  section.id === STEP_SPEC
+                    ? Struct.evolve(section, {
+                        summary: () => `Opens \`prd.cli.lint\` and ${STATEMENT}, not \`prd.gone\`.`,
+                      })
+                    : section,
+                ),
+              }),
+          }),
+        }),
+    });
+    const summary = inside(data("detail"), data("detail-part", "summary"));
+    const s = yield* viewerScene(withIds);
+    s.pipe(scrolledTop)
+      .expect(inside(summary, reference("prd.cli.lint")))
+      .toExist()
+      .expect(inside(summary, reference("prd.gone")))
+      .toHaveCount(0)
+      .expect(summary)
+      .toHaveText(containing("prd.gone"))
+      .click(inside(summary, reference(STATEMENT)))
+      .pipe(resolved(ScrollPrdSection, Message.CompletedScrollPrdSection()))
+      .expect(statementIn(STATEMENT))
+      .toHaveAttribute("data-marked", "")
+      .expect(inside(data("detail"), data("detail-part", "summary")))
+      .toExist();
+  }),
+);
+
 const fullSpec = (id: string) => inside(data("spec-pane"), data("full-spec", id));
 
 it.effect("an ID in a spec card's full text scrolls the PRD to the statement and marks it", () =>
