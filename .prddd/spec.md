@@ -2435,7 +2435,7 @@ flowchart BT
   t313 -.-> t315
   t227 -.-> t316
   t278 -.-> t316
-  t313 -.-> t316
+  t311 -.-> t316
   class t1,t3,t20,t31,t32,t58,t60,t62,t80,t105,t111,t112,t116,t118,t120,t121,t122,t138,t139,t140,t142,t144,t145,t148,t149,t150,t152,t154,t155,t158,t171,t175,t176,t179,t196,t198,t199,t200,t201,t203,t205,t206,t207,t208,t209,t212,t228,t231,t237,t238,t246,t247,t248,t249,t253,t257,t258,t281,t299,t306,t307 opus
   class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316 sonnet
   class t11,t24,t27,t44,t56,t66,t102,t107,t210 haiku
@@ -8529,7 +8529,7 @@ Reserved names are kept in code, as two lists:
   - `explore`, `settings`, `shared`, `invite`, `docs`, `api`, `sign-in`, `sign-out`, `sign-up`;
   - `new`, `admin`, `about`, `pricing`, `help`, `support`, `status`, `login`, `logout`, `assets`, `static`, `presence`, `w`.
 
-  It also holds every step name `LinkFromPath` writes, read from `link.ts`'s step table rather than copied, so a step added later is reserved with it. Those are `section`, `passage`, `task`, `stack`, `segment`, `diff`, `commit`, `file`, `lines`, `turn`, `note` and `statement`. They are reserved so a link shared before the move still works (see `prd.launch.home-prd`). Further names are held back for pages to come: `billing`, `teams`, `orgs`, `blog`, `changelog`, `security` and `terms`.
+  Further names are held back for pages to come: `billing`, `teams`, `orgs`, `blog`, `changelog`, `security` and `terms`.
 
 - `reservedPrdNames` holds a workspace's own pages: `settings`, `members`, `agents`, `billing`, `new`, `import`, `shared`, `invite`, `explore`.
 
@@ -8540,9 +8540,8 @@ Tests:
 - Property: every non-null result of `nameOf` decodes as a `Name`.
 - Property: `withSuffix` always gives a `Name` of at most 39 characters.
 - `Acme Inc.` gives `acme-inc`, `Ünïcode Ñame` gives `unicode-name`, and `---` gives `null`.
-- `settings`, `api` and `section` are refused as workspace names. `members` is refused as a PRD name, and `section` is accepted as one.
+- `settings` and `api` are refused as workspace names, and `members` is refused as a PRD name.
 - A name of 40 characters, `a--b`, `-a` and `A` are each refused, and each message names its rule.
-- Every step kind of `link.ts` is in `reservedWorkspaceNames`.
 
 ### Address name records {#spec.hosted-launch.address-name-records}
 

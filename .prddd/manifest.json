@@ -3,7 +3,7 @@
   "feature": "prddd-mvp",
   "baseBranch": "main",
   "source": {
-    "prd": "8f20dc4305a0506b45b34ee1ba4243fc9ec0dd52efdc14f7ae2b4938b87b0916"
+    "prd": "0dcba4344d493d4382d61480e920ad6bdefb0f368979cb1e9787b4620000ee67"
   },
   "tasks": [
     {
@@ -7209,7 +7209,7 @@
       ],
       "branch": "prddd-mvp/316-connect-a-repo-to-a-hosted-prd-by-its-name-address",
       "parent": null,
-      "dependsOn": ["t227", "t278", "t313"],
+      "dependsOn": ["t227", "t278", "t311"],
       "worktree": "wt-59",
       "model": "sonnet",
       "reasoning": "medium",

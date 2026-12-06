@@ -53844,7 +53844,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t308"],
-      "summary": "Declares the shared name rules (Name, WorkspaceName, PrdName), the nameOf and withSuffix helpers, and the reserved-name lists, so the Worker, viewer and `prd connect` all use one definition. Invalid names fail to decode with a message naming the broken rule.",
+      "summary": "Declares the shared name rules for workspaces and PRDs in names.ts: the Name format, reserved name lists, and the nameOf and withSuffix helpers. The Worker, viewer and prd connect all read the rules from here.",
       "requirements": [
         {
           "id": "spec.hosted-launch.addresses.names#r1",
@@ -53864,32 +53864,32 @@
         {
           "id": "spec.hosted-launch.addresses.names#r4",
           "level": "must",
-          "text": "nameOf must build a suggestion by lowercasing the text and removing diacritics after NFKD, then turning every run of characters other than a-z0-9 into one hyphen and trimming hyphens from both ends, then cutting the result to 39 characters and trimming a trailing hyphen."
+          "text": "nameOf must build a suggestion by lowercasing the text and removing diacritics after NFKD, in that first step."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r5",
           "level": "must",
-          "text": "nameOf must return null when nothing is left after the steps."
+          "text": "nameOf must turn every run of characters other than a-z0-9 into one hyphen and trim hyphens from both ends."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r6",
           "level": "must",
-          "text": "withSuffix must shorten the base so that `<base>-<n>` fits in 39 characters, for example \"roadmap\" and 2 give \"roadmap-2\"."
+          "text": "nameOf must cut the result to 39 characters and trim a trailing hyphen."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r7",
           "level": "must",
-          "text": "reservedWorkspaceNames must hold the app's own page names: explore, settings, shared, invite, docs, api, sign-in, sign-out, sign-up, new, admin, about, pricing, help, support, status, login, logout, assets, static, presence and w."
+          "text": "nameOf must return null when nothing is left."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r8",
           "level": "must",
-          "text": "reservedWorkspaceNames must hold every step name LinkFromPath writes (section, passage, task, stack, segment, diff, commit, file, lines, turn, note, statement), read from link.ts's step table rather than copied, so a step added later is reserved with it."
+          "text": "withSuffix must shorten the base so that <base>-<n> fits in 39 characters, for example \"roadmap\" and 2 give \"roadmap-2\"."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r9",
           "level": "must",
-          "text": "reservedWorkspaceNames must hold names held back for pages to come: billing, teams, orgs, blog, changelog, security and terms."
+          "text": "reservedWorkspaceNames must hold the app's own pages (explore, settings, shared, invite, docs, api, sign-in, sign-out, sign-up, new, admin, about, pricing, help, support, status, login, logout, assets, static, presence, w) and the names held back for future pages (billing, teams, orgs, blog, changelog, security, terms)."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r10",
@@ -53899,17 +53899,17 @@
         {
           "id": "spec.hosted-launch.addresses.names#r11",
           "level": "must",
-          "text": "A name that breaks a rule must fail to decode, with a message naming the rule broken: `must be at most 39 characters`, `may use only lowercase letters, digits and single hyphens`, or `is used by the app`."
+          "text": "A name that breaks a rule must fail to decode, with a message naming the rule broken: \"must be at most 39 characters\", \"may use only lowercase letters, digits and single hyphens\", or \"is used by the app\"."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r12",
           "level": "must",
-          "text": "The Worker, the viewer and `prd connect` must read the name rules from names.ts."
+          "text": "The reserved lists must be kept in code."
         }
       ],
       "artifacts": [
         {
-          "description": "Declares the name rules once for the Worker, viewer and `prd connect`.",
+          "description": "Declares the name rules once for the Worker, viewer and prd connect.",
           "id": "spec.hosted-launch.addresses.names#file:names-ts",
           "kind": "file",
           "location": "packages/contract/src/hosted/names.ts",
@@ -53920,8 +53920,7 @@
           "id": "spec.hosted-launch.addresses.names#type:name",
           "kind": "type",
           "location": "packages/contract/src/hosted/names.ts",
-          "name": "Name",
-          "signature": "string"
+          "name": "Name"
         },
         {
           "description": "A Name not in reservedWorkspaceNames.",
@@ -53946,7 +53945,7 @@
           "signature": "nameOf(text: string): Name | null"
         },
         {
-          "description": "Appends a numeric suffix to a name, shortening the base to fit 39 characters.",
+          "description": "Appends -n to a name, shortening the base so the result fits in 39 characters.",
           "id": "spec.hosted-launch.addresses.names#function:with-suffix",
           "kind": "function",
           "location": "packages/contract/src/hosted/names.ts",
@@ -53954,14 +53953,45 @@
           "signature": "withSuffix(name: Name, n: number): Name"
         },
         {
-          "description": "Code list of names refused as workspace names: app pages, link step names, and names held for future pages.",
+          "description": "List of names reserved from workspace names: app pages and names held for future pages.",
           "id": "spec.hosted-launch.addresses.names#config-key:reserved-workspace-names",
           "kind": "config-key",
           "location": "packages/contract/src/hosted/names.ts",
-          "name": "reservedWorkspaceNames"
+          "name": "reservedWorkspaceNames",
+          "values": [
+            "explore",
+            "settings",
+            "shared",
+            "invite",
+            "docs",
+            "api",
+            "sign-in",
+            "sign-out",
+            "sign-up",
+            "new",
+            "admin",
+            "about",
+            "pricing",
+            "help",
+            "support",
+            "status",
+            "login",
+            "logout",
+            "assets",
+            "static",
+            "presence",
+            "w",
+            "billing",
+            "teams",
+            "orgs",
+            "blog",
+            "changelog",
+            "security",
+            "terms"
+          ]
         },
         {
-          "description": "Code list of names refused as PRD names: a workspace's own pages.",
+          "description": "List of names reserved from PRD names: a workspace's own pages.",
           "id": "spec.hosted-launch.addresses.names#config-key:reserved-prd-names",
           "kind": "config-key",
           "location": "packages/contract/src/hosted/names.ts",
@@ -53977,13 +54007,6 @@
             "invite",
             "explore"
           ]
-        },
-        {
-          "description": "Hosted contract index file listed for this section.",
-          "id": "spec.hosted-launch.addresses.names#file:index-ts",
-          "kind": "file",
-          "location": "packages/contract/src/hosted/index.ts",
-          "name": "index.ts"
         },
         {
           "description": "Tests for the name rules.",
@@ -54010,47 +54033,36 @@
           "id": "spec.hosted-launch.addresses.names#t3",
           "kind": "example",
           "proves": [],
-          "text": "`Acme Inc.` gives `acme-inc`, `Ünïcode Ñame` gives `unicode-name`, and `---` gives null."
+          "text": "\"Acme Inc.\" gives \"acme-inc\", \"Ünïcode Ñame\" gives \"unicode-name\", and \"---\" gives null."
         },
         {
           "id": "spec.hosted-launch.addresses.names#t4",
           "kind": "example",
           "proves": [],
-          "text": "`settings`, `api` and `section` are refused as workspace names; `members` is refused as a PRD name and `section` is accepted as one."
+          "text": "\"settings\" and \"api\" are refused as workspace names, and \"members\" is refused as a PRD name."
         },
         {
           "id": "spec.hosted-launch.addresses.names#t5",
           "kind": "example",
           "proves": [],
-          "text": "A name of 40 characters, `a--b`, `-a` and `A` are each refused, and each message names its rule."
-        },
-        {
-          "id": "spec.hosted-launch.addresses.names#t6",
-          "kind": "check",
-          "proves": [],
-          "text": "Every step kind of link.ts is in reservedWorkspaceNames."
+          "text": "A name of 40 characters, \"a--b\", \"-a\" and \"A\" are each refused, and each message names its rule."
         }
       ],
       "decisions": [
         {
           "id": "spec.hosted-launch.addresses.names#d1",
-          "text": "Link step names are read from link.ts's step table rather than copied into reservedWorkspaceNames.",
-          "why": "A step added later is reserved with it."
+          "text": "The name rules are declared once in names.ts, and the Worker, viewer and prd connect all read them from there.",
+          "why": null
         },
         {
           "id": "spec.hosted-launch.addresses.names#d2",
-          "text": "Link step names are reserved as workspace names, but not as PRD names.",
-          "why": "So a link shared before the move still works (see prd.launch.home-prd)."
+          "text": "Reserved names are kept in code as two separate lists, one for workspace names and one for PRD names.",
+          "why": null
         },
         {
           "id": "spec.hosted-launch.addresses.names#d3",
-          "text": "Some names (billing, teams, orgs, blog, changelog, security, terms) are reserved for pages to come.",
-          "why": "They are held back for future pages."
-        },
-        {
-          "id": "spec.hosted-launch.addresses.names#d4",
-          "text": "Reserved names are kept in code as two lists, one for workspaces and one for PRDs.",
-          "why": null
+          "text": "Some workspace names (billing, teams, orgs, blog, changelog, security, terms) are reserved ahead of time for pages to come.",
+          "why": "They are held back for pages to come."
         }
       ],
       "writtenFrom": {
@@ -54063,13 +54075,13 @@
           "spec.contract.links": "48197c27387b2cb994ccf19ab2925c80e20c7457948bf25b2cd0eaf40ba934d0"
         }
       },
-      "indexedFrom": "35754b3ee3847b276d7304bcef9529059e5700ff211d9b32a4cbd319b0db4668"
+      "indexedFrom": "180cebf010900c603d18c5129e1bc6d3b005cb07794b48489102a62abc180cd0"
     },
     {
       "id": "spec.hosted-launch.address-name-records",
       "title": "Address name records",
       "level": 3,
-      "line": 8547,
+      "line": 8546,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.name-columns-and-claiming",
@@ -54200,7 +54212,7 @@
       "id": "spec.hosted-launch.addresses.name-columns-and-claiming",
       "title": "Name columns and claiming",
       "level": 4,
-      "line": 8569,
+      "line": 8568,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54479,7 +54491,7 @@
       "id": "spec.hosted-launch.addresses.naming-on-create-and-rename",
       "title": "Naming on create and rename",
       "level": 4,
-      "line": 8604,
+      "line": 8603,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54714,7 +54726,7 @@
       "id": "spec.hosted-launch.addresses.resolving-names",
       "title": "Resolving names",
       "level": 4,
-      "line": 8638,
+      "line": 8637,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54822,7 +54834,7 @@
       "id": "spec.hosted-launch.addresses.rename-settings",
       "title": "Rename settings",
       "level": 4,
-      "line": 8656,
+      "line": 8655,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54940,7 +54952,7 @@
       "id": "spec.hosted-launch.address-routes-by-name",
       "title": "Address routes by name",
       "level": 3,
-      "line": 8676,
+      "line": 8675,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.route-table",
@@ -55069,7 +55081,7 @@
       "id": "spec.hosted-launch.addresses.route-table",
       "title": "Route table and reading paths",
       "level": 4,
-      "line": 8698,
+      "line": 8697,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55270,7 +55282,7 @@
       "id": "spec.hosted-launch.addresses.viewer-names",
       "title": "Viewer name resolution and links",
       "level": 4,
-      "line": 8734,
+      "line": 8733,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55445,7 +55457,7 @@
       "id": "spec.hosted-launch.addresses.unavailable-page",
       "title": "Unavailable page",
       "level": 4,
-      "line": 8756,
+      "line": 8755,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55657,7 +55669,7 @@
       "id": "spec.hosted-launch.addresses.connect-by-address",
       "title": "Connect by address",
       "level": 4,
-      "line": 8783,
+      "line": 8782,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55783,7 +55795,7 @@
       "id": "spec.refactors",
       "title": "Refactors",
       "level": 2,
-      "line": 8797,
+      "line": 8796,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.refactors.service-factories",
@@ -55816,7 +55828,7 @@
       "id": "spec.refactors.service-factories",
       "title": "Service factories",
       "level": 3,
-      "line": 8799,
+      "line": 8798,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -55996,7 +56008,7 @@
       "id": "spec.refactors.optional-services",
       "title": "Optional services",
       "level": 3,
-      "line": 8819,
+      "line": 8818,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56170,7 +56182,7 @@
       "id": "spec.refactors.branching-conversations",
       "title": "Branching conversations",
       "level": 3,
-      "line": 8832,
+      "line": 8831,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56435,7 +56447,7 @@
       "id": "spec.refactors.carrying-context",
       "title": "Carrying context",
       "level": 3,
-      "line": 8845,
+      "line": 8844,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56583,7 +56595,7 @@
       "id": "spec.refactors.errors-that-render-themselves",
       "title": "Errors that render themselves",
       "level": 3,
-      "line": 8858,
+      "line": 8857,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56821,7 +56833,7 @@
       "id": "spec.refactors.atomic-writes",
       "title": "Atomic writes",
       "level": 3,
-      "line": 8873,
+      "line": 8872,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56970,7 +56982,7 @@
       "id": "spec.refactors.variant-schemas",
       "title": "Variant schemas",
       "level": 3,
-      "line": 8911,
+      "line": 8910,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
