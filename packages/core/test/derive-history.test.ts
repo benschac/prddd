@@ -39,7 +39,7 @@ it("this repo's events name only tasks the manifest has", () => {
 });
 
 // A task built before its commits carried trailers lands from the commit the backfill names for it,
-// once the base branch reaches it. A task built since lands from its Cairn-Task trailer on main.
+// once the base branch reaches it. A task built since lands from its Prddd-Task trailer on main.
 it("every task the backfill names is in the manifest and lands from its commits on the base branch", () => {
   const derived = derive(manifest, [], { humanPaths: [] }, events, backfilled, backfill);
   const named = Array.dedupe(Record.values(backfill.commits));

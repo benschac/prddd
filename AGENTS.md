@@ -106,14 +106,14 @@ in its last paragraph, after a blank line, where git reads trailers
 (`git interpret-trailers --parse` shows what it finds):
 
 ```
-Cairn-Task: t117
-Cairn-Section: spec.status.trailer-check
+Prddd-Task: t117
+Prddd-Section: spec.status.trailer-check
 ```
 
-Exactly one `Cairn-Task` naming the task whose `branch` in
-`.prddd/manifest.json` is the current one, and one `Cairn-Section` line for
+Exactly one `Prddd-Task` naming the task whose `branch` in
+`.prddd/manifest.json` is the current one, and one `Prddd-Section` line for
 each spec section the task builds (at least one, each from its `specSections`).
-`Cairn-Session` is not needed. The `commit-msg` hook refuses a message without
+`Prddd-Session` is not needed. The `commit-msg` hook refuses a message without
 them and prints the lines to add. Other branches, and a rebase with no branch
 checked out, pass.
 

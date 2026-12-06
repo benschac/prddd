@@ -947,7 +947,7 @@
         {
           "id": "spec.contract.section-ids#r6",
           "level": "must",
-          "text": "TaskId must match the pattern ^[A-Za-z0-9][A-Za-z0-9._-]*$ so that it survives a Cairn-Task trailer."
+          "text": "TaskId must match the pattern ^[A-Za-z0-9][A-Za-z0-9._-]*$ so that it survives a Prddd-Task trailer."
         }
       ],
       "artifacts": [
@@ -973,7 +973,7 @@
           "name": "SectionId"
         },
         {
-          "description": "Task ID matching ^[A-Za-z0-9][A-Za-z0-9._-]*$, safe for a Cairn-Task trailer.",
+          "description": "Task ID matching ^[A-Za-z0-9][A-Za-z0-9._-]*$, safe for a Prddd-Task trailer.",
           "id": "spec.contract.section-ids#type:task-id",
           "kind": "type",
           "location": "packages/contract/src/ids.ts",
@@ -1004,7 +1004,7 @@
         {
           "id": "spec.contract.section-ids#d2",
           "text": "TaskId is restricted to the pattern ^[A-Za-z0-9][A-Za-z0-9._-]*$.",
-          "why": "So that it survives a Cairn-Task trailer."
+          "why": "So that it survives a Prddd-Task trailer."
         }
       ],
       "writtenFrom": {
@@ -1013,7 +1013,7 @@
           "prd.section-ids": "745822640e108a327fd100f93df04a0cc50ad90a6ad574de295a7a9829e05ce9"
         }
       },
-      "indexedFrom": "f9e0e35400608d50251fce02fcd357e94e4b00fc66705d6fe9f0deba003ea98a"
+      "indexedFrom": "808fb7e6aabba04b4cde78a0fb2d1671ab85cf4085852309a67b0298d4d48426"
     },
     {
       "id": "spec.contract.manifest",
@@ -1434,7 +1434,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
+          "prd.orchestrator-contract": "576b375c431f1824a81613ae7d879fd904deb11158bff5be1e18a1ee710b7737"
         }
       },
       "indexedFrom": "d65349d471669fffebfea72617591edebce4041569a1d64fc6c1caa7b0d69007"
@@ -1453,22 +1453,22 @@
       "defers": [],
       "context": [],
       "tasks": ["t9", "t15"],
-      "summary": "Defines the commit trailers (Cairn-Task, Cairn-Section, Cairn-Session) that tie a commit to a task, its spec sections and a session, plus the SessionId format.",
+      "summary": "Defines the commit trailers (Prddd-Task, Prddd-Section, Prddd-Session) that tie a commit to a task, its spec sections and a session, plus the SessionId format.",
       "requirements": [
         {
           "id": "spec.contract.trailers#r1",
           "level": "must",
-          "text": "A commit has exactly one Cairn-Task trailer."
+          "text": "A commit has exactly one Prddd-Task trailer."
         },
         {
           "id": "spec.contract.trailers#r2",
           "level": "must",
-          "text": "A commit has exactly one Cairn-Session trailer."
+          "text": "A commit has exactly one Prddd-Session trailer."
         },
         {
           "id": "spec.contract.trailers#r3",
           "level": "may",
-          "text": "The Cairn-Section trailer repeats, once per spec section, because a task can have several sections."
+          "text": "The Prddd-Section trailer repeats, once per spec section, because a task can have several sections."
         },
         {
           "id": "spec.contract.trailers#r4",
@@ -1496,21 +1496,21 @@
           "id": "spec.contract.trailers#message:cairn-task",
           "kind": "message",
           "location": null,
-          "name": "Cairn-Task"
+          "name": "Prddd-Task"
         },
         {
           "description": "Commit trailer naming a spec section; repeats once per section.",
           "id": "spec.contract.trailers#message:cairn-section",
           "kind": "message",
           "location": null,
-          "name": "Cairn-Section"
+          "name": "Prddd-Section"
         },
         {
           "description": "Commit trailer naming the session by SessionId; appears once.",
           "id": "spec.contract.trailers#message:cairn-session",
           "kind": "message",
           "location": null,
-          "name": "Cairn-Session"
+          "name": "Prddd-Session"
         }
       ],
       "tests": [],
@@ -1518,7 +1518,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
+          "prd.orchestrator-contract": "576b375c431f1824a81613ae7d879fd904deb11158bff5be1e18a1ee710b7737"
         }
       },
       "indexedFrom": "c06b923ff18605814431586136d86654b76dd07c5aa21f6765c0588931600517"
@@ -1597,7 +1597,7 @@
         {
           "id": "spec.contract.trace#r12",
           "level": "must",
-          "text": "TraceCommit sections must come from Cairn-Section trailers and session from Cairn-Session, null when absent."
+          "text": "TraceCommit sections must come from Prddd-Section trailers and session from Prddd-Session, null when absent."
         },
         {
           "id": "spec.contract.trace#r13",
@@ -1830,13 +1830,13 @@
               "type": "Array<string>"
             },
             {
-              "description": "From Cairn-Section trailers.",
+              "description": "From Prddd-Section trailers.",
               "name": "sections",
               "optional": false,
               "type": "Array<SpecSectionId>"
             },
             {
-              "description": "From Cairn-Session.",
+              "description": "From Prddd-Session.",
               "name": "session",
               "optional": false,
               "type": "SessionId | null"
@@ -3917,7 +3917,7 @@
         "prd": {},
         "spec": {
           "spec.contract.links": "f534e764dce6bec0d8369e7e9a3be88ad710493e17d65437675ae85249cef89c",
-          "spec.contract.items-and-statements": "f135e583bb73277ab459820e350c60e110d9999fd715667891cab7a2fef9b98d"
+          "spec.contract.items-and-statements": "810b51ae6d61207b5945d24d5e0b7aa0b49059bf744734da64c52a2119931413"
         }
       },
       "indexedFrom": "aa3f418bcc7cd939193226e9167d3fbb38fb6905374e34c434f0028b13d3813e"
@@ -3983,7 +3983,7 @@
         {
           "id": "spec.contract.items-and-statements#r8",
           "level": "must",
-          "text": "A `Cairn-Section` commit trailer decodes `PrdSectionId | SpecSectionId`, so a commit can name the item it builds."
+          "text": "A `Prddd-Section` commit trailer decodes `PrdSectionId | SpecSectionId`, so a commit can name the item it builds."
         },
         {
           "id": "spec.contract.items-and-statements#r9",
@@ -4069,7 +4069,7 @@
           "id": "spec.contract.items-and-statements#config-key:cairn-section",
           "kind": "config-key",
           "location": "packages/contract/src/trailers.ts",
-          "name": "Cairn-Section"
+          "name": "Prddd-Section"
         },
         {
           "description": "A traced document, extended with its list items and statements.",
@@ -4267,7 +4267,7 @@
           "id": "spec.contract.items-and-statements#t6",
           "kind": "example",
           "proves": [],
-          "text": "A `Cairn-Section: prd.cli.lint` trailer round-trips."
+          "text": "A `Prddd-Section: prd.cli.lint` trailer round-trips."
         }
       ],
       "decisions": [
@@ -4293,9 +4293,9 @@
         }
       ],
       "writtenFrom": {
-        "body": "f135e583bb73277ab459820e350c60e110d9999fd715667891cab7a2fef9b98d",
+        "body": "810b51ae6d61207b5945d24d5e0b7aa0b49059bf744734da64c52a2119931413",
         "prd": {
-          "prd.section-ids.items": "cf970fafc2653f32dd4a9eb09a47e820d8c82354c43f4e7696409df4e6c238e9",
+          "prd.section-ids.items": "e328910d6c5ceefe67c2248ea9e80a4dc214f53faebd8fb23a69b8a97ab7123b",
           "prd.done-when.statements": "73658a26823becad87163f1e62422ab7c2e8e50a6eca5c9c44d5571aab85b7f9"
         }
       }
@@ -6031,7 +6031,7 @@
       "writtenFrom": {
         "body": "24210520e7881a978690e77d88f5b8c6f726aba2c2da738959e8292b96cd38fb",
         "prd": {
-          "prd.section-ids.items": "cf970fafc2653f32dd4a9eb09a47e820d8c82354c43f4e7696409df4e6c238e9"
+          "prd.section-ids.items": "e328910d6c5ceefe67c2248ea9e80a4dc214f53faebd8fb23a69b8a97ab7123b"
         }
       },
       "indexedFrom": "87e62b13343086a26b6fbf30aa9d8d692244c173c5cc45e3807a90297ca53559"
@@ -6253,7 +6253,7 @@
       "writtenFrom": {
         "body": "7f41ff545ef7d37db06ba0b673a96a0e246faea5ad9e94a6bb876a2c642f7fe7",
         "prd": {
-          "prd.section-ids.items": "cf970fafc2653f32dd4a9eb09a47e820d8c82354c43f4e7696409df4e6c238e9"
+          "prd.section-ids.items": "e328910d6c5ceefe67c2248ea9e80a4dc214f53faebd8fb23a69b8a97ab7123b"
         }
       },
       "indexedFrom": "4f182e770308b065d745b320fe716351f645eac2042664a77fd96a8a7d6f2389"
@@ -17926,7 +17926,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
+          "prd.orchestrator-contract": "576b375c431f1824a81613ae7d879fd904deb11158bff5be1e18a1ee710b7737"
         }
       },
       "indexedFrom": "a15d8468c1ee486974292aa5c86f1a6fe793c5fd9cde45546f60371140f48f96"
@@ -17965,12 +17965,12 @@
         {
           "id": "spec.status.derivation#r2",
           "level": "must",
-          "text": "derive must group commits by their Cairn-Task trailer, and the files those commits change must give each task's effective gate."
+          "text": "derive must group commits by their Prddd-Task trailer, and the files those commits change must give each task's effective gate."
         },
         {
           "id": "spec.status.derivation#r3",
           "level": "must",
-          "text": "A commit with no Cairn-Task trailer must stay with the task whose commits the manifest already records it under, as long as baseBranch reaches it."
+          "text": "A commit with no Prddd-Task trailer must stay with the task whose commits the manifest already records it under, as long as baseBranch reaches it."
         },
         {
           "id": "spec.status.derivation#r4",
@@ -18080,7 +18080,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63",
+          "prd.orchestrator-contract": "576b375c431f1824a81613ae7d879fd904deb11158bff5be1e18a1ee710b7737",
           "prd.human-gates": "147731265c908adf1b2c738051b3dee003d3badad232d47bd40cd037f8d4b39d"
         }
       },
@@ -18259,7 +18259,7 @@
         {
           "id": "spec.status.cairn-status-and-cairn-approve#r10",
           "level": "must",
-          "text": "`Git.log` reads each task branch with `git log --format=%H%x1f%P%x1f%(trailers:key=Cairn-Task,key=Cairn-Section,key=Cairn-Session)` and reads changed files with `git show --name-only`."
+          "text": "`Git.log` reads each task branch with `git log --format=%H%x1f%P%x1f%(trailers:key=Prddd-Task,key=Prddd-Section,key=Prddd-Session)` and reads changed files with `git show --name-only`."
         },
         {
           "id": "spec.status.cairn-status-and-cairn-approve#r11",
@@ -18377,7 +18377,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t117"],
-      "summary": "Adds a commit-msg hook that, on a task's branch, refuses commit messages lacking exactly one matching Cairn-Task trailer and at least one valid Cairn-Section trailer, so task commits can be read for landing.",
+      "summary": "Adds a commit-msg hook that, on a task's branch, refuses commit messages lacking exactly one matching Prddd-Task trailer and at least one valid Prddd-Section trailer, so task commits can be read for landing.",
       "requirements": [
         {
           "id": "spec.status.trailer-check#r1",
@@ -18387,12 +18387,12 @@
         {
           "id": "spec.status.trailer-check#r2",
           "level": "must",
-          "text": "On a branch that is a task's branch in .prddd/manifest.json, the hook must refuse a message that does not have exactly one Cairn-Task trailer naming that task."
+          "text": "On a branch that is a task's branch in .prddd/manifest.json, the hook must refuse a message that does not have exactly one Prddd-Task trailer naming that task."
         },
         {
           "id": "spec.status.trailer-check#r3",
           "level": "must",
-          "text": "On a branch that is a task's branch in .prddd/manifest.json, the hook must refuse a message that does not have at least one Cairn-Section trailer naming a spec section the task lists."
+          "text": "On a branch that is a task's branch in .prddd/manifest.json, the hook must refuse a message that does not have at least one Prddd-Section trailer naming a spec section the task lists."
         },
         {
           "id": "spec.status.trailer-check#r4",
@@ -18402,7 +18402,7 @@
         {
           "id": "spec.status.trailer-check#r5",
           "level": "must-not",
-          "text": "The hook must not require a Cairn-Session trailer."
+          "text": "The hook must not require a Prddd-Session trailer."
         },
         {
           "id": "spec.status.trailer-check#r6",
@@ -18468,7 +18468,7 @@
       "decisions": [
         {
           "id": "spec.status.trailer-check#d1",
-          "text": "Cairn-Session is not required by the hook.",
+          "text": "Prddd-Session is not required by the hook.",
           "why": "Agents in this repo have no session ID in the form the contract takes."
         },
         {
@@ -18480,7 +18480,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
+          "prd.orchestrator-contract": "576b375c431f1824a81613ae7d879fd904deb11158bff5be1e18a1ee710b7737"
         }
       },
       "indexedFrom": "ebc7e509aca4e9c482424e7a4fe038aff2def612294157e79aec436f5499f752"
@@ -20254,7 +20254,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63",
+          "prd.orchestrator-contract": "576b375c431f1824a81613ae7d879fd904deb11158bff5be1e18a1ee710b7737",
           "prd.repo-layout": "1fb9e25263a6cbb20939f24cdb2ca7b090cf3fd19c2ac60dc13daea54fbb47b8"
         }
       },
@@ -20549,7 +20549,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
+          "prd.orchestrator-contract": "576b375c431f1824a81613ae7d879fd904deb11158bff5be1e18a1ee710b7737"
         }
       },
       "indexedFrom": "18326ce3adca285a2f0a83975be31c0b8cc4de5e2d5a76c247cf92332cca0995"
@@ -22392,7 +22392,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
+          "prd.orchestrator-contract": "576b375c431f1824a81613ae7d879fd904deb11158bff5be1e18a1ee710b7737"
         }
       },
       "indexedFrom": "84e67442780c570f667e522757b983a854fb0f0f75febdac9f94643b1c03b3e8"
@@ -23337,7 +23337,7 @@
         {
           "id": "spec.cli.cairn-link#r13",
           "level": "must",
-          "text": "Before printing, the command checks that a commit is known to git and, after a task, carries that task's `Cairn-Task` trailer."
+          "text": "Before printing, the command checks that a commit is known to git and, after a task, carries that task's `Prddd-Task` trailer."
         },
         {
           "id": "spec.cli.cairn-link#r14",
@@ -23515,7 +23515,7 @@
           "prd.deep-links.agents": "9f7c209055d67692db8b22571d22c99f2d2ad6fbe2a5e548848734c83d3b1598"
         }
       },
-      "indexedFrom": "9e2af21d77623d345e71174445946199cd3992b8374b518daf7fa11b7e03ff24"
+      "indexedFrom": "f708f850055899dce2aac09c852ff5610ebdcd9906782b3cdc818901e6ca7d43"
     },
     {
       "id": "spec.cli.documentation",
@@ -28875,12 +28875,12 @@
         {
           "id": "spec.cli.prd-brief#r14",
           "level": "must",
-          "text": "Trailers must be `Cairn-Task` and one `Cairn-Section` per spec section, in the order `formatTrailers` writes them."
+          "text": "Trailers must be `Prddd-Task` and one `Prddd-Section` per spec section, in the order `formatTrailers` writes them."
         },
         {
           "id": "spec.cli.prd-brief#r15",
           "level": "must-not",
-          "text": "The brief must not print `Cairn-Session`."
+          "text": "The brief must not print `Prddd-Session`."
         },
         {
           "id": "spec.cli.prd-brief#r16",
@@ -29063,7 +29063,7 @@
           "id": "spec.cli.prd-brief#t5",
           "kind": "integration",
           "proves": ["prd.cli.brief#v1"],
-          "text": "`prd brief t283` on a fixture copy of `.prddd/` with t283, t284, t285 unlanded and a `.prddd/brief.md` of two steps prints the three tasks in order, each with branch, done-when statements, spec sections with line ranges matching heading lines, and Cairn-Task/Cairn-Section lines; output ends with `---` and the two steps byte for byte."
+          "text": "`prd brief t283` on a fixture copy of `.prddd/` with t283, t284, t285 unlanded and a `.prddd/brief.md` of two steps prints the three tasks in order, each with branch, done-when statements, spec sections with line ranges matching heading lines, and Prddd-Task/Prddd-Section lines; output ends with `---` and the two steps byte for byte."
         },
         {
           "id": "spec.cli.prd-brief#t6",
@@ -29114,7 +29114,7 @@
         },
         {
           "id": "spec.cli.prd-brief#d4",
-          "text": "`Cairn-Session` is not printed in the trailers.",
+          "text": "`Prddd-Session` is not printed in the trailers.",
           "why": "The orchestrator adds it when it gives the session an ID."
         },
         {
@@ -29139,7 +29139,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "b1bf86dd6a7d3c53ddc0d676f38d6d2c90f9a1b3ea69dcb17d67461cef86502c",
+        "body": "094d8538f85049e840ff041631885ed30fc2e8a66abd3e0308b8571ebde72359",
         "prd": {},
         "spec": {
           "spec.status.relation-index": "571fddc5f0c5d30a649155cfd615a5b6bed4537e24c7d51a1ba5e153d881397d",
@@ -29148,13 +29148,13 @@
           "spec.planning.done-when.statements-in-briefs-and-reviews": "5364dba209b171c6e3d3dcc1d3d2323b689649d1b54ff87d9a8f67685441ff6a",
           "spec.contract.trailers": "c06b923ff18605814431586136d86654b76dd07c5aa21f6765c0588931600517",
           "spec.contract.links": "f534e764dce6bec0d8369e7e9a3be88ad710493e17d65437675ae85249cef89c",
-          "spec.cli.cairn-link": "9e2af21d77623d345e71174445946199cd3992b8374b518daf7fa11b7e03ff24",
+          "spec.cli.cairn-link": "f708f850055899dce2aac09c852ff5610ebdcd9906782b3cdc818901e6ca7d43",
           "spec.cli.agent-access.operations": "8faab2e2c27f8b6b4078ac3ee8da370b382793cb691c049381f9ac2162784e25",
           "spec.cli.agent-access.mcp-server": "750f9ffea6083435c9dd3ce1af5d07d0fc753dc58ecf01da55cb2a70264a61ac",
           "spec.status.trailer-check": "ebc7e509aca4e9c482424e7a4fe038aff2def612294157e79aec436f5499f752"
         }
       },
-      "indexedFrom": "b1bf86dd6a7d3c53ddc0d676f38d6d2c90f9a1b3ea69dcb17d67461cef86502c"
+      "indexedFrom": "094d8538f85049e840ff041631885ed30fc2e8a66abd3e0308b8571ebde72359"
     },
     {
       "id": "spec.patch-routes",
@@ -35612,7 +35612,7 @@
         {
           "id": "spec.viewer.session-view#r1",
           "level": "must",
-          "text": "The right pane must draw the session of the selected commit, named by its Cairn-Session trailer."
+          "text": "The right pane must draw the session of the selected commit, named by its Prddd-Session trailer."
         },
         {
           "id": "spec.viewer.session-view#r2",
@@ -35751,7 +35751,7 @@
           "prd.code-view": "c684c9e4bdc527daf0d529aa8f075d878e91f7cc423ef0aa5d1f70e88ce1daa9"
         }
       },
-      "indexedFrom": "42ff8a09420351e931477c569810be072db177fc5e8c92e198f51b35ee673205"
+      "indexedFrom": "4c3c2b28eb048e7dfe9f656f0c34bd985fa4f1400afb573f073725a715bc06e2"
     },
     {
       "id": "spec.viewer.attribution",
@@ -35979,7 +35979,7 @@
         {
           "id": "spec.viewer.detail-code#r8",
           "level": "must",
-          "text": "A done task with no commits says that no commit carries its `Cairn-Task` trailer."
+          "text": "A done task with no commits says that no commit carries its `Prddd-Task` trailer."
         },
         {
           "id": "spec.viewer.detail-code#r9",
@@ -38127,7 +38127,7 @@
         "prd": {},
         "spec": {
           "spec.contract.links.statement-step": "aa3f418bcc7cd939193226e9167d3fbb38fb6905374e34c434f0028b13d3813e",
-          "spec.contract.items-and-statements": "f135e583bb73277ab459820e350c60e110d9999fd715667891cab7a2fef9b98d",
+          "spec.contract.items-and-statements": "810b51ae6d61207b5945d24d5e0b7aa0b49059bf744734da64c52a2119931413",
           "spec.viewer.deep-links.resolving-a-link": "9b8c1a613f0bc063dde55a6eb12b369ab699b2ca23a04e74f44bde6f53913d78",
           "spec.viewer.deep-links.opening-a-link": "2bf69c0c6ddf05c6f36d2b6990a4028802835aac1d4e5018c74c88f6cb395e85",
           "spec.viewer.list-items": "043d98cb8f75c7448e28966f0ca8e876e84620d6522ed61e402a5d97bb4d8b51",
@@ -42311,7 +42311,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63",
+          "prd.orchestrator-contract": "576b375c431f1824a81613ae7d879fd904deb11158bff5be1e18a1ee710b7737",
           "prd.human-gates": "147731265c908adf1b2c738051b3dee003d3badad232d47bd40cd037f8d4b39d",
           "prd.implementation-in-effect.model-based-testing": "53718f5ea85201d10054b2c38f18f51384ad0e2f41d7f738c99b4b1ec700f15d"
         }

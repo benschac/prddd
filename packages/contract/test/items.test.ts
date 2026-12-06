@@ -119,9 +119,9 @@ it("a statement's provedBy refuses an id that is not a test id", () => {
   ).toBe(false);
 });
 
-it("a Cairn-Section trailer can name a PRD item, and round-trips with spec sections", () => {
+it("a Prddd-Section trailer can name a PRD item, and round-trips with spec sections", () => {
   const message =
-    "Build\n\nCairn-Task: t1\nCairn-Section: prd.cli.lint\nCairn-Section: spec.cli.lint\nCairn-Session: s_abcdef";
+    "Build\n\nPrddd-Task: t1\nPrddd-Section: prd.cli.lint\nPrddd-Section: spec.cli.lint\nPrddd-Session: s_abcdef";
   const parsed = parseTrailers(message);
   expect(Result.isSuccess(parsed)).toBe(true);
   expect(Result.getOrThrow(parsed).sections).toEqual(["prd.cli.lint", "spec.cli.lint"]);

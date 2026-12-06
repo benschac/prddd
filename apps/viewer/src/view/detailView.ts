@@ -378,7 +378,7 @@ const attemptsView = (h: Html.H<Message>, trace: Trace, task: TraceTask) => {
 
 const codeNoteOf = (task: TraceTask): string =>
   task.status === "done" || task.status === "landed"
-    ? "No commit carries this task's Cairn-Task trailer."
+    ? "No commit carries this task's Prddd-Task trailer."
     : "No code yet. The task has not started.";
 
 const countText = (count: number, noun: string): string =>

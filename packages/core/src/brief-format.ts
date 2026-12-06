@@ -95,7 +95,7 @@ const stackRootOf = (
   }
 };
 
-/** The trailers' own lines, without `Cairn-Session`: the orchestrator adds it. */
+/** The trailers' own lines, without `Prddd-Session`: the orchestrator adds it. */
 const trailerLinesOf = (task: Pick<TraceTask, "id" | "specSections">): ReadonlyArray<string> =>
   Array.filter(
     String.split(
@@ -107,7 +107,7 @@ const trailerLinesOf = (task: Pick<TraceTask, "id" | "specSections">): ReadonlyA
       }),
       "\n",
     ),
-    (line) => !String.startsWith("Cairn-Session:")(line),
+    (line) => !String.startsWith("Prddd-Session:")(line),
   );
 
 const NO_STATEMENT = "Done when: no statement names this task.";

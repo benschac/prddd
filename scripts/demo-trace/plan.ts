@@ -1,8 +1,8 @@
 import { SessionId, Sha, TaskId } from "@prddd/contract";
 import type { Actor, Backfill, EventStatus, ManifestTask, TaskStatus } from "@prddd/contract";
-import { commitsByTaskOf } from "@prddd/core/derive";
+import { commitsByTaskOf, withBackfilledSession } from "@prddd/core/derive";
 import type { GitCommit } from "@prddd/core/derive";
-import { Array, DateTime, Match, Option, pipe, Record, Schema, String } from "effect";
+import { Array, DateTime, Match, Option, pipe, Record, Schema, String, Struct } from "effect";
 
 /**
  * A commit of `HEAD`'s ancestry as `git log` prints it for the demo: its sha, parents, subject,
@@ -14,18 +14,18 @@ export interface Logged {
   readonly session: SessionId | null;
   readonly sha: Sha;
   readonly subject: string;
-  /** The first valid `Cairn-Task` trailer: a malformed one reads as a missing one, as `Git.log` reads it. */
+  /** The first valid `Prddd-Task` trailer: a malformed one reads as a missing one, as `Git.log` reads it. */
   readonly taskId: TaskId | null;
   readonly ts: DateTime.Utc;
 }
 
 /**
  * The format `git log --name-only` is run with: a \x01 byte opens each commit, then the sha, the
- * parents, the subject, the commit time and the `Cairn-Task` and `Cairn-Session` values, each on
+ * parents, the subject, the commit time and the `Prddd-Task` and `Prddd-Session` values, each on
  * its own line with a comma between two values.
  */
 export const LOG_FORMAT =
-  "%x01%H%n%P%n%s%n%cI%n%(trailers:key=Cairn-Task,valueonly,separator=%x2C)%n%(trailers:key=Cairn-Session,valueonly,separator=%x2C)";
+  "%x01%H%n%P%n%s%n%cI%n%(trailers:key=Prddd-Task,valueonly,separator=%x2C)%n%(trailers:key=Prddd-Session,valueonly,separator=%x2C)";
 
 const nonEmpty = (lines: ReadonlyArray<string>) => Array.filter(lines, String.isNonEmpty);
 
@@ -64,7 +64,7 @@ export interface Progress {
 
 /**
  * Each task's own commits among `logged`, `HEAD`'s ancestry newest first, by the rule `derive`
- * uses (`commitsByTaskOf`): a commit goes to the task its `Cairn-Task` trailer names, and one with
+ * uses (`commitsByTaskOf`): a commit goes to the task its `Prddd-Task` trailer names, and one with
  * none to the task `backfill` names for it. Every commit `HEAD` reaches counts as on the base, so a
  * task with a commit of its own has landed and the rest are pending. The answer depends only on the
  * commit `HEAD` names, never on which branches a machine has.
@@ -86,13 +86,14 @@ export const progressOf = (
     subject: commit.subject,
     taskId: commit.taskId,
   }));
-  const owned = commitsByTaskOf(backfill, commits);
+  const owned = commitsByTaskOf(backfill, Array.map(commits, withBackfilledSession(backfill)));
   return Record.fromIterableWith(tasks, ({ id }) => {
     const own = Array.reverse(
       Array.getSomes(
         Array.map(
           Option.getOrElse(Record.get(owned, id), (): ReadonlyArray<GitCommit> => []),
-          ({ sha }) => Record.get(bySha, sha),
+          ({ session, sha }) =>
+            Option.map(Record.get(bySha, sha), (read) => Struct.assign(read, { session })),
         ),
       ),
     );

@@ -67,7 +67,7 @@ export const unmeasuredWires: Measured = {
   },
 };
 
-/** A session with one prompt, a reply and a tool turn, for the commit whose `Cairn-Session` is `id`. */
+/** A session with one prompt, a reply and a tool turn, for the commit whose `Prddd-Session` is `id`. */
 export const sessionWith = (id: string): Session =>
   Schema.decodeUnknownSync(Session)({
     format: "claude-code",

@@ -1,4 +1,12 @@
-import { Backfill, Event, EventStatus, Manifest, Sha, emptyBackfill } from "@prddd/contract";
+import {
+  Backfill,
+  Event,
+  EventStatus,
+  Manifest,
+  SessionId,
+  Sha,
+  emptyBackfill,
+} from "@prddd/contract";
 import type { Actor, TraceWarningKind } from "@prddd/contract";
 import { expect, it } from "@effect/vitest";
 import { Array, DateTime, Option, Predicate, Record, Schema, String, Struct, pipe } from "effect";
@@ -422,10 +430,10 @@ it.prop(
 );
 
 const isSessionWarning = ({ kind, message }: { kind: string; message: string }) =>
-  kind === "missing-trailers" && String.includes("Cairn-Session")(message);
+  kind === "missing-trailers" && String.includes("Prddd-Session")(message);
 
 it.prop(
-  "a Cairn-Session trailer that is not a session id is a missing-trailers warning, and an absent one is none",
+  "a Prddd-Session trailer that is not a session id is a missing-trailers warning, and an absent one is none",
   [
     Schema.Array(Schema.Struct({ malformed: Schema.Boolean, written: Committed })).check(
       Schema.isMaxLength(12),
@@ -541,4 +549,30 @@ it("a commit only on the base branch needs no trailers", () => {
     0,
   );
   expect(run([], [plain]).warnings).toStrictEqual([]);
+});
+
+it("a backfilled commit gets the session the backfill records, and one its trailer owns keeps its own", () => {
+  const session = Schema.decodeSync(SessionId)("s_abcdef1");
+  const plainCommit = (n: number, taskId: string | null): GitCommit =>
+    Schema.decodeSync(GitCommit)({
+      branch: null,
+      files: [],
+      onBase: true,
+      parents: [],
+      sections: [],
+      session: null,
+      sha: shaOf(n),
+      subject: `commit ${n}`,
+      taskId,
+    });
+  const backfill = Schema.decodeSync(Backfill)({
+    commits: { [shaOf(1)]: "t1" },
+    sessions: { [shaOf(1)]: session, [shaOf(2)]: session },
+    version: 1,
+  });
+  const derived = run([], [plainCommit(2, "t1"), plainCommit(1, null)], manifest, backfill);
+  expect(Array.map(taskOf(derived, "t1").commits, (commit) => commit.session)).toEqual([
+    session,
+    null,
+  ]);
 });

@@ -290,7 +290,7 @@ const noteOfSession = (h: Html.H<Message>, id: string, note: View.Input<Message>
 
 /**
  * The session pane's body for a commit: its session, or why there is none. `maybeId` is the
- * commit's `Cairn-Session`, which is none when the commit has no session.
+ * commit's `Prddd-Session`, which is none when the commit has no session.
  */
 export const sessionView = (
   h: Html.H<Message>,

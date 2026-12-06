@@ -4,7 +4,7 @@ pre-commit:
     check:
       run: node --run check:commit
 
-# A commit on a task's branch carries its Cairn-Task and Cairn-Section trailers.
+# A commit on a task's branch carries its Prddd-Task and Prddd-Section trailers.
 commit-msg:
   commands:
     trailers:

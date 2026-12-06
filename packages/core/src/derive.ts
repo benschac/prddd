@@ -35,10 +35,10 @@ import type { GateConfig, GateItem } from "./gates.ts";
 import { isHuman, statusOf, stepOf, taskMachine } from "./task-machine.ts";
 
 /**
- * A commit as git shows it: what the trace shows of it, its `Cairn-Task` trailer (`null` when it
+ * A commit as git shows it: what the trace shows of it, its `Prddd-Task` trailer (`null` when it
  * has none), the task branch it was read from (`parent..branch`, `null` for a commit read only
  * from `baseBranch`, such as a squash merge), and whether `baseBranch` reaches it. One entry per
- * sha. `malformedSession` is the value of a `Cairn-Session` trailer that is not a session id, and
+ * sha. `malformedSession` is the value of a `Prddd-Session` trailer that is not a session id, and
  * absent when the commit has none: an absent session is allowed, a malformed one is a warning.
  */
 export const GitCommit = TraceCommit.pipe(
@@ -182,7 +182,7 @@ const hasTrailers = (commit: GitCommit): boolean =>
 
 /**
  * What the commits say that the machine cannot: a commit on a task branch without its trailers, a
- * `Cairn-Session` trailer that is not a session id, a trailer for a task the manifest does not
+ * `Prddd-Session` trailer that is not a session id, a trailer for a task the manifest does not
  * have, and a backfill entry for one.
  */
 const commitWarnings = (
@@ -199,7 +199,7 @@ const commitWarnings = (
         warning(
           "missing-trailers",
           Option.getOrNull(Option.map(Record.get(byBranch, branch), ({ id }) => id)),
-          `${short(commit.sha)} on ${branch} is missing Cairn-Task or Cairn-Section trailers`,
+          `${short(commit.sha)} on ${branch} is missing Prddd-Task or Prddd-Section trailers`,
           commit.sha,
         ),
       ),
@@ -216,7 +216,7 @@ const commitWarnings = (
             ),
           ),
         ),
-        `${short(commit.sha)} has a Cairn-Session trailer that is not a session id: ${value}`,
+        `${short(commit.sha)} has a Prddd-Session trailer that is not a session id: ${value}`,
         commit.sha,
       ),
     ),
@@ -227,7 +227,7 @@ const commitWarnings = (
         warning(
           "unknown-task",
           id,
-          `${id}: ${short(commit.sha)} carries a Cairn-Task trailer for a task the manifest does not have`,
+          `${id}: ${short(commit.sha)} carries a Prddd-Task trailer for a task the manifest does not have`,
           commit.sha,
         ),
       ),
@@ -271,13 +271,31 @@ const below = (
   );
 
 /**
- * The task `backfill` names for a commit with no `Cairn-Task` trailer that the base branch reaches:
+ * The task `backfill` names for a commit with no `Prddd-Task` trailer that the base branch reaches:
  * work from before the trailers. None for any other commit, so a trailer always wins.
  */
 const backfilledOf = (backfill: Backfill, commit: GitCommit): Option.Option<TaskId> =>
   Predicate.isNull(commit.taskId) && commit.onBase
     ? Record.get(backfill.commits, commit.sha)
     : Option.none();
+
+/**
+ * The commit with the session `backfill` records for it when it names none itself and `backfill`
+ * gives it its task, so work whose trailers predate `Prddd-Session` keeps its sessions.
+ */
+export const withBackfilledSession =
+  (backfill: Backfill) =>
+  (commit: GitCommit): GitCommit =>
+    pipe(
+      backfilledOf(backfill, commit),
+      Option.filter(() => Predicate.isNull(commit.session)),
+      Option.flatMap(() => Option.fromUndefinedOr(backfill.sessions)),
+      Option.flatMap((sessions) => Record.get(sessions, commit.sha)),
+      Option.match({
+        onNone: () => commit,
+        onSome: (session) => Struct.assign(commit, { session }),
+      }),
+    );
 
 /**
  * A landed task's commits are the ones the base reaches. `Git.log` also reads task branches that
@@ -289,7 +307,7 @@ const landedOnly = (owned: ReadonlyArray<GitCommit>): ReadonlyArray<GitCommit> =
   Array.some(owned, ({ onBase }) => onBase) ? Array.filter(owned, ({ onBase }) => onBase) : owned;
 
 /**
- * Each task's commits, in the order `commits` lists them. A commit goes to the task its `Cairn-Task`
+ * Each task's commits, in the order `commits` lists them. A commit goes to the task its `Prddd-Task`
  * trailer names. One with no trailer goes to the task `backfill` names for it, as long as the base
  * branch reaches it, so work that predates the trailers keeps its history. Once the base reaches
  * one of a task's commits, its commits are only the ones the base reaches (`landedOnly`). `derive`
@@ -314,7 +332,7 @@ export const commitsByTaskOf = (
 
 /**
  * Recomputes every task from scratch (see `spec.status.derivation`). Commits are grouped by their
- * `Cairn-Task` trailer, and a commit with none that the base branch reaches goes to the task
+ * `Prddd-Task` trailer, and a commit with none that the base branch reaches goes to the task
  * `backfill` names for it; the manifest's `commits` are not read. The files they change join the
  * task's effective gate. Each task's events are sorted with `EventOrder` and folded through the task
  * machine under that gate, then `land` is sent when `baseBranch` reaches one of the task's commits,
@@ -339,7 +357,10 @@ export const derive = (
     (event) => event.taskId,
   );
   const byActivity = Array.groupBy(events, (event) => event.taskId);
-  const commitsByTask = commitsByTaskOf(backfill, commits);
+  const commitsByTask = commitsByTaskOf(
+    backfill,
+    Array.map(commits, withBackfilledSession(backfill)),
+  );
   const folded = Array.map(manifest.tasks, (task) => {
     const own = Option.getOrElse(Record.get(byTask, task.id), (): ReadonlyArray<StatusEvent> => []);
     // `Git.log` lists commits newest first. A task's own go on oldest first, the order the code

@@ -240,7 +240,7 @@ export const BriefTask = Schema.Struct({
   reasoning: Schema.String,
   specSections: Schema.Array(BriefSpecSection),
   title: Schema.String,
-  /** `Cairn-Task` and one `Cairn-Section` per spec section: the lines to end every commit with. */
+  /** `Prddd-Task` and one `Prddd-Section` per spec section: the lines to end every commit with. */
   trailers: Schema.Array(Schema.String),
   /** `base` and the link path of the task. */
   viewer: Schema.String,

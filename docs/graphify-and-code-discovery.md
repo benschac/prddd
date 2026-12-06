@@ -44,15 +44,15 @@ which are inferred.
 
 ## What prddd already knows
 
-The commit that added `check.ts`, `1b0df88`, carries `Cairn-Task: t117` and
-`Cairn-Section: spec.status.trailer-check`. Git therefore maps the rule file to its task, its spec
+The commit that added `check.ts`, `1b0df88`, carries `Prddd-Task: t117` and
+`Prddd-Section: spec.status.trailer-check`. Git therefore maps the rule file to its task, its spec
 section and, through the relation index, its PRD section, with nothing inferred.
 
 | Measured on `main`                                               | Result       |
 | ---------------------------------------------------------------- | ------------ |
-| Commits carrying a `Cairn-Task` trailer                          | 118 of 382   |
+| Commits carrying a `Prddd-Task` trailer                          | 118 of 382   |
 | Tracked `.ts` files under `packages`, `apps` and `scripts`       | 356          |
-| Of those, touched by at least one commit with a `Cairn-Task`     | 294 (83%)    |
+| Of those, touched by at least one commit with a `Prddd-Task`     | 294 (83%)    |
 | Tasks with trailered commits                                     | 100          |
 | Of those, tasks whose commits touched a code file not in `files` | 68           |
 | (task, file) pairs touched but not declared                      | 492 of 1,028 |
@@ -66,10 +66,10 @@ Two lookups reproduce the case:
 
 ```sh
 # files a task's commits touched
-git log --format= --name-only --grep '^Cairn-Task: t117$' | sort -u
+git log --format= --name-only --grep '^Prddd-Task: t117$' | sort -u
 
 # tasks and sections whose commits touched a file
-git log --follow --format='%h %(trailers:key=Cairn-Task,key=Cairn-Section,separator=%x2C )' \
+git log --follow --format='%h %(trailers:key=Prddd-Task,key=Prddd-Section,separator=%x2C )' \
   -- scripts/trailers/check.ts
 ```
 

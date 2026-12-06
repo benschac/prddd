@@ -3,7 +3,7 @@
 //   pnpm tasks          every unfinished task: drifted, claimed, ready or blocked
 //   pnpm tasks <id>     one task: what it waits on, its files and its spec sections as line ranges of the spec
 //
-// The manifest is the plan only and does not say what is free. This joins .prddd/manifest.json with the Cairn-Task
+// The manifest is the plan only and does not say what is free. This joins .prddd/manifest.json with the Prddd-Task
 // trailers on origin/main, .prddd/backfill.json, the open and merged pull requests, the git worktrees and the
 // cairn/work channel of the board, so
 // nobody has to read the manifest or the spec index whole. A source that cannot be reached is named in a note and

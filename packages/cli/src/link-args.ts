@@ -18,7 +18,7 @@ import {
 export interface LinkPlan {
   /** Every section ID that is a heading in `prd.md` or `spec.md`. */
   readonly sections: ReadonlyArray<string>;
-  /** Each manifest task by ID, with its commits that carry its `Cairn-Task` trailer, newest first. */
+  /** Each manifest task by ID, with its commits that carry its `Prddd-Task` trailer, newest first. */
   readonly tasks: Record.ReadonlyRecord<
     string,
     { readonly commits: ReadonlyArray<Sha>; readonly parent: string | null }
@@ -93,7 +93,7 @@ const HANDLERS: Record.ReadonlyRecord<string, Handler> = {
           Option.filter((id) => id !== taskId),
           Option.match({
             onNone: () => Result.succeed(Array.append(steps, { kind: "commit", sha: value })),
-            onSome: (id) => refuse(`commit ${value} does not carry ${id}'s Cairn-Task trailer`),
+            onSome: (id) => refuse(`commit ${value} does not carry ${id}'s Prddd-Task trailer`),
           }),
         ),
     }),

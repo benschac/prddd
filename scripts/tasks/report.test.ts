@@ -101,9 +101,9 @@ await test("taskIds ignores worktree names, repeats and a range that runs backwa
   assert.deepEqual(taskIds("t1-t500"), ["t1"]);
 });
 
-await test("trailerTasks reads Cairn-Task lines wherever they sit in a commit message", () => {
+await test("trailerTasks reads Prddd-Task lines wherever they sit in a commit message", () => {
   const log =
-    "Add a thing\n\nCairn-Task: t6\nCairn-Section: spec.demo\n\nCo-Authored-By: x\n\nOther\n\nCairn-Task:t9\nSee Cairn-Task: t1 above\n";
+    "Add a thing\n\nPrddd-Task: t6\nPrddd-Section: spec.demo\n\nCo-Authored-By: x\n\nOther\n\nPrddd-Task:t9\nSee Prddd-Task: t1 above\n";
   assert.deepEqual(trailerTasks(log), ["t6", "t9"]);
 });
 
@@ -172,7 +172,7 @@ await test("classify: a trailer on main or a backfill entry finishes a task, one
   );
   assert.deepEqual(
     Array.map(rows, (row) => row.evidence),
-    [["Cairn-Task trailer on main"], ["in .prddd/backfill.json"], [], [], []],
+    [["Prddd-Task trailer on main"], ["in .prddd/backfill.json"], [], [], []],
   );
 });
 
@@ -194,7 +194,7 @@ await test("classify: a task merged to main with no trailer or backfill entry is
   });
   assert.deepEqual(
     Array.map(rows, (row) => row.evidence),
-    [["Cairn-Task trailer on main"], ["#7 merged"], [], []],
+    [["Prddd-Task trailer on main"], ["#7 merged"], [], []],
   );
 });
 

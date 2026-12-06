@@ -240,7 +240,7 @@ A section often lists things that are built separately, such as the commands und
 - Share a saved view by link. {#prd.saved-views.share}
 ```
 
-- An item's ID follows the rules above and is unique among the document's headings and items. It goes wherever a section ID goes: a spec section's `Implements`, `Defers` and `Context`, a task's `prdSections`, a `Cairn-Section` trailer and a link.
+- An item's ID follows the rules above and is unique among the document's headings and items. It goes wherever a section ID goes: a spec section's `Implements`, `Defers` and `Context`, a task's `prdSections`, a `Prddd-Section` trailer and a link.
 - Items are opt-in. Most items are prose, so `prd ids` never gives an item an ID unasked. An item that ends in `{#}` asks for one, and `prd ids` fills it in from the section's ID and the item's first words.
 - An item sits under the heading it is in, and under the item it is nested in. A section's status rolls up from its items' tasks as well as its own.
 - An item with an ID needs its own coverage. A spec section that implements the section does not cover the items in it, though one that defers the section or names it as context does. Once a section's items have IDs, `prd lint` reports each one that no spec section names.
@@ -338,7 +338,7 @@ Four things cause the conflicts today, and each has its own fix below. All recor
 
 A value that code can work out from git, the events or the documents is worked out when the plan is read and is never written to a committed file.
 
-- A task's status comes from `events.jsonl` and from the commits on the base branch that carry its `Cairn-Task` trailer, as the orchestrator contract already says. Its commits and its sessions come from the same trailers. A task record stores none of the three, and `prd status` writes no file. {#prd.plan-files.derived.status}
+- A task's status comes from `events.jsonl` and from the commits on the base branch that carry its `Prddd-Task` trailer, as the orchestrator contract already says. Its commits and its sessions come from the same trailers. A task record stores none of the three, and `prd status` writes no file. {#prd.plan-files.derived.status}
 
   Done when:
 
@@ -632,12 +632,12 @@ The existing orchestrator reads `manifest.json` and runs tasks. It must:
 3. Add commit trailers to every commit:
 
    ```text
-   Cairn-Task: t1
-   Cairn-Section: spec.saved-views.persist
-   Cairn-Session: s_8f2k1q
+   Prddd-Task: t1
+   Prddd-Section: spec.saved-views.persist
+   Prddd-Session: s_8f2k1q
    ```
 
-4. Redact the session log, then store it in `.prddd/prddd.db` under its `Cairn-Session` ID.
+4. Redact the session log, then store it in `.prddd/prddd.db` under its `Prddd-Session` ID.
 5. Attach later notes, reviews, and annotations to the session ID in `prddd.db`, never to the commit, each with the link to what it is about (see notes). The trailer is an immutable pointer; the database holds everything that can change.
 6. Stop and emit `blocked_on_human` for any task with `humanGate.required`, and do not start its children.
 
@@ -1254,7 +1254,7 @@ Layout:
 
 - Left: the stacks as a tree. Each stack lists its tasks from the bottom up, with status and gate marker; each task lists its commits; the selected task or commit lists the files it changed as a directory tree. Selecting a task shows its whole diff, selecting a commit shows that commit alone, and selecting a file scrolls the diff to it.
 - Middle: the selected task's diff: everything its branch adds on top of its parent, the stacked diff as it is reviewed in its pull request. Selecting one of its commits narrows the diff to that commit. Every file is in one scroll. Files on gated paths come first, labelled with the pattern that gated them.
-- Right: the agent session that made the selected commit, or the task's latest commit when the whole task is shown, found through its `Cairn-Session` trailer. Prompts, replies and tool calls in order, each tool call on one line (its name and its file or command) until opened. Redactions show where they were made.
+- Right: the agent session that made the selected commit, or the task's latest commit when the whole task is shown, found through its `Prddd-Session` trailer. Prompts, replies and tool calls in order, each tool call on one line (its name and its file or command) until opened. Redactions show where they were made.
 
 A task's diff runs from the parent of its first commit to its last commit, so it reads the same before and after the branch lands and is deleted.
 
@@ -1519,7 +1519,7 @@ Adapters for Claude subagents, Pi, and plain shell scripts import only this pack
 Use [Product priorities, in order](#prd.goal.priorities) to decide what to build next. The criteria below describe local planning and tracing across milestones. [Launch acceptance](#prd.launch.acceptance) defines the gates for the later hosted release.
 
 - Running `prd init`, `prd plan`, and the orchestrator on a real RinkSide feature produces a manifest with at least three stacked tasks.
-- Every commit on those branches has prddd trailers, including a `Cairn-Session` ID that resolves to a redacted session in `prddd.db`.
+- Every commit on those branches has prddd trailers, including a `Prddd-Session` ID that resolves to a redacted session in `prddd.db`.
 - A task touching a migrations path is gated and its children do not start until it is approved.
 - Breaking the presence server's broadcast, or Escape in the task detail panel, fails a model-based test that prints the shortest event sequence that shows the break.
 - Opening a task in the code view shows its whole stacked diff with syntax-highlighted code, and each of its commits can be shown alone.

@@ -42,12 +42,12 @@ export class TrailerError extends Schema.TaggedError<
 
 export const formatTrailers = (trailers: Trailers): string =>
   pipe(
-    Array.map(trailers.sections, (section) => `Cairn-Section: ${section}`),
-    Array.prepend(`Cairn-Task: ${trailers.taskId}`),
+    Array.map(trailers.sections, (section) => `Prddd-Section: ${section}`),
+    Array.prepend(`Prddd-Task: ${trailers.taskId}`),
     Array.appendAll(
       Array.map(
         Option.toArray(Option.fromUndefinedOr(trailers.sessionId)),
-        (id) => `Cairn-Session: ${id}`,
+        (id) => `Prddd-Session: ${id}`,
       ),
     ),
     Array.join("\n"),
@@ -57,13 +57,13 @@ export const formatTrailers = (trailers: Trailers): string =>
  * The key, then the rest of the line as the value. `s` lets the value hold any character, so a stray
  * carriage return or Unicode line separator in it reaches validation instead of hiding the line.
  */
-const TRAILER_LINE = /^Cairn-(Task|Section|Session):[ \t]*(.*?)[ \t]*$/su;
+const TRAILER_LINE = /^Prddd-(Task|Section|Session):[ \t]*(.*?)[ \t]*$/su;
 
 const TrailerKey = Schema.Literals(["Task", "Section", "Session"]);
 type TrailerKey = typeof TrailerKey.Type;
 const decodeTrailerKey = Schema.decodeUnknownOption(TrailerKey);
 
-/** A `Cairn-<key>: <value>` line, or a failure for any other line. */
+/** A `Prddd-<key>: <value>` line, or a failure for any other line. */
 const readTrailer = (line: string): Result.Result<{ key: TrailerKey; value: string }, void> =>
   pipe(
     String.match(TRAILER_LINE)(line),
@@ -85,7 +85,7 @@ const atMostOne = (
     onEmpty: () => Result.succeed(Option.none()),
     onNonEmpty: ([value, ...rest]) =>
       Array.isReadonlyArrayNonEmpty(rest)
-        ? Result.fail(refuse(duplicate, `more than one Cairn-${key} trailer`))
+        ? Result.fail(refuse(duplicate, `more than one Prddd-${key} trailer`))
         : Result.succeed(Option.some(value)),
   });
 
@@ -98,7 +98,7 @@ const single = (
 ): Result.Result<string, TrailerError> =>
   Result.flatMap(atMostOne(values, key, duplicate), (value) =>
     Option.match(value, {
-      onNone: () => Result.fail(refuse(missing, `no Cairn-${key} trailer`)),
+      onNone: () => Result.fail(refuse(missing, `no Prddd-${key} trailer`)),
       onSome: Result.succeed,
     }),
   );
@@ -118,7 +118,7 @@ export const parseTrailers = (message: string): Result.Result<Trailers, TrailerE
     const session = yield* atMostOne(values("Session"), "Session", "duplicate-session");
     const sections = values("Section");
     if (!Array.isReadonlyArrayNonEmpty(sections)) {
-      return yield* Result.fail(refuse("missing-section", "no Cairn-Section trailer"));
+      return yield* Result.fail(refuse("missing-section", "no Prddd-Section trailer"));
     }
     const required = { sections, taskId };
     const input = Option.match(session, {

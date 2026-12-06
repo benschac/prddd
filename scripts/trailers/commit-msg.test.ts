@@ -43,14 +43,14 @@ const message = (...lines: Array<string>) =>
   Array.join(Array.prepend(lines, "Add the first thing\n\nt7. Body.\n"), "\n");
 
 await test("the task and one of its sections pass, with or without a session", () => {
-  const ok = trailers("Cairn-Task: t7", "Cairn-Section: spec.one.b");
+  const ok = trailers("Prddd-Task: t7", "Prddd-Section: spec.one.b");
   assert.deepEqual(trailerProblems(task, ok), []);
   assert.ok(Option.isNone(refusal(task, ok)));
   const withSession = trailers(
-    "Cairn-Task: t7",
-    "Cairn-Section: spec.one.a",
-    "Cairn-Section: spec.one.b",
-    "Cairn-Session: s_abc123",
+    "Prddd-Task: t7",
+    "Prddd-Section: spec.one.a",
+    "Prddd-Section: spec.one.b",
+    "Prddd-Session: s_abc123",
   );
   assert.deepEqual(trailerProblems(task, withSession), []);
 });
@@ -58,25 +58,25 @@ await test("the task and one of its sections pass, with or without a session", (
 const problemsOf = (text: string) => trailerProblems(task, text);
 
 await test("each way the trailers can fall short is named", () => {
-  assert.deepEqual(problemsOf(trailers()), ["no Cairn-Task trailer", "no Cairn-Section trailer"]);
-  assert.deepEqual(problemsOf(trailers("Cairn-Section: spec.one.a")), ["no Cairn-Task trailer"]);
-  assert.deepEqual(problemsOf(trailers("Cairn-Task: t7")), ["no Cairn-Section trailer"]);
-  assert.deepEqual(problemsOf(trailers("Cairn-Task: t8", "Cairn-Section: spec.one.a")), [
-    "Cairn-Task names t8, not t7",
+  assert.deepEqual(problemsOf(trailers()), ["no Prddd-Task trailer", "no Prddd-Section trailer"]);
+  assert.deepEqual(problemsOf(trailers("Prddd-Section: spec.one.a")), ["no Prddd-Task trailer"]);
+  assert.deepEqual(problemsOf(trailers("Prddd-Task: t7")), ["no Prddd-Section trailer"]);
+  assert.deepEqual(problemsOf(trailers("Prddd-Task: t8", "Prddd-Section: spec.one.a")), [
+    "Prddd-Task names t8, not t7",
   ]);
   assert.deepEqual(
-    problemsOf(trailers("Cairn-Task: t7", "Cairn-Task: t7", "Cairn-Section: spec.one.a")),
-    ["more than one Cairn-Task trailer"],
+    problemsOf(trailers("Prddd-Task: t7", "Prddd-Task: t7", "Prddd-Section: spec.one.a")),
+    ["more than one Prddd-Task trailer"],
   );
-  assert.deepEqual(problemsOf(trailers("Cairn-Task: t7", "Cairn-Section: spec.two.z")), [
-    "no Cairn-Section names a section of t7",
+  assert.deepEqual(problemsOf(trailers("Prddd-Task: t7", "Prddd-Section: spec.two.z")), [
+    "no Prddd-Section names a section of t7",
   ]);
 });
 
 await test("the refusal prints the exact trailer lines to add", () => {
   assert.equal(
     trailersToAdd(task),
-    "Cairn-Task: t7\nCairn-Section: spec.one.a\nCairn-Section: spec.one.b",
+    "Prddd-Task: t7\nPrddd-Section: spec.one.a\nPrddd-Section: spec.one.b",
   );
   const text = Option.getOrThrow(refusal(task, trailers()));
   assert.ok(String.includes(trailersToAdd(task))(text));
@@ -111,9 +111,9 @@ git("commit", "-q", "-m", "first");
 await test("on a task's branch the hook refuses a message without its trailers and says what to add", () => {
   const refused = hook(message());
   assert.notEqual(refused.status, 0);
-  assert.match(refused.stderr, /Cairn-Task: t7/);
-  assert.match(refused.stderr, /Cairn-Section: spec\.one\.a/);
-  const accepted = hook(message("Cairn-Task: t7", "Cairn-Section: spec.one.a"));
+  assert.match(refused.stderr, /Prddd-Task: t7/);
+  assert.match(refused.stderr, /Prddd-Section: spec\.one\.a/);
+  const accepted = hook(message("Prddd-Task: t7", "Prddd-Section: spec.one.a"));
   assert.equal(accepted.status, 0, accepted.stderr);
 });
 
@@ -121,16 +121,16 @@ await test("the hook counts only what git reads as trailers", () => {
   const refused = (text: string) => assert.notEqual(hook(text).status, 0, text);
   // Cairn lines in a paragraph above the trailer block.
   refused(
-    "Add it\n\nCairn-Task: t7\nCairn-Section: spec.one.a\n\nCo-authored-by: Someone <someone@example.com>\n",
+    "Add it\n\nPrddd-Task: t7\nPrddd-Section: spec.one.a\n\nCo-authored-by: Someone <someone@example.com>\n",
   );
   // Cairn lines straight under prose, with no blank line between.
-  refused("Add it\n\nt7. Body.\nCairn-Task: t7\nCairn-Section: spec.one.a\n");
+  refused("Add it\n\nt7. Body.\nPrddd-Task: t7\nPrddd-Section: spec.one.a\n");
   // A message of one paragraph is all subject.
-  refused("Cairn-Task: t7\nCairn-Section: spec.one.a\n");
+  refused("Prddd-Task: t7\nPrddd-Section: spec.one.a\n");
   // Comment lines are dropped before git reads the message.
-  refused(message("# Cairn-Task: t7", "# Cairn-Section: spec.one.a"));
+  refused(message("# Prddd-Task: t7", "# Prddd-Section: spec.one.a"));
   const trailerBlock =
-    "Cairn-Task: t7\nCairn-Section: spec.one.a\nCo-authored-by: Someone <someone@example.com>\n";
+    "Prddd-Task: t7\nPrddd-Section: spec.one.a\nCo-authored-by: Someone <someone@example.com>\n";
   assert.equal(hook(`Add it\n\nt7. Body.\n\n${trailerBlock}`).status, 0);
   // `git commit -v` puts the staged diff under a scissors line; git reads trailers above it.
   const verbose = Array.join(

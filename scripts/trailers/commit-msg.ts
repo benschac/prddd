@@ -2,9 +2,9 @@
 //
 //   node scripts/trailers/commit-msg.ts <message file>
 //
-// Landing is read from the Cairn-Task trailer on a commit (see spec.status.trailer-check), so a task commit without
+// Landing is read from the Prddd-Task trailer on a commit (see spec.status.trailer-check), so a task commit without
 // it never lands. On a branch that is not a task's `branch` in .prddd/manifest.json, or with no branch checked out,
-// as in a rebase, the message passes. Cairn-Session is not required.
+// as in a rebase, the message passes. Prddd-Session is not required.
 
 import { Manifest } from "@prddd/contract";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";

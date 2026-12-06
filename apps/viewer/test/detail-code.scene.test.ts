@@ -181,7 +181,7 @@ it.effect("a done task with no commits says no commit carries its trailer", () =
     );
     s.pipe(readerMounted, detailDividerRunning)
       .expect(data("detail-code-note"))
-      .toHaveText(containing("Cairn-Task trailer"));
+      .toHaveText(containing("Prddd-Task trailer"));
   }),
 );
 

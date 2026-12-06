@@ -171,8 +171,8 @@ it("a brief is one part per task in the spec's layout, with a draft marked, the 
         "Files the plan expects: none.",
         "",
         "End every commit with:",
-        "Cairn-Task: t1",
-        "Cairn-Section: spec.server",
+        "Prddd-Task: t1",
+        "Prddd-Section: spec.server",
         "",
         "## t2 · Task t2",
         "",
@@ -193,9 +193,9 @@ it("a brief is one part per task in the spec's layout, with a draft marked, the 
         "- b.ts",
         "",
         "End every commit with:",
-        "Cairn-Task: t2",
-        "Cairn-Section: spec.server",
-        "Cairn-Section: spec.last",
+        "Prddd-Task: t2",
+        "Prddd-Section: spec.server",
+        "Prddd-Section: spec.last",
       ],
       "\n",
     ),
@@ -457,7 +457,7 @@ it.prop(
           onSome: (parent) => `product/0${parent + 1}-task`,
         }),
       );
-      const message = `Do it\n\nBody.\n\n${Array.join(task.trailers, "\n")}\nCairn-Session: s_abcdef\n`;
+      const message = `Do it\n\nBody.\n\n${Array.join(task.trailers, "\n")}\nPrddd-Session: s_abcdef\n`;
       const parsed = parseTrailers(message);
       expect(Result.isSuccess(parsed)).toBe(true);
       expect(Result.getOrThrow(parsed)).toEqual({
@@ -465,7 +465,7 @@ it.prop(
         sessionId: SessionId.make("s_abcdef"),
         taskId: task.id,
       });
-      expect(Array.some(task.trailers, String.startsWith("Cairn-Session"))).toBe(false);
+      expect(Array.some(task.trailers, String.startsWith("Prddd-Session"))).toBe(false);
     });
     const markdown = briefOf(trace, named, { base: BASE, specLines: SPEC_LINES, steps: null });
     const places = Array.map(named, (id) =>
