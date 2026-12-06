@@ -1,0 +1,21 @@
+apps/viewer/src/ui/components.css
+  s_81d3b818d5fdee::t_f7fcdd8dd0229e 1844-1848,1852-1853,1859,1861-1880
+apps/viewer/src/view/readerView.ts
+  s_81d3b818d5fdee::t_34101c22a2fae0 156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "21d9eecd847fb55152690b35080eb8683c1fdda5",
+  "prompts": {},
+  "sessions": {
+    "s_81d3b818d5fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50d335ac-3737-4b5f-a56d-beb3800d495a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
