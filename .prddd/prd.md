@@ -65,7 +65,7 @@ The hosted app answers at `prddd.com`, and its addresses read like GitHub's: `pr
 - An address grants nothing. Signed out or without access, a private PRD's address and an address that names nothing show the same unavailable page.
 - A deep link is the PRD's address followed by the reader's steps (see Deep links). Nothing has launched, so the ID-based addresses the hosted viewer uses today are replaced, not kept beside the names.
 - prddd is built with prddd, and its own PRD is where that shows: an ordinary public PRD in the `prddd` team workspace, at `prddd.com/prddd/prddd`. Nothing about it is special-cased. The one thing particular to it is that a signed-out visitor to `prddd.com` lands on it, so the front page is the product in use on itself. On every push to this repository's `main`, CI runs `prd connect sync`, as any team's CI could, so its text, plan and task statuses match `main` with no manual step.
-- The viewer's separate demo build, which shows the same PRD from files bundled at build time, retires once the hosted PRD shows what it shows, code from GitHub included (see `prd.code-view.github`). Until then the demo build moves to `demo.prddd.com`. `prdtrace.com`, `www.prddd.com` and `www.prdtrace.com` redirect to `prddd.com`.
+- There is no separate demo. The viewer's demo build, which showed the same PRD from files bundled at build time, retires when the hosted app takes `prddd.com`, and `prdtrace.com`, `www.prddd.com` and `www.prdtrace.com` redirect to `prddd.com`. Docs pages that show the viewer embed the hosted reader on a public PRD. Until the hosted app reads code from GitHub (see `prd.code-view.github`), a reader of prddd's PRD sees its plan and statuses without code. A link shared before the move, with the reader's steps at the root such as `prddd.com/section/prd.viewer` or the same path on `prdtrace.com`, redirects to the same steps under `prddd.com/prddd/prddd`, so it keeps working; the reader's step names are reserved as workspace names.
 
 Done when:
 
@@ -168,7 +168,7 @@ Everything prddd runs on Cloudflare also runs on a contributor's machine, from o
 
 The hosted stack is declared once, in Alchemy, and `alchemy dev` runs that declaration on the machine: the Worker and its rooms in workerd, the runtime Cloudflare deploys to, with a local database, bucket and mail behind the same bindings (see [Alchemy's local development](https://alchemy.run/cloudflare/local-development)). Nothing is declared a second time for local use, in a Wrangler file or anywhere else.
 
-The two other things prddd has on Cloudflare need nothing new. The demo site is the viewer's demo build, which Vite serves. The planner's AI Gateway has no local form, so planning from a laptop keeps calling the real gateway or the configured direct provider (see Cloudflare AI Gateway).
+The one other thing prddd has on Cloudflare needs nothing new. The planner's AI Gateway has no local form, so planning from a laptop keeps calling the real gateway or the configured direct provider (see Cloudflare AI Gateway).
 
 Done when:
 
@@ -1156,8 +1156,6 @@ Clicking a task, in a spec card or in the stacks, opens its detail in a panel ov
 - What it traces to: its PRD sections and list items, which scroll the PRD to them, and its spec sections, which open in the panel. Then the files the plan expects it to touch, its events timeline and its judgments.
 - Opening a spec section or another task from the panel adds a step to a trail at its top, and each step goes back to what it names. Escape goes back one step, and closes the panel at the first.
 
-The demo site has no server, so it ships the patches of the commits in its trace and shows code the same way. It ships no sessions.
-
 ### What I did today {#prd.viewer.today}
 
 The local viewer has a **Today** view for the current repository. It opens on the person's current calendar day, lets them pick an earlier date, and uses the checkout's configured Git author identity. Each entry describes a requirement change, work on a task, an unlinked commit, or a recorded human gate approval. The view reads the repository and prddd records on demand.
@@ -1293,9 +1291,9 @@ prddd reads Claude Code session logs first. Other agents' logs come with their a
 
 ### Public code from GitHub {#prd.code-view.github}
 
-Where prddd runs without a checkout, it reads a public repository's code from GitHub. The first place is the demo: it shows prddd's own repository, which is public, with no room and no sign-in. A hosted room reading a connected public repository will use the same path (see `prd.v2-multiplayer-on-cloudflare.code-and-sessions`), and prddd's own public PRD on `prddd.com` replaces the demo once it does (see `prd.launch.addresses`); the demo does not wait for rooms.
+Where prddd runs without a checkout, it reads a public repository's code from GitHub. The first place was the demo build, which showed prddd's own repository with no room and no sign-in. It retires when the hosted app takes `prddd.com` (see `prd.launch.addresses`), and prddd's own public PRD there reads its repository's code the same way: a hosted PRD connected to a public repository shows its code to anyone who can read the PRD, signed out for a public one (see `prd.v2-multiplayer-on-cloudflare.code-and-sessions`).
 
-- The site's Worker answers the same requests as the local server's patch routes, `api/commits/<sha>` and `api/diffs/<base>/<head>`, with the same patches, so the code view fetches code the same way under `prd serve` and on the site. The Worker fetches each patch from GitHub's REST API when it is asked for, so every pushed commit can be read as soon as it is on GitHub. The demo build no longer ships patches as static files.
+- The hosted Worker answers the same requests as the local server's patch routes, `api/commits/<sha>` and `api/diffs/<base>/<head>`, with the same patches, so the code view fetches code the same way under `prd serve` and on `prddd.com`. The Worker fetches each patch from GitHub's REST API when it is asked for, so every pushed commit can be read as soon as it is on GitHub.
 - A reader needs no GitHub App, GitHub account, sign-in or personal access token.
 - Requests to GitHub carry prddd's OAuth app client ID and client secret, server-side. The normal allowance is 5,000 requests per hour per OAuth app, shared by every reader. The secret is an Alchemy config binding the owner manages; it is not in the repo, and it never appears in a browser response or a log. The hosted service does not rely on unauthenticated requests, which GitHub allows only 60 an hour per IP.
 - A commit's patch never changes, so the Worker caches each patch by repository and commit IDs and asks GitHub only on a miss. Opening the same diff again costs no request.
@@ -1303,12 +1301,12 @@ Where prddd runs without a checkout, it reads a public repository's code from Gi
 - The Worker follows GitHub's rate-limit and retry headers. An exhausted limit shows a temporary unavailable state and when to retry, never an empty diff. These are GitHub's normal primary limits, not fixed guarantees; secondary limits still apply. See [GitHub's REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api).
 - Diffs use the recorded base and head commit IDs, with the same task and commit boundaries as the local code view. A commit GitHub does not have, such as one rebased away before it was pushed, shows as missing. A truncated, oversized or unavailable patch is labelled; a partial diff is never shown as complete.
 - Each file and hunk links to the same lines on GitHub at the commit it shows. A task whose branch has a pull request links to it from the task detail and the code view. A commit that has not been pushed shows as not pushed, with no diff and no GitHub link.
-- Sessions are not read this way. The demo says it has no sessions.
+- Sessions are not read this way. Where none are read, the reader says so.
 - GitHub is the only git host read this way.
 
 Done when:
 
-- Draft: On the demo, signed out, opening a task from prddd's own plan shows its diff fetched from GitHub, and opening the same diff again makes no new request to GitHub. {#prd.code-view.github#v1}
+- Draft: On `prddd.com/prddd/prddd`, signed out, opening a task from prddd's own plan shows its diff fetched from GitHub, and opening the same diff again makes no new request to GitHub. {#prd.code-view.github#v1}
 - Draft: Clicking a hunk's GitHub link opens the same lines on github.com at the commit the diff shows. {#prd.code-view.github#v2}
 - Draft: When GitHub's rate limit is exhausted, the diff pane says the code is temporarily unavailable and when to retry, instead of showing an empty diff. {#prd.code-view.github#v3}
 - Draft: A commit that GitHub does not have shows as missing, and a patch GitHub truncated is labelled incomplete. {#prd.code-view.github#v4}
