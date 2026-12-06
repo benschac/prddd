@@ -3,7 +3,7 @@ import * as Alchemy from "alchemy";
 import * as Effect from "effect/Effect";
 
 export default Alchemy.Stack(
-  "CairnSite",
+  "PrdddSite",
   {
     providers: Cloudflare.providers(),
     state: Cloudflare.state(),
@@ -30,8 +30,10 @@ export default Alchemy.Stack(
       assets: { notFoundHandling: "single-page-application" },
     });
     // The gateway the planner's API calls go through, for logs and spend (see spec.models).
-    // Cloudflare requires authentication on a new gateway, so callers send its token.
+    // Cloudflare requires authentication on a new gateway, so callers send its token. Its ID is
+    // named rather than generated, so `.prddd/config.json` can name the gateway before it exists.
     const gateway = yield* Cloudflare.AI.Gateway("Planner", {
+      id: Effect.map(Alchemy.Stage, (stage) => `prddd-planner-${stage}`),
       authentication: true,
       collectLogs: true,
     });

@@ -136,10 +136,10 @@ it.effect("Cloudflare is a way in with a client ID and no secret", () =>
 
 it("preserves Alchemy's existing name when an operator adds or removes PRDDD_STAGE", () => {
   const prod = Option.some("prod");
-  expect(resourceNameFor(prod, "database", Option.none())).toBe("prod-cairn-database");
+  expect(resourceNameFor(prod, "database", Option.none())).toBe("prod-prddd-database");
   expect(resourceNameFor(prod, "database", Option.some(undefined))).toBeUndefined();
-  expect(resourceNameFor(Option.none(), "database", Option.some("prod-cairn-database"))).toBe(
-    "prod-cairn-database",
+  expect(resourceNameFor(Option.none(), "database", Option.some("prod-prddd-database"))).toBe(
+    "prod-prddd-database",
   );
   expect(resourceNameFor(Option.none(), "database", Option.none())).toBeUndefined();
 });

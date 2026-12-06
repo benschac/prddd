@@ -48,7 +48,7 @@ const resourceName = (fqn: string, suffix: string) =>
   Effect.gen(function* () {
     const store = yield* yield* State;
     const currentStage = yield* stage;
-    const previous = yield* store.get({ stack: "CairnHosted", stage: currentStage, fqn });
+    const previous = yield* store.get({ stack: "PrdddHosted", stage: currentStage, fqn });
     if (previous?.kind === "action")
       return yield* Config.fail(
         new ConfigProvider.SourceError({ message: `Expected a resource at ${fqn}.` }),
@@ -174,7 +174,7 @@ export type WorkerEnv = Cloudflare.InferEnv<typeof Hosted> & {
 };
 
 export default Alchemy.Stack(
-  "CairnHosted",
+  "PrdddHosted",
   {
     providers: Cloudflare.providers(),
     // `Cloudflare.state()` keeps state in a Worker on Cloudflare and needs a credential, which a
