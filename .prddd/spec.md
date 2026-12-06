@@ -1223,16 +1223,12 @@ flowchart BT
     direction BT
     t74["t74 · 74-patch-routes<br/>Serve commit and task patches from git<br/>wt-25"]
   end
-  subgraph s34["Stack 34 · server"]
-    direction BT
-    t78["t78 · 78-session-route<br/>Serve sessions from prddd.db<br/>wt-23"]
-  end
-  subgraph s35["Stack 35 · viewer"]
+  subgraph s34["Stack 34 · viewer"]
     direction BT
     t79["t79 · 79-session-pane<br/>Draw the session pane<br/>wt-24"]
     t80["t80 · 80-attribution<br/>Mark each hunk with the turn that wrote it<br/>wt-24"]
   end
-  subgraph s36["Stack 36 · viewer"]
+  subgraph s35["Stack 35 · viewer"]
     direction BT
     t84["t84 · 84-reader-derive<br/>Derive what the reader shows for a PRD section<br/>wt-27"]
     t85["t85 · 85-reader-screen<br/>Add the reader screen with the PRD pane and its current section<br/>wt-27"]
@@ -1249,328 +1245,328 @@ flowchart BT
     t96["t96 · 96-reading-presence<br/>Show who is reading which PRD section<br/>wt-27"]
     t97["t97 · 97-remove-canvas · GATE<br/>Make the reader the viewer and remove the canvas<br/>wt-27"]
   end
-  subgraph s37["Stack 37 · viewer"]
+  subgraph s36["Stack 36 · viewer"]
     direction BT
     t98["t98 · 98-detail-session<br/>Show the agent session in a task's detail<br/>wt-27"]
   end
-  subgraph s38["Stack 38 · viewer"]
+  subgraph s37["Stack 37 · viewer"]
     direction BT
     t99["t99 · 99-design-tokens<br/>Add the design tokens and the base stylesheet<br/>wt-28"]
     t100["t100 · 100-ui-pieces<br/>Build the shared marks and controls on the tokens<br/>wt-28"]
     t101["t101 · 101-restyle-code-view<br/>Move the code view, search and code blocks to the design system<br/>wt-28"]
   end
-  subgraph s39["Stack 39 · testing"]
+  subgraph s38["Stack 38 · testing"]
     direction BT
     t102["t102 · 102-xstate-test<br/>Add @xstate/test and move xstate to 6.0.0-beta.5<br/>wt-29"]
     t103["t103 · 103-presence-model<br/>Test the presence server against the room machine<br/>wt-29"]
   end
-  subgraph s40["Stack 40 · testing"]
+  subgraph s39["Stack 39 · testing"]
     direction BT
     t104["t104 · 104-reader-models<br/>Test the reader's trail, pin and dividers against models<br/>wt-30"]
   end
-  subgraph s41["Stack 41 · testing"]
+  subgraph s40["Stack 40 · testing"]
     direction BT
     t105["t105 · 105-derive-model<br/>Test derivation against a model of its inputs<br/>wt-31"]
   end
-  subgraph s42["Stack 42 · contract"]
+  subgraph s41["Stack 41 · contract"]
     direction BT
     t107["t107 · 107-written-from<br/>Record what each spec section was written from<br/>wt-33"]
   end
-  subgraph s43["Stack 43 · lint"]
+  subgraph s42["Stack 42 · lint"]
     direction BT
     t108["t108 · 108-diagram-draws<br/>Check that a Mermaid block draws<br/>wt-34"]
   end
-  subgraph s44["Stack 44 · planning"]
+  subgraph s43["Stack 43 · planning"]
     direction BT
     t109["t109 · 109-stack-diagram<br/>Draw the stack diagram from the manifest<br/>wt-34"]
   end
-  subgraph s45["Stack 45 · lint"]
+  subgraph s44["Stack 44 · lint"]
     direction BT
     t110["t110 · 110-diagram-checks<br/>Keep diagrams true in prd lint and prd plan<br/>wt-34"]
   end
-  subgraph s46["Stack 46 · planning"]
+  subgraph s45["Stack 45 · planning"]
     direction BT
     t112["t112 · 112-replan<br/>Find what planning again has to add<br/>wt-33"]
   end
-  subgraph s47["Stack 47 · planning"]
+  subgraph s46["Stack 46 · planning"]
     direction BT
     t113["t113 · 113-plan-again<br/>Plan again after the PRD changes<br/>wt-34"]
   end
-  subgraph s48["Stack 48 · planning"]
+  subgraph s47["Stack 47 · planning"]
     direction BT
     t114["t114 · 114-plan-dry-run<br/>Add dry runs and one-run planner choices to prd plan<br/>wt-34"]
   end
-  subgraph s49["Stack 49 · status"]
+  subgraph s48["Stack 48 · status"]
     direction BT
     t116["t116 · 116-land-from-git<br/>Land a task from git whatever its status<br/>wt-31"]
   end
-  subgraph s50["Stack 50 · status"]
+  subgraph s49["Stack 49 · status"]
     direction BT
     t117["t117 · 117-trailer-check<br/>Refuse a task commit without its trailers<br/>wt-36"]
   end
-  subgraph s51["Stack 51 · contract"]
+  subgraph s50["Stack 50 · contract"]
     direction BT
     t118["t118 · 118-add-the-link-schema-that-reads-and-writes-link-paths<br/>Add the Link schema that reads and writes link paths<br/>wt-37"]
   end
-  subgraph s52["Stack 52 · cli"]
+  subgraph s51["Stack 51 · cli"]
     direction BT
     t119["t119 · 119-add-prd-link<br/>Add prd link<br/>wt-37"]
   end
-  subgraph s53["Stack 53 · viewer"]
+  subgraph s52["Stack 52 · viewer"]
     direction BT
     t120["t120 · 120-resolve-a-link-against-the-trace-and-show-what-is-missing<br/>Resolve a link against the trace and show what is missing<br/>wt-20"]
   end
-  subgraph s54["Stack 54 · viewer"]
+  subgraph s53["Stack 53 · viewer"]
     direction BT
     t121["t121 · 121-open-a-link-s-steps-in-the-reader-and-the-code-view<br/>Open a link's steps in the reader and the code view<br/>wt-20"]
     t122["t122 · 122-keep-the-address-bar-and-browser-history-in-step-with-the-open-link<br/>Keep the address bar and browser history in step with the open link<br/>wt-20"]
     t123["t123 · 123-mark-linked-passages-stacks-and-lines-in-the-panes<br/>Mark linked passages, stacks and lines in the panes<br/>wt-38"]
     t124["t124 · 124-add-copy-link-buttons-to-every-step<br/>Add Copy link buttons to every step<br/>wt-20"]
   end
-  subgraph s55["Stack 55 · viewer"]
+  subgraph s54["Stack 54 · viewer"]
     direction BT
     t125["t125 · 125-copy-links-to-selected-passages-and-diff-lines<br/>Copy links to selected passages and diff lines<br/>wt-20"]
   end
-  subgraph s56["Stack 56 · sessions"]
+  subgraph s55["Stack 55 · sessions"]
     direction BT
     t126["t126 · 126-store-notes-and-add-prd-note · GATE<br/>Store notes and add prd note<br/>wt-37"]
   end
-  subgraph s57["Stack 57 · contract"]
+  subgraph s56["Stack 56 · contract"]
     direction BT
     t127["t127 · 127-add-item-and-statement-ids-to-the-contract<br/>Add item and statement IDs to the contract<br/>wt-39"]
   end
-  subgraph s58["Stack 58 · contract"]
+  subgraph s57["Stack 57 · contract"]
     direction BT
     t128["t128 · 128-declare-the-relation-kinds-and-the-orderedafter-field<br/>Declare the relation kinds and the orderedAfter field<br/>wt-39"]
   end
-  subgraph s59["Stack 59 · contract"]
+  subgraph s58["Stack 58 · contract"]
     direction BT
     t129["t129 · 129-report-attempts-usage-and-cost-on-events<br/>Report attempts, usage and cost on events<br/>wt-9"]
   end
-  subgraph s60["Stack 60 · sections"]
+  subgraph s59["Stack 59 · sections"]
     direction BT
     t130["t130 · 130-parse-list-items-and-fill-their-ids-in-prd-ids<br/>Parse list items and fill their IDs in prd ids<br/>wt-10"]
   end
-  subgraph s61["Stack 61 · sections"]
+  subgraph s60["Stack 60 · sections"]
     direction BT
     t131["t131 · 131-cover-roll-up-and-gate-list-items<br/>Cover, roll up and gate list items<br/>wt-10"]
   end
-  subgraph s62["Stack 62 · planning"]
+  subgraph s61["Stack 61 · planning"]
     direction BT
     t132["t132 · 132-parse-done-when-statements-and-number-them<br/>Parse done-when statements and number them<br/>wt-11"]
   end
-  subgraph s63["Stack 63 · planning"]
+  subgraph s62["Stack 62 · planning"]
     direction BT
     t133["t133 · 133-draft-done-when-statements-and-ask-the-person-about-them<br/>Draft done-when statements and ask the person about them<br/>wt-11"]
   end
-  subgraph s64["Stack 64 · planning"]
+  subgraph s63["Stack 63 · planning"]
     direction BT
     t134["t134 · 134-trace-statements-to-tests-and-tasks<br/>Trace statements to tests and tasks<br/>wt-40"]
   end
-  subgraph s65["Stack 65 · planning"]
+  subgraph s64["Stack 64 · planning"]
     direction BT
     t135["t135 · 135-show-a-task-s-statements-in-its-brief-prd-status-and-prd-approve<br/>Show a task's statements in its brief, prd status and prd approve<br/>wt-40"]
   end
-  subgraph s66["Stack 66 · planning"]
+  subgraph s65["Stack 65 · planning"]
     direction BT
     t136["t136 · 136-show-done-when-statements-in-the-task-detail<br/>Show done-when statements in the task detail<br/>wt-41"]
   end
-  subgraph s67["Stack 67 · planning"]
+  subgraph s66["Stack 66 · planning"]
     direction BT
     t137["t137 · 137-add-task-categories-to-the-plan<br/>Add task categories to the plan<br/>wt-35"]
   end
-  subgraph s68["Stack 68 · status"]
+  subgraph s67["Stack 67 · status"]
     direction BT
     t138["t138 · 138-build-the-relation-index<br/>Build the relation index<br/>wt-39"]
   end
-  subgraph s69["Stack 69 · status"]
+  subgraph s68["Stack 68 · status"]
     direction BT
     t139["t139 · 139-link-prd-sections-through-their-tasks<br/>Link PRD sections through their tasks<br/>wt-39"]
   end
-  subgraph s70["Stack 70 · status"]
+  subgraph s69["Stack 69 · status"]
     direction BT
     t140["t140 · 140-answer-needs-and-waits-from-the-relation-index-everywhere<br/>Answer needs and waits from the relation index everywhere<br/>wt-31"]
   end
-  subgraph s71["Stack 71 · planning"]
+  subgraph s70["Stack 70 · planning"]
     direction BT
     t141["t141 · 141-score-conflicts-between-parallel-tasks<br/>Score conflicts between parallel tasks<br/>wt-42"]
   end
-  subgraph s72["Stack 72 · planning"]
+  subgraph s71["Stack 71 · planning"]
     direction BT
     t142["t142 · 142-order-high-scoring-pairs-at-plan-time<br/>Order high-scoring pairs at plan time<br/>wt-42"]
   end
-  subgraph s73["Stack 73 · judging"]
+  subgraph s72["Stack 72 · judging"]
     direction BT
     t143["t143 · 143-add-the-model-catalog-and-eligibility<br/>Add the model catalog and eligibility<br/>wt-9"]
   end
-  subgraph s74["Stack 74 · status"]
+  subgraph s73["Stack 73 · status"]
     direction BT
     t144["t144 · 144-derive-attempts-and-attempt-limits-from-events · GATE<br/>Derive attempts and attempt limits from events<br/>wt-9"]
   end
-  subgraph s75["Stack 75 · judging"]
+  subgraph s74["Stack 74 · judging"]
     direction BT
     t145["t145 · 145-route-tasks-from-the-catalog-with-recommendations-and-overrides<br/>Route tasks from the catalog with recommendations and overrides<br/>wt-16"]
   end
-  subgraph s76["Stack 76 · judging"]
+  subgraph s75["Stack 75 · judging"]
     direction BT
     t146["t146 · 146-add-the-openai-decisions-layer<br/>Add the OpenAI Decisions layer<br/>wt-16"]
   end
-  subgraph s77["Stack 77 · judging"]
+  subgraph s76["Stack 76 · judging"]
     direction BT
     t147["t147 · 147-compare-decision-providers-within-a-budget · GATE<br/>Compare decision providers within a budget<br/>wt-16"]
   end
-  subgraph s78["Stack 78 · judging"]
+  subgraph s77["Stack 77 · judging"]
     direction BT
     t148["t148 · 148-route-api-calls-through-cloudflare-ai-gateway<br/>Route API calls through Cloudflare AI Gateway<br/>wt-32"]
   end
-  subgraph s79["Stack 79 · status"]
+  subgraph s78["Stack 78 · status"]
     direction BT
     t149["t149 · 149-compute-the-outcome-metrics<br/>Compute the outcome metrics<br/>wt-9"]
   end
-  subgraph s80["Stack 80 · judging"]
+  subgraph s79["Stack 79 · judging"]
     direction BT
     t150["t150 · 150-rank-models-from-history-at-the-routing-checkpoint<br/>Rank models from history at the routing checkpoint<br/>wt-9"]
   end
-  subgraph s81["Stack 81 · status"]
+  subgraph s80["Stack 80 · status"]
     direction BT
     t151["t151 · 151-add-prd-stats<br/>Add prd stats<br/>wt-9"]
   end
-  subgraph s82["Stack 82 · sessions"]
+  subgraph s81["Stack 81 · sessions"]
     direction BT
     t152["t152 · 152-read-per-call-usage-from-codex-rollouts<br/>Read per-call usage from Codex rollouts<br/>wt-43"]
   end
-  subgraph s83["Stack 83 · sessions"]
+  subgraph s82["Stack 82 · sessions"]
     direction BT
     t153["t153 · 153-store-usage-calls-subagents-and-allocations · GATE<br/>Store usage calls, subagents and allocations<br/>wt-43"]
   end
-  subgraph s84["Stack 84 · sessions"]
+  subgraph s83["Stack 83 · sessions"]
     direction BT
     t154["t154 · 154-estimate-the-api-equivalent-cost-of-a-session<br/>Estimate the API-equivalent cost of a session<br/>wt-44"]
   end
-  subgraph s85["Stack 85 · sessions"]
+  subgraph s84["Stack 84 · sessions"]
     direction BT
     t155["t155 · 155-track-subscription-allowance-and-allocate-its-fee · GATE<br/>Track subscription allowance and allocate its fee<br/>wt-44"]
   end
-  subgraph s86["Stack 86 · contract"]
+  subgraph s85["Stack 85 · contract"]
     direction BT
     t156["t156 · 156-carry-attempts-and-usage-in-the-trace<br/>Carry attempts and usage in the trace<br/>wt-44"]
   end
-  subgraph s87["Stack 87 · orchestrator-adapter"]
+  subgraph s86["Stack 86 · orchestrator-adapter"]
     direction BT
     t157["t157 · 157-verify-each-attempt-and-report-its-usage-in-the-orchestrator-contract<br/>Verify each attempt and report its usage in the orchestrator contract<br/>wt-43"]
   end
-  subgraph s88["Stack 88 · orchestrator-adapter"]
+  subgraph s87["Stack 87 · orchestrator-adapter"]
     direction BT
     t158["t158 · 158-add-conflict-events-and-the-run-schedule<br/>Add conflict events and the run schedule<br/>wt-31"]
     t160["t160 · 160-record-restacks-and-report-conflict-calibration<br/>Record restacks and report conflict calibration<br/>wt-45"]
   end
-  subgraph s89["Stack 89 · orchestrator-adapter"]
+  subgraph s88["Stack 88 · orchestrator-adapter"]
     direction BT
     t159["t159 · 159-show-conflict-events-in-the-task-timeline<br/>Show conflict events in the task timeline<br/>wt-31"]
   end
-  subgraph s90["Stack 90 · cli"]
+  subgraph s89["Stack 89 · cli"]
     direction BT
     t161["t161 · 161-generate-the-docs-reference-from-the-cli-and-schemas<br/>Generate the docs reference from the CLI and schemas<br/>wt-46"]
   end
-  subgraph s91["Stack 91 · cli"]
+  subgraph s90["Stack 90 · cli"]
     direction BT
     t162["t162 · 162-build-the-docs-site-with-prerendered-pages-and-search · GATE<br/>Build the docs site with prerendered pages and search<br/>wt-46"]
     t163["t163 · 163-write-the-docs-pages<br/>Write the docs pages<br/>wt-46"]
   end
-  subgraph s92["Stack 92 · cli"]
+  subgraph s91["Stack 91 · cli"]
     direction BT
     t164["t164 · 164-embed-the-viewer-in-docs-pages<br/>Embed the viewer in docs pages<br/>wt-47"]
   end
-  subgraph s93["Stack 93 · viewer"]
+  subgraph s92["Stack 92 · viewer"]
     direction BT
     t165["t165 · 165-show-list-items-in-the-reader<br/>Show list items in the reader<br/>wt-10"]
   end
-  subgraph s94["Stack 94 · viewer"]
+  subgraph s93["Stack 93 · viewer"]
     direction BT
     t166["t166 · 166-show-usage-and-cost-in-spec-cards-and-the-task-detail<br/>Show usage and cost in spec cards and the task detail<br/>wt-44"]
   end
-  subgraph s95["Stack 95 · viewer"]
+  subgraph s94["Stack 94 · viewer"]
     direction BT
     t167["t167 · 167-list-attempts-and-the-routing-decision-in-the-task-detail<br/>List attempts and the routing decision in the task detail<br/>wt-48"]
   end
-  subgraph s96["Stack 96 · viewer"]
+  subgraph s95["Stack 95 · viewer"]
     direction BT
     t168["t168 · 168-show-what-each-section-needs-and-what-needs-it<br/>Show what each section needs and what needs it<br/>wt-10"]
   end
-  subgraph s97["Stack 97 · viewer"]
+  subgraph s96["Stack 96 · viewer"]
     direction BT
     t169["t169 · 169-add-the-command-menu<br/>Add the command menu<br/>wt-49"]
   end
-  subgraph s98["Stack 98 · viewer"]
+  subgraph s97["Stack 97 · viewer"]
     direction BT
     t170["t170 · 170-show-notes-where-they-are-anchored<br/>Show notes where they are anchored<br/>wt-37"]
   end
-  subgraph s99["Stack 99 · planning"]
+  subgraph s98["Stack 98 · planning"]
     direction BT
     t171["t171 · 171-compute-the-part-of-a-prd-and-narrow-a-replan-to-it<br/>Compute the part of a PRD and narrow a replan to it<br/>wt-33"]
   end
-  subgraph s100["Stack 100 · planning"]
+  subgraph s99["Stack 99 · planning"]
     direction BT
     t172["t172 · 172-keep-the-planner-s-sections-and-drafts-inside-the-part<br/>Keep the planner's sections and drafts inside the part<br/>wt-33"]
   end
-  subgraph s101["Stack 101 · planning"]
+  subgraph s100["Stack 100 · planning"]
     direction BT
     t173["t173 · 173-plan-a-named-part-with-prd-plan-id<br/>Plan a named part with prd plan #lt;id#gt;<br/>wt-33"]
   end
-  subgraph s102["Stack 102 · cli"]
+  subgraph s101["Stack 101 · cli"]
     direction BT
     t174["t174 · 174-declare-agent-operations-and-their-errors-in-the-contract<br/>Declare agent operations and their errors in the contract<br/>wt-50"]
   end
-  subgraph s103["Stack 103 · cli"]
+  subgraph s102["Stack 102 · cli"]
     direction BT
     t175["t175 · 175-run-operations-through-one-entry-point-with-atomic-writes-and-an-operation-log · GATE<br/>Run operations through one entry point with atomic writes and an operation log<br/>wt-50"]
   end
-  subgraph s104["Stack 104 · cli"]
+  subgraph s103["Stack 103 · cli"]
     direction BT
     t176["t176 · 176-return-planning-s-questions-and-reviews-as-resumable-decisions · GATE<br/>Return planning's questions and reviews as resumable decisions<br/>wt-50"]
   end
-  subgraph s105["Stack 105 · cli"]
+  subgraph s104["Stack 104 · cli"]
     direction BT
     t177["t177 · 177-move-init-ids-lint-and-status-onto-the-operation-layer<br/>Move init, ids, lint and status onto the operation layer<br/>wt-51"]
   end
-  subgraph s106["Stack 106 · cli"]
+  subgraph s105["Stack 105 · cli"]
     direction BT
     t178["t178 · 178-drive-prd-plan-through-the-plan-decisions<br/>Drive prd plan through the plan decisions<br/>wt-51"]
     t179["t179 · 179-add-prd-mcp-with-operation-tools-over-stdio<br/>Add prd mcp with operation tools over stdio<br/>wt-51"]
   end
-  subgraph s107["Stack 107 · cli"]
+  subgraph s106["Stack 106 · cli"]
     direction BT
     t180["t180 · 180-add-judge-stats-link-and-note-tools<br/>Add judge, stats, link and note tools<br/>wt-51"]
   end
-  subgraph s108["Stack 108 · cli"]
+  subgraph s107["Stack 107 · cli"]
     direction BT
     t181["t181 · 181-start-and-stop-the-viewer-from-mcp<br/>Start and stop the viewer from MCP<br/>wt-4"]
   end
-  subgraph s109["Stack 109 · cli"]
+  subgraph s108["Stack 108 · cli"]
     direction BT
     t182["t182 · 182-write-the-agent-guide-skill-and-mcp-setup-page<br/>Write the agent guide, skill and MCP setup page<br/>wt-4"]
   end
-  subgraph s110["Stack 110 · cli"]
+  subgraph s109["Stack 109 · cli"]
     direction BT
     t184["t184 · 184-move-status-tree-counts-and-ranof-into-core<br/>Move status tree, counts and ranOf into core<br/>wt-53"]
   end
-  subgraph s111["Stack 111 · cli"]
+  subgraph s110["Stack 110 · cli"]
     direction BT
     t185["t185 · 185-follow-the-files-as-a-stream-of-traces<br/>Follow the files as a stream of traces<br/>wt-54"]
   end
-  subgraph s112["Stack 112 · cli"]
+  subgraph s111["Stack 111 · cli"]
     direction BT
     t186["t186 · 186-add-the-terminal-view-s-model-update-and-view<br/>Add the terminal view's model, update and view<br/>wt-53"]
   end
-  subgraph s113["Stack 113 · cli"]
+  subgraph s112["Stack 112 · cli"]
     direction BT
     t187["t187 · 187-handle-the-terminal-view-s-keys<br/>Handle the terminal view's keys<br/>wt-53"]
   end
-  subgraph s114["Stack 114 · cli"]
+  subgraph s113["Stack 113 · cli"]
     direction BT
     t188["t188 · 188-add-prd-watch-with-a-read-only-terminal-loop<br/>Add prd watch with a read-only terminal loop<br/>wt-53"]
   end
-  subgraph s115["Stack 115 · viewer"]
+  subgraph s114["Stack 114 · viewer"]
     direction BT
     t189["t189 · 189-work-out-each-stack-box-s-cells-finished-trunk-and-fork-labels<br/>Work out each stack box's cells, finished trunk and fork labels<br/>wt-55"]
     t190["t190 · 190-fold-finished-trunks-and-label-forks-in-the-stacks-pane<br/>Fold finished trunks and label forks in the stacks pane<br/>wt-55"]
@@ -1578,7 +1574,7 @@ flowchart BT
     t192["t192 · 192-draw-dashed-dependency-arrows-for-the-task-in-focus<br/>Draw dashed dependency arrows for the task in focus<br/>wt-55"]
     t307["t307 · 307-focus-the-stacks-pane-on-one-task-s-chain<br/>Focus the stacks pane on one task's chain<br/>wt-55"]
   end
-  subgraph s116["Stack 116 · hosted-launch"]
+  subgraph s115["Stack 115 · hosted-launch"]
     direction BT
     t193["t193 · 193-add-the-hosted-contract-schemas<br/>Add the hosted contract schemas<br/>wt-56"]
     t194["t194 · 194-scaffold-the-hosted-worker-with-its-d1-schema-and-deploy-definition · GATE<br/>Scaffold the hosted Worker with its D1 schema and deploy definition<br/>wt-56"]
@@ -1588,7 +1584,7 @@ flowchart BT
     t209["t209 · 209-strip-a-trace-to-its-public-form<br/>Strip a trace to its public form<br/>wt-60"]
     t269["t269 · 269-start-alchemy-dev-on-the-hosted-declaration-through-a-local-runner<br/>Start alchemy dev on the hosted declaration through a local runner<br/>wt-77"]
   end
-  subgraph s117["Stack 117 · hosted-launch"]
+  subgraph s116["Stack 116 · hosted-launch"]
     direction BT
     t198["t198 · 198-resolve-request-principals-and-load-policy-facts<br/>Resolve request principals and load policy facts<br/>wt-58"]
     t199["t199 · 199-reserve-and-report-plan-entitlements<br/>Reserve and report plan entitlements<br/>wt-58"]
@@ -1597,51 +1593,51 @@ flowchart BT
     t267["t267 · 267-give-every-hosted-deployment-setting-a-local-default<br/>Give every hosted deployment setting a local default<br/>wt-76"]
     t268["t268 · 268-run-managed-billing-on-fixture-plans-with-no-payment-provider<br/>Run managed billing on fixture plans with no payment provider<br/>wt-76"]
   end
-  subgraph s118["Stack 118 · hosted-launch"]
+  subgraph s117["Stack 117 · hosted-launch"]
     direction BT
     t201["t201 · 201-order-room-writes-and-push-live-updates-over-room-sockets<br/>Order room writes and push live updates over room sockets<br/>wt-56"]
     t203["t203 · 203-revoke-access-across-the-worker-and-open-room-sockets<br/>Revoke access across the Worker and open room sockets<br/>wt-59"]
   end
-  subgraph s119["Stack 119 · hosted-launch"]
+  subgraph s118["Stack 118 · hosted-launch"]
     direction BT
     t202["t202 · 202-store-prd-and-spec-revisions-with-stale-save-refusal-and-restore · GATE<br/>Store PRD and spec revisions with stale-save refusal and restore<br/>wt-56"]
   end
-  subgraph s120["Stack 120 · hosted-launch"]
+  subgraph s119["Stack 119 · hosted-launch"]
     direction BT
     t204["t204 · 204-create-import-rename-find-and-export-prds-in-a-workspace<br/>Create, import, rename, find and export PRDs in a workspace<br/>wt-56"]
   end
-  subgraph s121["Stack 121 · hosted-launch"]
+  subgraph s120["Stack 120 · hosted-launch"]
     direction BT
     t205["t205 · 205-switch-prd-visibility-with-public-search-and-discovery · GATE<br/>Switch PRD visibility with public search and discovery<br/>wt-56"]
     t206["t206 · 206-index-links-between-prds-and-answer-them-by-access · GATE<br/>Index links between PRDs and answer them by access<br/>wt-56"]
   end
-  subgraph s122["Stack 122 · hosted-launch"]
+  subgraph s121["Stack 121 · hosted-launch"]
     direction BT
     t207["t207 · 207-invite-and-remove-workspace-members-and-prd-guests<br/>Invite and remove workspace members and PRD guests<br/>wt-59"]
     t208["t208 · 208-issue-scoped-agent-credentials-and-accept-progress-events<br/>Issue scoped agent credentials and accept progress events<br/>wt-59"]
   end
-  subgraph s123["Stack 123 · hosted-launch"]
+  subgraph s122["Stack 122 · hosted-launch"]
     direction BT
     t211["t211 · 211-store-plan-snapshots-and-their-source-revisions-in-the-room<br/>Store plan snapshots and their source revisions in the room<br/>wt-61"]
     t212["t212 · 212-approve-human-gates-against-recorded-inputs<br/>Approve human gates against recorded inputs<br/>wt-61"]
   end
-  subgraph s124["Stack 124 · hosted-launch"]
+  subgraph s123["Stack 123 · hosted-launch"]
     direction BT
     t213["t213 · 213-match-comment-anchors-against-the-current-revision<br/>Match comment anchors against the current revision<br/>wt-62"]
   end
-  subgraph s125["Stack 125 · hosted-launch"]
+  subgraph s124["Stack 124 · hosted-launch"]
     direction BT
     t214["t214 · 214-store-threads-replies-and-resolution-in-the-room · GATE<br/>Store threads, replies and resolution in the room<br/>wt-62"]
   end
-  subgraph s126["Stack 126 · hosted-launch"]
+  subgraph s125["Stack 125 · hosted-launch"]
     direction BT
     t215["t215 · 215-render-public-prd-pages-with-share-metadata<br/>Render public PRD pages with share metadata<br/>wt-62"]
   end
-  subgraph s127["Stack 127 · hosted-launch"]
+  subgraph s126["Stack 126 · hosted-launch"]
     direction BT
     t216["t216 · 216-choose-the-viewer-s-data-source-at-build-time<br/>Choose the viewer's data source at build time<br/>wt-26"]
   end
-  subgraph s128["Stack 128 · hosted-launch"]
+  subgraph s127["Stack 127 · hosted-launch"]
     direction BT
     t217["t217 · 217-add-the-hosted-app-shell-with-sign-in-routes-and-the-workspace-switcher<br/>Add the hosted app shell with sign-in, routes and the workspace switcher<br/>wt-26"]
     t218["t218 · 218-list-a-workspace-s-prds-with-import-empty-states-and-limit-notes<br/>List a workspace's PRDs with import, empty states and limit notes<br/>wt-26"]
@@ -1655,41 +1651,41 @@ flowchart BT
     t229["t229 · 229-add-the-billing-settings-screen<br/>Add the billing settings screen<br/>wt-69"]
     t274["t274 · 274-land-a-new-member-on-their-one-team-workspace<br/>Land a new member on their one team workspace<br/>wt-80"]
   end
-  subgraph s129["Stack 129 · hosted-launch"]
+  subgraph s128["Stack 128 · hosted-launch"]
     direction BT
     t224["t224 · 224-start-read-and-resolve-comment-threads-in-the-reader<br/>Start, read and resolve comment threads in the reader<br/>wt-65"]
   end
-  subgraph s130["Stack 130 · hosted-launch"]
+  subgraph s129["Stack 129 · hosted-launch"]
     direction BT
     t227["t227 · 227-connect-a-repo-to-a-hosted-prd-with-device-sign-in-and-stored-credentials<br/>Connect a repo to a hosted PRD with device sign-in and stored credentials<br/>wt-59"]
   end
-  subgraph s131["Stack 131 · hosted-launch"]
+  subgraph s130["Stack 130 · hosted-launch"]
     direction BT
     t228["t228 · 228-sync-documents-events-plans-and-approvals-with-prd-connect-sync<br/>Sync documents, events, plans and approvals with prd connect sync<br/>wt-59"]
   end
-  subgraph s132["Stack 132 · hosted-launch"]
+  subgraph s131["Stack 131 · hosted-launch"]
     direction BT
     t231["t231 · 231-back-up-and-restore-a-deployment-with-prd-admin<br/>Back up and restore a deployment with prd admin<br/>wt-58"]
     t232["t232 · 232-run-the-weekly-restore-drill · GATE<br/>Run the weekly restore drill<br/>wt-58"]
   end
-  subgraph s133["Stack 133 · hosted-launch"]
+  subgraph s132["Stack 132 · hosted-launch"]
     direction BT
     t233["t233 · 233-write-the-hosted-self-hosting-backup-and-support-docs-pages<br/>Write the hosted, self-hosting, backup and support docs pages<br/>wt-46"]
   end
-  subgraph s134["Stack 134 · hosted-launch"]
+  subgraph s133["Stack 133 · hosted-launch"]
     direction BT
     t234["t234 · 234-test-the-hosted-launch-acceptance-flows-and-isolation<br/>Test the hosted launch acceptance flows and isolation<br/>wt-69"]
   end
-  subgraph s135["Stack 135 · cli"]
+  subgraph s134["Stack 134 · cli"]
     direction BT
     t235["t235 · 235-add-prd-doctor-with-git-config-and-planner-checks<br/>Add prd doctor with git, config and planner checks<br/>wt-12"]
   end
-  subgraph s136["Stack 136 · viewer"]
+  subgraph s135["Stack 135 · viewer"]
     direction BT
     t236["t236 · 236-move-every-effect-package-to-4-1-6<br/>Move every Effect package to 4.1.6<br/>wt-70"]
     t237["t237 · 237-try-effect-ui-on-the-controls-and-a-foldkit-bridge · GATE<br/>Try Effect UI on the controls and a Foldkit bridge<br/>wt-70"]
   end
-  subgraph s137["Stack 137 · viewer"]
+  subgraph s136["Stack 136 · viewer"]
     direction BT
     t238["t238 · 238-host-the-viewer-on-effect-ui-with-its-foldkit-views-bridged<br/>Host the viewer on Effect UI with its Foldkit views bridged<br/>wt-70"]
     t239["t239 · 239-run-the-scene-and-story-tests-on-the-effect-ui-host<br/>Run the Scene and Story tests on the Effect UI host<br/>wt-70"]
@@ -1704,7 +1700,7 @@ flowchart BT
     t248["t248 · 248-make-the-stacks-pane-its-own-effect-ui-component<br/>Make the stacks pane its own Effect UI component<br/>wt-70"]
     t249["t249 · 249-make-the-task-detail-and-code-view-their-own-effect-ui-components<br/>Make the task detail and code view their own Effect UI components<br/>wt-70"]
   end
-  subgraph s138["Stack 138 · judging"]
+  subgraph s137["Stack 137 · judging"]
     direction BT
     t250["t250 · 250-ask-scope-apart-from-faithful-and-matches<br/>Ask scope apart from faithful and matches<br/>wt-71"]
     t251["t251 · 251-ask-which-category-each-tasks-work-fits<br/>Ask which category each task's work fits<br/>wt-71"]
@@ -1718,123 +1714,123 @@ flowchart BT
     t256["t256 · 256-show-the-judges-notes-under-each-draft-statement<br/>Show the judge's notes under each draft statement<br/>wt-71"]
     t258["t258 · 258-map-a-newly-idd-item-to-the-spec-sections-that-build-it<br/>Map a newly ID'd item to the spec sections that build it<br/>wt-72"]
   end
-  subgraph s139["Stack 139 · orchestrator-adapter"]
+  subgraph s138["Stack 138 · orchestrator-adapter"]
     direction BT
     t260["t260 · 260-judge-a-failures-reason-when-the-facts-leave-two<br/>Judge a failure's reason when the facts leave two<br/>wt-43"]
   end
-  subgraph s140["Stack 140 · viewer"]
+  subgraph s139["Stack 139 · viewer"]
     direction BT
     t261["t261 · 261-show-note-labels-in-the-viewer<br/>Show note labels in the viewer<br/>wt-73"]
   end
-  subgraph s141["Stack 141 · status"]
+  subgraph s140["Stack 140 · status"]
     direction BT
     t262["t262 · 262-count-review-findings-per-verified-task<br/>Count review findings per verified task<br/>wt-74"]
   end
-  subgraph s142["Stack 142 · planning"]
+  subgraph s141["Stack 141 · planning"]
     direction BT
     t263["t263 · 263-read-what-each-claude-call-used<br/>Read what each claude call used from its JSON reply<br/>wt-75"]
     t264["t264 · 264-write-each-runs-calls-to-prddd-runs<br/>Write each run's calls to .prddd/runs<br/>wt-75"]
     t265["t265 · 265-record-waits-and-print-a-runs-breakdown<br/>Record waits and judge calls, and print a run's breakdown<br/>wt-75"]
     t266["t266 · 266-export-a-runs-spans-over-opentelemetry<br/>Export a run's spans over OpenTelemetry<br/>wt-75"]
   end
-  subgraph s143["Stack 143 · hosted-launch"]
+  subgraph s142["Stack 142 · hosted-launch"]
     direction BT
     t270["t270 · 270-work-out-each-worktree-s-data-directory-and-ports<br/>Work out each worktree's data directory and ports<br/>wt-78"]
   end
-  subgraph s144["Stack 144 · hosted-launch"]
+  subgraph s143["Stack 143 · hosted-launch"]
     direction BT
     t271["t271 · 271-add-pnpm-dev-hosted-to-start-the-worker-and-the-viewer-and-print-the-address<br/>Add pnpm dev:hosted to start the Worker and the viewer and print the address<br/>wt-78"]
     t272["t272 · 272-print-mail-in-the-terminal-and-sign-in-through-the-printed-link<br/>Print mail in the terminal and sign in through the printed link<br/>wt-78"]
     t273["t273 · 273-turn-on-github-and-google-sign-in-from-a-local-env-file<br/>Turn on GitHub and Google sign-in from a local env file<br/>wt-79"]
   end
-  subgraph s145["Stack 145 · hosted-launch"]
+  subgraph s144["Stack 144 · hosted-launch"]
     direction BT
     t275["t275 · 275-seed-a-workspace-with-three-people-two-prds-and-comment-threads<br/>Seed a workspace with three people, two PRDs and comment threads<br/>wt-78"]
     t276["t276 · 276-check-the-local-stack-in-ci-with-two-worktrees-side-by-side · GATE<br/>Check the local stack in CI with two worktrees side by side<br/>wt-78"]
     t277["t277 · 277-run-the-schedule-locally-and-test-kept-data-reset-and-live-reload<br/>Run the schedule locally and test kept data, reset and live reload<br/>wt-81"]
     t279["t279 · 279-say-how-to-run-the-hosted-stack-in-the-run-dev-skill-and-agents-md<br/>Say how to run the hosted stack in the run-dev skill and AGENTS.md<br/>wt-82"]
   end
-  subgraph s146["Stack 146 · hosted-launch"]
+  subgraph s145["Stack 145 · hosted-launch"]
     direction BT
     t278["t278 · 278-accept-a-local-address-in-prd-connect-and-report-into-a-seeded-prd<br/>Accept a local address in prd connect and report into a seeded PRD<br/>wt-59"]
   end
-  subgraph s147["Stack 147 · planning"]
+  subgraph s146["Stack 146 · planning"]
     direction BT
     t280["t280 · 280-decide-in-core-whether-a-hotspot-file-can-be-split<br/>Decide in core whether a hotspot file can be split<br/>wt-83"]
     t281["t281 · 281-read-what-each-top-level-declaration-of-a-hotspot-file-uses<br/>Read what each top-level declaration of a hotspot file uses<br/>wt-83"]
     t282["t282 · 282-report-hotspots-in-the-plan-from-code-and-stop-asking-separable<br/>Report hotspots in the plan from code and stop asking separable<br/>wt-83"]
   end
-  subgraph s148["Stack 148 · contract"]
+  subgraph s147["Stack 147 · contract"]
     direction BT
     t283["t283 · 283-add-the-statement-step-to-the-link-schema<br/>Add the statement step to the link schema<br/>wt-84"]
     t284["t284 · 284-show-statements-without-their-ids-and-open-statement-links<br/>Show statements without their IDs and open statement links<br/>wt-84"]
     t285["t285 · 285-click-any-prd-id-to-scroll-the-prd-to-it<br/>Click any PRD ID to scroll the PRD to it<br/>wt-84"]
   end
-  subgraph s149["Stack 149 · cli"]
+  subgraph s148["Stack 148 · cli"]
     direction BT
     t286["t286 · 286-choose-the-tasks-a-brief-covers · GATE<br/>Choose the tasks a brief covers<br/>wt-40"]
     t287["t287 · 287-format-each-brief-task-s-part-in-core · GATE<br/>Format each brief task's part in core<br/>wt-40"]
   end
-  subgraph s150["Stack 150 · cli"]
+  subgraph s149["Stack 149 · cli"]
     direction BT
     t288["t288 · 288-add-the-brief-operation-with-its-schemas-and-tests · GATE<br/>Add the brief operation with its schemas and tests<br/>wt-40"]
   end
-  subgraph s151["Stack 151 · cli"]
+  subgraph s150["Stack 150 · cli"]
     direction BT
     t289["t289 · 289-wire-prd-brief-as-a-command-and-an-mcp-tool · GATE<br/>Wire prd brief as a command and an MCP tool<br/>wt-40"]
   end
-  subgraph s152["Stack 152 · cli"]
+  subgraph s151["Stack 151 · cli"]
     direction BT
     t290["t290 · 290-find-the-agents-md-block-markers-and-read-the-block<br/>Find the AGENTS.md block markers and read the block<br/>wt-85"]
     t291["t291 · 291-add-the-agents-md-block-between-markers<br/>Add the AGENTS.md block between markers<br/>wt-85"]
   end
-  subgraph s153["Stack 153 · cli"]
+  subgraph s152["Stack 152 · cli"]
     direction BT
     t292["t292 · 292-write-the-agent-skill-and-agents-md-block-files<br/>Write the agent skill and AGENTS.md block files<br/>wt-85"]
   end
-  subgraph s154["Stack 154 · cli"]
+  subgraph s153["Stack 153 · cli"]
     direction BT
     t293["t293 · 293-add-agent-files-to-prd-init<br/>Add agent files to prd init<br/>wt-85"]
   end
-  subgraph s155["Stack 155 · cli"]
+  subgraph s154["Stack 154 · cli"]
     direction BT
     t294["t294 · 294-replace-the-doctor-check-result-s-ok-flag-with-a-three-level-result<br/>Replace the doctor check result's ok flag with a three-level result<br/>wt-85"]
     t295["t295 · 295-report-out-of-date-agent-files-in-prd-doctor<br/>Report out-of-date agent files in prd doctor<br/>wt-85"]
   end
-  subgraph s156["Stack 156 · judging"]
+  subgraph s155["Stack 155 · judging"]
     direction BT
     t297["t297 · 297-store-judged-examples-with-their-inputs-and-answers-in-prddd-db · GATE<br/>Store judged examples with their inputs and answers in prddd.db<br/>wt-86"]
   end
-  subgraph s157["Stack 157 · judging"]
+  subgraph s156["Stack 156 · judging"]
     direction BT
     t298["t298 · 298-add-prd-label-and-resolve-effective-labels<br/>Add prd label and resolve effective labels<br/>wt-86"]
   end
-  subgraph s158["Stack 158 · judging"]
+  subgraph s157["Stack 157 · judging"]
     direction BT
     t299["t299 · 299-derive-outcome-labels-from-a-task-s-attempts<br/>Derive outcome labels from a task's attempts<br/>wt-86"]
     t300["t300 · 300-export-labelled-examples-as-redacted-json-lines<br/>Export labelled examples as redacted JSON Lines<br/>wt-86"]
   end
-  subgraph s159["Stack 159 · judging"]
+  subgraph s158["Stack 158 · judging"]
     direction BT
     t301["t301 · 301-print-the-prd-label-line-under-flagged-and-unsure-judgments-in-reviews<br/>Print the prd label line under flagged and unsure judgments in reviews<br/>wt-87"]
   end
-  subgraph s160["Stack 160 · judging"]
+  subgraph s159["Stack 159 · judging"]
     direction BT
     t302["t302 · 302-declare-side-questions-and-ask-them-in-the-same-request<br/>Declare side questions and ask them in the same request<br/>wt-88"]
   end
-  subgraph s161["Stack 161 · judging"]
+  subgraph s160["Stack 160 · judging"]
     direction BT
     t303["t303 · 303-record-side-answers-beside-their-judgments-without-changing-verdicts<br/>Record side answers beside their judgments without changing verdicts<br/>wt-88"]
   end
-  subgraph s162["Stack 162 · judging"]
+  subgraph s161["Stack 161 · judging"]
     direction BT
     t304["t304 · 304-score-questions-and-side-questions-against-labels-in-prd-stats-judge<br/>Score questions and side questions against labels in prd stats --judge<br/>wt-88"]
   end
-  subgraph s163["Stack 163 · hosted-launch"]
+  subgraph s162["Stack 162 · hosted-launch"]
     direction BT
     t305["t305 · 305-guard-hosted-routes-by-account-and-open-public-prds-signed-out<br/>Guard hosted routes by account and open public PRDs signed out<br/>wt-89"]
   end
-  subgraph s164["Stack 164 · hosted-launch"]
+  subgraph s163["Stack 163 · hosted-launch"]
     direction BT
     t306["t306 · 306-sign-in-with-cloudflare-and-confirm-its-first-sign-in-by-magic-link<br/>Sign in with Cloudflare and confirm its first sign-in by magic link<br/>wt-90"]
   end
@@ -1947,9 +1943,6 @@ flowchart BT
   t52 --> t75
   t9 --> t76
   t76 --> t77
-  t2 -.-> t78
-  t74 -.-> t78
-  t77 -.-> t78
   t54 -.-> t79
   t76 -.-> t79
   t79 --> t80
@@ -2391,7 +2384,7 @@ flowchart BT
   t192 --> t307
   t190 -.-> t307
   class t1,t3,t20,t31,t32,t58,t60,t62,t80,t105,t111,t112,t116,t118,t120,t121,t122,t138,t139,t140,t142,t144,t145,t148,t149,t150,t152,t154,t155,t158,t171,t175,t176,t179,t196,t198,t199,t200,t201,t203,t205,t206,t207,t208,t209,t212,t228,t231,t237,t238,t246,t247,t248,t249,t253,t257,t258,t281,t299,t306,t307 opus
-  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t78,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305 sonnet
+  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305 sonnet
   class t11,t24,t27,t44,t56,t66,t102,t107,t210 haiku
   class t1,t2,t3,t81,t97,t126,t144,t147,t153,t155,t162,t175,t176,t194,t195,t200,t202,t205,t206,t214,t232,t237,t259,t276,t286,t287,t288,t289,t297 gate
   classDef opus fill:#7c3aed,color:#ffffff,stroke:#4c1d95

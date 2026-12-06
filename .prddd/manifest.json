@@ -1591,23 +1591,6 @@
       }
     },
     {
-      "id": "t78",
-      "title": "Serve sessions from prddd.db",
-      "prdSections": ["prd.code-view"],
-      "specSections": ["spec.server"],
-      "files": ["packages/cli/src/api.ts", "packages/cli/test/api.test.ts"],
-      "branch": "prddd-mvp/78-session-route",
-      "parent": null,
-      "dependsOn": ["t2", "t74", "t77"],
-      "worktree": "wt-23",
-      "model": "sonnet",
-      "reasoning": "medium",
-      "humanGate": {
-        "required": false,
-        "reasons": []
-      }
-    },
-    {
       "id": "t79",
       "title": "Draw the session pane",
       "prdSections": ["prd.code-view"],
