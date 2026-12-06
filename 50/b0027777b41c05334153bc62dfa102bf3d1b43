@@ -1,0 +1,19 @@
+.vscode/settings.json
+  s_d2341da3e5f8d8::t_6eced87d4d2115 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "50b0027777b41c05334153bc62dfa102bf3d1b43",
+  "prompts": {},
+  "sessions": {
+    "s_d2341da3e5f8d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24c1a-292a-7141-b7ec-ec0581e2ce38",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
