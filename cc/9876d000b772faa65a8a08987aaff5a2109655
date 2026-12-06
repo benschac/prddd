@@ -1,0 +1,21 @@
+.github/workflows/ci.yml
+  s_eac8112a7195ba::t_05874f16952651 31-36
+AGENTS.md
+  s_eac8112a7195ba::t_bd08900982a226 99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc9876d000b772faa65a8a08987aaff5a2109655",
+  "prompts": {},
+  "sessions": {
+    "s_eac8112a7195ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2a46ce1-3a2a-477b-866b-bdbe41ff233f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
