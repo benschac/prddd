@@ -1,0 +1,33 @@
+.prddd/spec.md
+  s_32c729b53b6be0::t_a0ba78923afed6 8769-8770
+  s_32c729b53b6be0::t_ab466230a63a07 8777
+  s_32c729b53b6be0::t_d038843a0bffda 8785
+  s_32c729b53b6be0::t_3cf0ab644005ea 8792
+  s_32c729b53b6be0::t_d7e1f7d7ed0440 8758
+  s_32c729b53b6be0::t_ee952926062fcd 8613
+  s_32c729b53b6be0::t_b22dab2eaadaa2 8575
+  s_32c729b53b6be0::t_7d1d1ceaa2988a 8578,8581,8590-8592
+  s_32c729b53b6be0::t_1bc414d9c86e2a 8709
+.prddd/manifest.json
+  s_32c729b53b6be0::t_21efe60ed0bec6 7059-7061,7189-7192
+.prddd/spec.json
+  s_32c729b53b6be0::t_4b0f3ae440a5d2 54197-54198,54426,54635,54743,54861,54990,55230,55373,55381-55383,55492,55585,55618,55798,55972,56237,56385,56623,56772
+apps/viewer/src/demo-trace.json
+  s_32c729b53b6be0::t_7032d99afef955 5591,11110-11111,11142,11161,11180,11196,11225,11249,11267-11269,11275,11298,11314,11336,11356,11383,11409,11434,11471,11502,48130-48132,48476-48479
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87045cb08bfb4136aefeab96398c9c9715afb1b3",
+  "prompts": {},
+  "sessions": {
+    "s_32c729b53b6be0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f252e687-309d-4254-9dcf-a3ba5ebf5b22",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
