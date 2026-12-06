@@ -49,30 +49,38 @@ Done when:
 
 Done when:
 
-- Draft: After signing up, a person sees their personal workspace, creates a team workspace named "Acme", and can switch between the two from the workspace switcher. {#prd.launch.workspaces#v1}
-- Draft: Importing a markdown file as a new PRD called "Roadmap" shows it in the workspace's PRD list, where it can be renamed, edited, opened with comments and sharing available, and exported back to markdown without any spec, tasks or repository. {#prd.launch.workspaces#v2}
-- Draft: When two people edit the same PRD and the second saves after the first, the second save is refused with a message showing the current revision, and their unsaved draft is still in the editor. {#prd.launch.workspaces#v3}
+- After signing up, a person sees their personal workspace, creates a team workspace named "Acme", and can switch between the two from the workspace switcher. {#prd.launch.workspaces#v1}
+- Importing a markdown file as a new PRD called "Roadmap" shows it in the workspace's PRD list, where it can be renamed, edited, opened with comments and sharing available, and exported back to markdown without any spec, tasks or repository. {#prd.launch.workspaces#v2}
+- When two people edit the same PRD and the second saves after the first, the second save is refused with a message showing the current revision, and their unsaved draft is still in the editor. {#prd.launch.workspaces#v3}
 
 ### Workspace names and addresses {#prd.launch.addresses}
 
 The hosted app answers at `prddd.com`, and its addresses read like GitHub's: `prddd.com/<workspace>` is a workspace and `prddd.com/<workspace>/<prd>` is one of its PRDs.
 
 - Every workspace has a name, unique across the deployment: lowercase letters, digits and single hyphens, at most 39 characters. Personal and team workspaces share one namespace, so a personal workspace's name is its person's username.
-- Sign-up suggests a name from the person's email or provider username, and they can change it before their workspace opens. Creating a team workspace asks for its name.
+- Sign-up names the personal workspace without asking: the person's GitHub username when they signed in with GitHub, otherwise a name made from their user ID. They can change it in settings. Creating a team workspace asks for its name.
 - A PRD's name is unique within its workspace and follows the same rules. It is suggested from the PRD's title and does not change when the title does.
 - A workspace cannot take a name the app uses for its own pages, such as `explore`, `settings`, `shared`, `invite`, `docs`, `api` and `sign-in`, and a PRD cannot take the name of one of its workspace's pages. The list is kept in code, with names held back for pages to come.
-- A name points to the workspace's or PRD's stable ID. Renaming a workspace reserves its old name in the workspace namespace; renaming a PRD reserves its old name only within that workspace. No other entity in the applicable namespace can take an old name. An old name redirects to the new address only for someone who can read it; anyone else gets the same unavailable page as any address they cannot read, so a redirect never reveals a private PRD or its new name.
+- A name points to the workspace's or PRD's stable ID. Renaming frees the old name at once: anyone can then take it, and until someone does it shows the unavailable page. There are no redirects from old names yet.
 - An address grants nothing. Signed out or without access, a private PRD's address and an address that names nothing show the same unavailable page.
 - A deep link is the PRD's address followed by the reader's steps (see Deep links). Nothing has launched, so the ID-based addresses the hosted viewer uses today are replaced, not kept beside the names.
+
+Done when:
+
+- Signing up by email opens a personal workspace at a name made from the user's ID. Renaming it to `ada` in settings moves it to `prddd.com/ada`. Creating a team named `acme` opens `prddd.com/acme`, and naming another workspace `acme` or `settings` is refused with the reason. {#prd.launch.addresses#v1}
+- After `acme` is renamed `acme-inc`, `prddd.com/acme` shows the unavailable page, and another person can create a workspace named `acme`. {#prd.launch.addresses#v2}
+- Signed out, opening a private PRD's address shows the same unavailable page as an address that names no workspace. {#prd.launch.addresses#v3}
+
+### prddd's own PRD on prddd.com {#prd.launch.home-prd}
+
+This follows workspace names and addresses and is left for later.
+
 - prddd is built with prddd, and its own PRD is where that shows: an ordinary public PRD in the `prddd` team workspace, at `prddd.com/prddd/prddd`. Nothing about it is special-cased. The one thing particular to it is that a signed-out visitor to `prddd.com` lands on it, so the front page is the product in use on itself. On every push to this repository's `main`, CI runs `prd connect sync`, as any team's CI could, so its text, plan and task statuses match `main` with no manual step.
 - There is no separate demo. The viewer's demo build, which showed the same PRD from files bundled at build time, retires when the hosted app takes `prddd.com`, and `prdtrace.com`, `www.prddd.com` and `www.prdtrace.com` redirect to `prddd.com`. Docs pages that show the viewer embed the hosted reader on a public PRD. Until the hosted app reads code from GitHub (see `prd.code-view.github`), a reader of prddd's PRD sees its plan and statuses without code. A link shared before the move, with the reader's steps at the root such as `prddd.com/section/prd.viewer` or the same path on `prdtrace.com`, redirects to the same steps under `prddd.com/prddd/prddd`, so it keeps working; the reader's step names are reserved as workspace names.
 
 Done when:
 
-- Draft: Signing up as ada@example.com offers the name `ada`; after taking it, the personal workspace opens at `prddd.com/ada`. Creating a team workspace named `acme` opens it at `prddd.com/acme`, and naming another workspace `acme` or `settings` is refused with the reason. {#prd.launch.addresses#v1}
-- Draft: After the workspace `acme` is renamed `acme-inc` and its PRD `roadmap` is renamed `plan`, opening `prddd.com/acme/roadmap` lands on `prddd.com/acme-inc/plan`, and a new workspace cannot take the name `acme`. {#prd.launch.addresses#v2}
-- Draft: Signed out, opening a private PRD's address shows the same unavailable page as an address that names no workspace. {#prd.launch.addresses#v3}
-- Draft: Signed out, opening `prddd.com` shows prddd's own PRD at `prddd.com/prddd/prddd`, and after a push to `main` lands a task, reloading it shows that task landed without anyone syncing by hand. {#prd.launch.addresses#v4}
+- Signed out, opening `prddd.com` shows prddd's own PRD at `prddd.com/prddd/prddd`, and after a push to `main` lands a task, reloading it shows that task landed without anyone syncing by hand. {#prd.launch.home-prd#v1}
 
 ### Members, guests and agents {#prd.launch.membership}
 
