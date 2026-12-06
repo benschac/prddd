@@ -1,0 +1,29 @@
+.mcp.json
+  s_8ba9d228f9d876::t_912c03af8f0715 3-6
+README.md
+  s_ddc87f31981b14::t_ee8b3bf57ecc5e 8,12-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3b1817e37ad049ffd2c76a2de7e61012404897de",
+  "prompts": {},
+  "sessions": {
+    "s_8ba9d228f9d876": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f375b6f-8899-492e-86e9-e74dc492c94d",
+        "model": "unknown"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    },
+    "s_ddc87f31981b14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e700d3a-4b35-4888-b08e-e980e67a6a71",
+        "model": "unknown"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
