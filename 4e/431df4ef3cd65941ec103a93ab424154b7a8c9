@@ -1,0 +1,23 @@
+apps/viewer/test/statement-links.scene.test.ts
+  s_32c729b53b6be0::t_e54e43389cbaba 162
+apps/viewer/test/reading.test.ts
+  s_32c729b53b6be0::t_1821a366dab6ea 77-78
+apps/viewer/test/reading.scene.test.ts
+  s_32c729b53b6be0::t_10e726490b3426 231,234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4e431df4ef3cd65941ec103a93ab424154b7a8c9",
+  "prompts": {},
+  "sessions": {
+    "s_32c729b53b6be0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f252e687-309d-4254-9dcf-a3ba5ebf5b22",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
