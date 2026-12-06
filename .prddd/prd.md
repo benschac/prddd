@@ -76,9 +76,8 @@ Done when:
 This follows workspace names and addresses and is left for later.
 
 - prddd is built with prddd, and its own PRD is where that shows: an ordinary public PRD in the `prddd` team workspace, at `prddd.com/prddd/prddd`. Nothing about it is special-cased. The one thing particular to it is that a signed-out visitor to `prddd.com` lands on it, so the front page is the product in use on itself. On every push to this repository's `main`, CI runs `prd connect sync`, as any team's CI could, so its text, plan and task statuses match `main` with no manual step.
-- There is no separate demo. The viewer's demo build, which showed the same PRD from files bundled at build time, retires when the hosted app takes `prddd.com`, and `prdtrace.com`, `www.prddd.com` and `www.prdtrace.com` redirect to `prddd.com`. Docs pages that show the viewer embed the hosted reader on a public PRD. Until the hosted app reads code from GitHub (see `prd.code-view.github`), a reader of prddd's PRD sees its plan and statuses without code. A link shared before the move, with the reader's steps at the root such as `prddd.com/section/prd.viewer` or the same path on `prdtrace.com`, redirects to the same steps under `prddd.com/prddd/prddd`, so it keeps working; the reader's step names are reserved as workspace names.
-
-Done when:
+- There is no separate demo. The viewer's demo build, which showed the same PRD from files bundled at build time, retires when the hosted app takes `prddd.com`, and `www.prddd.com` redirects to `prddd.com`. `prdtrace.com` is retired with it and redirects nowhere. Docs pages that show the viewer embed the hosted reader on a public PRD. Until the hosted app reads code from GitHub (see `prd.code-view.github`), a reader of prddd's PRD sees its plan and statuses without code.
+  Done when:
 
 - Signed out, opening `prddd.com` shows prddd's own PRD at `prddd.com/prddd/prddd`, and after a push to `main` lands a task, reloading it shows that task landed without anyone syncing by hand. {#prd.launch.home-prd#v1}
 
