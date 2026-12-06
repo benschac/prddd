@@ -7218,6 +7218,147 @@
         "reasons": []
       },
       "category": "feature"
+    },
+    {
+      "id": "t317",
+      "title": "Add the plan bundle schema and the connect.json part hashes",
+      "prdSections": ["prd.launch.whole-plan"],
+      "specSections": ["spec.hosted-launch.whole-plan.bundle"],
+      "files": [
+        "packages/contract/src/hosted/bundle.ts",
+        "packages/contract/src/hosted/index.ts",
+        "packages/contract/src/connect.ts",
+        "packages/contract/schema/",
+        "packages/contract/test/bundle.test.ts"
+      ],
+      "branch": "prddd-mvp/317-add-the-plan-bundle-schema-and-the-connect-json-part-hashes",
+      "parent": null,
+      "dependsOn": ["t126", "t156", "t193", "t227"],
+      "worktree": "wt-92",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "schema"
+    },
+    {
+      "id": "t318",
+      "title": "Apply a plan bundle in one room turn",
+      "prdSections": ["prd.launch.whole-plan"],
+      "specSections": ["spec.hosted-launch.whole-plan.applying"],
+      "files": [
+        "apps/hosted/src/room/plan.ts",
+        "apps/hosted/src/room/migrations/",
+        "apps/hosted/test/apply-bundle.test.ts"
+      ],
+      "branch": "prddd-mvp/318-apply-a-plan-bundle-in-one-room-turn",
+      "parent": null,
+      "dependsOn": ["t201", "t202", "t208", "t211", "t317"],
+      "worktree": "wt-92",
+      "model": "opus",
+      "reasoning": "xhigh",
+      "humanGate": {
+        "required": true,
+        "reasons": ["path:**/migrations/**"]
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t319",
+      "title": "Add the sync route and serve plan parts and their hashes",
+      "prdSections": ["prd.launch.whole-plan"],
+      "specSections": ["spec.hosted-launch.whole-plan.applying"],
+      "files": [
+        "apps/hosted/src/http/sync.ts",
+        "apps/hosted/src/http/plan.ts",
+        "apps/hosted/src/http/state.ts",
+        "packages/contract/src/hosted/api.ts",
+        "apps/hosted/test/sync.test.ts"
+      ],
+      "branch": "prddd-mvp/319-add-the-sync-route-and-serve-plan-parts-and-their-hashes",
+      "parent": null,
+      "dependsOn": ["t198", "t209", "t318"],
+      "worktree": "wt-92",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t320",
+      "title": "Send the whole plan as one bundle from prd connect sync",
+      "prdSections": ["prd.launch.whole-plan"],
+      "specSections": [
+        "spec.hosted-launch.whole-plan.syncing",
+        "spec.hosted-launch.whole-plan.applying"
+      ],
+      "files": [
+        "packages/cli/src/connect-sync.ts",
+        "packages/cli/src/commands/connect.ts",
+        "packages/cli/src/hosted-client.ts",
+        "packages/cli/test/connect-whole-plan.test.ts",
+        "apps/hosted/src/http/progress.ts",
+        "apps/hosted/src/room/room.ts",
+        "apps/hosted/test/plan.test.ts"
+      ],
+      "branch": "prddd-mvp/320-send-the-whole-plan-as-one-bundle-from-prd-connect-sync",
+      "parent": null,
+      "dependsOn": ["t185", "t228", "t319"],
+      "worktree": "wt-92",
+      "model": "opus",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t321",
+      "title": "Load a hosted PRD's plan into the reader and refetch it on trace messages",
+      "prdSections": ["prd.launch.whole-plan"],
+      "specSections": ["spec.hosted-launch.whole-plan.reader"],
+      "files": [
+        "apps/viewer/src/hosted/api.ts",
+        "apps/viewer/src/hosted/update.ts",
+        "apps/viewer/src/hosted/live.ts",
+        "apps/viewer/src/hosted/view/documentView.ts",
+        "apps/viewer/test/hosted/whole-plan.scene.test.ts"
+      ],
+      "branch": "prddd-mvp/321-load-a-hosted-prd-s-plan-into-the-reader-and-refetch-it-on-trace-messages",
+      "parent": null,
+      "dependsOn": ["t221", "t305", "t319"],
+      "worktree": "wt-93",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t322",
+      "title": "Test that a synced hosted plan matches prd serve's trace and diffs",
+      "prdSections": ["prd.launch.whole-plan"],
+      "specSections": ["spec.hosted-launch.whole-plan.reader"],
+      "files": ["apps/hosted/test/acceptance/whole-plan.test.ts"],
+      "branch": "prddd-mvp/322-test-that-a-synced-hosted-plan-matches-prd-serve-s-trace-and-diffs",
+      "parent": null,
+      "dependsOn": ["t320", "t321"],
+      "worktree": "wt-93",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "test"
     }
   ]
 }
