@@ -64,8 +64,8 @@ The hosted app answers at `prddd.com`, and its addresses read like GitHub's: `pr
 - A name points to the workspace's or PRD's stable ID. Renaming a workspace reserves its old name in the workspace namespace; renaming a PRD reserves its old name only within that workspace. Old names redirect to the stable ID, and no other entity in the applicable namespace can take them.
 - An address grants nothing. Signed out or without access, a private PRD's address and an address that names nothing show the same unavailable page.
 - A deep link is the PRD's address followed by the reader's steps (see Deep links). Nothing has launched, so the ID-based addresses the hosted viewer uses today are replaced, not kept beside the names.
-- prddd's own PRD is a public PRD in the `prddd` team workspace, at `prddd.com/prddd/prddd`, and a signed-out visitor to `prddd.com` lands on it, so the front page is what is being built. On every push to this repository's `main`, CI runs `prd connect sync`, so its text, plan and task statuses match `main` with no manual step.
-- The separate demo build retires once that PRD shows what the demo shows, code from GitHub included (see `prd.code-view.github`). Until then the demo moves to `demo.prddd.com`. `prdtrace.com`, `www.prddd.com` and `www.prdtrace.com` redirect to `prddd.com`.
+- prddd is built with prddd, and its own PRD is where that shows: an ordinary public PRD in the `prddd` team workspace, at `prddd.com/prddd/prddd`. Nothing about it is special-cased. The one thing particular to it is that a signed-out visitor to `prddd.com` lands on it, so the front page is the product in use on itself. On every push to this repository's `main`, CI runs `prd connect sync`, as any team's CI could, so its text, plan and task statuses match `main` with no manual step.
+- The viewer's separate demo build, which shows the same PRD from files bundled at build time, retires once the hosted PRD shows what it shows, code from GitHub included (see `prd.code-view.github`). Until then the demo build moves to `demo.prddd.com`. `prdtrace.com`, `www.prddd.com` and `www.prdtrace.com` redirect to `prddd.com`.
 
 Done when:
 
