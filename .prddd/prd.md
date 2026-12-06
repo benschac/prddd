@@ -1291,7 +1291,7 @@ prddd reads Claude Code session logs first. Other agents' logs come with their a
 
 ### Public code from GitHub {#prd.code-view.github}
 
-Where prddd runs without a checkout, it reads a public repository's code from GitHub. The first place was the demo build, which showed prddd's own repository with no room and no sign-in. It retires when the hosted app takes `prddd.com` (see `prd.launch.addresses`), and prddd's own public PRD there reads its repository's code the same way: a hosted PRD connected to a public repository shows its code to anyone who can read the PRD, signed out for a public one (see `prd.v2-multiplayer-on-cloudflare.code-and-sessions`).
+Where prddd runs without a checkout, it reads a public repository's code from GitHub. The first place was the demo build, which showed prddd's own repository with no room and no sign-in. It retires when the hosted app takes `prddd.com` (see `prd.launch.addresses`), and prddd's own public PRD there reads its repository's code the same way: a hosted PRD connected to a public repository shows its code to readers allowed by the PRD's separate code-sharing permission, signed out for a public one when that permission is enabled (see `prd.v2-multiplayer-on-cloudflare.code-and-sessions`).
 
 - The hosted Worker answers the same requests as the local server's patch routes, `api/commits/<sha>` and `api/diffs/<base>/<head>`, with the same patches, so the code view fetches code the same way under `prd serve` and on `prddd.com`. The Worker fetches each patch from GitHub's REST API when it is asked for, so every pushed commit can be read as soon as it is on GitHub.
 - A reader needs no GitHub App, GitHub account, sign-in or personal access token.
