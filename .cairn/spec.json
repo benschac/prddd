@@ -30178,7 +30178,7 @@
         {
           "id": "spec.viewer.design-system#r25",
           "level": "must",
-          "text": "Where the Curves mockup and this section disagree, this section wins; --muted is one step darker and --blocked-ink is new."
+          "text": "Use the design-system token values, including --muted and --blocked-ink for legibility on paper."
         }
       ],
       "artifacts": [
@@ -30457,7 +30457,7 @@
       "decisions": [
         {
           "id": "spec.viewer.design-system#d1",
-          "text": "The viewer has one paper look taken from the Curves mockup, and where the mockup and this section disagree this section wins.",
+          "text": "The viewer has one paper-and-ink look defined by the design system.",
           "why": null
         },
         {
@@ -30467,7 +30467,7 @@
         },
         {
           "id": "spec.viewer.design-system#d3",
-          "text": "--muted is one step darker than the mockup's value and --blocked-ink is a new token.",
+          "text": "--muted and --blocked-ink are defined for legibility on paper.",
           "why": "So they read on paper."
         },
         {
@@ -30690,7 +30690,7 @@
         {
           "id": "spec.viewer.reader#r30",
           "level": "must",
-          "text": "Colour, type, borders, shadows, motion, classes and controls come from `spec.viewer.design-system`, with the Curves variant of `.cairn/design/prd-curves.html` as the reference for layout and spacing."
+          "text": "Colour, type, borders, shadows, motion, classes and controls come from `spec.viewer.design-system`."
         }
       ],
       "artifacts": [

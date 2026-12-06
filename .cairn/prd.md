@@ -1012,7 +1012,7 @@ Alongside each requirement, show its status in words. Expand it to see its tasks
 
 In that same summary, show recent completed work by requirement, with when it changed and who contributed. Say what each recorded participant did: an agent implemented the change, a person reviewed it, or a teammate made a product decision. Use the requirement's wording so a reader can explain what changed. Only name a contributor or decision owner when the record identifies one. Describe merged work as landed; claiming customers can use it requires evidence of release.
 
-Offer “View stacks” when someone wants to inspect branches and dependencies across the whole plan. Returning to the PRD keeps their place. The three-pane layout below and the Curves prototype in `.cairn/design/prd-curves.html` describe that optional view. The generated Mermaid stack diagram remains available in the spec.
+Offer “View stacks” when someone wants to inspect branches and dependencies across the whole plan. Returning to the PRD keeps their place. The three-pane layout below describes that optional view. The generated Mermaid stack diagram remains available in the spec.
 
 Done when:
 
@@ -1030,7 +1030,7 @@ Layout of “View stacks”:
 - Judgment markers: a spec card or task with a `flag` or `unsure` judgment shows a marker. Stale judgments are shown as stale.
 - Top bar: the feature's name, search (see Fuzzy search), the models and reasoning switch (see Models and reasoning), and who else is here.
 
-The look is the prototype's paper look: ink borders, hard offset shadows and solid colour fills on headers. No gradients, and no accent stripe down the side of a card. It comes in a light and a dark palette and follows the system's setting, with no switch.
+The look is paper and ink: ink borders, hard offset shadows and solid colour fills on headers. No gradients, and no accent stripe down the side of a card. It comes in a light and a dark palette and follows the system's setting, with no switch.
 
 The reader replaces the canvas that could be panned, zoomed and rearranged. There is no pan or zoom, no dragging a document or a task card, no Fit and no Reset layout. Each pane scrolls on its own, and the panes can be made wider or narrower (see Panes).
 
@@ -1862,7 +1862,7 @@ Billing, set aside until there are paid tiers (#410):
 - Section-level and mixed-audience sharing, review invitations pinned to selected revisions, and live editing across different section permissions. Whole-PRD member and guest access ships first.
 - Google Docs-style visual history and detailed edit attribution, document forks and automatic offline merging. Basic revision list, earlier-version reading and restore already belong to launch.
 - Workspace-wide activity feeds and expanded cross-document reporting beyond the initial PRD directory and links.
-- A map of the whole plan on one screen: every PRD section, spec section and stack at once, with every curve drawn. The prototype has it as its Map variant.
+- A map of the whole plan on one screen: every PRD section, spec section and stack at once, with every curve drawn.
 - An inbox view of agent activity across rooms.
 - The plan on the phone: the panes side by side, the curves, the diagrams and the code view, drawn natively. The mobile spike says how far the viewer gets on `MasonHost`.
 - More in the terminal view: approving a gate, reading the plan and its two reviews, and following an agent's output while it runs. The last needs the orchestrator to publish output as it is written, which the orchestrator contract does not ask for. Starting, detaching from and cancelling a run stay with the orchestrator unless prddd becomes one.
