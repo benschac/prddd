@@ -47,6 +47,17 @@ const pathsOf = (block: string): ReadonlyArray<string> =>
 const linesOf = (text: string): ReadonlyArray<string> =>
   Array.filter(Array.map(String.split(text, "\n"), String.trim), String.isNonEmpty);
 
+/** The blanks git trims from a trailer value. `String.trim` would also take U+2028 and U+2029. */
+const GIT_BLANKS = /^[ \t\r]+|[ \t\r]+$/g;
+
+/**
+ * A trailer's values as `valueonly` prints them, each ended by a newline. An empty value is kept,
+ * so `Cairn-Session:` with nothing after it reads as malformed, not as absent, and only the blanks
+ * git trims are removed, so a value with a U+2028 at its end is not a valid id.
+ */
+const valuesOf = (text: string): ReadonlyArray<string> =>
+  Array.map(Array.dropRight(String.split(text, "\n"), 1), String.replace(GIT_BLANKS, ""));
+
 /**
  * The first value that is a valid id, or `null`. A malformed task or section trailer reads as a
  * missing one; a malformed session is kept apart by `malformedOf`, since a missing one is allowed.
@@ -78,13 +89,13 @@ const decodeRecord = (record: string) =>
         parents: Array.map(Array.filter(String.split(parents, " "), String.isNonEmpty), (parent) =>
           Sha.make(parent),
         ),
-        sections: Array.filter(linesOf(sections), Schema.is(SpecSectionId)),
-        session: firstOf(Schema.is(SessionId))(linesOf(sessions)),
+        sections: Array.filter(valuesOf(sections), Schema.is(SpecSectionId)),
+        session: firstOf(Schema.is(SessionId))(valuesOf(sessions)),
         sha,
         subject,
-        taskId: firstOf(Schema.is(TaskId))(linesOf(tasks)),
+        taskId: firstOf(Schema.is(TaskId))(valuesOf(tasks)),
       };
-      return Option.match(malformedOf(linesOf(sessions)), {
+      return Option.match(malformedOf(valuesOf(sessions)), {
         onNone: () => logged,
         onSome: (malformedSession): Logged => Struct.assign(logged, { malformedSession }),
       });
