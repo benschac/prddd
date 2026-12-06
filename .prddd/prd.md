@@ -58,7 +58,7 @@ Done when:
 The hosted app answers at `prddd.com`, and its addresses read like GitHub's: `prddd.com/<workspace>` is a workspace and `prddd.com/<workspace>/<prd>` is one of its PRDs.
 
 - Every workspace has a name, unique across the deployment: lowercase letters, digits and single hyphens, at most 39 characters. Personal and team workspaces share one namespace, so a personal workspace's name is its person's username.
-- Sign-up names the personal workspace without asking: the person's GitHub username when they signed in with GitHub, otherwise a name made from their user ID. They can change it in settings. Creating a team workspace asks for its name.
+- Sign-up names the personal workspace without asking: the person's GitHub username when they signed in with GitHub, otherwise `user-` followed by their user ID. If that name is taken or reserved, sign-up uses a generated name that meets the rules below. They can change it in settings. Creating a team workspace asks for its name.
 - A PRD's name is unique within its workspace and follows the same rules. It is suggested from the PRD's title and does not change when the title does.
 - A workspace cannot take a name the app uses for its own pages, such as `explore`, `settings`, `shared`, `invite`, `docs`, `api` and `sign-in`, and a PRD cannot take the name of one of its workspace's pages. The list is kept in code, with names held back for pages to come.
 - A name points to the workspace's or PRD's stable ID. Renaming frees the old name at once: anyone can then take it, and until someone does it shows the unavailable page. There are no redirects from old names yet.
