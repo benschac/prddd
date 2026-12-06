@@ -96,7 +96,7 @@ the commit hooks.
   "Commit trailers" below.
 
 Submit the committed stack with `gt submit --stack`. GitHub Actions does not
-run on pull requests: on each push to `main` it runs `pnpm check` and deploys
+run on pull requests: on each push to `main` it runs `pnpm check`'s tasks, two at a time, and deploys
 the site and the hosted app, and `gh workflow run ci.yml` runs it by hand. `pnpm land` requires reviews on
 every PR; checks on a PR are reported but do not block.
 
