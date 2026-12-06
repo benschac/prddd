@@ -1,0 +1,20 @@
+apps/site/alchemy.run.ts
+  s_ddc87f31981b14::t_fd950789715613 18-19
+  s_ddc87f31981b14::t_aac4eeb944090d 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "90a35ed0d6c19f9e35cad99882eff2d5a1770ad3",
+  "prompts": {},
+  "sessions": {
+    "s_ddc87f31981b14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e700d3a-4b35-4888-b08e-e980e67a6a71",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
