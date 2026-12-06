@@ -2,7 +2,9 @@ import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Alchemy from "alchemy";
 import * as Output from "alchemy/Output";
 import { State } from "alchemy/State";
+import * as Array from "effect/Array";
 import * as Schema from "effect/Schema";
+import * as String from "effect/String";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -84,6 +86,19 @@ const optionalSecret = (name: string) =>
 
 const plansBinding = Config.String("PLANS").pipe(Config.withDefault(""));
 const domainSetting = Config.schema(Domain, "PRDDD_DOMAIN");
+/** Hostnames that 301 to PRDDD_DOMAIN with their path and query, comma-separated: old addresses. */
+const redirectsSetting = Config.String("PRDDD_REDIRECTS").pipe(
+  Config.withDefault(""),
+  Config.map((raw) =>
+    Array.filter(Array.map(String.split(raw, ","), String.trim), String.isNonEmpty),
+  ),
+);
+/** The Worker's custom domain, with the hostnames that redirect to it when the settings name any. */
+const workerDomain = Effect.gen(function* () {
+  const name = yield* domainSetting;
+  const redirects = yield* redirectsSetting;
+  return Array.isArrayNonEmpty(redirects) ? { name, redirects } : name;
+});
 /** The origin the settings name, when they name one: an empty value is unset. */
 const configuredOrigin = Config.option(Config.NonEmptyString("PRDDD_ORIGIN"));
 const publicBindings = {
@@ -132,7 +147,7 @@ const authSecret = Effect.gen(function* () {
 /** One Worker for every workspace. `src/worker.ts` exports its `fetch` and `scheduled` handlers. */
 export const Hosted = Cloudflare.Worker("Hosted", {
   name: resourceName("Hosted", "hosted"),
-  domain: publicBindings.PRDDD_DOMAIN,
+  domain: workerDomain,
   main: join(here, "src/worker.ts"),
   compatibility: {
     flags: ["nodejs_compat"],

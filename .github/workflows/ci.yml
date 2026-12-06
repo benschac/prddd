@@ -35,8 +35,9 @@ jobs:
       # of checked commits, so it runs the check's tasks without `pnpm check`'s wrapper.
       - run: pnpm run check:tasks --concurrency=2
 
-  # Every push to main deploys the viewer to prddd.com, alongside the check
-  # rather than after it, so a failing test does not leave the site behind main.
+  # Every push to main deploys the site stack (the planner's AI Gateway), alongside the check
+  # rather than after it, so a failing test does not leave it behind main. prddd.com is the
+  # hosted app's, below.
   deploy:
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
@@ -48,9 +49,6 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          # The demo ships every commit's patch, so it needs the whole history.
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -98,6 +96,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PRDDD_STAGE: prod
           PRDDD_DOMAIN: ${{ vars.PRDDD_DOMAIN }}
+          PRDDD_REDIRECTS: ${{ vars.PRDDD_REDIRECTS }}
           PRDDD_ORIGIN: ${{ vars.PRDDD_ORIGIN }}
           PRDDD_AUTH: ${{ vars.PRDDD_AUTH }}
           PRDDD_BILLING: ${{ vars.PRDDD_BILLING }}
@@ -115,7 +114,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
         run: |
-          for name in PRDDD_DOMAIN PRDDD_ORIGIN PRDDD_AUTH PRDDD_BILLING PRDDD_MAIL PRDDD_PAYMENTS \
+          for name in PRDDD_DOMAIN PRDDD_REDIRECTS PRDDD_ORIGIN PRDDD_AUTH PRDDD_BILLING PRDDD_MAIL PRDDD_PAYMENTS \
             PRDDD_SOCIAL_IMAGE PRDDD_SUPPORT PRDDD_CLOUDFLARE_CLIENT_ID PLANS OPERATOR_TOKEN STRIPE_SECRET_KEY \
             STRIPE_WEBHOOK_SECRET GITHUB_CLIENT_ID GITHUB_CLIENT_SECRET GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET; do
             if [ -z "${!name}" ]; then unset "$name"; fi
