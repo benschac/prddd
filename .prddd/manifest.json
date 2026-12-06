@@ -7118,45 +7118,28 @@
       "category": "feature"
     },
     {
-      "id": "t312",
-      "title": "Read hosted paths by workspace and PRD name",
+      "id": "t313",
+      "title": "Route hosted paths by name and resolve them in the viewer",
       "prdSections": ["prd.launch.addresses"],
-      "specSections": ["spec.hosted-launch.addresses.route-table"],
+      "specSections": [
+        "spec.hosted-launch.addresses.route-table",
+        "spec.hosted-launch.addresses.viewer-names"
+      ],
       "files": [
         "apps/viewer/src/hosted/route.ts",
         "apps/viewer/src/hosted/guard.ts",
-        "apps/viewer/test/hosted/route.test.ts"
-      ],
-      "branch": "prddd-mvp/312-read-hosted-paths-by-workspace-and-prd-name",
-      "parent": null,
-      "dependsOn": ["t122", "t217", "t222", "t305", "t308"],
-      "worktree": "wt-89",
-      "model": "sonnet",
-      "reasoning": "high",
-      "humanGate": {
-        "required": false,
-        "reasons": []
-      },
-      "category": "feature"
-    },
-    {
-      "id": "t313",
-      "title": "Resolve names in the viewer and write links by name",
-      "prdSections": ["prd.launch.addresses"],
-      "specSections": ["spec.hosted-launch.addresses.viewer-names"],
-      "files": [
+        "apps/viewer/test/hosted/route.test.ts",
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/src/hosted/api.ts",
         "apps/viewer/src/hosted/view/documentListView.ts",
         "apps/viewer/test/hosted/names.scene.test.ts",
-        "apps/viewer/src/hosted/route.ts",
         "apps/hosted/src/http/billing.ts",
         "apps/hosted/src/entitlements.ts",
         "apps/hosted/test/names.test.ts"
       ],
-      "branch": "prddd-mvp/313-resolve-names-in-the-viewer-and-write-links-by-name",
+      "branch": "prddd-mvp/313-route-hosted-paths-by-name-and-resolve-them-in-the-viewer",
       "parent": null,
-      "dependsOn": ["t218", "t311", "t312"],
+      "dependsOn": ["t122", "t217", "t222", "t305", "t308", "t218", "t311"],
       "worktree": "wt-89",
       "model": "sonnet",
       "reasoning": "high",
@@ -7216,7 +7199,7 @@
     },
     {
       "id": "t316",
-      "title": "Connect a repo to a hosted PRD by its workspace and PRD address",
+      "title": "Connect a repo to a hosted PRD by its name address",
       "prdSections": ["prd.launch.addresses"],
       "specSections": ["spec.hosted-launch.addresses.connect-by-address"],
       "files": [
@@ -7224,10 +7207,10 @@
         "packages/cli/src/commands/connect.ts",
         "packages/cli/test/connect.test.ts"
       ],
-      "branch": "prddd-mvp/316-connect-a-repo-to-a-hosted-prd-by-its-workspace-and-prd-address",
+      "branch": "prddd-mvp/316-connect-a-repo-to-a-hosted-prd-by-its-name-address",
       "parent": null,
-      "dependsOn": ["t227", "t311"],
-      "worktree": "wt-92",
+      "dependsOn": ["t227", "t278", "t313"],
+      "worktree": "wt-59",
       "model": "sonnet",
       "reasoning": "medium",
       "humanGate": {
