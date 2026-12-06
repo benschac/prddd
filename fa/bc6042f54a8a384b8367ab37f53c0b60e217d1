@@ -1,0 +1,34 @@
+apps/viewer/EFFECT-UI.md
+  s_26a3054cc69957::t_344c52c02c0fe1 136-141
+  s_26a3054cc69957::t_821b6577db91de 265-266
+AGENTS.md
+  s_26a3054cc69957::t_dfdf13b33092ca 36-37
+.agent_sources/effect-ui/index.md
+  s_26a3054cc69957::t_bd154fc43c3c9b 10-12
+  s_26a3054cc69957::t_4065180e95e763 22
+.agent_sources/effect/checklist.md
+  s_26a3054cc69957::t_c684d7d97373e7 35
+  s_26a3054cc69957::t_188a609b3e4393 210
+.agent_sources/README.md
+  s_26a3054cc69957::t_4bfb27b5d19269 134-135
+.agent_sources/effect-ui/kit.md
+  s_26a3054cc69957::t_8f3c22df18c39b 1-67,70-86,89-134
+  s_26a3054cc69957::t_95b7f6504aa79d 87-88
+  s_26a3054cc69957::t_d30e0722d35d05 68-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fabc6042f54a8a384b8367ab37f53c0b60e217d1",
+  "prompts": {},
+  "sessions": {
+    "s_26a3054cc69957": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6302bf97-970c-48ec-a575-a85ea2bdc2fc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
