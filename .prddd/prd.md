@@ -61,7 +61,7 @@ The hosted app answers at `prddd.com`, and its addresses read like GitHub's: `pr
 - Sign-up suggests a name from the person's email or provider username, and they can change it before their workspace opens. Creating a team workspace asks for its name.
 - A PRD's name is unique within its workspace and follows the same rules. It is suggested from the PRD's title and does not change when the title does.
 - A workspace cannot take a name the app uses for its own pages, such as `explore`, `settings`, `shared`, `invite`, `docs`, `api` and `sign-in`, and a PRD cannot take the name of one of its workspace's pages. The list is kept in code, with names held back for pages to come.
-- A name points to the workspace's or PRD's stable ID. Renaming a workspace reserves its old name in the workspace namespace; renaming a PRD reserves its old name only within that workspace. Old names redirect to the stable ID, and no other entity in the applicable namespace can take them.
+- A name points to the workspace's or PRD's stable ID. Renaming a workspace reserves its old name in the workspace namespace; renaming a PRD reserves its old name only within that workspace. No other entity in the applicable namespace can take an old name. An old name redirects to the new address only for someone who can read it; anyone else gets the same unavailable page as any address they cannot read, so a redirect never reveals a private PRD or its new name.
 - An address grants nothing. Signed out or without access, a private PRD's address and an address that names nothing show the same unavailable page.
 - A deep link is the PRD's address followed by the reader's steps (see Deep links). Nothing has launched, so the ID-based addresses the hosted viewer uses today are replaced, not kept beside the names.
 - prddd is built with prddd, and its own PRD is where that shows: an ordinary public PRD in the `prddd` team workspace, at `prddd.com/prddd/prddd`. Nothing about it is special-cased. The one thing particular to it is that a signed-out visitor to `prddd.com` lands on it, so the front page is the product in use on itself. On every push to this repository's `main`, CI runs `prd connect sync`, as any team's CI could, so its text, plan and task statuses match `main` with no manual step.
@@ -1264,7 +1264,7 @@ Done when:
 
 - Draft: The viewer runs on Effect UI with no Foldkit package installed: nothing in the repo imports `foldkit` or `@foldkit/ui`, and `pnpm check` passes. {#prd.viewer.effect-ui#v1}
 - Draft: Every Scene and Story test that passed before the move passes after it, under the same name, with the same clicks and the same checks. {#prd.viewer.effect-ui#v2}
-- Draft: The demo at prdtrace.com, opened side by side before and after the move, looks and behaves the same. {#prd.viewer.effect-ui#v3}
+- Draft: The demo, opened side by side before and after the move, looks and behaves the same. {#prd.viewer.effect-ui#v3}
 
 ## Code view {#prd.code-view}
 
