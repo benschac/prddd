@@ -153,6 +153,7 @@ const prdOnlyReaderView = (
   const maybeCurrent = currentOf(model.reader, searchedSectionOf(trace, previewedNodeOf(model)));
   const maybePassageButton = passageButtonOf(trace, model.maybeSelectedPassage);
   const prdColumn = h.div
+    .attr("data-prd-column", "")
     .attr("style", styleText({ flex: `1 1 ${PRD_BASIS}`, "min-width": "0" }))
     .children(
       prdPaneView(

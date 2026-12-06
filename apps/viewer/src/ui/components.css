@@ -1841,16 +1841,43 @@ li[data-item] > p > .links-button {
  * The hosted build's shell: its page, the sign-in card, the workspace switcher in the top bar and
  * the form fields they share. They are built from the pieces above (topbar, btn, row, panel).
  */
+/*
+ * The page itself never scrolls (index.html hides the overflow of html and body), so the shell is
+ * the window's height and each screen scrolls inside it. The reader's screen does not: its PRD pane
+ * is the scroller, as it is in `prd serve`, so the pane is given the room left under the bars.
+ */
 .hosted {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
 }
 
 .hosted-screen {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   padding: 24px 20px;
+  overflow-y: auto;
+}
+
+.hosted-screen[data-screen="reader"]:has(> [data-reader]) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+  overflow-y: hidden;
+}
+
+/* A window too narrow for the PRD and the card side by side puts the card under it; then the two scroll together. */
+.hosted-screen > [data-reader] {
+  flex: 1 1 0;
+  overflow-y: auto;
+}
+
+.hosted-screen > [data-reader] > [data-prd-column] {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
 }
 
 .hosted-screen > h2 {
