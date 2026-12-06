@@ -46,7 +46,12 @@ const DEPLOY_COMPATIBILITY_DATE = "2026-11-20";
 const stage = Effect.flatMap(Alchemy.Stage, deployStage);
 
 // Read only this resource's name. An existing stage may have Alchemy-generated names.
+// Alchemy resolves a Config or an Output in a prop but passes any other Effect through as it is,
+// so the lookup is lifted into an Output; a failed lookup stops the plan.
 const resourceName = (fqn: string, suffix: string) =>
+  Output.fromEffect(Effect.orDie(resourceNameLookup(fqn, suffix)));
+
+const resourceNameLookup = (fqn: string, suffix: string) =>
   Effect.gen(function* () {
     const store = yield* yield* State;
     const currentStage = yield* stage;
@@ -94,11 +99,15 @@ const redirectsSetting = Config.String("PRDDD_REDIRECTS").pipe(
   ),
 );
 /** The Worker's custom domain, with the hostnames that redirect to it when the settings name any. */
-const workerDomain = Effect.gen(function* () {
-  const name = yield* domainSetting;
-  const redirects = yield* redirectsSetting;
-  return Array.isArrayNonEmpty(redirects) ? { name, redirects } : name;
-});
+const workerDomain = Output.fromEffect(
+  Effect.orDie(
+    Effect.gen(function* () {
+      const name = yield* domainSetting;
+      const redirects = yield* redirectsSetting;
+      return Array.isArrayNonEmpty(redirects) ? { name, redirects } : name;
+    }),
+  ),
+);
 /** The origin the settings name, when they name one: an empty value is unset. */
 const configuredOrigin = Config.option(Config.NonEmptyString("PRDDD_ORIGIN"));
 const publicBindings = {
