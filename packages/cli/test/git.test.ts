@@ -449,6 +449,20 @@ it.effect(
       expect(Array.map(fromGit, Struct.pick(["malformedSession", "session"]))).toStrictEqual([
         malformed,
       ]);
+      // An empty value and one ending in U+2028 are trailers git keeps, so neither reads as absent.
+      yield* Effect.forEach(
+        ["", "s_abc123\u{2028}"],
+        (value) =>
+          Effect.gen(function* () {
+            const odd = { malformedSession: value, session: null };
+            const [oddGit, oddMemory] = yield* sessionInBoth(odd);
+            expect(oddMemory).toStrictEqual(oddGit);
+            expect(Array.map(oddGit, Struct.pick(["malformedSession", "session"]))).toStrictEqual([
+              odd,
+            ]);
+          }),
+        { discard: true },
+      );
       const [bareGit, bareMemory] = yield* sessionInBoth(absent);
       expect(bareMemory).toStrictEqual(bareGit);
       expect(Array.map(bareGit, Struct.pick(["malformedSession", "session"]))).toStrictEqual([
