@@ -41,6 +41,7 @@ Done when:
 ### Workspaces and PRDs {#prd.launch.workspaces}
 
 - A workspace is a person or a team, as an account is on GitHub. Sign-up gives a person a personal workspace. They can create or join team workspaces and switch between them. A workspace owns its PRDs, membership, repository connections and subscription, and each PRD belongs to exactly one workspace. Nothing sits above a workspace at launch.
+- The right of the top bar says who is signed in, on every page, the signed-out front page included. Signed out, it offers "Sign in" and "Sign up"; either opens the sign-in screen in place of the page, with a way back to it, and signing in returns the person to the page they were on. Signed in, it shows the person and offers "Sign out", which ends the session and leaves them on the same page as a signed-out visitor sees it.
 - A PRD connects to at most one repository at launch. Nothing in a PRD's identity or address assumes one, so a team that keeps its code in several repositories can later connect one PRD to all of them (see the non-goals).
 - A workspace holds multiple independent PRDs. People can create a PRD, import markdown, rename and edit it, find it in the workspace and export its markdown. A PRD without a spec, manifest, task or repository is a valid document with discussion and sharing available.
 - Each PRD has a stable identity independent of its title, with its own sections, spec, tasks, comments, revisions and room. Local section/task names can repeat in other PRDs; routes and lookups include document and workspace context.
@@ -52,6 +53,7 @@ Done when:
 - After signing up, a person sees their personal workspace, creates a team workspace named "Acme", and can switch between the two from the workspace switcher. {#prd.launch.workspaces#v1}
 - Importing a markdown file as a new PRD called "Roadmap" shows it in the workspace's PRD list, where it can be renamed, edited, opened with comments and sharing available, and exported back to markdown without any spec, tasks or repository. {#prd.launch.workspaces#v2}
 - When two people edit the same PRD and the second saves after the first, the second save is refused with a message showing the current revision, and their unsaved draft is still in the editor. {#prd.launch.workspaces#v3}
+- Draft: Signed out on `prddd.com`, which shows prddd's own PRD, "Sign up" in the top-right corner opens the sign-in screen; after following the emailed link the same PRD is back with the person's name in the corner, and "Sign out" there shows the signed-out page again with "Sign in" and "Sign up" in the corner. {#prd.launch.workspaces#v4}
 
 ### Workspace names and addresses {#prd.launch.addresses}
 
