@@ -7,6 +7,9 @@ pkg.pr.new snapshot of one commit of Effect-TS/ui's `main`, pinned once in
 the same commit. The clone is ignored by git; this index is tracked. Moving to a newer commit
 moves the catalog, the clone and this line together.
 
+**Building a control?** Read [kit.md](kit.md) first: which kit component to use, how to call it,
+how to test it, and where the viewer still draws its own.
+
 The installed packages carry their own guides, at the version the lockfile pins, and they win over
 the clone if the two ever differ:
 
@@ -16,7 +19,7 @@ the clone if the two ever differ:
 | `apps/viewer/node_modules/@effect/ui/ai-docs/src/` | The worked examples the guide links, as runnable TypeScript. |
 | `apps/viewer/node_modules/@effect/ui/dist/*.d.ts` | Declarations with JSDoc. `.agent_sources/effect/index.md` lists every module with its size and summary. |
 | `apps/viewer/node_modules/@effect/ui-kit/dist/*.d.ts` | The headless kit: `Switch`, `Collapsible`, `Dialog`, `Menu`, `Tabs`, ... Each module's leading JSDoc gives its anatomy, data attributes and keyboard. |
-| `apps/viewer/node_modules/@effect/ui-kit/AGENTS.md` | The kit's guide. |
+| `apps/viewer/node_modules/@effect/ui-kit/README.md` | The kit: one line per component and helper module. [kit.md](kit.md) is the guide for this repository. (The kit's `AGENTS.md` is the general Effect UI guide again.) |
 
 Do not read a whole file. Find the section here, then read its range.
 

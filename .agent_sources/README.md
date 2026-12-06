@@ -131,7 +131,8 @@ their experimental APIs by name.
 
 | Reference | When to consult it | Upstream |
 | --- | --- | --- |
-| `effect-ui/` | Components, views, Commands, mounts, routing, the headless kit, Scene, Story and Play tests | [Effect-TS/ui](https://github.com/Effect-TS/ui) |
+| `effect-ui/` | Components, views, Commands, mounts, routing, Scene, Story and Play tests | [Effect-TS/ui](https://github.com/Effect-TS/ui) |
+| [`effect-ui/kit.md`](effect-ui/kit.md) | Any control a person works (disclosure, switch, toggle, tabs, dialog, popover, menu, tooltip, select, combobox, form field, meter, long list): the `@effect/ui-kit` component to use instead of drawing one, and how to test it | [Effect UI Kit](https://ui.effect.website/#effect-ui-kit) |
 
 ## Patterns
 

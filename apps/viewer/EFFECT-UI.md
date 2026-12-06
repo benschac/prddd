@@ -133,10 +133,12 @@ attribute is written:
 .attr("aria-activedescendant", Option.getOrUndefined(Option.map(activeNodeOf(search), optionIdOf)))
 ```
 
-Native buttons keep `.attr("type", "button")`. Disclosures and switches are the plain buttons in
-`effect-ui/controls.ts`, not `@effect/ui-kit`'s `Collapsible` and `Switch`: a Scene runs only the
-component it starts from, so a click on a headless kit child fails there (report 3), and a click on
-these reaches the viewer's `update`.
+Native buttons keep `.attr("type", "button")`. A new control comes from `@effect/ui-kit`
+(`.agent_sources/effect-ui/kit.md`). The disclosures, switches and segmented controls in
+`effect-ui/controls.ts` predate that rule: a Scene runs only the component it starts from, so a
+click on a part of a kit instance fails there (report 3), and the Scene tests click these. Moving one
+to the kit moves its click tests to `HtmlPlay`. `Switch` and `Toggle` are view functions, not
+instances, so a Scene can click them.
 
 **Inline style.** Write `.attr("style", styleText({ ... }))` from `effect-ui/attributes.ts`, with
 kebab-case names. Effect UI's `.style` writes `a:b;c:d`, and the Scene tests read `a: b; c: d`
@@ -260,6 +262,8 @@ Written up for the owner; nothing has been filed.
    headless child (`Collapsible`'s trigger) fails with "A scene doesn't run a child's update". For
    `@effect/ui-kit`, whose components every app uses, an option to run kit children's `update` in
    a Scene, or a documented recipe, would keep consumer Scene tests clicking as a person does.
+   Answered upstream (Effect-TS/ui#558, #676): a Scene keeps children as leaves, and a parent with
+   real children is a `Play` test, which can now answer a child's mounts.
 4. **Effect-TS/ui: asserting `h.lazy` reuse.** Neither `Scene` nor `TestHost` shows whether a
    render reused a lazy node, so a test that a hover does not rebuild a document has nothing to
    assert on.
