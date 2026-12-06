@@ -1,0 +1,25 @@
+packages/cli/test/git.test.ts
+  s_b69cc8788c0037::t_461d8074f08c6e 452-465
+packages/cli/src/git-live.ts
+  s_b69cc8788c0037::t_b3e8efba120f72 93
+  s_b69cc8788c0037::t_2bebef8eb20438 96
+  s_b69cc8788c0037::t_df6c7f07e67da8 98
+  s_b69cc8788c0037::t_0bdb39f3ef3de6 50-60
+  s_b69cc8788c0037::t_40687153e434b4 92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "41f106d20504a43e4c009fdcd32bd674b2a7c425",
+  "prompts": {},
+  "sessions": {
+    "s_b69cc8788c0037": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "967df86d-44a4-4ead-a5e6-2407b2431d9b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
