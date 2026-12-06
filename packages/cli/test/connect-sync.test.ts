@@ -235,8 +235,8 @@ const connected = <A, E>(
     const root = yield* fs.makeTempDirectoryScoped();
     const fake = makeHosted();
     const first = fake.add("prd", "# Launch plan\n");
-    const cairn = path.join(root, ".prddd");
-    yield* fs.makeDirectory(cairn);
+    const prddd = path.join(root, ".prddd");
+    yield* fs.makeDirectory(prddd);
     const connection = encodeJson({
       version: 1,
       origin,
@@ -252,7 +252,7 @@ const connected = <A, E>(
       ...options.files,
     };
     yield* Effect.forEach(Record.toEntries(files), ([name, text]) =>
-      fs.writeFileString(path.join(cairn, name), text),
+      fs.writeFileString(path.join(prddd, name), text),
     );
     // A manifest written while the trace reads git, as `prd plan` could write one mid-sync.
     const firstLog = yield* Ref.make(true);
@@ -263,7 +263,7 @@ const connected = <A, E>(
         const rewrite = Effect.flatMap(Ref.getAndSet(firstLog, false), (isFirst) =>
           isFirst && options.manifestDuringLog !== undefined
             ? Effect.orDie(
-                fs.writeFileString(path.join(cairn, "manifest.json"), options.manifestDuringLog),
+                fs.writeFileString(path.join(prddd, "manifest.json"), options.manifestDuringLog),
               )
             : Effect.void,
         );
@@ -294,9 +294,9 @@ const connected = <A, E>(
       root,
       sync,
       fake,
-      read: (name) => fs.readFileString(path.join(cairn, name)),
-      write: (name, text) => fs.writeFileString(path.join(cairn, name), text),
-      age: (name, seconds) => fs.utimes(path.join(cairn, name), seconds, seconds),
+      read: (name) => fs.readFileString(path.join(prddd, name)),
+      write: (name, text) => fs.writeFileString(path.join(prddd, name), text),
+      age: (name, seconds) => fs.utimes(path.join(prddd, name), seconds, seconds),
     });
   }).pipe(Effect.scoped, Effect.provide(NodeServices.layer));
 

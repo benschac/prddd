@@ -160,12 +160,12 @@ const harness = (plans: ReadonlyArray<Plan>) =>
     yield* git(root, ["config", "commit.gpgsign", "false"]);
     yield* fs.writeFileString(path.join(root, ".env"), `TOKEN=${SECRET}\n`);
     yield* git(root, ["commit", "--allow-empty", "-qm", "Initial commit"]);
-    const cairn = path.join(root, ".prddd");
-    yield* fs.makeDirectory(cairn);
-    yield* fs.writeFileString(path.join(cairn, "prd.md"), PRD);
-    yield* fs.writeFileString(path.join(cairn, "spec.md"), SPEC);
+    const prddd = path.join(root, ".prddd");
+    yield* fs.makeDirectory(prddd);
+    yield* fs.writeFileString(path.join(prddd, "prd.md"), PRD);
+    yield* fs.writeFileString(path.join(prddd, "spec.md"), SPEC);
     yield* fs.writeFileString(
-      path.join(cairn, "manifest.json"),
+      path.join(prddd, "manifest.json"),
       encodeJson({
         baseBranch: "main",
         feature: "store",
@@ -184,7 +184,7 @@ const harness = (plans: ReadonlyArray<Plan>) =>
     const trace: Effect.Effect<Trace, unknown, ChildProcessSpawner.ChildProcessSpawner> =
       Effect.flatMap(prd(root, ["status", "--json"]), ({ out }) => decodeTrace(out));
     const manifestOf = Effect.flatMap(
-      fs.readFileString(path.join(cairn, "manifest.json")),
+      fs.readFileString(path.join(prddd, "manifest.json")),
       (text) => Effect.sync(() => parseManifest(decodeJson(text))),
     );
     /**
@@ -310,7 +310,7 @@ const harness = (plans: ReadonlyArray<Plan>) =>
     });
 
     /** The status events in `events.jsonl`, each a line `parseEvent` accepts. */
-    const events = Effect.map(fs.readFileString(path.join(cairn, "events.jsonl")), (text) =>
+    const events = Effect.map(fs.readFileString(path.join(prddd, "events.jsonl")), (text) =>
       Array.filterMap(Array.filter(String.split(text, "\n"), String.isNonEmpty), (line) => {
         const event = parseEvent(line);
         return event.kind === "usage" ? Result.failVoid : Result.succeed(event);

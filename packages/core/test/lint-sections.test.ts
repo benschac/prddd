@@ -80,9 +80,9 @@ const drawn = (spec: string, manifest: Manifest) =>
 const manifestOf = (tasks: ReadonlyArray<{ readonly prd: string; readonly spec: string }>) =>
   decodeManifest({
     baseBranch: "main",
-    feature: "cairn-mvp",
+    feature: "prddd-mvp",
     tasks: Array.map(tasks, ({ prd, spec }, index) => ({
-      branch: `cairn-mvp/0${index + 1}-task`,
+      branch: `prddd-mvp/0${index + 1}-task`,
       dependsOn: [],
       files: [],
       humanGate: { reasons: [], required: false },

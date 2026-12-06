@@ -104,7 +104,7 @@ const snapshot = (root: string) =>
   });
 
 const Frontmatter = Schema.Struct({
-  name: Schema.Literal("cairn"),
+  name: Schema.Literal("prddd"),
   description: Schema.NonEmptyString,
 });
 
@@ -132,9 +132,9 @@ it.effect("a new repo gets the shipped skill and an AGENTS.md whose block names 
       expect(skill).toBe(shipped.skill);
       // The directory is named for the skill, which is how Claude Code finds a project skill.
       const path = yield* Path.Path;
-      expect(path.basename(path.dirname(SKILL_PATH))).toBe("cairn");
+      expect(path.basename(path.dirname(SKILL_PATH))).toBe("prddd");
       const front = yield* Schema.decodeUnknownEffect(Frontmatter)(frontmatterOf(skill));
-      expect(front.name).toBe("cairn");
+      expect(front.name).toBe("prddd");
       const agents = yield* read(root, AGENTS_PATH);
       const block = agentBlockOf(agents);
       expect(Option.getOrThrow(block)).toEqual(shipped.block);
@@ -165,7 +165,7 @@ it.effect(
         ]);
         const agents = yield* read(root, AGENTS_PATH);
         expect(String.startsWith(`${own}\r\n`)(agents)).toBe(true);
-        expect(String.includes("\r\n<!-- cairn:agents -->\r\n")(agents)).toBe(true);
+        expect(String.includes("\r\n<!-- prddd:agents -->\r\n")(agents)).toBe(true);
         expect(String.includes("\r\n\r\n\r\n<!--")(agents)).toBe(false);
         expect(String.replaceAll("\r\n", "")(agents)).not.toMatch(/[\r\n]/u);
         const before = yield* snapshot(root);
@@ -309,7 +309,7 @@ it.effect(
         yield* fs.remove(path.join(root, AGENTS_PATH));
         const outside = yield* fs.makeTempDirectoryScoped();
         yield* put(outside, "skill.md", "outside skill\n");
-        yield* fs.makeDirectory(path.join(root, ".claude/skills/cairn"), { recursive: true });
+        yield* fs.makeDirectory(path.join(root, ".claude/skills/prddd"), { recursive: true });
         yield* fs.symlink(path.join(outside, "skill.md"), path.join(root, SKILL_PATH));
         const linked = yield* Effect.exit(install(root));
         expect(Exit.isFailure(linked)).toBe(true);
@@ -326,7 +326,7 @@ it.effect(
   () =>
     inRepo((root) =>
       Effect.gen(function* () {
-        yield* put(root, AGENTS_PATH, "# Notes\n\n<!-- cairn:agents -->\nhalf a block\n");
+        yield* put(root, AGENTS_PATH, "# Notes\n\n<!-- prddd:agents -->\nhalf a block\n");
         const before = yield* snapshot(root);
         const error = yield* Effect.flip(install(root));
         expect(error).toBeInstanceOf(AgentBlockBroken);
@@ -342,7 +342,7 @@ it.effect("the shipped block is short, has no markers and ends no line twice", (
     const shipped = yield* shippedAgentFiles;
     expect(Array.isReadonlyArrayNonEmpty(shipped.block)).toBe(true);
     expect(shipped.block.length).toBeLessThanOrEqual(8);
-    expect(Array.some(shipped.block, String.includes("cairn:agents"))).toBe(false);
+    expect(Array.some(shipped.block, String.includes("prddd:agents"))).toBe(false);
     expect(Array.some(shipped.block, String.includes("\r"))).toBe(false);
     expect(blockLinesOf("a\r\nb\r\n")).toEqual(["a", "b"]);
   }).pipe(Effect.provide(NodeServices.layer)),
@@ -357,7 +357,7 @@ it.effect(
         const path = yield* Path.Path;
         yield* put(root, "shared/skill.md", "my skill\n");
         yield* put(root, ".prddd/config.json", '{"version":1}\n');
-        yield* fs.makeDirectory(path.join(root, ".claude/skills/cairn"), { recursive: true });
+        yield* fs.makeDirectory(path.join(root, ".claude/skills/prddd"), { recursive: true });
         yield* fs.symlink(path.join(root, "shared/skill.md"), path.join(root, SKILL_PATH));
         const skillLink = yield* Effect.exit(install(root));
         expect(Exit.isFailure(skillLink)).toBe(true);
@@ -367,7 +367,7 @@ it.effect(
         expect(Exit.isFailure(workspaceLink)).toBe(true);
         yield* fs.remove(path.join(root, AGENTS_PATH));
         yield* put(root, SKILL_PATH, "my own skill\n");
-        yield* fs.symlink(".claude/skills/cairn/SKILL.md", path.join(root, AGENTS_PATH));
+        yield* fs.symlink(".claude/skills/prddd/SKILL.md", path.join(root, AGENTS_PATH));
         const sameFile = yield* Effect.exit(install(root));
         expect(Exit.isFailure(sameFile)).toBe(true);
         const seen = yield* Effect.all([

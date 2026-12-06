@@ -6,13 +6,13 @@ import { fileFailure, fileProblem } from "./operations/io.ts";
 import { writeFileAtomic } from "./write-log.ts";
 
 /** Where a repo keeps the skill, which is how Claude Code finds a project skill. */
-export const SKILL_PATH = ".claude/skills/cairn/SKILL.md";
+export const SKILL_PATH = ".claude/skills/prddd/SKILL.md";
 /** The file the block goes in. */
 export const AGENTS_PATH = "AGENTS.md";
 
 /** What the installed prddd ships for a repo's agents. */
 export interface ShippedAgentFiles {
-  /** The text of `skill/cairn/SKILL.md`, written whole. */
+  /** The text of `skill/prddd/SKILL.md`, written whole. */
   readonly skill: string;
   /** The lines of `skill/agents-block.md`, which go between the markers in `AGENTS.md`. */
   readonly block: ReadonlyArray<string>;
@@ -31,7 +31,7 @@ export const shippedAgentFiles = Effect.gen(function* () {
       Effect.orDie,
       Effect.flatMap((location) => fs.readFileString(location)),
     );
-  const skill = yield* read("cairn/SKILL.md");
+  const skill = yield* read("prddd/SKILL.md");
   const block = yield* read("agents-block.md");
   return { skill, block: blockLinesOf(block) } satisfies ShippedAgentFiles;
 });
@@ -138,7 +138,7 @@ const plannedFile = Effect.fn("agentFiles.plannedFile")(function* <E>(
 });
 
 /**
- * Writes `.claude/skills/cairn/SKILL.md` and the block in `AGENTS.md` from `shipped`, and returns what
+ * Writes `.claude/skills/prddd/SKILL.md` and the block in `AGENTS.md` from `shipped`, and returns what
  * happened to each. Only a file whose bytes would change is written, through the operation's `WriteLog`.
  * The skill is written whole; `AGENTS.md` keeps every byte outside the block. Both are checked before
  * either is written, so a file that is refused, or an `AGENTS.md` with a broken marker

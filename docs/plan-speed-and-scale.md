@@ -773,7 +773,7 @@ Statements in the first version of this file that were wrong, and what replaced 
 - "43 of the 53 were for sections … someone had edited." Mostly the formatter.
 - "About 226,000 fewer tokens" for safe mode. That holds for structured calls; the text call lost
   24,000.
-- "Cairn's own work … is about 3 seconds." 4.5 to 13.5 seconds, growing faster than the spec.
+- "prddd's own work … is about 3 seconds." 4.5 to 13.5 seconds, growing faster than the spec.
 - "Every variant cut the work into the same steps." The variants share 2 or 3 of the baseline's 8
   section ids, where two full-spec runs share 6.
 - "Recall fell as the spec grew: 100%, 90% and 63%." The 63% mixed four small runs that found

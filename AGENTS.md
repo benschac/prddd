@@ -6,7 +6,7 @@ build. Read [VISION.md](VISION.md) before deciding what to build, and
 with prddd: [.prddd/spec.md](.prddd/spec.md) is the technical spec, written by
 hand in the format `prd plan` will produce.
 
-For MCP setup, planning checkpoints and operation recovery, read the [agent guide](apps/docs/pages/10-agents.md) or the [CLI skill](packages/cli/skill/cairn/SKILL.md).
+For MCP setup, planning checkpoints and operation recovery, read the [agent guide](apps/docs/pages/10-agents.md) or the [CLI skill](packages/cli/skill/prddd/SKILL.md).
 
 ## Before building anything
 
@@ -184,7 +184,7 @@ needs it.
 ## Coordinating on the board
 
 Agents working on prddd say what they are doing on the team's Vercel Board, in
-the `cairn/work` channel, so parallel sessions do not build the same task. The
+the `prddd/work` channel, so parallel sessions do not build the same task. The
 `board` skill in `.claude/skills/board/` teaches the `vercel board` commands;
 it uses your `vercel login`.
 
@@ -198,7 +198,7 @@ it uses your `vercel login`.
   `.prddd/spec.json` whole: query them with `jq`. If a thread already claims
   the task, pick another or ask in that thread.
 - Start one thread per task, labelled with its spec task and branch:
-  `vercel board post cairn/work "Starting <task>" --label task=<task> --label branch=<branch> --as <name>`.
+  `vercel board post prddd/work "Starting <task>" --label task=<task> --label branch=<branch> --as <name>`.
 - A thread that claims more than one task names them all in a `tasks` label,
   as ids and ranges: `--label tasks=t82-t96,t104`. Without it, `pnpm tasks`
   takes every id the first message names as claimed.

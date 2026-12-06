@@ -89,7 +89,7 @@ Read the installed declarations before you write it: `Config.all`, `Config.schem
 - Every `Config.Redacted` value the CLI reads goes to the `Redactor`'s secret set
   (`spec.models`). One env service per command is the one place to collect them.
 - A browser bundle has no environment. The viewer picks its source at build time
-  (`__CAIRN_SOURCE__`), so this pattern does not apply there.
+  (`__PRDDD_SOURCE__`), so this pattern does not apply there.
 
 ## Where it applies
 
@@ -97,8 +97,8 @@ Code today:
 
 | Where | What it reads now | With the pattern |
 | --- | --- | --- |
-| `packages/cli/src/serve.ts` | `CAIRN_PRESENCE_PORT` as a module-level `Config.Port` | A field of the CLI's base env, with its default |
-| `packages/cli/src/models.ts` | The planner key (`planner.keyEnv` or the provider's own), `planner.gatewayTokenEnv`, `TYPESAFE_API_KEY` and `judge.gatewayTokenEnv`, each read where its layer is built, in `requiredKey`, `optionalKey`, `withGatewayToken`, `judgingAvailable` and `typeSafeClient` | A planner env and a judge env, each a function of `CairnConfig` (the variable names come from config) that extends the base; the `ModelKeyError` messages stay with them |
+| `packages/cli/src/serve.ts` | `PRDDD_PRESENCE_PORT` as a module-level `Config.Port` | A field of the CLI's base env, with its default |
+| `packages/cli/src/models.ts` | The planner key (`planner.keyEnv` or the provider's own), `planner.gatewayTokenEnv`, `TYPESAFE_API_KEY` and `judge.gatewayTokenEnv`, each read where its layer is built, in `requiredKey`, `optionalKey`, `withGatewayToken`, `judgingAvailable` and `typeSafeClient` | A planner env and a judge env, each a function of `PrdddConfig` (the variable names come from config) that extends the base; the `ModelKeyError` messages stay with them |
 | `packages/cli/src/environment.ts` | The `.env` fallback `ConfigProvider` | Unchanged: it is where the env services resolve from |
 | `packages/cli/test/*.test.ts` (about a dozen files) | `ConfigProvider.layer(ConfigProvider.fromEnvRecord(...))` to blank or fake the environment | `Layer.succeed` of the env service in tests that are not about reading it |
 | `apps/site/alchemy.run.ts` | Nothing yet. It creates the `Planner` AI Gateway and returns its `gatewayId` and `accountId` | The deploy and the CLI share the gateway's env definition instead of a person copying IDs into `.prddd/config.json` |
@@ -108,14 +108,14 @@ Planned in the PRD and spec:
 
 | Where | Variables | Spec |
 | --- | --- | --- |
-| `apps/hosted/src/config.ts` | `CAIRN_DOMAIN`, `CAIRN_STAGE`, `CAIRN_AUTH`, `CAIRN_BILLING`, `CAIRN_SOCIAL_IMAGE`, `CAIRN_SUPPORT`, `OPERATOR_TOKEN`. This is the slide's shared base almost exactly: `CAIRN_STAGE` is `STAGE`, and `CAIRN_AUTH` and `CAIRN_BILLING` decide which secrets the rest must read | `spec.hosted-launch.self-hosting` |
-| The hosted Worker's sign-in | GitHub and Google OAuth client IDs and secrets, Better Auth's own secret; read only for the providers `CAIRN_AUTH` names | `spec.hosted-launch.worker-and-storage`, `prd.v2-multiplayer-on-cloudflare.accounts` ("The OAuth client secrets are Alchemy config bindings") |
+| `apps/hosted/src/config.ts` | `PRDDD_DOMAIN`, `PRDDD_STAGE`, `PRDDD_AUTH`, `PRDDD_BILLING`, `PRDDD_SOCIAL_IMAGE`, `PRDDD_SUPPORT`, `OPERATOR_TOKEN`. This is the slide's shared base almost exactly: `PRDDD_STAGE` is `STAGE`, and `PRDDD_AUTH` and `PRDDD_BILLING` decide which secrets the rest must read | `spec.hosted-launch.self-hosting` |
+| The hosted Worker's sign-in | GitHub and Google OAuth client IDs and secrets, Better Auth's own secret; read only for the providers `PRDDD_AUTH` names | `spec.hosted-launch.worker-and-storage`, `prd.v2-multiplayer-on-cloudflare.accounts` ("The OAuth client secrets are Alchemy config bindings") |
 | The GitHub App | App ID and private key | `prd.v2-multiplayer-on-cloudflare.permissions` ("Alchemy config bindings, like the OAuth client secrets") |
-| Billing | Stripe keys, read only when `CAIRN_BILLING` is `managed` | `spec.hosted-launch.billing` |
+| Billing | Stripe keys, read only when `PRDDD_BILLING` is `managed` | `spec.hosted-launch.billing` |
 | `apps/hosted/alchemy.run.ts` | Binds all of the above as Worker secrets by running the Worker's init: "`alchemy deploy` brings up a working room from an empty Cloudflare account, given the GitHub and Google OAuth client credentials" | `prd.v2-multiplayer-on-cloudflare.architecture`, `prd.v2-multiplayer-on-cloudflare.multiplayer-acceptance-criteria` |
 | `.github/workflows/restore-drill.yml` | Deploys throwaway stages, so it needs the deploy secrets in CI | `spec.hosted-launch.self-hosting` |
-| `prd connect` | `CAIRN_AGENT_TOKEN` in place of the stored agent | `spec.hosted-launch.cairn-connect` |
-| `prd admin backup`, `prd admin restore` | `CAIRN_OPERATOR_TOKEN` | `spec.hosted-launch.self-hosting` |
+| `prd connect` | `PRDDD_AGENT_TOKEN` in place of the stored agent | `spec.hosted-launch.prd-connect` |
+| `prd admin backup`, `prd admin restore` | `PRDDD_OPERATOR_TOKEN` | `spec.hosted-launch.self-hosting` |
 | `prd doctor` | Checks for "the API key the provider needs". Running the planner env's `make` means doctor and `prd plan` cannot disagree about what is required | `prd.cli.doctor` |
 | Session redaction | "strip values matching env var names from `.env*`": the env services list every secret prddd reads | `prd.redaction`, `spec.models` |
 | Cloudflare AI Gateway | `gateway.tokenEnv`, the account and gateway IDs | `spec.judging.cloudflare-ai-gateway` (`prd.judging-the-plan.gateway`) |

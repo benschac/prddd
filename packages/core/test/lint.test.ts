@@ -50,7 +50,7 @@ const SPEC = Array.join(
 );
 
 const task = (id: string, prdSections: ReadonlyArray<string>) => ({
-  branch: `cairn-mvp/0${String.slice(1)(id)}-task`,
+  branch: `prddd-mvp/0${String.slice(1)(id)}-task`,
   dependsOn: [],
   files: [],
   humanGate: { reasons: [], required: false },
@@ -67,7 +67,7 @@ const task = (id: string, prdSections: ReadonlyArray<string>) => ({
 const manifestOf = (tasks: ReadonlyArray<ReturnType<typeof task>>) =>
   Schema.decodeUnknownSync(Manifest)({
     baseBranch: "main",
-    feature: "cairn-mvp",
+    feature: "prddd-mvp",
     tasks,
     version: 1,
   });

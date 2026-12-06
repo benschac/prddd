@@ -38,7 +38,7 @@ export class AlreadyInitialized extends Schema.TaggedError<
   }
 }
 
-/** `AGENTS.md` has a `cairn:agents` marker without its pair, so init left it alone. */
+/** `AGENTS.md` has a `prddd:agents` marker without its pair, so init left it alone. */
 class AgentBlockInvalid extends Schema.TaggedError<AgentBlockInvalid>()("AgentBlockInvalid", {
   detail: Schema.String,
 }) {
@@ -48,7 +48,7 @@ class AgentBlockInvalid extends Schema.TaggedError<AgentBlockInvalid>()("AgentBl
   operationError() {
     return {
       code: "invalid-agent-block",
-      hint: "Fix the cairn:agents markers in AGENTS.md, then run prd init again.",
+      hint: "Fix the prddd:agents markers in AGENTS.md, then run prd init again.",
       field: null,
     };
   }

@@ -26,7 +26,7 @@ const PATTERN_OF: Record.ReadonlyRecord<string, string> = {
 };
 
 const task = (id: string, parent: string | null, gated: boolean) => ({
-  branch: `cairn-mvp/0${String.slice(1)(id)}-task`,
+  branch: `prddd-mvp/0${String.slice(1)(id)}-task`,
   dependsOn: Option.match(Option.fromNullOr(parent), { onNone: () => [], onSome: (p) => [p] }),
   files: [`packages/core/src/${id}.ts`],
   humanGate: { reasons: gated ? ["tag:human"] : [], required: gated },
@@ -44,7 +44,7 @@ const task = (id: string, parent: string | null, gated: boolean) => ({
 const manifestWith = (gatedTask: string | null) =>
   Schema.decodeUnknownSync(Manifest)({
     baseBranch: "main",
-    feature: "cairn-mvp",
+    feature: "prddd-mvp",
     tasks: [
       task("t1", null, gatedTask === "t1"),
       task("t2", "t1", gatedTask === "t2"),
@@ -120,7 +120,7 @@ const squashed = (taskId: string, n: number, file: string = PLAIN): GitCommit =>
   commitOf({ branch: null, file, onBase: true, sections: true, session: true, taskId }, n);
 
 const Committed = Schema.Struct({
-  branch: Schema.NullOr(Schema.Literals([branchOf("t1"), branchOf("t4"), "cairn-mvp/99-other"])),
+  branch: Schema.NullOr(Schema.Literals([branchOf("t1"), branchOf("t4"), "prddd-mvp/99-other"])),
   file: Schema.Literals([PLAIN, MIGRATION, INFRA]),
   onBase: Schema.Boolean,
   sections: Schema.Boolean,
@@ -369,7 +369,7 @@ it("a trailer wins over a backfill entry for the same sha", () => {
 const recording = (commits: ReadonlyArray<Sha>) =>
   Schema.decodeUnknownSync(Manifest)({
     baseBranch: "main",
-    feature: "cairn-mvp",
+    feature: "prddd-mvp",
     tasks: [
       Struct.assign(task("t1", null, false), { commits }),
       task("t2", "t1", false),

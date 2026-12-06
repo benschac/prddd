@@ -322,7 +322,7 @@ export const authOptions = (settings: AccountSettingsShape, callbacks: AuthCallb
         beforeCreateInvitation: ({ organization: org }) => callbacks.checkInvitation(org.id),
       },
     }),
-    // `prd connect` signs in once through the browser (see spec.hosted-launch.cairn-connect), and
+    // `prd connect` signs in once through the browser (see spec.hosted-launch.prd-connect), and
     // sends the session token it is given as a bearer token.
     deviceAuthorization({ verificationUri: "/device", expiresIn: "10m", interval: "5s" }),
     bearer(),

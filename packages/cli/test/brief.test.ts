@@ -208,7 +208,7 @@ it.effect(
         );
         // The first task is on main, once the two tasks it needs on other stacks have landed.
         expect(result.markdown).toContain(
-          "- Branch: cairn-mvp/283-add-the-statement-step-to-the-link-schema, on main once t118 and t127 have landed\n" +
+          "- Branch: prddd-mvp/283-add-the-statement-step-to-the-link-schema, on main once t118 and t127 have landed\n" +
             "- Model: sonnet, low reasoning\n" +
             "- Viewer: http://localhost:4310/task/t283\n",
         );

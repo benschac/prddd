@@ -40,7 +40,7 @@ const manifest = encodeJson({
   feature: "product",
   tasks: [
     {
-      branch: "cairn-mvp/03-persist",
+      branch: "prddd-mvp/03-persist",
       commits: [],
       dependsOn: [],
       files: ["src/persist.ts"],

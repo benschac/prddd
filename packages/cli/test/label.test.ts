@@ -38,7 +38,7 @@ const manifestOf = (title: string) =>
     feature: "product",
     tasks: [
       {
-        branch: "cairn-mvp/03-store",
+        branch: "prddd-mvp/03-store",
         commits: [],
         dependsOn: [],
         files: ["src/store.ts"],

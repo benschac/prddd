@@ -17,13 +17,13 @@ import {
 } from "../src/search.ts";
 import { nodeKeyOf } from "../src/trace.ts";
 
-/** Tasks with these titles; each has the id `t<n>` and the branch `cairn/<n>-branch`. */
+/** Tasks with these titles; each has the id `t<n>` and the branch `prddd/<n>-branch`. */
 const contentOf = (titles: ReadonlyArray<string>): SearchContent =>
   Array.map(titles, (title, index) => ({
     fields: [
       fieldOf("title", title),
       fieldOf("id", `t${index + 1}`),
-      fieldOf("branch", `cairn/${index + 1}-branch`),
+      fieldOf("branch", `prddd/${index + 1}-branch`),
     ],
     node: { id: TaskId.make(`t${index + 1}`), kind: "task" },
   }));
@@ -115,7 +115,7 @@ it("a token shorter than four characters allows no typo", () => {
 it("prefers titles, then ids, then branches, within a match class", () => {
   const index = buildIndex([
     {
-      fields: [fieldOf("title", "Other"), fieldOf("id", "t1"), fieldOf("branch", "cairn/viewer")],
+      fields: [fieldOf("title", "Other"), fieldOf("id", "t1"), fieldOf("branch", "prddd/viewer")],
       node: { id: TaskId.make("t1"), kind: "task" },
     },
     {

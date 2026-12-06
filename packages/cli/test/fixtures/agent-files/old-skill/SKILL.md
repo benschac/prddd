@@ -1,5 +1,5 @@
 ---
-name: cairn
+name: prddd
 description: Use prddd to plan a Markdown PRD through the CLI.
 ---
 

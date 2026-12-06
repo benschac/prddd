@@ -51,7 +51,7 @@ const SPEC = Array.join(
 );
 
 const task = (id: string, parent: string | null) => ({
-  branch: `cairn-mvp/0${String.slice(1)(id)}-task`,
+  branch: `prddd-mvp/0${String.slice(1)(id)}-task`,
   dependsOn: [],
   files: [`packages/core/src/${id}.ts`],
   humanGate: { reasons: [], required: false },
@@ -67,7 +67,7 @@ const task = (id: string, parent: string | null) => ({
 
 const manifest = Schema.decodeUnknownSync(Manifest)({
   baseBranch: "main",
-  feature: "cairn-mvp",
+  feature: "prddd-mvp",
   tasks: [task("t2", null), task("t1", null)],
   version: 1,
 });
@@ -156,7 +156,7 @@ it("shows both documents with their sections, ids only", () => {
     "spec.server.routes",
   ]);
   expect(trace.baseBranch).toBe("main");
-  expect(trace.feature).toBe("cairn-mvp");
+  expect(trace.feature).toBe("prddd-mvp");
   expect(trace.version).toBe(1);
   expect(trace.judgments).toEqual([]);
 });
@@ -305,7 +305,7 @@ it("lists the PRD's statements, each task's own and the tests that prove them", 
   );
   const withItem = Schema.decodeUnknownSync(Manifest)({
     baseBranch: "main",
-    feature: "cairn-mvp",
+    feature: "prddd-mvp",
     tasks: [
       task("t2", null),
       task("t1", null),

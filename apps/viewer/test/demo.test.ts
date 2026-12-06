@@ -61,7 +61,7 @@ const refused = (edit: (copy: typeof fixture) => void) => {
 };
 
 it("the fixture decodes through the Trace schema", () => {
-  expect(demoTrace.feature).toBe("cairn-mvp");
+  expect(demoTrace.feature).toBe("prddd-mvp");
   expect(demoTrace.tasks.length).toBeGreaterThan(0);
 });
 

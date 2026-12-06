@@ -20,7 +20,7 @@ reader becomes the implementation view within this wider product.
 
 | Area                    | Evidence in this checkout                                                                                                                                       | What remains                                                                                                                                                                |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CLI entry points        | `packages/cli/src/main.ts` exposes init, ids, link, lint, plan, status, serve and approve; confirmed with `pnpm cairn --help`.                                  | New-user distribution and instructions; connect, notes, MCP and other advertised future commands are not registered.                                                        |
+| CLI entry points        | `packages/cli/src/main.ts` exposes init, ids, link, lint, plan, status, serve and approve; confirmed with `pnpm prd --help`.                                    | New-user distribution and instructions; connect, notes, MCP and other advertised future commands are not registered.                                                        |
 | Planning                | `packages/cli/src/commands/plan.ts` generates spec/tasks, asks before proceeding and writing the manifest, supports dry runs and incremental planning.          | The judging checkpoint function at lines 210-221 is a seam with no judging execution. Keep human confirmation and model judging distinct.                                   |
 | Viewer                  | Reader, search, stacks, task detail, diff/session rendering and typed deep links exist under `apps/viewer/src`.                                                 | Workspace navigation, empty states, import/create PRD, document discussion and sharing UI.                                                                                  |
 | Production viewer       | `apps/viewer/src/load.ts:51-55` classifies every production build as the demo. Production skips live trace polling and patch/session requests.                  | Explicit demo/local/hosted mode selection. Test the built artifact against a customer fixture, not only development mode.                                                   |
@@ -34,7 +34,7 @@ reader becomes the implementation view within this wider product.
 | Hosted infrastructure   | `apps/site/alchemy.run.ts` declares the demo website and AI Gateway.                                                                                            | Worker API, Better Auth, membership/invites, D1, Durable Objects, R2 and outbound email for the team service.                                                               |
 | Distribution            | CLI, core and contract packages are private version 0.0.0; CLI points at source. `serve.ts:26-28` finds assets through the monorepo layout.                     | Versioned portable artifact, included viewer assets, clean-install smoke test and release pipeline.                                                                         |
 | Operations and commerce | CI checks code and deploys the demo. No application billing, customer portal or hosted operational runbook found.                                               | Billing/entitlements, backup/restore, export/deletion, limits, observability and support.                                                                                   |
-| Launch surface          | README documents the product name and licensing but no quickstart. HTML/deploy still use Cairn/prdtrace.                                                        | Landing page, onboarding, docs, pricing, share previews and consistent public identity.                                                                                     |
+| Launch surface          | README documents the product name and licensing but no quickstart. HTML/deploy still use prddd/prdtrace.                                                        | Landing page, onboarding, docs, pricing, share previews and consistent public identity.                                                                                     |
 
 ## Existing plan versus the new launch
 
@@ -168,7 +168,7 @@ manifest. Do not market automated execution until its adapter path is proven.
 
 - Inspected owning CLI, viewer, contract, persistence, deploy and release sources;
   bounded independent audits covered viewer and release concerns.
-- `pnpm cairn --help`: passed; confirmed eight registered commands.
+- `pnpm prd --help`: passed; confirmed eight registered commands.
 - Existing init and scripted-plan tests: 20 passed. These do not prove model quality.
 - Existing API tests: 11 passed after rerunning outside the sandbox, which
   initially denied loopback listening with EPERM.

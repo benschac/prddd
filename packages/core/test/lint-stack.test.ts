@@ -39,7 +39,7 @@ const SPEC = Array.join(
 );
 const sections = Array.appendAll(sectionsOf(PRD), sectionsOf(SPEC));
 const config = { humanPaths: ["**/migrations/**"] };
-const feature = Schema.decodeSync(Slug)("cairn-mvp");
+const feature = Schema.decodeSync(Slug)("prddd-mvp");
 const decodeDraft = Schema.decodeUnknownSync(TaskDraft);
 
 /**

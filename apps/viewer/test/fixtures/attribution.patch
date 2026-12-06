@@ -91,7 +91,7 @@ diff --git a/apps/viewer/test/reader.scene.test.ts b/apps/viewer/test/reader.sce
 index 470e9d8..78caf2a 100644
 --- a/apps/viewer/test/reader.scene.test.ts
 +++ b/apps/viewer/test/reader.scene.test.ts
-@@ -89,14 +89,19 @@ it("the top bar names Cairn and the feature, and shows the search and who is her
+@@ -89,14 +89,19 @@ it("the top bar names prddd and the feature, and shows the search and who is her
  });
  
  it("over the document sit its title and how many of the plan's tasks are done, with a meter", () => {
@@ -104,7 +104,7 @@ index 470e9d8..78caf2a 100644
      { update, view },
      given(reading),
      scrolledTo("prd.goal"),
-     expect(selector("[data-prd-title]")).toHaveText("Cairn MVP"),
+     expect(selector("[data-prd-title]")).toHaveText("prddd MVP"),
 -    expect(selector("[data-plan-count]")).toHaveText("87 of 116 tasks done"),
 -    expect(role("meter", { name: "Tasks done" })).toHaveAttr("aria-valuenow", "87"),
 -    expect(role("meter", { name: "Tasks done" })).toHaveAttr("aria-valuemax", "116"),

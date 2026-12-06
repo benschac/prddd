@@ -1,13 +1,13 @@
 import { Array, Schema, String } from "effect";
 
 /**
- * Regex source for a lowercase kebab-case name, such as `cairn-mvp` or `v2-on-cloudflare`.
+ * Regex source for a lowercase kebab-case name, such as `prddd-mvp` or `v2-on-cloudflare`.
  * A pattern, not `String.kebabCase(s) === s`: that function converts and does not test. It
  * splits a letter from a digit (`v2` becomes `v-2`) and keeps letters outside ASCII.
  */
 export const KEBAB = "[a-z0-9]+(?:-[a-z0-9]+)*";
 
-/** A lowercase kebab-case name, such as `cairn-mvp`. */
+/** A lowercase kebab-case name, such as `prddd-mvp`. */
 export const Slug = Schema.String.check(Schema.isPattern(new RegExp(`^${KEBAB}$`, "u"))).pipe(
   Schema.brand("Slug"),
 );

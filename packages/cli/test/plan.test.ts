@@ -590,7 +590,7 @@ it.effect("a second run does not call Planner.spec and plans from the edited fil
       ]);
       const after = yield* text("spec.md");
       expect(String.startsWith(edited)(after)).toBe(true);
-      expect(after).toContain("cairn:stacks");
+      expect(after).toContain("prddd:stacks");
     }),
   ),
 );

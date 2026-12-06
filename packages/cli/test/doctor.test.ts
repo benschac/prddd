@@ -290,7 +290,7 @@ it.effect(
 );
 
 /** What a snapshot holds under `.prddd/`, apart from `prddd.db`, which every `prd` command opens. */
-const cairnOf = (entries: ReadonlyArray<ReadonlyArray<unknown>>) =>
+const prdddOf = (entries: ReadonlyArray<ReadonlyArray<unknown>>) =>
   Array.filter(
     entries,
     ([name]) =>
@@ -351,7 +351,7 @@ it.effect(
         const skillNow = yield* fs.readFileString(skill);
         expect(skillNow).toBe(shipped.skill);
         const refreshed = yield* snapshot;
-        expect(cairnOf(refreshed)).toEqual(cairnOf(before));
+        expect(prdddOf(refreshed)).toEqual(prdddOf(before));
         const current = yield* run();
         expect(current.code).toBe(0);
         expect(agentLine(current.out)).toBe(
@@ -360,7 +360,7 @@ it.effect(
 
         yield* fs.writeFileString(
           agents,
-          "# Mine\n\n<!-- cairn:agents -->\nan old block\n<!-- /cairn:agents -->\n",
+          "# Mine\n\n<!-- prddd:agents -->\nan old block\n<!-- /prddd:agents -->\n",
         );
         const block2 = yield* run();
         expect(block2.code).toBe(0);
@@ -383,7 +383,7 @@ it.effect(
         yield* fs.remove(agents, { recursive: true });
         yield* fs.writeFileString(
           agents,
-          "# Mine\n\n<!-- cairn:agents -->\nan old block\n<!-- /cairn:agents -->\n",
+          "# Mine\n\n<!-- prddd:agents -->\nan old block\n<!-- /prddd:agents -->\n",
         );
         const both = yield* run();
         expect(agentLine(both.out)).toContain(

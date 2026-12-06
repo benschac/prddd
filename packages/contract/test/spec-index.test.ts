@@ -42,7 +42,7 @@ const section = {
   implements: ["prd.repo-layout"],
   level: 2,
   line: 7,
-  parent: "spec.cairn-mvp-spec",
+  parent: "spec.prddd-mvp-spec",
   requirements: [requirement],
   summary: "Sets the format of a spec section.",
   tasks: ["t17"],

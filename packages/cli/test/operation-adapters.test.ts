@@ -43,7 +43,7 @@ const agentFilesOfBox = (box: Effect.Success<typeof sandbox>) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    return yield* Effect.forEach([".claude/skills/cairn/SKILL.md", "AGENTS.md"], (file) =>
+    return yield* Effect.forEach([".claude/skills/prddd/SKILL.md", "AGENTS.md"], (file) =>
       fs.readFileString(path.join(box.root, file)),
     );
   });
@@ -75,7 +75,7 @@ it.effect("init through CLI and JSON writes the same files and refuses a repeat"
     const result = yield* invoke(true);
     expect(result.created).toContain(".prddd/prd.md");
     expect(result.agentFiles).toEqual([
-      { path: ".claude/skills/cairn/SKILL.md", change: "created" },
+      { path: ".claude/skills/prddd/SKILL.md", change: "created" },
       { path: "AGENTS.md", change: "created" },
     ]);
     yield* sameWorkspace(cli, api);
@@ -101,7 +101,7 @@ it.effect(
       yield* runOperation(initOperation, { agentFiles: true }).pipe(Effect.provide(api.checkout));
       yield* Effect.forEach([cli, api], (box) =>
         fs.writeFileString(
-          path.join(box.root, ".claude/skills/cairn/SKILL.md"),
+          path.join(box.root, ".claude/skills/prddd/SKILL.md"),
           "an older skill\n",
         ),
       );
@@ -112,7 +112,7 @@ it.effect(
       );
       expect(refreshed.created).toEqual([]);
       expect(refreshed.agentFiles).toEqual([
-        { path: ".claude/skills/cairn/SKILL.md", change: "updated" },
+        { path: ".claude/skills/prddd/SKILL.md", change: "updated" },
         { path: "AGENTS.md", change: "unchanged" },
       ]);
       const [after] = yield* Effect.all([cli.snapshot, api.snapshot]);

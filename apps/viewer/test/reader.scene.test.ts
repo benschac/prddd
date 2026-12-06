@@ -96,7 +96,7 @@ it.effect(
         .toHaveCount(Array.length(notes))
         .expect(idButton("prd.viewer"))
         .toHaveText("prd.viewer")
-        .expect(inside(data("section", "prd.cairn-mvp"), data("status-line")))
+        .expect(inside(data("section", "prd.prddd-mvp"), data("status-line")))
         .toBeAbsent();
     }),
 );

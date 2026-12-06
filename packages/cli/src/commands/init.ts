@@ -28,7 +28,7 @@ export const initCommand = Command.make(
   {
     agentFiles: Flag.Boolean("agent-files").pipe(
       Flag.withDescription(
-        "Write the cairn skill and the AGENTS.md block; pass --no-agent-files to leave them out",
+        "Write the prddd skill and the AGENTS.md block; pass --no-agent-files to leave them out",
       ),
       Flag.withDefault(true),
     ),

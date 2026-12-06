@@ -21,7 +21,7 @@ const location = Effect.gen(function* () {
     ? Config.String("APPDATA")
     : Config.String("HOME").pipe(Config.withDefault(homedir()));
   const configDir = platform() === "win32" ? base : path.join(base, ".config");
-  return path.join(configDir, "cairn", "credentials.json");
+  return path.join(configDir, "prddd", "credentials.json");
 });
 class InvalidCredentials extends Schema.TaggedError<InvalidCredentials>()("InvalidCredentials", {
   message: Schema.String,

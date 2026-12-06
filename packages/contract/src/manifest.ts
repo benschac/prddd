@@ -65,10 +65,10 @@ const Task = VariantSchema.make({ defaultVariant: "manifest", variants: ["draft"
  * `stackOf`. A task's status, commits and sessions are not stored: `derive` reads them from Git and
  * the events.
  */
-const byCairn = Task.FieldOnly(["manifest"]);
+const byPrddd = Task.FieldOnly(["manifest"]);
 
 const TaskFields = Task.Struct({
-  id: byCairn(TaskId),
+  id: byPrddd(TaskId),
   title: Schema.NonEmptyString.annotate({
     description: "A short imperative title, unique among the tasks in this plan.",
   }),
@@ -77,8 +77,8 @@ const TaskFields = Task.Struct({
   files: Schema.Array(Schema.String).annotate({
     description: "The files the task creates or changes.",
   }),
-  branch: byCairn(Schema.String.check(Schema.isPattern(BRANCH))),
-  parent: byCairn(Schema.NullOr(TaskId)),
+  branch: byPrddd(Schema.String.check(Schema.isPattern(BRANCH))),
+  parent: byPrddd(Schema.NullOr(TaskId)),
   /** A draft names the drafts it needs by title, which code resolves to IDs; a title is unique among one reply's drafts. */
   dependsOn: Task.Field({
     draft: Schema.Array(Schema.NonEmptyString).annotate({
@@ -87,7 +87,7 @@ const TaskFields = Task.Struct({
     }),
     manifest: Schema.Array(TaskId),
   }),
-  worktree: byCairn(Schema.NullOr(Schema.String)),
+  worktree: byPrddd(Schema.NullOr(Schema.String)),
   model: Task.Field({
     draft: Schema.NonEmptyString.annotate({
       description: "A proposed model for the task, named as in the config's model table.",
@@ -95,7 +95,7 @@ const TaskFields = Task.Struct({
     manifest: Schema.NonEmptyString,
   }),
   reasoning: Reasoning,
-  humanGate: byCairn(HumanGate),
+  humanGate: byPrddd(HumanGate),
   category: Task.Field({
     draft: Schema.NonEmptyString.annotate({
       description:
@@ -104,7 +104,7 @@ const TaskFields = Task.Struct({
     manifest: Schema.optionalKey(Schema.NonEmptyString),
   }),
   /** A conflict ordering, not a dependency: this task is built after `task` for the `reason`. */
-  orderedAfter: byCairn(
+  orderedAfter: byPrddd(
     Schema.optionalKey(Schema.toEncoded(OrderedAfters)).pipe(
       Schema.decodeTo(OrderedAfters, {
         decode: SchemaGetter.withDefault<typeof OrderedAfters.Encoded>(Effect.succeed([])),

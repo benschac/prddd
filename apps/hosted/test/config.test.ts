@@ -148,19 +148,17 @@ it("preserves Alchemy's existing name when an operator adds or removes PRDDD_STA
 const scriptStage = (env: Record<string, string>) =>
   deployStage(env["PRDDD_STAGE"] ?? "prod").parse(ConfigProvider.fromUnknown(env));
 
-it.effect("refuses the retired CAIRN_STAGE before a deploy falls back to prod", () =>
-  Effect.gen(function* () {
-    const stale = yield* Effect.flip(scriptStage({ CAIRN_STAGE: "staging" }));
-    expect(stale.message).toContain("CAIRN_STAGE was renamed PRDDD_STAGE");
-    const unset = yield* scriptStage({});
-    expect(unset).toBe("prod");
-    const named = yield* scriptStage({ PRDDD_STAGE: "staging" });
-    expect(named).toBe("staging");
-    const both = yield* scriptStage({ PRDDD_STAGE: "staging", CAIRN_STAGE: "other" });
-    expect(both).toBe("staging");
-    const mismatch = yield* Effect.flip(
-      deployStage("prod").parse(ConfigProvider.fromUnknown({ PRDDD_STAGE: "staging" })),
-    );
-    expect(mismatch.message).toContain("PRDDD_STAGE must match the Alchemy --stage.");
-  }),
+it.effect(
+  "a deploy takes PRDDD_STAGE when it is set, prod when it is not, and refuses a mismatch",
+  () =>
+    Effect.gen(function* () {
+      const unset = yield* scriptStage({});
+      expect(unset).toBe("prod");
+      const named = yield* scriptStage({ PRDDD_STAGE: "staging" });
+      expect(named).toBe("staging");
+      const mismatch = yield* Effect.flip(
+        deployStage("prod").parse(ConfigProvider.fromUnknown({ PRDDD_STAGE: "staging" })),
+      );
+      expect(mismatch.message).toContain("PRDDD_STAGE must match the Alchemy --stage.");
+    }),
 );

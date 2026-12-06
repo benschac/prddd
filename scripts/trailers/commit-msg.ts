@@ -105,7 +105,7 @@ const commitMsg = Command.make(
       });
     }).pipe(Effect.tapErrorTag("TrailersMissing", (error) => Effect.logError(error.message))),
 ).pipe(
-  Command.withDescription("Refuse a task branch's commit message that lacks its Cairn trailers"),
+  Command.withDescription("Refuse a task branch's commit message that lacks its prddd trailers"),
 );
 
 // Logs go to stderr so they show next to the hook's output.

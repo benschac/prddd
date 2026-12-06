@@ -293,20 +293,20 @@ const setup = (files: Readonly<Record<string, string>>) =>
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const cairn = path.join(root, ".prddd");
-    yield* fs.makeDirectory(cairn);
+    const prddd = path.join(root, ".prddd");
+    yield* fs.makeDirectory(prddd);
     const write = (name: string, content: string) =>
-      fs.writeFileString(path.join(cairn, name), content);
+      fs.writeFileString(path.join(prddd, name), content);
     yield* Effect.forEach(Record.toEntries(files), ([name, content]) => write(name, content), {
       discard: true,
     });
     const text = (name: string) =>
       fs
-        .readFileString(path.join(cairn, name))
+        .readFileString(path.join(prddd, name))
         .pipe(Effect.catchTag("PlatformError", () => Effect.succeed("")));
     /** Every file of `.prddd/` by name, to compare byte for byte, but the operation journal `prd plan` keeps. */
     const snapshot = Effect.gen(function* () {
-      const listed = yield* fs.readDirectory(cairn);
+      const listed = yield* fs.readDirectory(prddd);
       const names = Array.filter(listed, (name) => !String.startsWith("prddd.db")(name));
       const entries = yield* Effect.forEach(Array.sort(names, Order.String), (name) =>
         Effect.map(text(name), (content) => [name, content] as const),
