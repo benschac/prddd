@@ -144,7 +144,7 @@ export const age = (from: DateTime.Utc, now: DateTime.Utc): string => {
 export type Evidence = {
   // The Cairn-Task ids on main's commits: see trailerTasks.
   readonly trailers: ReadonlyArray<string>;
-  // The tasks .cairn/backfill.json names for main's commits from before the trailers.
+  // The tasks .prddd/backfill.json names for main's commits from before the trailers.
   readonly backfilled: ReadonlyArray<string>;
   // Merged pull requests whose head commit is on main.
   readonly merged: ReadonlyArray<Pull>;
@@ -156,7 +156,7 @@ export type Evidence = {
   readonly now: DateTime.Utc;
 };
 
-// finished: a commit on main carries its Cairn-Task trailer, or .cairn/backfill.json names it for one of main's
+// finished: a commit on main carries its Cairn-Task trailer, or .prddd/backfill.json names it for one of main's
 // commits. drifted: not finished, but a merged pull request of its branch is on main, so its commits lack the
 // trailer. claimed: an open pull request, a worktree or an open board thread. ready: unclaimed, and nothing it
 // depends on is unfinished. blocked: the rest.
@@ -224,7 +224,7 @@ export const classify = (manifest: Manifest, evidence: Evidence): Array<Row> => 
   const finished = (task: ManifestTask): Array<string> =>
     Array.appendAll(
       HashSet.has(trailers, task.id) ? ["Cairn-Task trailer on main"] : [],
-      HashSet.has(backfilled, task.id) ? ["in .cairn/backfill.json"] : [],
+      HashSet.has(backfilled, task.id) ? ["in .prddd/backfill.json"] : [],
     );
   const merged = (task: ManifestTask): Array<string> =>
     Array.map(

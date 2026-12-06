@@ -10,7 +10,7 @@ const checkout = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* fs.makeTempDirectoryScoped();
-  yield* fs.makeDirectory(path.join(root, ".cairn"));
+  yield* fs.makeDirectory(path.join(root, ".prddd"));
   return MainCheckout.fixed(root);
 });
 
@@ -22,7 +22,7 @@ it.effect("concurrent writers in one checkout finish and publish every distinct 
         {
           ...operations.ids,
           output: Schema.Void,
-          run: () => writeFileAtomic(`.cairn/${name}.md`, name).pipe(Effect.orDie),
+          run: () => writeFileAtomic(`.prddd/${name}.md`, name).pipe(Effect.orDie),
         },
         { check: false },
       ),
@@ -34,7 +34,7 @@ it.effect("concurrent writers in one checkout finish and publish every distinct 
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const files = yield* Effect.forEach(["one", "two", "three"], (name) =>
-      fs.readFileString(path.join(root, ".cairn", name + ".md")),
+      fs.readFileString(path.join(root, ".prddd", name + ".md")),
     );
     expect(files).toEqual(["one", "two", "three"]);
   }).pipe(Effect.provide(NodeServices.layer)),
@@ -52,7 +52,7 @@ it.effect(
         {
           ...operations.ids,
           run: () =>
-            writeFileAtomic(".cairn/prd.md", "saved").pipe(
+            writeFileAtomic(".prddd/prd.md", "saved").pipe(
               Effect.orDie,
               Effect.andThen(Deferred.succeed(ready, undefined)),
               Effect.andThen(Effect.never),
@@ -65,7 +65,7 @@ it.effect(
       yield* Deferred.await(ready);
       yield* Scope.close(request, Exit.void);
       const error = yield* Fiber.join(worker);
-      expect(error).toMatchObject({ code: "cancelled", changed: [".cairn/prd.md"] });
+      expect(error).toMatchObject({ code: "cancelled", changed: [".prddd/prd.md"] });
     }).pipe(Effect.provide(NodeServices.layer)),
 );
 

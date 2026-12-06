@@ -406,7 +406,7 @@ const inCheckout = <A, E, R>(
       const path = yield* Path.Path;
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+      yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
       yield* Effect.forEach(
         Record.toEntries({
           "config.json": encodeJson({ subscriptions: [subscription] }),
@@ -419,7 +419,7 @@ const inCheckout = <A, E, R>(
           "prd.md": PRD,
           "spec.md": SPEC,
         }),
-        ([name, content]) => fs.writeFileString(path.join(root, ".cairn", name), content),
+        ([name, content]) => fs.writeFileString(path.join(root, ".prddd", name), content),
       );
       yield* Effect.forEach(
         [

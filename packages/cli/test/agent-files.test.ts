@@ -183,12 +183,12 @@ it.effect(
     ),
 );
 
-it.effect("an older skill is brought up to date and .cairn/ is not touched", () =>
+it.effect("an older skill is brought up to date and .prddd/ is not touched", () =>
   inRepo((root, changed) =>
     Effect.gen(function* () {
       const shipped = yield* shippedAgentFiles;
-      yield* put(root, ".cairn/prd.md", "# A PRD\n");
-      yield* put(root, ".cairn/config.json", '{"version":1}\n');
+      yield* put(root, ".prddd/prd.md", "# A PRD\n");
+      yield* put(root, ".prddd/config.json", '{"version":1}\n');
       yield* install(root);
       const old = yield* fixture("old-skill/SKILL.md");
       expect(old).not.toBe(shipped.skill);
@@ -205,8 +205,8 @@ it.effect("an older skill is brought up to date and .cairn/ is not touched", () 
       const seen5 = yield* Ref.get(changed);
       expect(seen5).toEqual([SKILL_PATH]);
       const after = yield* snapshot(root);
-      expect(Array.filter(after, ({ name }) => String.startsWith(".cairn")(name))).toEqual(
-        Array.filter(before, ({ name }) => String.startsWith(".cairn")(name)),
+      expect(Array.filter(after, ({ name }) => String.startsWith(".prddd")(name))).toEqual(
+        Array.filter(before, ({ name }) => String.startsWith(".prddd")(name)),
       );
       expect(Array.filter(after, ({ name }) => name === AGENTS_PATH)).toEqual(
         Array.filter(before, ({ name }) => name === AGENTS_PATH),
@@ -349,20 +349,20 @@ it.effect("the shipped block is short, has no markers and ends no line twice", (
 );
 
 it.effect(
-  "a link to a file inside the repo is refused for the skill, and so is one into .cairn/ or to the skill",
+  "a link to a file inside the repo is refused for the skill, and so is one into .prddd/ or to the skill",
   () =>
     inRepo((root, changed) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         yield* put(root, "shared/skill.md", "my skill\n");
-        yield* put(root, ".cairn/config.json", '{"version":1}\n');
+        yield* put(root, ".prddd/config.json", '{"version":1}\n');
         yield* fs.makeDirectory(path.join(root, ".claude/skills/cairn"), { recursive: true });
         yield* fs.symlink(path.join(root, "shared/skill.md"), path.join(root, SKILL_PATH));
         const skillLink = yield* Effect.exit(install(root));
         expect(Exit.isFailure(skillLink)).toBe(true);
         yield* fs.remove(path.join(root, SKILL_PATH));
-        yield* fs.symlink(".cairn/config.json", path.join(root, AGENTS_PATH));
+        yield* fs.symlink(".prddd/config.json", path.join(root, AGENTS_PATH));
         const workspaceLink = yield* Effect.exit(install(root));
         expect(Exit.isFailure(workspaceLink)).toBe(true);
         yield* fs.remove(path.join(root, AGENTS_PATH));
@@ -372,7 +372,7 @@ it.effect(
         expect(Exit.isFailure(sameFile)).toBe(true);
         const seen = yield* Effect.all([
           read(root, "shared/skill.md"),
-          read(root, ".cairn/config.json"),
+          read(root, ".prddd/config.json"),
           read(root, SKILL_PATH),
         ]);
         expect(seen).toEqual(["my skill\n", '{"version":1}\n', "my own skill\n"]);

@@ -87,7 +87,7 @@ it.effect("a database file keeps its sessions, and its migration runs once", () 
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const directory = yield* fs.makeTempDirectoryScoped();
-    const filename = path.join(directory, "cairn.db");
+    const filename = path.join(directory, "prddd.db");
     const put = Effect.gen(function* () {
       const store = yield* TraceStore;
       yield* store.put(session);
@@ -237,7 +237,7 @@ it.effect("concurrent resolutions perform a single open-to-resolved transition",
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const directory = yield* fs.makeTempDirectoryScoped();
-    const filename = path.join(directory, "cairn.db");
+    const filename = path.join(directory, "prddd.db");
     const firstConnection = yield* Layer.build(
       TraceStore.layerSql.pipe(Layer.provideMerge(sqliteClient(filename))),
     );
@@ -303,7 +303,7 @@ it.effect(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const directory = yield* fs.makeTempDirectoryScoped();
-      const connection = sqliteClient(directory + "/cairn.db");
+      const connection = sqliteClient(directory + "/prddd.db");
       const upgrade = Layer.build(migrate.pipe(Layer.provide(connection))).pipe(Effect.scoped);
       yield* upgrade;
       yield* Effect.gen(function* () {
@@ -339,7 +339,7 @@ it.effect("a decision saved by an earlier preview survives the reordered migrati
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const directory = yield* fs.makeTempDirectoryScoped();
-    const connection = sqliteClient(directory + "/cairn.db");
+    const connection = sqliteClient(directory + "/prddd.db");
     const upgrade = Layer.build(migrate.pipe(Layer.provide(connection))).pipe(Effect.scoped);
     yield* upgrade;
     yield* Effect.gen(function* () {

@@ -43,7 +43,7 @@ import { TraceStore } from "./trace-store.ts";
 import { loadEvents } from "./workspace.ts";
 
 // `prd connect sync` (spec.hosted-launch.cairn-connect): documents, events, plan and approvals, in that
-// order, between one repo's `.cairn/` and the hosted PRD that `connect.json` names.
+// order, between one repo's `.prddd/` and the hosted PRD that `connect.json` names.
 
 /** UTF-8 that keeps a leading byte order mark, so a document's hash is of the bytes on disk. */
 const utf8 = new TextDecoder("utf-8", { ignoreBOM: true });
@@ -250,7 +250,7 @@ const syncDocument = Effect.fn("connectSync.document")(function* (input: {
     return {
       mark: recorded,
       conflict: Option.some(
-        `Both .cairn/${name} and the hosted ${label} changed since the last sync. Merge them, then run prd connect sync.`,
+        `Both .prddd/${name} and the hosted ${label} changed since the last sync. Merge them, then run prd connect sync.`,
       ),
       deferred: false,
     };
@@ -273,7 +273,7 @@ const syncDocument = Effect.fn("connectSync.document")(function* (input: {
       : conflict(hosted);
   }
   if (localChanged && !input.canSave) {
-    yield* Console.log(`.cairn/${fileOf(kind)} has edits that wait for a person's session.`);
+    yield* Console.log(`.prddd/${fileOf(kind)} has edits that wait for a person's session.`);
     return { mark: recorded, conflict: Option.none<string>(), deferred: true };
   }
   if (localChanged && Option.isSome(local) && Option.isSome(localHash)) {
@@ -338,10 +338,10 @@ const localEvents = Effect.fn("connectSync.localEvents")(function* (
   asAgent: boolean,
 ) {
   // A link, symbolic or hard, could send another checkout's events to this PRD.
-  yield* checkedEntry(root, ".cairn/events.jsonl", "File", true).pipe(
+  yield* checkedEntry(root, ".prddd/events.jsonl", "File", true).pipe(
     Effect.catchDefect(() =>
       Effect.fail(
-        new ConnectError({ message: ".cairn/events.jsonl must be a file of its own, not a link." }),
+        new ConnectError({ message: ".prddd/events.jsonl must be a file of its own, not a link." }),
       ),
     ),
   );
@@ -365,7 +365,7 @@ const localEvents = Effect.fn("connectSync.localEvents")(function* (
       Schema.decodeEffect(ProgressEventJson)(content).pipe(
         Effect.map((event) => ({ id: EventId.make(sha256(content)), event })),
         Effect.mapError(
-          () => new ConnectError({ message: `.cairn/events.jsonl line ${line} is not an event.` }),
+          () => new ConnectError({ message: `.prddd/events.jsonl line ${line} is not an event.` }),
         ),
       ),
   );
@@ -440,13 +440,13 @@ const syncPlan = Effect.fn("connectSync.plan")(function* (
   const path = yield* Path.Path;
   const manifestFile = path.join(directory, "manifest.json");
   if (!(yield* checkedConnectEntry(manifestFile, "File"))) return false;
-  // The plan carries the notes in cairn.db: a link, symbolic or hard, could upload another
+  // The plan carries the notes in prddd.db: a link, symbolic or hard, could upload another
   // checkout's notes.
   yield* checkDatabasePaths(root).pipe(
     Effect.catchDefect(() =>
       Effect.fail(
         new ConnectError({
-          message: "The notes database in .cairn/ must be files of their own, not links.",
+          message: "The notes database in .prddd/ must be files of their own, not links.",
         }),
       ),
     ),
@@ -616,10 +616,10 @@ const ignored = (name: string) =>
   name === "connect.lock" ||
   String.endsWith(".hosted.md")(name) ||
   String.startsWith(".write-")(name) ||
-  String.startsWith("cairn.db")(name);
+  String.startsWith("prddd.db")(name);
 
 /**
- * `prd connect sync --watch`: a sync now and after each change to `.cairn/`, one second after the
+ * `prd connect sync --watch`: a sync now and after each change to `.prddd/`, one second after the
  * last change of a burst. Each sync is scoped on its own; a conflict is printed and the watch goes on.
  */
 export const syncWatch = Effect.gen(function* () {

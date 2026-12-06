@@ -157,10 +157,10 @@ it("a Mermaid block with no closing fence runs to the end of the document", () =
   expect(block).toEqual({ end: 5, source: "flowchart TD\n  a --> b\n", start: 1 });
 });
 
-const PLAN = Schema.decodeSync(Schema.fromJsonString(Manifest))(repo(".cairn/manifest.json"));
+const PLAN = Schema.decodeSync(Schema.fromJsonString(Manifest))(repo(".prddd/manifest.json"));
 
 it("this repository's plan has no bad-diagram or diagram-drift finding", () => {
-  const findings = lint(repo(".cairn/prd.md"), repo(".cairn/spec.md"), Option.some(PLAN), {
+  const findings = lint(repo(".prddd/prd.md"), repo(".prddd/spec.md"), Option.some(PLAN), {
     humanPaths: [],
   });
   expect(rulesOf(findings, "bad-diagram")).toEqual([]);
@@ -226,14 +226,14 @@ it.prop(
 );
 
 it("a spec with no markers has drifted from a manifest, and from no manifest has not", () => {
-  const spec = repo(".cairn/spec.md");
+  const spec = repo(".prddd/spec.md");
   const bare = Array.join(
     Array.filter(String.split(spec, "\n"), (line) => line !== STACKS_OPEN && line !== STACKS_CLOSE),
     "\n",
   );
   expect(
     Array.length(
-      rulesOf(lint(repo(".cairn/prd.md"), bare, Option.some(PLAN), NO_GATES), "diagram-drift"),
+      rulesOf(lint(repo(".prddd/prd.md"), bare, Option.some(PLAN), NO_GATES), "diagram-drift"),
     ),
   ).toBe(1);
   expect(rulesOf(lint(PRD, SPEC, Option.none(), NO_GATES), "diagram-drift")).toEqual([]);

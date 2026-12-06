@@ -5,7 +5,7 @@ import { Array, Effect, Option, Order, Record, Schema } from "effect";
 import { initialTransition, transition } from "xstate";
 import { getShortestPaths } from "xstate/graph";
 
-import repoManifest from "../../../.cairn/manifest.json" with { type: "json" };
+import repoManifest from "../../../.prddd/manifest.json" with { type: "json" };
 import { TaskInput, statusOf, taskMachine } from "../src/task-machine.ts";
 
 const migration: TaskInput = {

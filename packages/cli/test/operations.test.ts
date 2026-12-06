@@ -34,8 +34,8 @@ const ids = {
   ...operations.ids,
   run: () =>
     Effect.gen(function* () {
-      yield* write(".cairn/prd.md", "new PRD");
-      yield* write(".cairn/prd.md", "updated PRD");
+      yield* write(".prddd/prd.md", "new PRD");
+      yield* write(".prddd/prd.md", "updated PRD");
       return yield* Effect.fail(refused);
     }),
 };
@@ -65,12 +65,12 @@ it.effect("validates input before checking initialization and reports only files
     expect(Result.getFailure(missing)).toMatchObject({
       value: { code: "not-initialized", hint: "Call init first." },
     });
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
     const failed = yield* invoke({ check: false });
     expect(Result.getFailure(failed)).toMatchObject({
-      value: { code: "refused", changed: [".cairn/prd.md"] },
+      value: { code: "refused", changed: [".prddd/prd.md"] },
     });
-    const bytes = yield* fs.readFileString(path.join(root, ".cairn", "prd.md"));
+    const bytes = yield* fs.readFileString(path.join(root, ".prddd", "prd.md"));
     expect(bytes).toBe("updated PRD");
   }).pipe(Effect.provide(NodeServices.layer)),
 );
@@ -81,13 +81,13 @@ it.effect("status skips a live write and reports its interruption only once afte
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
     const checkout = MainCheckout.fixed(root);
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
     const ready = yield* Deferred.make<void>();
     const op = {
       ...operations.ids,
       run: () =>
         Effect.gen(function* () {
-          yield* write(".cairn/spec.md", "complete");
+          yield* write(".prddd/spec.md", "complete");
           yield* Deferred.succeed(ready, undefined);
           return yield* Effect.never;
         }),
@@ -102,10 +102,10 @@ it.effect("status skips a live write and reports its interruption only once afte
     expect(active).toEqual([]);
     yield* Fiber.interrupt(writing);
     const after = yield* report;
-    expect(after).toEqual(["ids was interrupted. Changed files: .cairn/spec.md."]);
+    expect(after).toEqual(["ids was interrupted. Changed files: .prddd/spec.md."]);
     const again = yield* report;
     expect(again).toEqual([]);
-    const contents = yield* fs.readDirectory(path.join(root, ".cairn"));
+    const contents = yield* fs.readDirectory(path.join(root, ".prddd"));
     expect(Array.some(contents, String.startsWith(".write-"))).toBe(false);
   }).pipe(Effect.provide(NodeServices.layer)),
 );
@@ -115,7 +115,7 @@ it.effect("recovers the published inode after a process dies between rename and 
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     const report = runOperation(warnings, { task: null }).pipe(
       Effect.provide(MainCheckout.fixed(root)),
@@ -128,8 +128,8 @@ it.effect("recovers the published inode after a process dies between rename and 
     yield* Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
       yield* sql`INSERT INTO operations(id,name,started_at,owner_pid) VALUES ('killed','ids','2026-11-29',2147483647)`;
-      yield* sql`INSERT INTO operation_replacements VALUES ('killed','.cairn/prd.md',${stat.dev.toString()},${inode}), ('killed','.cairn/spec.md',${stat.dev.toString()},${inode})`;
-    }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
+      yield* sql`INSERT INTO operation_replacements VALUES ('killed','.prddd/prd.md',${stat.dev.toString()},${inode}), ('killed','.prddd/spec.md',${stat.dev.toString()},${inode})`;
+    }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
     // Crash the second publisher after its rename. SQLite rolls back its transaction,
     // while the filesystem still holds the second inode.
     yield* Effect.gen(function* () {
@@ -139,10 +139,10 @@ it.effect("recovers the published inode after a process dies between rename and 
       const next = yield* fs.stat(draft);
       const nextInode = Option.getOrThrow(next.ino).toString();
       const device = next.dev.toString();
-      yield* journal.staged(".cairn/prd.md", device, nextInode);
+      yield* journal.staged(".prddd/prd.md", device, nextInode);
       const died = yield* Effect.exit(
         journal.publish(
-          ".cairn/prd.md",
+          ".prddd/prd.md",
           device,
           nextInode,
           fs.rename(draft, file).pipe(Effect.andThen(Effect.die("interruption after rename"))),
@@ -153,13 +153,13 @@ it.effect("recovers the published inode after a process dies between rename and 
       expect(bytes).toBe("second publication");
       const sql = yield* SqlClient.SqlClient;
       yield* sql`UPDATE operations SET owner_pid=2147483647 WHERE id='second'`;
-    }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
+    }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
     // An owner this process cannot see counts as gone only once its lease lapses.
     yield* TestClock.adjust(Duration.seconds(31));
     const recovered = yield* report;
     expect(recovered).toEqual([
-      "ids was interrupted. Changed files: .cairn/prd.md.",
-      "second-write was interrupted. Changed files: .cairn/prd.md.",
+      "ids was interrupted. Changed files: .prddd/prd.md.",
+      "second-write was interrupted. Changed files: .prddd/prd.md.",
     ]);
     const second = yield* report;
     expect(second).toEqual([]);
@@ -167,14 +167,14 @@ it.effect("recovers the published inode after a process dies between rename and 
 );
 
 it.effect(
-  "init opens the journal after creating .cairn and a later defect reports its published files",
+  "init opens the journal after creating .prddd and a later defect reports its published files",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
       const checkout = MainCheckout.fixed(root);
-      const directory = path.join(root, ".cairn");
+      const directory = path.join(root, ".prddd");
       const reported: string[] = [];
       const init = {
         ...operations.init,
@@ -183,8 +183,8 @@ it.effect(
             yield* fs.makeDirectory(directory).pipe(Effect.orDie);
             const context = yield* OperationContext;
             yield* context.progress("writing", 0, 1);
-            yield* write(".cairn/prd.md", "draft");
-            return { created: [".cairn/prd.md"], agentFiles: [] };
+            yield* write(".prddd/prd.md", "draft");
+            return { created: [".prddd/prd.md"], agentFiles: [] };
           }),
       };
       const output = yield* runOperation(init, { agentFiles: false }, (message) =>
@@ -192,12 +192,12 @@ it.effect(
           reported.push(message);
         }),
       ).pipe(Effect.provide(checkout));
-      expect(output.created).toEqual([".cairn/prd.md"]);
+      expect(output.created).toEqual([".prddd/prd.md"]);
       expect(reported).toEqual(["writing"]);
       const crash = {
         ...operations.ids,
         run: () =>
-          write(".cairn/spec.md", "published").pipe(
+          write(".prddd/spec.md", "published").pipe(
             Effect.andThen(Effect.die("private internal detail")),
           ),
       };
@@ -206,12 +206,12 @@ it.effect(
         Effect.provide(checkout),
       );
       expect(Result.getFailure(result)).toMatchObject({
-        value: { code: "internal", changed: [".cairn/spec.md"] },
+        value: { code: "internal", changed: [".prddd/spec.md"] },
       });
       const rows = yield* Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         return yield* sql`SELECT name,outcome FROM operations ORDER BY rowid`;
-      }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
+      }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
       expect(rows).toEqual([
         { name: "init", outcome: "ok" },
         { name: "ids", outcome: "failed" },
@@ -225,7 +225,7 @@ it.effect("rejects linked checkout entries during initial and deferred journal o
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
     const target = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     const checkout = MainCheckout.fixed(root);
     const report = runOperation(warnings, { task: null }).pipe(
       Effect.result,
@@ -252,7 +252,7 @@ it.effect("rejects linked checkout entries during initial and deferred journal o
     yield* fs.remove(directory);
     yield* fs.makeDirectory(directory);
     yield* Effect.forEach(
-      ["cairn.db", "cairn.db-shm", "cairn.db-wal", "cairn.db-journal"],
+      ["prddd.db", "prddd.db-shm", "prddd.db-wal", "prddd.db-journal"],
       (file) =>
         Effect.gen(function* () {
           const entry = path.join(directory, file);
@@ -274,7 +274,7 @@ it.effect(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const directory = path.join(root, ".cairn");
+      const directory = path.join(root, ".prddd");
       const checkout = MainCheckout.fixed(root);
       yield* fs.makeDirectory(directory);
       const publish = (target: string) =>
@@ -287,7 +287,7 @@ it.effect(
         ).pipe(Effect.provide(checkout), Effect.result);
       yield* fs.symlink(directory, path.join(root, "alias"));
       yield* fs.symlink(path.join(directory, "target"), path.join(directory, "link"));
-      yield* Effect.forEach(["alias/file", ".cairn/link", "../another-file"], (target) =>
+      yield* Effect.forEach(["alias/file", ".prddd/link", "../another-file"], (target) =>
         Effect.gen(function* () {
           const rejected = yield* publish(target);
           expect(Result.getFailure(rejected)).toMatchObject({ value: { changed: [] } });
@@ -296,10 +296,10 @@ it.effect(
       yield* Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         yield* sql`CREATE TRIGGER fail_finish BEFORE UPDATE OF outcome ON operations BEGIN SELECT RAISE(ABORT, 'fixture'); END`;
-      }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
-      const late = yield* publish(".cairn/prd.md");
+      }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
+      const late = yield* publish(".prddd/prd.md");
       expect(Result.getFailure(late)).toMatchObject({
-        value: { code: "internal", changed: [".cairn/prd.md"] },
+        value: { code: "internal", changed: [".prddd/prd.md"] },
       });
     }).pipe(Effect.provide(NodeServices.layer)),
 );
@@ -309,7 +309,7 @@ it.effect("closes a failed publication with its renamed paths or retains recover
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     const checkout = MainCheckout.fixed(root);
     yield* runOperation(warnings, { task: null }).pipe(Effect.provide(checkout));
@@ -322,18 +322,18 @@ it.effect("closes a failed publication with its renamed paths or retains recover
         Effect.provide(checkout),
       );
       const failed = yield* invoke;
-      expect(Result.getFailure(failed)).toMatchObject({ value: { changed: [".cairn/prd.md"] } });
+      expect(Result.getFailure(failed)).toMatchObject({ value: { changed: [".prddd/prd.md"] } });
       const closed = yield* sql`SELECT outcome,changed FROM operations WHERE name='ids'`;
-      expect(closed).toEqual([{ outcome: "failed", changed: '[".cairn/prd.md"]' }]);
+      expect(closed).toEqual([{ outcome: "failed", changed: '[".prddd/prd.md"]' }]);
 
       yield* sql`CREATE TRIGGER fail_finish BEFORE UPDATE OF outcome ON operations
         BEGIN SELECT RAISE(ABORT, 'fixture'); END`;
       const unclosed = yield* invoke;
-      expect(Result.getFailure(unclosed)).toMatchObject({ value: { changed: [".cairn/prd.md"] } });
+      expect(Result.getFailure(unclosed)).toMatchObject({ value: { changed: [".prddd/prd.md"] } });
       const pending = yield* sql`SELECT path FROM operation_replacements JOIN operations
         ON operations.id=operation_replacements.operation_id WHERE outcome IS NULL`;
-      expect(pending).toEqual([{ path: ".cairn/prd.md" }]);
-    }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
+      expect(pending).toEqual([{ path: ".prddd/prd.md" }]);
+    }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
   }).pipe(Effect.provide(NodeServices.layer)),
 );
 
@@ -342,7 +342,7 @@ it.effect("only a successful status acknowledges its warnings across overlapping
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     const checkout = MainCheckout.fixed(root);
     const report = runOperation(warnings, { task: null }).pipe(Effect.provide(checkout));
@@ -350,7 +350,7 @@ it.effect("only a successful status acknowledges its warnings across overlapping
     yield* Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
       yield* sql`INSERT INTO operations(id,name,started_at,outcome,owner_pid) VALUES ('old','init','2026-11-29','interrupted',1)`;
-    }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
+    }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
     const reserved = yield* Deferred.make<ReadonlyArray<string>>();
     const release = yield* Deferred.make<void>();
     const failing = {
@@ -390,7 +390,7 @@ it.effect(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const directory = path.join(root, ".cairn");
+      const directory = path.join(root, ".prddd");
       yield* fs.makeDirectory(directory);
       const report = runOperation(warnings, { task: null }).pipe(
         Effect.result,
@@ -400,7 +400,7 @@ it.effect(
       yield* Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         yield* sql`INSERT INTO operations(id,name,started_at,owner_pid) VALUES ('garbled','ids','2026-11-29','not-a-pid')`;
-      }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
+      }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
       const result = yield* report;
       expect(Result.getFailure(result)).toMatchObject({ value: { code: "internal" } });
     }).pipe(Effect.provide(NodeServices.layer)),
@@ -411,7 +411,7 @@ it.effect("renews an operation's lease every 10 seconds while it runs and stops 
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     /** Runs an operation that reports its id and then waits for `release`. */
     const waiting = Effect.fnUntraced(function* (release: Deferred.Deferred<void>) {
@@ -442,7 +442,7 @@ it.effect("renews an operation's lease every 10 seconds while it runs and stops 
     const renewed = Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
       return yield* sql`SELECT renewed_at FROM operations WHERE id=${id}`;
-    }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
+    }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
     const atStart = yield* renewed;
     expect(atStart).toEqual([{ renewedAt: 0 }]);
     yield* TestClock.adjust(Duration.seconds(10));

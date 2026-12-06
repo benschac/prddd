@@ -214,25 +214,25 @@ const optionsOf = (given: Partial<PlanOptions> = {}): PlanOptions => ({
 
 const NAMES = ["prd.md", "spec.md", "manifest.json", "spec.json"] as const;
 
-/** A repository whose `.cairn/` holds the given files, and a way to run `prd plan` in it. */
+/** A repository whose `.prddd/` holds the given files, and a way to run `prd plan` in it. */
 const setup = (files: Readonly<Record<string, string>>) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
     const write = (name: string, content: string) =>
-      fs.writeFileString(path.join(root, ".cairn", name), content);
+      fs.writeFileString(path.join(root, ".prddd", name), content);
     yield* Effect.forEach(Record.toEntries(files), ([name, content]) => write(name, content), {
       discard: true,
     });
     const read = (name: string) =>
-      fs.readFileString(path.join(root, ".cairn", name)).pipe(
+      fs.readFileString(path.join(root, ".prddd", name)).pipe(
         Effect.asSome,
         Effect.catchTag("PlatformError", () => Effect.succeedNone),
       );
     const text = (name: string) => read(name).pipe(Effect.map(Option.getOrElse(() => "")));
-    const remove = (name: string) => fs.remove(path.join(root, ".cairn", name));
+    const remove = (name: string) => fs.remove(path.join(root, ".prddd", name));
     const snapshot = Effect.forEach(NAMES, read);
     const manifestOf = text("manifest.json").pipe(Effect.flatMap(decodeManifest));
     const indexOf = text("spec.json").pipe(Effect.flatMap(decodeIndex));
@@ -499,9 +499,9 @@ it.effect(
         expect(asked).toEqual(NOTHING);
         expect(lines).toEqual([
           expect.stringContaining(
-            ".cairn/spec.md:3 stale-section spec.capture implements prd.capture",
+            ".prddd/spec.md:3 stale-section spec.capture implements prd.capture",
           ),
-          ".cairn/manifest.json stale-task t1 builds spec.capture, which is stale.",
+          ".prddd/manifest.json stale-task t1 builds spec.capture, which is stale.",
           UP_TO_DATE,
         ]);
         const now3 = yield* snapshot;
@@ -699,11 +699,11 @@ const gitIn = Effect.fn("gitIn")(function* (directory: string, args: ReadonlyArr
   ).pipe(Effect.orDie);
 });
 
-/** Commits `.cairn/prd.md` as it is now. */
+/** Commits `.prddd/prd.md` as it is now. */
 const commitPrd = (root: string, subject: string) =>
   Effect.forEach(
     [
-      ["add", ".cairn/prd.md"],
+      ["add", ".prddd/prd.md"],
       ["commit", "--quiet", "-m", subject],
     ],
     (args) => gitIn(root, args),
@@ -1146,10 +1146,10 @@ it.effect.prop(
         ...(at % 3 === 1 ? { indexedFrom: bodyHashOf(section.body) } : {}),
       });
       const index: SpecIndex = {
-        manifest: ".cairn/manifest.json",
-        prd: ".cairn/prd.md",
+        manifest: ".prddd/manifest.json",
+        prd: ".prddd/prd.md",
         sections: Array.map(sections, entry),
-        source: ".cairn/spec.md",
+        source: ".prddd/spec.md",
         tasks: [],
         version: 1,
       };

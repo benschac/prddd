@@ -39,7 +39,7 @@ export const shippedAgentFiles = Effect.gen(function* () {
 /**
  * Where `relative` is written: itself, or, when `follow` is set, what a symbolic link there resolves to
  * inside `root`. A link that is not followed, or that leads outside `root` or into the workspace
- * (`.cairn/`, `.gitignore`, `.git/`), is refused with `file-error`.
+ * (`.prddd/`, `.gitignore`, `.git/`), is refused with `file-error`.
  */
 const targetOf = Effect.fn("agentFiles.targetOf")(function* (
   root: string,
@@ -56,7 +56,7 @@ const targetOf = Effect.fn("agentFiles.targetOf")(function* (
   if (!Option.exists(info, (found) => found.type === "SymbolicLink")) return relative;
   const refused = fileProblem(
     follow
-      ? `${relative} is a symbolic link that does not resolve to a file in the repository outside .cairn/, so prd init did not write to it`
+      ? `${relative} is a symbolic link that does not resolve to a file in the repository outside .prddd/, so prd init did not write to it`
       : `${relative} is a symbolic link, so prd init did not write to it`,
   );
   if (!follow) return yield* refused;
@@ -71,7 +71,7 @@ const targetOf = Effect.fn("agentFiles.targetOf")(function* (
     String.startsWith(`..${path.sep}`)(inside) ||
     inside === ".gitignore" ||
     String.startsWith(`.git${path.sep}`)(inside) ||
-    String.startsWith(`.cairn${path.sep}`)(inside);
+    String.startsWith(`.prddd${path.sep}`)(inside);
   return away ? yield* refused : inside;
 });
 

@@ -10,7 +10,7 @@ import { loadBrief } from "../workspace.ts";
 const DEFAULT_BASE = "http://localhost:4310";
 
 /** The line `prd brief` prints on standard error for a task the manifest does not have. */
-const unknownLine = (id: string) => `Unknown task ${id}: .cairn/manifest.json has no such task.`;
+const unknownLine = (id: string) => `Unknown task ${id}: .prddd/manifest.json has no such task.`;
 
 /** Task IDs the manifest does not have, one line of `message` each. */
 class UnknownBriefTask extends Schema.TaggedError<
@@ -31,7 +31,7 @@ class UnknownBriefTask extends Schema.TaggedError<
 
 /**
  * `prd brief` (see `spec.cli.prd-brief`): the plan's part for the named tasks, in build order with
- * landed tasks left out, then the text of `.cairn/brief.md`. It reads the trace the way
+ * landed tasks left out, then the text of `.prddd/brief.md`. It reads the trace the way
  * `prd status --json` builds it, without the notes, and writes nothing. When every named task has
  * landed it returns no tasks and no markdown.
  */

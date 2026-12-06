@@ -36,7 +36,7 @@ Array.forEach(["eof", "SIGTERM", "SIGINT"] as const, (end) => {
             ]),
           }),
         )(result);
-        expect(legacy.content[0].text).toContain(".cairn/prd.md");
+        expect(legacy.content[0].text).toContain(".prddd/prd.md");
         if (end === "eof") child.stdin.end();
         else child.kill(end);
         const observed = yield* Effect.promise(() => exited);

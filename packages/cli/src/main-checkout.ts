@@ -49,7 +49,7 @@ export const gitCommonDir = Effect.fn("gitCommonDir")(function* (directory: stri
   });
 });
 
-/** The main checkout of the repository, found from git's common directory, so a linked worktree reaches the same `.cairn/` as everyone else. */
+/** The main checkout of the repository, found from git's common directory, so a linked worktree reaches the same `.prddd/` as everyone else. */
 export class MainCheckout extends Context.Service<
   MainCheckout,
   { readonly root: Effect.Effect<string, NotARepository> }

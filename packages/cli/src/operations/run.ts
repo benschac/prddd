@@ -52,9 +52,9 @@ const failure = (
 ): OperationError => ({ code, message, hint, field, changed: [] });
 const internal = () =>
   failure("internal", "The operation could not finish.", "Check the repository and retry.");
-/** The failure of any operation but init in a checkout without `.cairn/`. */
+/** The failure of any operation but init in a checkout without `.prddd/`. */
 export const notInitialized = () =>
-  failure("not-initialized", "The repository has no .cairn directory.", "Call init first.");
+  failure("not-initialized", "The repository has no .prddd directory.", "Call init first.");
 export const errorOf = (error: Operational, changed: ReadonlyArray<string>): OperationError => ({
   ...error.operationError(),
   message: error.message,
@@ -130,8 +130,8 @@ export const runOperation = <I extends Schema.Top, O extends Schema.Top, R>(
           failure("not-a-repository", error.message, "Run the command in a git checkout."),
         ),
       );
-      const directory = path.join(root, ".cairn");
-      const exists = checkedEntry(root, ".cairn", "Directory").pipe(Effect.mapError(internal));
+      const directory = path.join(root, ".prddd");
+      const exists = checkedEntry(root, ".prddd", "Directory").pipe(Effect.mapError(internal));
       const initialized = yield* exists;
       if (!initialized && op.name !== "init") return yield* Effect.fail(notInitialized());
       const changed = yield* Ref.make<ReadonlyArray<string>>([]);
@@ -145,7 +145,7 @@ export const runOperation = <I extends Schema.Top, O extends Schema.Top, R>(
             Effect.provideService(FileSystem.FileSystem, fs),
             Effect.provideService(Path.Path, path),
           );
-          const sql = yield* RcMap.get(databases, path.join(directory, "cairn.db")).pipe(
+          const sql = yield* RcMap.get(databases, path.join(directory, "prddd.db")).pipe(
             Effect.provideService(Scope.Scope, scope),
           );
           return yield* makeJournal(id, op.name, started, root).pipe(
@@ -155,8 +155,8 @@ export const runOperation = <I extends Schema.Top, O extends Schema.Top, R>(
           );
         }).pipe(Effect.orDie),
       );
-      // Set once the journal is in place: at once in a checkout that has `.cairn/`, and for init
-      // once its bootstrap renames the new `.cairn/` into place.
+      // Set once the journal is in place: at once in a checkout that has `.prddd/`, and for init
+      // once its bootstrap renames the new `.prddd/` into place.
       const visible = yield* Deferred.make<void>();
       const bootstrap: (typeof WriteLog)["Service"]["bootstrap"] = (draft, files, rename) =>
         Effect.gen(function* () {
@@ -164,7 +164,7 @@ export const runOperation = <I extends Schema.Top, O extends Schema.Top, R>(
           // killed immediately after rename leaves both the files and their recovery record in place.
           yield* startOperation(id, op.name, started, files).pipe(
             Effect.provide(
-              migrations.pipe(Layer.provideMerge(sqliteClient(path.join(draft, "cairn.db")))),
+              migrations.pipe(Layer.provideMerge(sqliteClient(path.join(draft, "prddd.db")))),
             ),
             Effect.provideService(FileSystem.FileSystem, fs),
             Effect.provideService(Path.Path, path),

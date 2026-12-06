@@ -3,8 +3,8 @@
 //   pnpm tasks          every unfinished task: drifted, claimed, ready or blocked
 //   pnpm tasks <id>     one task: what it waits on, its files and its spec sections as line ranges of the spec
 //
-// The manifest is the plan only and does not say what is free. This joins .cairn/manifest.json with the Cairn-Task
-// trailers on origin/main, .cairn/backfill.json, the open and merged pull requests, the git worktrees and the
+// The manifest is the plan only and does not say what is free. This joins .prddd/manifest.json with the Cairn-Task
+// trailers on origin/main, .prddd/backfill.json, the open and merged pull requests, the git worktrees and the
 // cairn/work channel of the board, so
 // nobody has to read the manifest or the spec index whole. A source that cannot be reached is named in a note and
 // left out; the report still prints.
@@ -51,10 +51,10 @@ import { judgeThreads, loadConfig } from "./reply-questions.ts";
 
 const TRUNK = "origin/main";
 const CHANNEL = "cairn/work";
-const MANIFEST = ".cairn/manifest.json";
-const BACKFILL = ".cairn/backfill.json";
-const CONFIG = ".cairn/config.json";
-const SPEC_INDEX = ".cairn/spec.json";
+const MANIFEST = ".prddd/manifest.json";
+const BACKFILL = ".prddd/backfill.json";
+const CONFIG = ".prddd/config.json";
+const SPEC_INDEX = ".prddd/spec.json";
 const LIST_LIMIT = 300;
 const THREAD_LIMIT = 200;
 
@@ -205,7 +205,7 @@ const tasks = Effect.fn("tasks")(function* ({ task }: { task: Option.Option<stri
 
   const now = yield* DateTime.now;
   const given = { trailers, backfilled, merged: onTrunk, open, worktrees, threads, now };
-  // The judge's settings are .cairn/config.json's, and building its layer reads its key or gateway token from the
+  // The judge's settings are .prddd/config.json's, and building its layer reads its key or gateway token from the
   // environment: without them the layer fails, and the regex of isOpen decides every thread.
   const judge: Layer.Layer<DecisionModel.DecisionModel, { readonly message: string }> =
     Layer.unwrap(

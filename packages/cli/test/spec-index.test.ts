@@ -75,7 +75,7 @@ const indexing = Effect.fn("indexing")(function* (input: SpecIndexInput, round =
 const manifestOf = Effect.fn("manifestOf")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const text = yield* fs.readFileString(
-    new URL("../../../.cairn/manifest.json", import.meta.url).pathname,
+    new URL("../../../.prddd/manifest.json", import.meta.url).pathname,
   );
   return yield* Schema.decodeEffect(Schema.fromJsonString(Manifest))(text);
 });

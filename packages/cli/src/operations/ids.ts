@@ -59,7 +59,7 @@ const run = Effect.fn("idsOperation")(function* ({ check }: typeof operations.id
   });
   const added = yield* Effect.forEach(changes, (change) =>
     Effect.gen(function* () {
-      const file = `.cairn/${change.name}`;
+      const file = `.prddd/${change.name}`;
       const lines = linesOf(change.markdown);
       const positions = HashMap.fromIterable(
         Array.flatMap(lines, (line, index) => {

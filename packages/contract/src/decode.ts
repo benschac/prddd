@@ -1,7 +1,7 @@
 import { Array, Option, Order, Result, Schema, SchemaIssue, String, pipe } from "effect";
 
 /**
- * Why a file in `.cairn/` did not decode: the file, the line when the file has lines (a line of
+ * Why a file in `.prddd/` did not decode: the file, the line when the file has lines (a line of
  * `events.jsonl`), and the field path, dot-separated and empty for the whole value.
  */
 export class DecodeError extends Schema.TaggedError<

@@ -78,9 +78,9 @@ const MANIFEST = encodeJson({
 });
 
 const FILES: Record<string, string> = {
-  ".cairn/manifest.json": MANIFEST,
-  ".cairn/prd.md": PRD,
-  ".cairn/spec.md": specWith(ORIGINAL),
+  ".prddd/manifest.json": MANIFEST,
+  ".prddd/prd.md": PRD,
+  ".prddd/spec.md": specWith(ORIGINAL),
 };
 
 /** What a `judge_examples` row holds, as the client reads it. */
@@ -113,7 +113,7 @@ const repository = (files: Record<string, string> = FILES) =>
     yield* Effect.forEach(Record.toEntries(files), ([name, content]) => put(name, content), {
       discard: true,
     });
-    const database = path.join(root, ".cairn", "cairn.db");
+    const database = path.join(root, ".prddd", "prddd.db");
     const judge = (fresh = false) =>
       runOperation(judgeOperation, { fresh, strict: false }).pipe(
         Effect.provide(Layer.mergeAll(scriptedJudge(), MainCheckout.fixed(root))),
@@ -125,7 +125,7 @@ const repository = (files: Record<string, string> = FILES) =>
       );
     const rows = query((sql) => sql<Row>`select * from judge_examples order by at, id`);
     const judgments = fs
-      .readFileString(path.join(root, ".cairn", "judgments.json"))
+      .readFileString(path.join(root, ".prddd", "judgments.json"))
       .pipe(Effect.map(decodeJudgments), Effect.orDie);
     return { judge, judgments, put, query, root, rows };
   });
@@ -201,7 +201,7 @@ it.effect(
             sql`insert into labels (id, example_id, question, answer, actor, at)
               values ('l1', ${labelled.id}, 'size', '{"type":"level","value":"too_large"}', 'human:Ada', '2026-12-02T00:00:00.000Z')`,
         );
-        yield* put(".cairn/spec.md", specWith(EDITED));
+        yield* put(".prddd/spec.md", specWith(EDITED));
         yield* judge();
         const after = yield* rows;
         // The first rows are as they were, and still hold the text the judge was given.
@@ -266,7 +266,7 @@ it.effect("a secret in the input is redacted before the row is stored", () =>
       const secret = "hunter2hunter2hunter2";
       const { judge, rows } = yield* repository({
         ...FILES,
-        ".cairn/spec.md": specWith(`The key is ${secret}.`),
+        ".prddd/spec.md": specWith(`The key is ${secret}.`),
         ".env": `NOTE_KEY=${secret}\n`,
       });
       yield* judge();
@@ -306,7 +306,7 @@ it.effect("two sections with one ID each keep their own example", () =>
   inRepository(
     Effect.gen(function* () {
       const twice = `# Spec {#spec.spec}\n\n## Store {#spec.store}\n\n- Implements: \`prd.store\`\n\nFirst body.\n\n## Store again {#spec.store}\n\n- Implements: \`prd.store\`\n\nSecond body.\n`;
-      const { judge, judgments, rows } = yield* repository({ ...FILES, ".cairn/spec.md": twice });
+      const { judge, judgments, rows } = yield* repository({ ...FILES, ".prddd/spec.md": twice });
       yield* judge();
       const stored = yield* rows;
       const written = yield* judgments;
@@ -398,8 +398,8 @@ it.effect("prd plan stores the section and task examples, the tasks under their 
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
-      yield* fs.writeFileString(path.join(root, ".cairn", "prd.md"), PLAN_PRD);
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
+      yield* fs.writeFileString(path.join(root, ".prddd", "prd.md"), PLAN_PRD);
       const database = yield* Layer.build(
         migrations.pipe(Layer.provideMerge(sqliteClient(":memory:"))),
       );
@@ -429,7 +429,7 @@ it.effect("prd plan stores the section and task examples, the tasks under their 
         ),
       );
       const stored = yield* sql<Row>`select * from judge_examples order by at, id`;
-      const manifest = yield* fs.readFileString(path.join(root, ".cairn", "manifest.json"));
+      const manifest = yield* fs.readFileString(path.join(root, ".prddd", "manifest.json"));
       const ids = Array.map(decodeManifest(manifest).tasks, ({ id }) => id);
       const targets = Array.dedupe(Array.map(stored, ({ target }) => target));
       expect(targets).toContain(encodeJson({ id: "spec.capture", kind: "section" }));

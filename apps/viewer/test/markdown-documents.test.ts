@@ -17,7 +17,7 @@ const headingIds = (source: string) =>
   );
 
 const renderDocument = (name: "prd" | "spec") => {
-  const source = readFileSync(new URL(`../../../.cairn/${name}.md`, import.meta.url), "utf8");
+  const source = readFileSync(new URL(`../../../.prddd/${name}.md`, import.meta.url), "utf8");
   return { source, elements: walk(render(source)) };
 };
 

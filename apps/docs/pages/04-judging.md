@@ -8,7 +8,7 @@ prd judge --fresh
 prd judge --strict
 ```
 
-The first command checks the current plan and reuses matching answers. Use the second to ask again. Strict mode exits unsuccessfully when a current judgment is flagged. Review `.cairn/judgments.json` to see what the judge evaluated.
+The first command checks the current plan and reuses matching answers. Use the second to ask again. Strict mode exits unsuccessfully when a current judgment is flagged. Review `.prddd/judgments.json` to see what the judge evaluated.
 
 Configure the judge independently from the planner. The current decision client uses TypeSafe. Its direct route reads `TYPESAFE_API_KEY`. Configure model choices in `routing.catalog` and access in `routing.access`. With an empty catalog the judge falls back to `judge.models`. The routing checkpoint considers the task and eligible models. At the task review, inspect the recommendation or choose a model and reasoning level yourself.
 

@@ -154,7 +154,7 @@ export class SessionNotFound
   implements HttpServerRespondable.Respondable
 {
   override get message() {
-    return `No session ${this.id} in cairn.db`;
+    return `No session ${this.id} in prddd.db`;
   }
 
   [HttpServerRespondable.symbol]() {
@@ -180,7 +180,7 @@ export class NoteNotFound extends Schema.TaggedError<
   { readonly brand: unique symbol }
 >()("NoteNotFound", { id: NoteId }) {
   override get message() {
-    return `No note ${this.id} in cairn.db`;
+    return `No note ${this.id} in prddd.db`;
   }
 }
 
@@ -224,7 +224,7 @@ export const migrations = SqliteMigrator.layer({
   }),
 });
 
-/** Stores redacted sessions and notes in `.cairn/cairn.db` and reads them back. */
+/** Stores redacted sessions and notes in `.prddd/prddd.db` and reads them back. */
 export class TraceStore extends Context.Service<
   TraceStore,
   {
@@ -471,13 +471,13 @@ export class TraceStore extends Context.Service<
   /** A fresh in-memory store, for tests. */
   static readonly layerMemory = TraceStore.layerAt(":memory:");
 
-  /** The store on `.cairn/cairn.db` in the main checkout, which every worktree shares. */
+  /** The store on `.prddd/prddd.db` in the main checkout, which every worktree shares. */
   static readonly layer = Layer.unwrap(
     Effect.gen(function* () {
       const checkout = yield* MainCheckout;
       const path = yield* Path.Path;
       const root = yield* checkout.root;
-      return TraceStore.layerAt(path.join(root, ".cairn", "cairn.db"));
+      return TraceStore.layerAt(path.join(root, ".prddd", "prddd.db"));
     }),
   );
 }

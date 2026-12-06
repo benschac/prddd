@@ -540,7 +540,7 @@
         "required": ["id", "harness"],
         "additionalProperties": true
       },
-      "description": "The subscriptions sessions run on, for allowance tracking and fee allocation, each with its own id. They stay in `cairn.db` and the private trace fields."
+      "description": "The subscriptions sessions run on, for allowance tracking and fee allocation, each with its own id. They stay in `prddd.db` and the private trace fields."
     },
     "verify": {
       "type": "object",

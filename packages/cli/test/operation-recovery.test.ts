@@ -12,7 +12,7 @@ it.effect("reclaims drafts and warning reservations of a dead owner whose PID wa
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     yield* Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
@@ -20,7 +20,7 @@ it.effect("reclaims drafts and warning reservations of a dead owner whose PID wa
       const live = yield* makeJournal("live", "ids", "2", root);
       const staleReporter = yield* makeJournal("stale", "status", "3", root);
       const status = yield* makeJournal("now", "status", "4", root);
-      const file = ".cairn/spec.md";
+      const file = ".prddd/spec.md";
       const stage = (log: typeof old) =>
         Effect.gen(function* () {
           const stageId = randomUUID();
@@ -58,7 +58,7 @@ it.effect("reclaims drafts and warning reservations of a dead owner whose PID wa
       expect(laterWarnings).toEqual([]);
     }).pipe(
       Effect.provide(
-        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(directory, "cairn.db")))),
+        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(directory, "prddd.db")))),
       ),
     );
   }).pipe(Effect.provide(NodeServices.layer)),
@@ -74,14 +74,14 @@ const unseenOwner = (elapsed: Duration.Duration) =>
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     return yield* Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
       const host = yield* makeJournal("host", "ids", "1", root);
       const status = yield* makeJournal("status", "status", "2", root);
       const stageId = randomUUID();
-      yield* host.reserve(".cairn/spec.md", stageId);
+      yield* host.reserve(".prddd/spec.md", stageId);
       const draft = path.join(directory, `.write-${stageId}`);
       yield* fs.makeDirectory(draft);
       yield* fs.writeFileString(path.join(draft, "spec.md"), "draft");
@@ -93,7 +93,7 @@ const unseenOwner = (elapsed: Duration.Duration) =>
       return { warnings, draftKept };
     }).pipe(
       Effect.provide(
-        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(directory, "cairn.db")))),
+        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(directory, "prddd.db")))),
       ),
     );
   }).pipe(Effect.provide(NodeServices.layer));
@@ -122,7 +122,7 @@ it.effect(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const directory = path.join(root, ".cairn");
+      const directory = path.join(root, ".prddd");
       yield* fs.makeDirectory(directory);
       const seen = yield* Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
@@ -131,7 +131,7 @@ it.effect(
         const stage = (log: typeof dead) =>
           Effect.gen(function* () {
             const stageId = randomUUID();
-            yield* log.reserve(".cairn/spec.md", stageId);
+            yield* log.reserve(".prddd/spec.md", stageId);
             const draft = path.join(directory, `.write-${stageId}`, "spec.md");
             yield* fs.makeDirectory(path.dirname(draft));
             yield* fs.writeFileString(draft, "draft");
@@ -158,7 +158,7 @@ it.effect(
         return { warnings, hostDraftKept };
       }).pipe(
         Effect.provide(
-          migrations.pipe(Layer.provideMerge(sqliteClient(path.join(directory, "cairn.db")))),
+          migrations.pipe(Layer.provideMerge(sqliteClient(path.join(directory, "prddd.db")))),
         ),
       );
       expect(seen).toEqual({
@@ -173,7 +173,7 @@ it.effect("a renewal that waited for the write lock is stamped when it is writte
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     const renewed = yield* Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
@@ -205,7 +205,7 @@ it.effect("a renewal that waited for the write lock is stamped when it is writte
       return stamped;
     }).pipe(
       Effect.provide(
-        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(directory, "cairn.db")))),
+        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(directory, "prddd.db")))),
       ),
     );
     expect(renewed).toEqual({ renewedAt: 40_000 });

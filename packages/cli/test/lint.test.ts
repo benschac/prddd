@@ -57,16 +57,16 @@ const PENDING = manifestOf({
   required: false,
 });
 
-/** Runs `prd lint` in a fresh main checkout whose `.cairn/` holds `files`. */
+/** Runs `prd lint` in a fresh main checkout whose `.prddd/` holds `files`. */
 const lintIn = (files: Record<string, string>) =>
   Effect.scoped(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+      yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
       yield* Effect.forEach(Record.toEntries(files), ([name, content]) =>
-        fs.writeFileString(path.join(root, ".cairn", name), content),
+        fs.writeFileString(path.join(root, ".prddd", name), content),
       );
       return yield* lintPlan().pipe(Effect.provide(MainCheckout.fixed(root)));
     }),
@@ -151,7 +151,7 @@ it.effect("a plan with no spec.md yet fails with MissingFile", () =>
   }),
 );
 
-it("prints a finding as file:line rule message, under .cairn/, and leaves out a line it has none of", () => {
+it("prints a finding as file:line rule message, under .prddd/, and leaves out a line it has none of", () => {
   expect(
     formatFinding({
       file: "prd.md",
@@ -160,7 +160,7 @@ it("prints a finding as file:line rule message, under .cairn/, and leaves out a 
       rule: "missing-id",
       severity: "error",
     }),
-  ).toBe('.cairn/prd.md:5 missing-id The heading "Billing" has no ID. Run prd ids to add one.');
+  ).toBe('.prddd/prd.md:5 missing-id The heading "Billing" has no ID. Run prd ids to add one.');
   expect(
     formatFinding({
       file: "manifest.json",
@@ -170,6 +170,6 @@ it("prints a finding as file:line rule message, under .cairn/, and leaves out a 
       severity: "error",
     }),
   ).toBe(
-    ".cairn/manifest.json worktree-clash t1 and t2 share worktree wt-1 and neither depends on the other.",
+    ".prddd/manifest.json worktree-clash t1 and t2 share worktree wt-1 and neither depends on the other.",
   );
 });

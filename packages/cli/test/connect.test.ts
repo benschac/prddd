@@ -180,9 +180,9 @@ it.effect(
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const root = yield* fs.makeTempDirectoryScoped();
-      const prd = path.join(root, ".cairn", "prd.md");
-      const manifest = path.join(root, ".cairn", "connect.json");
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
+      const prd = path.join(root, ".prddd", "prd.md");
+      const manifest = path.join(root, ".prddd", "connect.json");
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
       yield* fs.writeFileString(prd, "# My own draft\n");
       const calls: Array<string> = [];
       const run = connect(address).pipe(

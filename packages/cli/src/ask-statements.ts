@@ -43,7 +43,7 @@ export const REWRITE_QUESTION = "Your words:";
 export const draftWarning = (count: number, inPart = false) =>
   inPart
     ? `Warning: planned against ${count} draft statement(s) in this part.`
-    : `Warning: planned against ${count} draft statement(s). Confirm them in .cairn/prd.md, or run prd plan again to be asked.`;
+    : `Warning: planned against ${count} draft statement(s). Confirm them in .prddd/prd.md, or run prd plan again to be asked.`;
 
 /** The IDs a part run is held to, or none for a run of the whole PRD: a statement counts when its owner is among them. */
 export type Owners = Option.Option<HashSet.HashSet<string>>;

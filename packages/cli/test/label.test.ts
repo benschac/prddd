@@ -70,9 +70,9 @@ const sizeScript = {
 };
 
 const files = (title: string): Record<string, string> => ({
-  ".cairn/manifest.json": manifestOf(title),
-  ".cairn/prd.md": PRD,
-  ".cairn/spec.md": specWith("Keep every note in one file on disk."),
+  ".prddd/manifest.json": manifestOf(title),
+  ".prddd/prd.md": PRD,
+  ".prddd/spec.md": specWith("Keep every note in one file on disk."),
 });
 
 interface LabelRow {
@@ -93,7 +93,7 @@ const repository = (title: string, extra: Record<string, string> = {}) =>
       fs
         .makeDirectory(path.dirname(path.join(root, name)), { recursive: true })
         .pipe(Effect.andThen(fs.writeFileString(path.join(root, name), content)));
-    const read = (name: string) => fs.readFileString(path.join(root, ".cairn", name));
+    const read = (name: string) => fs.readFileString(path.join(root, ".prddd", name));
     yield* Effect.forEach(Record.toEntries({ ...files(title), ...extra }), ([name, content]) =>
       put(name, content),
     );
@@ -115,14 +115,14 @@ const repository = (title: string, extra: Record<string, string> = {}) =>
     const query = <A>(run: (sql: SqlClient.SqlClient) => Effect.Effect<A, unknown>) =>
       SqlClient.SqlClient.use(run).pipe(
         Effect.provide(
-          migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".cairn", "cairn.db")))),
+          migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".prddd", "prddd.db")))),
         ),
         Effect.orDie,
       );
     // The database as it is, with no migration run on it.
     const raw = <A>(run: (sql: SqlClient.SqlClient) => Effect.Effect<A, unknown>) =>
       SqlClient.SqlClient.use(run).pipe(
-        Effect.provide(sqliteClient(path.join(root, ".cairn", "cairn.db"))),
+        Effect.provide(sqliteClient(path.join(root, ".prddd", "prddd.db"))),
         Effect.orDie,
       );
     const labels = query(
@@ -232,7 +232,7 @@ it.effect(
         expect(after).toEqual(before);
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const events = yield* fs.exists(path.join(root, ".cairn", "events.jsonl"));
+        const events = yield* fs.exists(path.join(root, ".prddd", "events.jsonl"));
         expect(events).toBe(false);
         yield* judge();
         yield* judge(true);
@@ -309,7 +309,7 @@ it.effect(
         );
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const created = yield* fs.exists(path.join(root, ".cairn", "cairn.db"));
+        const created = yield* fs.exists(path.join(root, ".prddd", "prddd.db"));
         expect(created).toBe(false);
       }),
     ),
@@ -323,7 +323,7 @@ it.effect(
         const { judge, labelAs, labels, put } = yield* repository("Right");
         yield* judge();
         yield* put(
-          ".cairn/spec.md",
+          ".prddd/spec.md",
           specWith("Keep every note in one file, and a copy in the cloud."),
         );
         // A .env the Redactor cannot read safely makes it fail closed, so the new input has no example.
@@ -370,7 +370,7 @@ it.effect("labels a judgment whose task is not in the manifest yet", () =>
       yield* judge();
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      yield* fs.remove(path.join(root, ".cairn", "manifest.json"));
+      yield* fs.remove(path.join(root, ".prddd", "manifest.json"));
       yield* labelAs("t3", "size", "too_large");
       const stored = yield* labels;
       expect(Array.map(stored, ({ actor }) => actor)).toEqual(["human:Ada"]);

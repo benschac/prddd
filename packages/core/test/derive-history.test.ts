@@ -4,19 +4,19 @@ import { BackfillJson, EventJson, Manifest, emptyBackfill } from "@prddd/contrac
 import { expect, it } from "@effect/vitest";
 import { Array, Record, Schema, String, pipe } from "effect";
 
-import repoManifest from "../../../.cairn/manifest.json" with { type: "json" };
+import repoManifest from "../../../.prddd/manifest.json" with { type: "json" };
 import { GitCommit, derive } from "../src/derive.ts";
 
 const repo = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
 
 const manifest = Schema.decodeUnknownSync(Manifest)(repoManifest);
 const events = pipe(
-  repo(".cairn/events.jsonl"),
+  repo(".prddd/events.jsonl"),
   String.split("\n"),
   Array.filter(String.isNonEmpty),
   Array.map((line) => Schema.decodeUnknownSync(EventJson)(line)),
 );
-const backfill = Schema.decodeUnknownSync(BackfillJson)(repo(".cairn/backfill.json"));
+const backfill = Schema.decodeUnknownSync(BackfillJson)(repo(".prddd/backfill.json"));
 
 /** Each backfilled sha as the base branch shows it: no trailer, reached by the base. */
 const backfilled = Array.map(Record.keys(backfill.commits), (sha) =>

@@ -1,4 +1,4 @@
-// Writes the JSON Schemas of what a file in .cairn/ holds, for `@prddd/contract/js` to ship
+// Writes the JSON Schemas of what a file in .prddd/ holds, for `@prddd/contract/js` to ship
 // (spec.contract.javascript-entry):
 //
 //   node packages/contract/scripts/generate-schema.ts           write schema/*.schema.json

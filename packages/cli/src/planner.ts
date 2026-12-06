@@ -306,12 +306,12 @@ const promptUrl = (name: string) => new URL(`../prompts/${name}.md`, import.meta
 
 /**
  * The worked example of the spec prompt is this repository's own spec (`spec.planning.planner-service`).
- * It is read from `.cairn/spec.md` by its path from this file, not copied under `prompts/`, so the
+ * It is read from `.prddd/spec.md` by its path from this file, not copied under `prompts/`, so the
  * example cannot drift from the spec. A known limit: the CLI has to run from a checkout of this
  * repository (it is a private package of this monorepo) or the file is missing, and the layer
  * fails with a `PromptError` naming it.
  */
-const exampleUrl = new URL("../../../.cairn/spec.md", import.meta.url);
+const exampleUrl = new URL("../../../.prddd/spec.md", import.meta.url);
 
 const readText = Effect.fn("readText")(
   function* (_prompt: string, url: URL) {

@@ -1,8 +1,8 @@
 import { expect, it } from "@effect/vitest";
 import { Array, Predicate, Schema, Struct } from "effect";
 
-import repoManifest from "../../../.cairn/manifest.json" with { type: "json" };
-import repoSpecIndex from "../../../.cairn/spec.json" with { type: "json" };
+import repoManifest from "../../../.prddd/manifest.json" with { type: "json" };
+import repoSpecIndex from "../../../.prddd/spec.json" with { type: "json" };
 import { Manifest, OrderedAfter, SpecIndex } from "../src/index.ts";
 
 /** `value` as JSON on one line, its keys in the order it holds them. */

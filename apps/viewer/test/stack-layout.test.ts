@@ -3,7 +3,7 @@ import { TaskIdOrder } from "@prddd/core/stacks";
 import { expect, it } from "@effect/vitest";
 import { Array, Number, Option, Order, Record, Schema, pipe } from "effect";
 
-import manifestJson from "../../../.cairn/manifest.json" with { type: "json" };
+import manifestJson from "../../../.prddd/manifest.json" with { type: "json" };
 import { stackLayoutOf, type LayoutTask, type StackLayout } from "../src/stacks.ts";
 
 const id = (n: number): TaskId => TaskId.make(`t${n}`);

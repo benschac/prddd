@@ -50,7 +50,7 @@ export const sandbox = Effect.gen(function* () {
       "Initial fixture",
     ]),
   );
-  const dir = path.join(root, ".cairn");
+  const dir = path.join(root, ".prddd");
   const seed = Effect.fn("seed")(function* (
     prd: string,
     spec: string,
@@ -70,7 +70,7 @@ export const sandbox = Effect.gen(function* () {
     const files = yield* fs.readDirectory(dir);
     return yield* Effect.forEach(
       Array.sort(
-        Array.filter(files, (file) => !String.startsWith("cairn.db")(file)),
+        Array.filter(files, (file) => !String.startsWith("prddd.db")(file)),
         String.Order,
       ),
       (file) =>

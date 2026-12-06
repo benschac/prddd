@@ -95,18 +95,18 @@ const TempRepository = Layer.effect(
   }),
 );
 
-const CAIRN_FILES = ["prd.md", "spec.md", "manifest.json"];
+const PRDDD_FILES = ["prd.md", "spec.md", "manifest.json"];
 
-// A main checkout whose `.cairn/` holds copies of this repository's PRD, spec and manifest.
+// A main checkout whose `.prddd/` holds copies of this repository's PRD, spec and manifest.
 const TempWorkspace = Layer.unwrap(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const source = yield* path.fromFileUrl(new URL("../../../.cairn/", import.meta.url));
+    const source = yield* path.fromFileUrl(new URL("../../../.prddd/", import.meta.url));
     const root = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
-    yield* Effect.forEach(CAIRN_FILES, (name) =>
-      fs.copyFile(path.join(source, name), path.join(root, ".cairn", name)),
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
+    yield* Effect.forEach(PRDDD_FILES, (name) =>
+      fs.copyFile(path.join(source, name), path.join(root, ".prddd", name)),
     );
     return MainCheckout.fixed(root);
   }),
@@ -133,7 +133,7 @@ const Reporting = ReportedFailures.pipe(
   ),
 );
 
-/** The API on a temporary repository and workspace, with `store` as its `cairn.db`. */
+/** The API on a temporary repository and workspace, with `store` as its `prddd.db`. */
 const serverWith = <E, R>(store: Layer.Layer<TraceStore, E, R>) =>
   HttpRouter.serve(ApiRoutes, { disableListenLog: true, disableLogger: true }).pipe(
     Layer.provide(Reporting),
@@ -149,13 +149,13 @@ const serverWith = <E, R>(store: Layer.Layer<TraceStore, E, R>) =>
 
 const Server = serverWith(TraceStore.layerMemory);
 
-/** A `cairn.db` holding one note row whose id is not a `NoteId`, so the row does not decode. */
+/** A `prddd.db` holding one note row whose id is not a `NoteId`, so the row does not decode. */
 const BadNoteStore = Layer.unwrap(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const directory = yield* fs.makeTempDirectoryScoped();
-    const database = path.join(directory, "cairn.db");
+    const database = path.join(directory, "prddd.db");
     yield* SqlClient.SqlClient.use(
       (sql) => sql`insert into notes (id, kind, author, body, status, anchor, at)
         values ('bogus', 'note', 'agent:test', 'A note', 'open', '/task/t1', '2026-11-29T00:00:00Z')`,
@@ -241,10 +241,10 @@ layer(Server)("patch routes", (it) => {
   );
 });
 
-const cairnFile = Effect.fn("cairnFile")(function* (name: string) {
+const prdddFile = Effect.fn("prdddFile")(function* (name: string) {
   const path = yield* Path.Path;
   const root = yield* (yield* MainCheckout).root;
-  return path.join(root, ".cairn", name);
+  return path.join(root, ".prddd", name);
 });
 
 const getWith = Effect.fn("getWith")(function* (headers: Record<string, string>) {
@@ -261,7 +261,7 @@ layer(Server)("trace route", (it) => {
       expect(response.headers["etag"]).toMatch(/^"[0-9a-f]{64}"$/u);
       const trace = yield* Schema.decodeEffect(TraceJson)(text);
       const fs = yield* FileSystem.FileSystem;
-      const manifestFile = yield* cairnFile("manifest.json");
+      const manifestFile = yield* prdddFile("manifest.json");
       const manifestText = yield* fs.readFileString(manifestFile);
       const manifest = yield* Schema.decodeEffect(Schema.fromJsonString(Manifest))(manifestText);
       expect(trace.feature).toBe(manifest.feature);
@@ -341,7 +341,7 @@ layer(Server)("trace route", (it) => {
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const prd = yield* cairnFile("prd.md");
+        const prd = yield* prdddFile("prd.md");
         const original = yield* fs.readFileString(prd);
         const before = (yield* getWith({})).response.headers["etag"] ?? "";
         yield* fs.writeFileString(prd, `${original}\nAn edit.\n`);
@@ -382,7 +382,7 @@ layer(Server)("trace route", (it) => {
             version: 1,
           }),
         );
-        const file = yield* cairnFile("judgments.json");
+        const file = yield* prdddFile("judgments.json");
         yield* fs.writeFileString(file, text);
         const { text: body } = yield* getWith({}).pipe(
           Effect.ensuring(Effect.orDie(fs.remove(file))),
@@ -395,7 +395,7 @@ layer(Server)("trace route", (it) => {
   it.effect("a missing file is a 500 that the server reports, naming the file", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const spec = yield* cairnFile("spec.md");
+      const spec = yield* prdddFile("spec.md");
       const original = yield* fs.readFileString(spec);
       yield* fs.remove(spec);
       const { reported, result } = yield* reportedDuring(

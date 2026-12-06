@@ -3,7 +3,7 @@
 //   node scripts/trailers/commit-msg.ts <message file>
 //
 // Landing is read from the Cairn-Task trailer on a commit (see spec.status.trailer-check), so a task commit without
-// it never lands. On a branch that is not a task's `branch` in .cairn/manifest.json, or with no branch checked out,
+// it never lands. On a branch that is not a task's `branch` in .prddd/manifest.json, or with no branch checked out,
 // as in a rebase, the message passes. Cairn-Session is not required.
 
 import { Manifest } from "@prddd/contract";
@@ -26,7 +26,7 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { refusal } from "./check.ts";
 
-const MANIFEST = ".cairn/manifest.json";
+const MANIFEST = ".prddd/manifest.json";
 
 // The refusal is logged once, so the runtime is told not to print it again.
 class TrailersMissing extends Schema.TaggedError<TrailersMissing>()("TrailersMissing", {

@@ -66,7 +66,7 @@ it("the fixture decodes through the Trace schema", () => {
 });
 
 it("every task in the manifest appears in the trace", () => {
-  const manifest = decodeManifest(repo(".cairn/manifest.json"));
+  const manifest = decodeManifest(repo(".prddd/manifest.json"));
   const missing = Array.difference(
     Array.map(manifest.tasks, (task) => task.id),
     Array.map(demoTrace.tasks, (task) => task.id),
@@ -76,7 +76,7 @@ it("every task in the manifest appears in the trace", () => {
 });
 
 it("the demo carries every manifest task with the same plan, in manifest order", () => {
-  const manifest = decodeManifest(repo(".cairn/manifest.json"));
+  const manifest = decodeManifest(repo(".prddd/manifest.json"));
   expect(Array.map(demoTrace.tasks, planOf)).toEqual(Array.map(manifest.tasks, planOf));
 });
 
@@ -97,8 +97,8 @@ it("every landed demo task has a commit of its own, and only a landed or pending
 });
 
 it.each([
-  ["prd", ".cairn/prd.md", demoTrace.prd],
-  ["spec", ".cairn/spec.md", demoTrace.spec],
+  ["prd", ".prddd/prd.md", demoTrace.prd],
+  ["spec", ".prddd/spec.md", demoTrace.spec],
 ] as const)(
   "every {#id} heading in the %s document appears in sections and in its list",
   (_name, path, doc) => {
@@ -113,7 +113,7 @@ it.each([
 );
 
 it("every spec section carries its summary from spec.json, and a PRD section none", () => {
-  const index = Schema.decodeSync(SpecIndexJson)(repo(".cairn/spec.json"));
+  const index = Schema.decodeSync(SpecIndexJson)(repo(".prddd/spec.json"));
   const summaries = Array.map(index.sections, (section) => [section.id, section.summary] as const);
   expect(Array.map(demoTrace.spec.sections, (section) => [section.id, section.summary])).toEqual(
     summaries,

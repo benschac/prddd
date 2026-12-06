@@ -71,7 +71,7 @@ export const status = Effect.fn("status")(function* (options: {
     });
   }
   // The JSON is the Trace the server serves, notes and all. The tree shows no notes, so only the
-  // JSON opens cairn.db, and a database that cannot be read does not stop the tree.
+  // JSON opens prddd.db, and a database that cannot be read does not stop the tree.
   // A note row that does not decode fails the JSON with `NoteUnreadable`, as it fails the route.
   const built = yield* buildTrace(
     options.json

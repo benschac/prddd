@@ -98,14 +98,14 @@ const inCheckout = <A, E>(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+      yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
       yield* Effect.forEach(
         Record.toEntries({
           "manifest.json": encodeJson(MANIFEST),
           "prd.md": PRD,
           "spec.md": SPEC,
         }),
-        ([name, content]) => fs.writeFileString(path.join(root, ".cairn", name), content),
+        ([name, content]) => fs.writeFileString(path.join(root, ".prddd", name), content),
       );
       const git = yield* Layer.build(Git.memory());
       yield* Effect.gen(function* () {
@@ -409,7 +409,7 @@ it.effect("a database from before labels migrates, and its notes have null label
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const directory = yield* fs.makeTempDirectoryScoped();
-    const filename = path.join(directory, "cairn.db");
+    const filename = path.join(directory, "prddd.db");
     yield* Effect.gen(function* () {
       yield* SqliteMigrator.run({
         loader: SqliteMigrator.fromRecord({ "0001_init": init, "0002_notes": notes }),
@@ -462,10 +462,10 @@ it.effect("a note_add interrupted after the note is stored names the note in sta
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+      yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
       yield* Effect.forEach(
         Record.toEntries({ "manifest.json": encodeJson(MANIFEST), "prd.md": PRD, "spec.md": SPEC }),
-        ([name, content]) => fs.writeFileString(path.join(root, ".cairn", name), content),
+        ([name, content]) => fs.writeFileString(path.join(root, ".prddd", name), content),
       );
       const checkout = Layer.mergeAll(MainCheckout.fixed(root), Git.memory());
       const context = yield* Layer.build(checkout);
@@ -476,7 +476,7 @@ it.effect("a note_add interrupted after the note is stored names the note in sta
         }),
         { task: null },
       ).pipe(Effect.provideContext(context));
-      // The journal opens cairn.db, with its migrations, before the store does.
+      // The journal opens prddd.db, with its migrations, before the store does.
       yield* report;
       const built = yield* Layer.build(TraceStore.layer.pipe(Layer.provide(checkout)));
       const store = Context.get(built, TraceStore);
@@ -519,7 +519,7 @@ it.effect("a note_add interrupted after the note is stored names the note in sta
       expect(warnings).toEqual(
         Array.map(
           ids,
-          (id) => `note-add was interrupted. Changed files: .cairn/cairn.db#notes/${id}.`,
+          (id) => `note-add was interrupted. Changed files: .prddd/prddd.db#notes/${id}.`,
         ),
       );
     }),

@@ -25,7 +25,7 @@ For a client with a JSON configuration, add an entry like this and restart its M
 
 ## Take a PRD through review
 
-1. Initialize the checkout with `init` or `prd init`. Ask the person to write their requirements in `.cairn/prd.md`.
+1. Initialize the checkout with `init` or `prd init`. Ask the person to write their requirements in `.prddd/prd.md`.
 2. Run `ids` or `prd ids` to assign IDs to the requirements, then start `plan` or `prd plan`.
 3. Relay each `needs-decision` result to the person. A statement review contains the proposed wording and target section. The spec review contains sections and their PRD coverage. The task review contains the stack, judgments and ordering changes. Return the person's answer with `plan_continue`, using the decision ID from that review. Only pass `--yes` when the person explicitly asks for it.
 4. Use `lint` or `prd lint` to find missing coverage and invalid links. Use `status` or `prd status` to read progress. When `needsHuman` names a task, relay the action to its reviewer. Only a person runs `prd approve`.
@@ -38,10 +38,10 @@ Use `plan_accept` when the person accepts edits to a single spec section. Use `j
 
 When the person asks for behaviour the plan may already cover, settle that first, then change the PRD and plan only the change.
 
-1. Look for the request in `.cairn/prd.md` and in the `implements` lists of `.cairn/spec.json`. Tell the person what covers it with `link` or `prd link`, not with file paths. If nothing does, say so.
+1. Look for the request in `.prddd/prd.md` and in the `implements` lists of `.prddd/spec.json`. Tell the person what covers it with `link` or `prd link`, not with file paths. If nothing does, say so.
 2. Find the PRD section it belongs under. When the spec sections that implement that section have tasks that landed, add a list item ending in `{#}` under it rather than rewording the section: planning one part never rewrites built spec, so a reworded section plans nothing.
 3. Write the item as what a person does and sees. Leave its done-when statements to `plan`, which drafts them and asks.
-4. Run `ids` or `prd ids`, then `plan` or `prd plan` with the item's ID, from the repository's main checkout: the CLI reads `.cairn/` there even when started in a worktree. Relay the statements and both reviews as above.
+4. Run `ids` or `prd ids`, then `plan` or `prd plan` with the item's ID, from the repository's main checkout: the CLI reads `.prddd/` there even when started in a worktree. Relay the statements and both reviews as above.
 5. Before the person accepts the tasks, check that each task is one behaviour a person could see, not one file; that one feature is one stack; and that no task waits on a task that landed. The judge's `matches`, `size` and `oneFeature` flags point at these.
 6. Commit the PRD change with its plan. An item no spec section implements fails `lint`.
 

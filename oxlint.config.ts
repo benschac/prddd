@@ -143,7 +143,7 @@ export default defineConfig({
         ],
       },
     },
-    // The plain JS entry for orchestrators appends events and locates .cairn (spec.contract).
+    // The plain JS entry for orchestrators appends events and locates .prddd (spec.contract).
     {
       files: ["packages/contract/src/js.ts"],
       rules: {

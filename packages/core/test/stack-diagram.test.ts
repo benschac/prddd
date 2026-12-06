@@ -81,7 +81,7 @@ const arrowsOf = (diagram: string): ReadonlyArray<string> =>
   Array.filter(String.split(diagram, "\n"), (line) => Option.isSome(String.match(ARROW)(line)));
 
 const manifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest))(
-  repo(".cairn/manifest.json"),
+  repo(".prddd/manifest.json"),
 );
 
 /** The diagram in `spec.md`: the fenced block between its markers. */
@@ -96,11 +96,11 @@ const drawnInSpec = (markdown: string): string =>
   );
 
 it("this repo's manifest draws the diagram in spec.md, byte for byte", () => {
-  expect(stackDiagramOf(manifest)).toBe(drawnInSpec(repo(".cairn/spec.md")));
+  expect(stackDiagramOf(manifest)).toBe(drawnInSpec(repo(".prddd/spec.md")));
 });
 
 it("spec.md holds the markers once, and applying the diagram changes nothing", () => {
-  const spec = repo(".cairn/spec.md");
+  const spec = repo(".prddd/spec.md");
   expect(Array.filter(String.split(spec, "\n"), (line) => line === STACKS_OPEN)).toHaveLength(1);
   expect(withStackDiagram(spec, manifest)).toBe(spec);
 });

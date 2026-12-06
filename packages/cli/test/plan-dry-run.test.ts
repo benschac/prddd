@@ -63,30 +63,30 @@ const inRepository = <A, E>(
   effect: Effect.Effect<A, E, FileSystem.FileSystem | Path.Path | Scope.Scope>,
 ) => Effect.scoped(effect).pipe(Effect.provide(NodeServices.layer));
 
-/** A repository whose `.cairn/` holds `files`, and a way to run `prd plan --dry-run` in it. */
+/** A repository whose `.prddd/` holds `files`, and a way to run `prd plan --dry-run` in it. */
 const setup = (files: Readonly<Record<string, string>>) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
     yield* Effect.forEach(
       Record.toEntries(files),
-      ([name, content]) => fs.writeFileString(path.join(root, ".cairn", name), content),
+      ([name, content]) => fs.writeFileString(path.join(root, ".prddd", name), content),
       { discard: true },
     );
     // What a dry run must leave alone: every path under the root, a staging directory included, and the
-    // bytes of each file in .cairn/. The operation journal, .cairn/cairn.db, records every prd plan.
+    // bytes of each file in .prddd/. The operation journal, .prddd/prddd.db, records every prd plan.
     const snapshot = Effect.all({
       contents: Effect.forEach(NAMES, (name) =>
-        fs.readFileString(path.join(root, ".cairn", name)).pipe(
+        fs.readFileString(path.join(root, ".prddd", name)).pipe(
           Effect.asSome,
           Effect.catchTag("PlatformError", () => Effect.succeedNone),
         ),
       ),
       listing: Effect.map(fs.readDirectory(root, { recursive: true }), (names) =>
         Array.sort(
-          Array.filter(names, (name) => !String.startsWith(".cairn/cairn.db")(name)),
+          Array.filter(names, (name) => !String.startsWith(".prddd/prddd.db")(name)),
           String.Order,
         ),
       ),
@@ -121,7 +121,7 @@ const setup = (files: Readonly<Record<string, string>>) =>
   });
 
 it.effect(
-  "a dry run leaves .cairn/'s listing and every file's bytes as they were and asks nothing",
+  "a dry run leaves .prddd/'s listing and every file's bytes as they were and asks nothing",
   () =>
     inRepository(
       Effect.gen(function* () {
@@ -134,7 +134,7 @@ it.effect(
         expect(asked).toEqual([]);
         expect(calls).toBe(2);
         expect(lines).toContain("  t1  pending  Add capture  sonnet/high  new");
-        expect(lines).not.toContain("Wrote .cairn/manifest.json");
+        expect(lines).not.toContain("Wrote .prddd/manifest.json");
       }),
     ),
 );
@@ -238,8 +238,8 @@ it.effect(
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* fs.makeTempDirectoryScoped();
-        yield* fs.makeDirectory(path.join(root, ".cairn"));
-        yield* fs.writeFileString(path.join(root, ".cairn", "prd.md"), PRD);
+        yield* fs.makeDirectory(path.join(root, ".prddd"));
+        yield* fs.writeFileString(path.join(root, ".prddd", "prd.md"), PRD);
         const failing = Layer.succeed(
           Planner,
           stubPlanner({
@@ -290,8 +290,8 @@ it.effect(
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* fs.makeTempDirectoryScoped();
-        yield* fs.makeDirectory(path.join(root, ".cairn"));
-        yield* fs.writeFileString(path.join(root, ".cairn", "prd.md"), PRD);
+        yield* fs.makeDirectory(path.join(root, ".prddd"));
+        yield* fs.writeFileString(path.join(root, ".prddd", "prd.md"), PRD);
         const options = { dryRun: true, respec: false, spec: false, yes: false };
         const services = Layer.mergeAll(
           scriptedTerminal([], () => Effect.void),

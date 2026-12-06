@@ -29,7 +29,7 @@ const encodeSync = Schema.encodeSync(EventJson);
 const encodeEvent = (event: Event) => encodeSync(event);
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 
-/** Runs `effect` against a fresh main checkout whose `.cairn/` holds `files`. */
+/** Runs `effect` against a fresh main checkout whose `.prddd/` holds `files`. */
 const inWorkspace = <A, E>(
   files: Record<string, string>,
   effect: Effect.Effect<A, E, FileSystem.FileSystem | Path.Path | MainCheckout>,
@@ -39,9 +39,9 @@ const inWorkspace = <A, E>(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+      yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
       yield* Effect.forEach(Record.toEntries(files), ([name, content]) =>
-        fs.writeFileString(path.join(root, ".cairn", name), content),
+        fs.writeFileString(path.join(root, ".prddd", name), content),
       );
       return yield* effect.pipe(Effect.provide(MainCheckout.fixed(root)));
     }),
@@ -63,7 +63,7 @@ const repoFile = (name: string) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const here = yield* path.fromFileUrl(new URL("../../../.cairn/", import.meta.url));
+    const here = yield* path.fromFileUrl(new URL("../../../.prddd/", import.meta.url));
     return yield* fs.readFileString(path.join(here, name));
   }).pipe(Effect.provide(NodeServices.layer));
 
@@ -95,7 +95,7 @@ it.effect.prop(
       // A blank first line still counts toward the physical line number.
       const text = `\n${Array.join(lines, "\n")}\n`;
       const malformed = yield* malformedOf(inWorkspace({ "events.jsonl": text }, loadEvents));
-      expect(String.endsWith("/.cairn/events.jsonl")(malformed.file)).toBe(true);
+      expect(String.endsWith("/.prddd/events.jsonl")(malformed.file)).toBe(true);
       expect(malformed.line).toEqual(Option.some(events.length + 2));
       expect(malformed.path).toBe("status");
     }),
@@ -112,7 +112,7 @@ it.effect.prop(
       const malformed = yield* malformedOf(
         inWorkspace({ "manifest.json": encodeJson(broken) }, loadManifest),
       );
-      expect(String.endsWith("/.cairn/manifest.json")(malformed.file)).toBe(true);
+      expect(String.endsWith("/.prddd/manifest.json")(malformed.file)).toBe(true);
       expect(malformed.line).toEqual(Option.none());
       expect(malformed.path).toBe("tasks.0.reasoning");
     }),
@@ -187,7 +187,7 @@ it.effect("an absent backfill is empty, and a wrong task id names backfill.json 
         loadBackfill,
       ),
     );
-    expect(String.endsWith("/.cairn/backfill.json")(malformed.file)).toBe(true);
+    expect(String.endsWith("/.prddd/backfill.json")(malformed.file)).toBe(true);
     expect(malformed.path).toBe(`commits.${sha}`);
   }),
 );
@@ -202,7 +202,7 @@ it.effect("a backfill key that is not a full sha is malformed, not dropped", () 
         loadBackfill,
       ),
     );
-    expect(String.endsWith("/.cairn/backfill.json")(malformed.file)).toBe(true);
+    expect(String.endsWith("/.prddd/backfill.json")(malformed.file)).toBe(true);
     expect(malformed.path).toBe(`commits.${short}`);
   }),
 );

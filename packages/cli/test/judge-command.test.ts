@@ -131,22 +131,22 @@ const judging = (calls: Ref.Ref<number>, probability: number, config = defaults)
     ),
   );
 
-/** The files of `.cairn/` after `run` in a fresh main checkout holding `files`. */
+/** The files of `.prddd/` after `run` in a fresh main checkout holding `files`. */
 const inCheckout = <A, E, R>(files: Record<string, string>, run: Effect.Effect<A, E, R>) =>
   Effect.scoped(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+      yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
       yield* Effect.forEach(Record.toEntries(files), ([name, content]) =>
-        fs.writeFileString(path.join(root, ".cairn", name), content),
+        fs.writeFileString(path.join(root, ".prddd", name), content),
       );
       const result = yield* run.pipe(Effect.provide(MainCheckout.fixed(root)));
-      const names = yield* fs.readDirectory(path.join(root, ".cairn"));
+      const names = yield* fs.readDirectory(path.join(root, ".prddd"));
       const entries = yield* Effect.forEach(names, (name) =>
         fs
-          .readFileString(path.join(root, ".cairn", name))
+          .readFileString(path.join(root, ".prddd", name))
           .pipe(Effect.map((text) => [name, text] as const)),
       );
       const after = Record.fromEntries(entries);
@@ -174,14 +174,14 @@ it.effect("writes judgments.json and prints a line for each flag, none for a pas
     const reported = Array.filter(written.judgments, ({ verdict }) => verdict !== "pass");
     expect(Array.length(printed)).toBe(Array.length(reported));
     expect(printed).toContain(
-      ".cairn/spec.md:3 judge:buildable flag probability 0.1 is below flag 0.3",
+      ".prddd/spec.md:3 judge:buildable flag probability 0.1 is below flag 0.3",
     );
     expect(printed).toContain(
-      ".cairn/spec.md:3 judge:ordered flag probability 0.1 is below flag 0.3",
+      ".prddd/spec.md:3 judge:ordered flag probability 0.1 is below flag 0.3",
     );
-    expect(printed).toContain(".cairn/prd.md:3 judge:built flag probability 0.1 is below flag 0.3");
+    expect(printed).toContain(".prddd/prd.md:3 judge:built flag probability 0.1 is below flag 0.3");
     expect(printed).toContain(
-      ".cairn/manifest.json judge:oneFeature flag probability 0.1 is below flag 0.3",
+      ".prddd/manifest.json judge:oneFeature flag probability 0.1 is below flag 0.3",
     );
   }),
 );
@@ -301,7 +301,7 @@ it.effect("a kept judgment follows changed thresholds without asking again", () 
         const path = yield* Path.Path;
         const root = yield* (yield* MainCheckout).root;
         yield* fs.writeFileString(
-          path.join(root, ".cairn", "config.json"),
+          path.join(root, ".prddd", "config.json"),
           encodeJson({ judge: { flag: 0.94, pass: 0.99 } }),
         );
         const again = yield* judgePlan(both);
@@ -352,28 +352,28 @@ it("prints file:line judge:question verdict message, pointing a task at its firs
       manifest,
       lines,
     ),
-  ).toBe(".cairn/spec.md:7 judge:matches flag probability 0.1 is below flag 0.4");
+  ).toBe(".prddd/spec.md:7 judge:matches flag probability 0.1 is below flag 0.4");
   expect(
     formatJudgment(
       { ...base, question: "complete", target: decodeTarget({ kind: "stack" }) },
       manifest,
       lines,
     ),
-  ).toBe(".cairn/manifest.json judge:complete flag probability 0.1 is below flag 0.4");
+  ).toBe(".prddd/manifest.json judge:complete flag probability 0.1 is below flag 0.4");
   expect(
     formatJudgment(
       { ...base, question: "built", target: decodeTarget({ id: "prd.store", kind: "prd" }) },
       manifest,
       HashMap.set(lines, "prd.store", 3),
     ),
-  ).toBe(".cairn/prd.md:3 judge:built flag probability 0.1 is below flag 0.4");
+  ).toBe(".prddd/prd.md:3 judge:built flag probability 0.1 is below flag 0.4");
   expect(
     formatJudgment(
       { ...base, question: "built", target: decodeTarget({ id: "prd.gone", kind: "prd" }) },
       manifest,
       lines,
     ),
-  ).toBe(".cairn/manifest.json judge:built flag probability 0.1 is below flag 0.4");
+  ).toBe(".prddd/manifest.json judge:built flag probability 0.1 is below flag 0.4");
   expect(
     formatJudgment(
       {
@@ -442,7 +442,7 @@ it.effect("strict judging drops legacy hotspot flags and fresh judging sends no 
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* (yield* MainCheckout).root;
-        const persisted = yield* fs.readFileString(path.join(root, ".cairn", "judgments.json"));
+        const persisted = yield* fs.readFileString(path.join(root, ".prddd", "judgments.json"));
         expect(decodeJudgments(persisted).judgments).toEqual(reused.judgments);
         yield* Ref.set(calls, 0);
         yield* judgePlan({ fresh: true, strict: true });
@@ -639,7 +639,7 @@ it.effect("refuses a judgments.json that is a symbolic link, with or without --f
         const elsewhere = yield* fs.makeTempDirectoryScoped();
         const outside = path.join(elsewhere, "judgments.json");
         yield* fs.writeFileString(outside, outsideText);
-        yield* fs.symlink(outside, path.join(root, ".cairn", "judgments.json"));
+        yield* fs.symlink(outside, path.join(root, ".prddd", "judgments.json"));
         const normal = yield* Effect.exit(judgePlan(both));
         const fresh = yield* Effect.exit(judgePlan({ fresh: true, strict: false }));
         return { normal, fresh, after: yield* fs.readFileString(outside) };

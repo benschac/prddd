@@ -587,10 +587,10 @@ it.effect(
       );
       expect(Schema.is(CliNotFound)(failure)).toBe(true);
       expect(failure.message).toBe(
-        "claude was not found. Install Claude Code, or set planner.cli or planner.source in .cairn/config.json.",
+        "claude was not found. Install Claude Code, or set planner.cli or planner.source in .prddd/config.json.",
       );
       expect(new CliNotFound({ cli: "codex" }).message).toBe(
-        "codex was not found. Install Codex, or set planner.cli or planner.source in .cairn/config.json.",
+        "codex was not found. Install Codex, or set planner.cli or planner.source in .prddd/config.json.",
       );
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );

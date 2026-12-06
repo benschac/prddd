@@ -183,7 +183,7 @@ export const filePage = (slug: string, filename: string, schema: Fields, default
     });
   };
   visit(schema, "", defaults, []);
-  const title = slug === "trace" ? "Trace response" : `.cairn/${filename}`;
+  const title = slug === "trace" ? "Trace response" : `.prddd/${filename}`;
   const page: ReferencePage = {
     slug: `reference/files/${slug}`,
     title,

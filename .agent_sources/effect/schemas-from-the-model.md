@@ -195,7 +195,7 @@ as the check on decode.
 - **Fields a PRD wants tracked.** The talk's own example, "describe the metadata worth tracking",
   maps to per-PRD task fields: a payments PRD may want `needsPciReview: boolean` on each task, a
   migration PRD `rollbackPlan: string`. The planner proposes the shape once per PRD, a person
-  confirms it in `.cairn/config.json`, and the planner's `TaskDraft` schema is extended with the
+  confirms it in `.prddd/config.json`, and the planner's `TaskDraft` schema is extended with the
   hydrated fields. The manifest would need a home for them. No PRD section asks for this.
 
 ### Not a fit

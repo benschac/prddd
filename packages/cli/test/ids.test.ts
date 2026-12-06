@@ -11,16 +11,16 @@ import { MissingFile } from "../src/workspace.ts";
 
 const bare = "# Title\n\n## Goals\n\nText.\n\n## Goals\n";
 
-/** A repository root with `.cairn/prd.md` and `.cairn/spec.md` holding the given text. */
+/** A repository root with `.prddd/prd.md` and `.prddd/spec.md` holding the given text. */
 const setup = (prd: string, spec: string) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
-    yield* fs.writeFileString(path.join(root, ".cairn", "prd.md"), prd);
-    yield* fs.writeFileString(path.join(root, ".cairn", "spec.md"), spec);
-    const read = (name: string) => fs.readFileString(path.join(root, ".cairn", name));
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
+    yield* fs.writeFileString(path.join(root, ".prddd", "prd.md"), prd);
+    yield* fs.writeFileString(path.join(root, ".prddd", "spec.md"), spec);
+    const read = (name: string) => fs.readFileString(path.join(root, ".prddd", name));
     const readBoth = Effect.all([read("prd.md"), read("spec.md")]);
     const run = (check: boolean) => ids({ check }).pipe(Effect.provide(MainCheckout.fixed(root)));
     return { fs, path, read, readBoth, root, run };
@@ -57,7 +57,7 @@ it.effect("does not rewrite a file that has every ID", () =>
       const prd = done;
       const { fs, path, read, root, run } = yield* setup(prd, "# Spec\n\n## Parsing\n");
       // A read-only file makes any write fail, so a write of an unchanged file cannot go unnoticed.
-      yield* fs.chmod(path.join(root, ".cairn", "prd.md"), 0o444);
+      yield* fs.chmod(path.join(root, ".prddd", "prd.md"), 0o444);
       yield* run(false);
       const after = yield* read("prd.md");
       const lines = yield* printed;
@@ -198,7 +198,7 @@ it.effect("a missing PRD fails with MissingFile", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const { fs, path, root, run } = yield* setup(bare, bare);
-      yield* fs.remove(path.join(root, ".cairn", "prd.md"));
+      yield* fs.remove(path.join(root, ".prddd", "prd.md"));
       const error = yield* Effect.flip(run(false));
       expect(Schema.is(MissingFile)(error)).toBe(true);
     }),

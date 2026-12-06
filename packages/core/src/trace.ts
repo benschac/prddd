@@ -28,8 +28,8 @@ import { statementsOf, taskStatementsOf, traceStatementsOf } from "./statements.
 import { usageOf } from "./trace-usage.ts";
 import type { UsageInput } from "./trace-usage.ts";
 
-export const PRD_PATH = ".cairn/prd.md";
-export const SPEC_PATH = ".cairn/spec.md";
+export const PRD_PATH = ".prddd/prd.md";
+export const SPEC_PATH = ".prddd/spec.md";
 
 /**
  * Rolls task statuses up to sections (`spec.status.section-rollup`): one entry for every section
@@ -45,7 +45,7 @@ export type Rollup = (
 
 /** What `traceOf` reads: the files, git and the judgments, all already loaded. */
 export interface TraceInput {
-  /** The task of each base-branch commit from before the trailers, from `.cairn/backfill.json`. */
+  /** The task of each base-branch commit from before the trailers, from `.prddd/backfill.json`. */
   readonly backfill: Backfill;
   readonly commits: ReadonlyArray<GitCommit>;
   readonly config: GateConfig;
@@ -53,13 +53,13 @@ export interface TraceInput {
   /** Each judgment with `stale` already decided by the caller, who recomputes `inputsOf`. */
   readonly judgments: ReadonlyArray<TraceJudgment>;
   readonly manifest: Manifest;
-  /** The notes in `cairn.db`, oldest first. */
+  /** The notes in `prddd.db`, oldest first. */
   readonly notes: ReadonlyArray<Note>;
   readonly prd: string;
   readonly rollup: Rollup;
   readonly spec: string;
   /**
-   * What `cairn.db` holds of sessions and allowances, with the catalog and subscriptions that
+   * What `prddd.db` holds of sessions and allowances, with the catalog and subscriptions that
    * price and place it (see `spec.contract.usage-in-the-trace`). Without it each task still has the
    * cost its attempts billed, and an unknown estimate.
    */

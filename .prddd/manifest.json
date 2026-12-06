@@ -261,7 +261,7 @@
     },
     {
       "id": "t14",
-      "title": "Add the plain JS entry with parse functions and cairnDir",
+      "title": "Add the plain JS entry with parse functions and prdddDir",
       "prdSections": ["prd.contract-package", "prd.orchestrator-contract"],
       "specSections": ["spec.contract.javascript-entry"],
       "files": [
@@ -445,7 +445,7 @@
     },
     {
       "id": "t23",
-      "title": "Load the .cairn files through the contract schemas",
+      "title": "Load the .prddd files through the contract schemas",
       "prdSections": ["prd.repo-layout", "prd.contract-package"],
       "specSections": ["spec.contract", "spec.cli"],
       "files": ["packages/cli/src/workspace.ts", "packages/cli/test/workspace.test.ts"],
@@ -1592,7 +1592,7 @@
     },
     {
       "id": "t78",
-      "title": "Serve sessions from cairn.db",
+      "title": "Serve sessions from prddd.db",
       "prdSections": ["prd.code-view"],
       "specSections": ["spec.server"],
       "files": ["packages/cli/src/api.ts", "packages/cli/test/api.test.ts"],
@@ -2294,7 +2294,7 @@
       "files": [
         "packages/contract/src/spec-index.ts",
         "packages/contract/test/spec-index.test.ts",
-        ".cairn/spec.json"
+        ".prddd/spec.json"
       ],
       "branch": "cairn-mvp/107-written-from",
       "parent": null,
@@ -2338,7 +2338,7 @@
         "packages/core/src/stacks.ts",
         "apps/viewer/src/stacks.ts",
         "packages/core/test/stack-diagram.test.ts",
-        ".cairn/spec.md"
+        ".prddd/spec.md"
       ],
       "branch": "cairn-mvp/109-stack-diagram",
       "parent": null,
@@ -2492,7 +2492,7 @@
         "packages/core/test/task-machine.test.ts",
         "packages/core/test/derive-commits.test.ts",
         "packages/core/test/derive.model.test.ts",
-        ".cairn/events.jsonl"
+        ".prddd/events.jsonl"
       ],
       "branch": "cairn-mvp/116-land-from-git",
       "parent": null,
@@ -6022,7 +6022,7 @@
     },
     {
       "id": "t264",
-      "title": "Write each run's calls to .cairn/runs",
+      "title": "Write each run's calls to .prddd/runs",
       "prdSections": ["prd.planning.telemetry"],
       "specSections": ["spec.planning.telemetry.run-folder"],
       "files": [
@@ -6766,7 +6766,7 @@
     },
     {
       "id": "t297",
-      "title": "Store judged examples with their inputs and answers in cairn.db",
+      "title": "Store judged examples with their inputs and answers in prddd.db",
       "prdSections": ["prd.judging-the-plan.labels.example", "prd.judging-the-plan.labels.record"],
       "specSections": ["spec.judging.labels.example-store"],
       "files": [

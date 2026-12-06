@@ -74,7 +74,7 @@ it.effect(
       const fs = yield* FileSystem.FileSystem,
         path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const directory = path.join(root, ".cairn");
+      const directory = path.join(root, ".prddd");
       yield* fs.makeDirectory(directory);
       const mf = path.join(directory, "manifest.json"),
         ef = path.join(directory, "events.jsonl");
@@ -109,7 +109,7 @@ it.effect("prints each line of the table as it is, with nothing after it", () =>
     const fs = yield* FileSystem.FileSystem,
       path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     yield* fs.writeFileString(path.join(directory, "manifest.json"), encode(manifest));
     yield* fs.writeFileString(path.join(directory, "events.jsonl"), Array.join(events, "\n"));
@@ -126,7 +126,7 @@ it.effect(
       const fs = yield* FileSystem.FileSystem,
         path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const directory = path.join(root, ".cairn");
+      const directory = path.join(root, ".prddd");
       yield* fs.makeDirectory(directory);
       yield* fs.writeFileString(path.join(directory, "manifest.json"), encode(manifest));
       // Not gated at plan time; its commits gated it, so a human approved it two days later.
@@ -152,7 +152,7 @@ it.effect("counts only review notes as findings", () =>
     const fs = yield* FileSystem.FileSystem,
       path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     yield* fs.writeFileString(path.join(directory, "manifest.json"), encode(manifest));
     yield* fs.writeFileString(path.join(directory, "events.jsonl"), Array.join(events, "\n"));
@@ -331,15 +331,15 @@ const judged = (
     readonly [example: string, question: string, answer: unknown, actor: string]
   >,
   files: Record<string, string> = {
-    ".cairn/manifest.json": encode(manifest),
-    ".cairn/events.jsonl": Array.join(events, "\n"),
+    ".prddd/manifest.json": encode(manifest),
+    ".prddd/events.jsonl": Array.join(events, "\n"),
   },
 ) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+    yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
     yield* Effect.forEach(
       Record.toEntries(files),
       ([name, content]) => fs.writeFileString(path.join(root, name), content),
@@ -348,7 +348,7 @@ const judged = (
     const run = <A>(use: (sql: SqlClient.SqlClient) => Effect.Effect<A, unknown>) =>
       SqlClient.SqlClient.use(use).pipe(
         Effect.provide(
-          migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".cairn", "cairn.db")))),
+          migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".prddd", "prddd.db")))),
         ),
         Effect.orDie,
       );
@@ -557,7 +557,7 @@ it.effect("says so when nothing is labelled, and creates no database", () =>
     );
     expect(report.questions).toEqual([]);
     const printed = yield* TestConsole.logLines;
-    const created = yield* fs.exists(path.join(root, ".cairn", "cairn.db"));
+    const created = yield* fs.exists(path.join(root, ".prddd", "prddd.db"));
     expect(printed).toEqual(["judge", "  no labelled examples"]);
     expect(created).toBe(false);
   }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),

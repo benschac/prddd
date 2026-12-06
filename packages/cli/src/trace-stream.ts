@@ -29,9 +29,9 @@ export const traceStream = (root: string) =>
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const last = yield* Ref.make(Option.none<string>());
-      const database = path.join(root, ".cairn", "cairn.db");
+      const database = path.join(root, ".prddd", "prddd.db");
       const notes = yield* watchNotes(database);
-      // The notes come from a private copy of cairn.db, so the live database gets no sidecar files.
+      // The notes come from a private copy of prddd.db, so the live database gets no sidecar files.
       const build = buildTrace(readableNotes(notes)).pipe(Effect.provide(MainCheckout.fixed(root)));
       const refresh = Effect.gen(function* () {
         const built = yield* build;
@@ -56,7 +56,7 @@ export const traceStream = (root: string) =>
         );
       // Refs live in git's common directory, which `.git` need not be. Without one, or when git
       // does not answer in time, the poll still sees what git changes. The lookup starts with the
-      // `.cairn` watcher, once the first trace has been emitted, so a stalled lookup delays neither.
+      // `.prddd` watcher, once the first trace has been emitted, so a stalled lookup delays neither.
       const refs = Stream.unwrap(
         gitCommonDir(root).pipe(
           Effect.timeout("2 seconds"),
@@ -69,7 +69,7 @@ export const traceStream = (root: string) =>
           Effect.orElseSucceed(() => Stream.empty),
         ),
       );
-      const triggers = Stream.merge(watch(path.join(root, ".cairn")), refs).pipe(
+      const triggers = Stream.merge(watch(path.join(root, ".prddd")), refs).pipe(
         Stream.debounce("100 millis"),
         // The first tick comes at once; the first build has already run, so the poll starts at two seconds.
         Stream.merge(Stream.drop(Stream.tick("2 seconds"), 1)),

@@ -43,7 +43,7 @@ import { Command, Flag } from "effect/cli";
 import { sha256Of } from "../judge.ts";
 import { checkDatabasePaths, checkedEntry } from "../operations/paths.ts";
 import {
-  CAIRN_DIRECTORY,
+  PRDDD_DIRECTORY,
   loadManifest,
   loadEvents,
   loadConfig,
@@ -210,7 +210,7 @@ const reviewLabels = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* (yield* MainCheckout).root;
-  const filename = path.join(root, ".cairn", "cairn.db");
+  const filename = path.join(root, ".prddd", "prddd.db");
   if (!(yield* fs.exists(filename))) return [];
   return yield* Effect.gen(function* () {
     const sql = yield* SqlClient.SqlClient;
@@ -275,15 +275,15 @@ const LabelRow = Schema.Struct({
   question: Schema.String,
 });
 
-/** The stored examples and person labels of `cairn.db`; none when it has no such tables. */
+/** The stored examples and person labels of `prddd.db`; none when it has no such tables. */
 const readExamples = Effect.gen(function* () {
   const path = yield* Path.Path;
   const root = yield* (yield* MainCheckout).root;
-  const filename = path.join(root, CAIRN_DIRECTORY, "cairn.db");
+  const filename = path.join(root, PRDDD_DIRECTORY, "prddd.db");
   const none = { examples: [], labels: [] };
   // Neither a link to another database nor a missing one is opened: reading must create nothing.
   yield* checkDatabasePaths(root);
-  if (!(yield* checkedEntry(root, path.join(CAIRN_DIRECTORY, "cairn.db"), "File", true)))
+  if (!(yield* checkedEntry(root, path.join(PRDDD_DIRECTORY, "prddd.db"), "File", true)))
     return none;
   return yield* Effect.gen(function* () {
     const sql = yield* SqlClient.SqlClient;

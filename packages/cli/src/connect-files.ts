@@ -22,7 +22,7 @@ export const checkedConnectEntry = Effect.fn("connect.checkedEntry")(function* (
 export const connectedRepo = Effect.gen(function* () {
   const root = yield* (yield* MainCheckout).root;
   const path = yield* Path.Path;
-  const directory = path.join(root, ".cairn");
+  const directory = path.join(root, ".prddd");
   const file = path.join(directory, "connect.json");
   yield* checkedConnectEntry(directory, "Directory");
   yield* checkedConnectEntry(file, "File");

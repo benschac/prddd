@@ -46,7 +46,7 @@ it.live(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const dir = path.join(root, ".cairn");
+      const dir = path.join(root, ".prddd");
       yield* fs.makeDirectory(dir);
       const file = (name: string) => path.join(dir, name);
       yield* fs.writeFileString(file("prd.md"), "# PRD {#prd.product}");
@@ -106,7 +106,7 @@ it.live(
         ),
       ).toEqual([expect.stringContaining("manifest.json"), "pending", "running", "pending"]);
       const files = yield* fs.readDirectory(dir);
-      expect(files).not.toContain("cairn.db");
+      expect(files).not.toContain("prddd.db");
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   30_000,
 );
@@ -118,7 +118,7 @@ it.live(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const database = path.join(root, "cairn.db");
+      const database = path.join(root, "prddd.db");
       const snapshot = yield* watchNotes(database);
       // Every filesystem method in this layer is unimplemented. The adapter must read
       // SQLite without asking the command's repository filesystem to stage scratch files.
@@ -170,7 +170,7 @@ it.live(
         ).toEqual(["concurrent A", "concurrent B", "first", "second"]);
       }).pipe(Effect.scoped, Effect.provide(TraceStore.layerAt(database)));
       const before = yield* fs.readDirectory(root);
-      expect(before).toEqual(["cairn.db"]);
+      expect(before).toEqual(["prddd.db"]);
       const current = yield* read;
       expect(current).toHaveLength(4);
       const after = yield* fs.readDirectory(root);
@@ -184,7 +184,7 @@ it.live("reads a version-two notes database without migrating the source checkou
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const database = path.join(root, "cairn.db");
+    const database = path.join(root, "prddd.db");
     const legacy = SqliteMigrator.layer({
       loader: SqliteMigrator.fromRecord({ "0001_init": init, "0002_notes": notes }),
     }).pipe(Layer.provideMerge(sqliteClient(database)));
@@ -201,7 +201,7 @@ it.live("reads a version-two notes database without migrating the source checkou
     const after = yield* fs.readFile(database);
     expect(after).toEqual(before);
     const files = yield* fs.readDirectory(root);
-    expect(files).toEqual(["cairn.db"]);
+    expect(files).toEqual(["prddd.db"]);
   }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
 
@@ -209,12 +209,12 @@ const oneTask =
   '{"version":1,"feature":"product","baseBranch":"main","tasks":[{"branch":"plan/01-one","dependsOn":[],"files":[],"humanGate":{"required":false,"reasons":[]},"id":"t1","model":"sonnet","parent":null,"prdSections":["prd.product"],"reasoning":"high","specSections":["spec.spec"],"title":"One","worktree":null}]}';
 const runningLine = '{"ts":"2026-11-29T12:00:00.000Z","taskId":"t1","status":"running"}\n';
 
-/** A temporary repository whose `.cairn/` builds a trace with one task. */
+/** A temporary repository whose `.prddd/` builds a trace with one task. */
 const repository = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* fs.makeTempDirectoryScoped();
-  const dir = path.join(root, ".cairn");
+  const dir = path.join(root, ".prddd");
   yield* fs.makeDirectory(dir);
   const file = (name: string) => path.join(dir, name);
   yield* fs.writeFileString(file("prd.md"), "# PRD {#prd.product}");
@@ -341,7 +341,7 @@ it.effect(
       const path = yield* Path.Path;
       const { root, file } = yield* repository;
       yield* fs.writeFileString(file("events.jsonl"), "");
-      const dir = path.join(root, ".cairn");
+      const dir = path.join(root, ".prddd");
       const counted = yield* counting(dir);
       const { notify, watch, watching } = yield* driven(dir);
       const { emitted, until } = yield* follow(root, counted.git).pipe(
@@ -407,7 +407,7 @@ it.effect(
       const path = yield* Path.Path;
       const { root, file } = yield* repository;
       yield* fs.writeFileString(file("events.jsonl"), runningLine);
-      const dir = path.join(root, ".cairn");
+      const dir = path.join(root, ".prddd");
       const counted = yield* counting(dir);
       const { notify, watch, watching } = yield* driven(dir);
       const { emitted, until } = yield* follow(root, counted.git).pipe(

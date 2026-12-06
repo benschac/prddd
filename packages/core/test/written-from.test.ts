@@ -74,8 +74,8 @@ const indexOf = (
   written: ReadonlyArray<SpecSectionId>,
   previous: Option.Option<SpecIndex>,
 ): SpecIndex => ({
-  manifest: ".cairn/manifest.json",
-  prd: ".cairn/prd.md",
+  manifest: ".prddd/manifest.json",
+  prd: ".prddd/prd.md",
   sections: Array.map(
     derivedOf({ manifest: { tasks: [] }, prd: PRD, previous, spec, written }),
     (derived): IndexedSection => ({
@@ -87,7 +87,7 @@ const indexOf = (
       tests: [],
     }),
   ),
-  source: ".cairn/spec.md",
+  source: ".prddd/spec.md",
   tasks: [],
   version: 1,
 });

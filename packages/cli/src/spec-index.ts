@@ -26,7 +26,7 @@ import { Planner } from "./planner.ts";
 import type { PlannerError } from "./planner.ts";
 import { RunLog } from "./run-log.ts";
 import type { IndexReason } from "./run-log.ts";
-import { CAIRN_DIRECTORY } from "./workspace.ts";
+import { PRDDD_DIRECTORY } from "./workspace.ts";
 
 /**
  * How many sections are indexed at once. Each is one small model call, and with the `cli` source
@@ -228,10 +228,10 @@ export const specIndexOf = Effect.fn("specIndexOf")(function* (
     { concurrency: CONCURRENCY },
   );
   return {
-    manifest: `${CAIRN_DIRECTORY}/manifest.json`,
-    prd: `${CAIRN_DIRECTORY}/prd.md`,
+    manifest: `${PRDDD_DIRECTORY}/manifest.json`,
+    prd: `${PRDDD_DIRECTORY}/prd.md`,
     sections,
-    source: `${CAIRN_DIRECTORY}/spec.md`,
+    source: `${PRDDD_DIRECTORY}/spec.md`,
     tasks: Array.map(input.manifest.tasks, (task) => ({
       id: task.id,
       statements: taskStatementsOf(task, statements, sections),

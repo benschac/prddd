@@ -2,8 +2,8 @@
 
 prddd turns a markdown PRD into a spec and a stack of branches for agents to
 build. Read [VISION.md](VISION.md) before deciding what to build, and
-[.cairn/prd.md](.cairn/prd.md) for what the tool has to do. prddd is built
-with prddd: [.cairn/spec.md](.cairn/spec.md) is the technical spec, written by
+[.prddd/prd.md](.prddd/prd.md) for what the tool has to do. prddd is built
+with prddd: [.prddd/spec.md](.prddd/spec.md) is the technical spec, written by
 hand in the format `prd plan` will produce.
 
 For MCP setup, planning checkpoints and operation recovery, read the [agent guide](apps/docs/pages/10-agents.md) or the [CLI skill](packages/cli/skill/cairn/SKILL.md).
@@ -111,7 +111,7 @@ Cairn-Section: spec.status.trailer-check
 ```
 
 Exactly one `Cairn-Task` naming the task whose `branch` in
-`.cairn/manifest.json` is the current one, and one `Cairn-Section` line for
+`.prddd/manifest.json` is the current one, and one `Cairn-Section` line for
 each spec section the task builds (at least one, each from its `specSections`).
 `Cairn-Session` is not needed. The `commit-msg` hook refuses a message without
 them and prints the lines to add. Other branches, and a rebase with no branch
@@ -122,7 +122,7 @@ checked out, pass.
 `scripts/guard/policy.ts` recognises commands that skip or disable a hook:
 `--no-verify` on `git` or `gt`, `git commit -n`, `gt --verify=false`,
 `LEFTHOOK=0`, `LEFTHOOK_EXCLUDE`, `core.hooksPath`, `lefthook uninstall`,
-and writes under `.git/hooks` or to `cairn-checked`, the record of checked
+and writes under `.git/hooks` or to `prddd-checked`, the record of checked
 commits in git's common directory. Only `pnpm check` writes that record.
 Claude Code runs the guard before every shell command through
 `.claude/settings.json` and refuses the command.
@@ -193,8 +193,8 @@ it uses your `vercel login`.
   manifest with `main`, the open pull requests, the worktrees and this
   channel, then lists every unfinished task as claimed, ready or blocked.
   `pnpm tasks <id>` shows one task with its files and the line ranges of its
-  spec sections in `.cairn/spec.md`. Do not read `.cairn/manifest.json` or
-  `.cairn/spec.json` whole: query them with `jq`. If a thread already claims
+  spec sections in `.prddd/spec.md`. Do not read `.prddd/manifest.json` or
+  `.prddd/spec.json` whole: query them with `jq`. If a thread already claims
   the task, pick another or ask in that thread.
 - Start one thread per task, labelled with its spec task and branch:
   `vercel board post cairn/work "Starting <task>" --label task=<task> --label branch=<branch> --as <name>`.

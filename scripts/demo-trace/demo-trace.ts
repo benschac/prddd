@@ -1,9 +1,9 @@
-// Regenerate apps/viewer/src/demo-trace.json from the repo's .cairn files, so a plan change does not need it synced by hand.
+// Regenerate apps/viewer/src/demo-trace.json from the repo's .prddd files, so a plan change does not need it synced by hand.
 //
 //   pnpm demo-trace            write the file
 //   pnpm demo-trace --check    write nothing; exit non-zero naming the first difference when the file is stale
 //
-// The Trace is built by `traceOf` from the PRD, the spec, the manifest, the spec index, `.cairn/backfill.json` and the
+// The Trace is built by `traceOf` from the PRD, the spec, the manifest, the spec index, `.prddd/backfill.json` and the
 // commits of HEAD's ancestry. The manifest is the plan only. A task's commits are those HEAD reaches that carry its
 // Cairn-Task trailer or that the backfill names for it, by the rule `derive` uses; a task with one has landed and the
 // rest are pending. Only HEAD is read, never a branch name, `main` or `origin/*`, so one commit gives the same file on
@@ -90,10 +90,10 @@ const build = Effect.fn("demo-trace.build")(function* () {
     [
       read(PRD_PATH),
       read(SPEC_PATH),
-      read(".cairn/manifest.json"),
-      read(".cairn/spec.json"),
-      read(".cairn/events.jsonl"),
-      read(".cairn/backfill.json"),
+      read(".prddd/manifest.json"),
+      read(".prddd/spec.json"),
+      read(".prddd/events.jsonl"),
+      read(".prddd/backfill.json"),
     ],
     { concurrency: "unbounded" },
   );
@@ -177,7 +177,7 @@ const build = Effect.fn("demo-trace.build")(function* () {
     config: defaultConfig,
     events: yield* decodeEvents(events),
     judgments: [],
-    // Notes are in cairn.db on the machine that wrote them, so the demo carries none.
+    // Notes are in prddd.db on the machine that wrote them, so the demo carries none.
     notes: [],
     manifest,
     prd,
@@ -223,7 +223,7 @@ const command = Command.make(
     demoTrace(input).pipe(
       Effect.tapErrorTag(["Stale", "CommandFailed"], (error) => Effect.logError(error.message)),
     ),
-).pipe(Command.withDescription(`Regenerate ${OUTPUT} from the .cairn files`));
+).pipe(Command.withDescription(`Regenerate ${OUTPUT} from the .prddd files`));
 
 const logger = Logger.layer([Logger.withConsoleError(Logger.formatLogFmt)]);
 

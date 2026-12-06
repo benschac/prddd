@@ -166,7 +166,7 @@ it("a brief is one part per task in the spec's layout, with a draft marked, the 
         "- DRAFT, nobody has agreed to this: It scrolls.",
         "",
         "Spec sections:",
-        "- spec.server · .cairn/spec.md lines 3–6",
+        "- spec.server · .prddd/spec.md lines 3–6",
         "",
         "Files the plan expects: none.",
         "",
@@ -185,8 +185,8 @@ it("a brief is one part per task in the spec's layout, with a draft marked, the 
         "- DRAFT, nobody has agreed to this: It scrolls.",
         "",
         "Spec sections:",
-        "- spec.server · .cairn/spec.md lines 3–6",
-        "- spec.last · .cairn/spec.md lines 13–15",
+        "- spec.server · .prddd/spec.md lines 3–6",
+        "- spec.last · .prddd/spec.md lines 13–15",
         "",
         "Files the plan expects:",
         "- a.ts",
@@ -220,7 +220,7 @@ it("an empty base prints the viewer path alone, and a section the spec has no he
   const trace = traceOfShapes({ t1: { specSections: ["spec.missing"] } }, ["It shows."]);
   const [task] = briefDataOf(trace, ids("t1"), { base: "", specLines: SPEC_LINES });
   expect(task?.viewer).toBe("/task/t1");
-  expect(task?.specSections).toEqual([{ id: "spec.missing", path: ".cairn/spec.md", range: null }]);
+  expect(task?.specSections).toEqual([{ id: "spec.missing", path: ".prddd/spec.md", range: null }]);
   expect(briefOf(trace, ids("t1"), { base: "", specLines: SPEC_LINES, steps: null })).toContain(
     "\nSpec sections:\n- spec.missing\n",
   );
@@ -257,7 +257,7 @@ it("a spec with CRLF line endings has the same ranges as with LF, and the brief 
   expect(specRangesOf(crlf, SPEC_LINES)).toEqual(lf);
   const trace = traceOfShapes({ t3: {} }, ["It shows."], crlf);
   expect(briefOf(trace, ids("t3"), { base: "", specLines: SPEC_LINES, steps: null })).toContain(
-    "- spec.server · .cairn/spec.md lines 3–6\n",
+    "- spec.server · .prddd/spec.md lines 3–6\n",
   );
 });
 

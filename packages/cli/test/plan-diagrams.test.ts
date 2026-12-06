@@ -201,26 +201,26 @@ const DRAFTS = [
   }),
 ];
 
-/** A repository root whose `.cairn/` holds the files, and a way to run `prd plan` in it with no questions to answer. */
+/** A repository root whose `.prddd/` holds the files, and a way to run `prd plan` in it with no questions to answer. */
 const setup = (files: Readonly<Record<string, string>>) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
     yield* Effect.forEach(
       Record.toEntries(files),
-      ([name, content]) => fs.writeFileString(path.join(root, ".cairn", name), content),
+      ([name, content]) => fs.writeFileString(path.join(root, ".prddd", name), content),
       { discard: true },
     );
     const text = (name: string) =>
-      fs.readFileString(path.join(root, ".cairn", name)).pipe(
+      fs.readFileString(path.join(root, ".prddd", name)).pipe(
         Effect.asSome,
         Effect.catchTag("PlatformError", () => Effect.succeedNone),
         Effect.map(Option.getOrElse(() => "")),
       );
     const write = (name: string, content: string) =>
-      fs.writeFileString(path.join(root, ".cairn", name), content);
+      fs.writeFileString(path.join(root, ".prddd", name), content);
     const run = (yes = true) =>
       Effect.gen(function* () {
         const before = yield* TestConsole.logLines;
@@ -280,7 +280,7 @@ it.effect(
         expect(spec).toBe(withStackDiagram(SPEC, manifest));
         expect(String.includes(stackDiagramOf(manifest))(spec)).toBe(true);
         expect(String.startsWith(SPEC)(spec)).toBe(true);
-        expect(Array.contains(lines, "Drew the stack diagram in .cairn/spec.md")).toBe(true);
+        expect(Array.contains(lines, "Drew the stack diagram in .prddd/spec.md")).toBe(true);
       }),
     ),
 );
@@ -312,7 +312,7 @@ it.effect("planning with a manifest on disk draws a diagram someone edited again
       const again = yield* run();
       const redrawn = yield* text("spec.md");
       expect(redrawn).toBe(drawn);
-      expect(again.lines).toEqual(["Drew the stack diagram in .cairn/spec.md"]);
+      expect(again.lines).toEqual(["Drew the stack diagram in .prddd/spec.md"]);
       const settled = yield* run();
       expect(settled.lines).toEqual([UP_TO_DATE]);
     }),

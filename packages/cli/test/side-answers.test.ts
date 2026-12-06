@@ -95,9 +95,9 @@ const MANIFEST = encodeJson({
   version: 1,
 });
 const FILES: Record<string, string> = {
-  ".cairn/manifest.json": MANIFEST,
-  ".cairn/prd.md": PRD,
-  ".cairn/spec.md": SPEC,
+  ".prddd/manifest.json": MANIFEST,
+  ".prddd/prd.md": PRD,
+  ".prddd/spec.md": SPEC,
 };
 
 /** Judging inputs of two sections and no task, whose titles are their IDs. */
@@ -353,7 +353,7 @@ const repository = (files: Record<string, string> = FILES) =>
         ),
       );
     const written = fs
-      .readFileString(path.join(root, ".cairn", "judgments.json"))
+      .readFileString(path.join(root, ".prddd", "judgments.json"))
       .pipe(Effect.map(decodeJudgments), Effect.orDie);
     const rows = SqlClient.SqlClient.use(
       (sql) =>
@@ -366,7 +366,7 @@ const repository = (files: Record<string, string> = FILES) =>
         }>`select * from judge_examples order by at, id`,
     ).pipe(
       Effect.provide(
-        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".cairn", "cairn.db")))),
+        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".prddd", "prddd.db")))),
       ),
       Effect.orDie,
     );
@@ -443,8 +443,8 @@ const planned = (config: PrdddConfig) =>
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
-      yield* fs.writeFileString(path.join(root, ".cairn", "prd.md"), PLAN_PRD);
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
+      yield* fs.writeFileString(path.join(root, ".prddd", "prd.md"), PLAN_PRD);
       yield* terminalPlan({ respec: false, spec: false, yes: true }).pipe(
         Effect.provide(
           Layer.mergeAll(
@@ -463,8 +463,8 @@ const planned = (config: PrdddConfig) =>
           ),
         ),
       );
-      const manifest = yield* fs.readFileString(path.join(root, ".cairn", "manifest.json"));
-      const judgments = yield* fs.readFileString(path.join(root, ".cairn", "judgments.json"));
+      const manifest = yield* fs.readFileString(path.join(root, ".prddd", "manifest.json"));
+      const judgments = yield* fs.readFileString(path.join(root, ".prddd", "judgments.json"));
       return { judgments: decodeJudgments(judgments), manifest: decodeManifest(manifest) };
     }),
   );

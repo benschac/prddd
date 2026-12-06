@@ -1077,7 +1077,7 @@ it("a selection across two items is a passage, and the attributes are not search
     feature: "cli",
     judgments: [],
     prd: {
-      path: ".cairn/prd.md",
+      path: ".prddd/prd.md",
       markdown:
         "## CLI {#prd.cli}\n\n- Check the plan. {#prd.cli.lint}\n- Judge the plan. {#prd.cli.judge}",
       sections: [
@@ -1093,7 +1093,7 @@ it("a selection across two items is a passage, and the attributes are not search
       ],
     },
     sections: [{ id: section, status: "unmapped" }],
-    spec: { markdown: "", path: ".cairn/spec.md", sections: [] },
+    spec: { markdown: "", path: ".prddd/spec.md", sections: [] },
     tasks: [],
     version: 1,
     warnings: [],

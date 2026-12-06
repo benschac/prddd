@@ -172,7 +172,7 @@ export const refusalOf = ({ id, reason }: UnknownPartIds["unknown"][number]): st
   Match.value(reason).pipe(
     Match.when(
       "no-such-id",
-      () => `Unknown PRD ID ${id}: no heading or list item in .cairn/prd.md has it.`,
+      () => `Unknown PRD ID ${id}: no heading or list item in .prddd/prd.md has it.`,
     ),
     Match.when(
       "spec-id",

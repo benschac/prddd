@@ -56,7 +56,7 @@ const sameAgentFiles = Effect.fn("sameAgentFiles")(function* (
   expect(actual).toEqual(expected);
 });
 
-/** The text of `.cairn/prd.md` in a sandbox. */
+/** The text of `.prddd/prd.md` in a sandbox. */
 const prdOf = (box: Effect.Success<typeof sandbox>) =>
   Effect.map(
     box.snapshot,
@@ -73,7 +73,7 @@ it.effect("init through CLI and JSON writes the same files and refuses a repeat"
         Effect.provide(api.checkout),
       );
     const result = yield* invoke(true);
-    expect(result.created).toContain(".cairn/prd.md");
+    expect(result.created).toContain(".prddd/prd.md");
     expect(result.agentFiles).toEqual([
       { path: ".claude/skills/cairn/SKILL.md", change: "created" },
       { path: "AGENTS.md", change: "created" },
@@ -90,7 +90,7 @@ it.effect("init through CLI and JSON writes the same files and refuses a repeat"
 );
 
 it.effect(
-  "init again through CLI and JSON refreshes the agent files and leaves .cairn/ alone",
+  "init again through CLI and JSON refreshes the agent files and leaves .prddd/ alone",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -137,8 +137,8 @@ it.effect(
         Effect.provide(api.checkout),
       );
       expect(check.added).toEqual([
-        { file: ".cairn/prd.md", id: "prd.store", line: 1 },
-        { file: ".cairn/prd.md", id: "prd.store#v1", line: 5 },
+        { file: ".prddd/prd.md", id: "prd.store", line: 1 },
+        { file: ".prddd/prd.md", id: "prd.store#v1", line: 5 },
       ]);
       expect(check.missing).toBe(2);
       yield* sameWorkspace(cli, api);
@@ -181,7 +181,7 @@ it.effect("status --task t1 reads every task and writes nothing to manifest.json
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     yield* cli.seed(...clean, true);
-    const file = path.join(cli.root, ".cairn", "manifest.json");
+    const file = path.join(cli.root, ".prddd", "manifest.json");
     const manifest = yield* Effect.flatMap(
       fs.readFileString(file),
       Schema.decodeEffect(Schema.fromJsonString(Manifest)),
@@ -197,7 +197,7 @@ it.effect("status --task t1 reads every task and writes nothing to manifest.json
       taskId: "t2",
       ts: "2026-01-01T00:00:00Z",
     });
-    yield* fs.writeFileString(path.join(cli.root, ".cairn", "events.jsonl"), `${event}\n`);
+    yield* fs.writeFileString(path.join(cli.root, ".prddd", "events.jsonl"), `${event}\n`);
     yield* cliLeg(["status", "--task", "t1"]).pipe(Effect.provide(cli.checkout));
     const after = yield* fs.readFileString(file);
     expect(after).toBe(twoTasks);
@@ -225,7 +225,7 @@ it.effect(
       yield* Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         yield* sql`INSERT INTO operations(id,name,started_at,owner_pid) VALUES ('killed','ids','2026-11-29',2147483647)`;
-      }).pipe(Effect.provide(sqliteClient(`${cli.root}/.cairn/cairn.db`)));
+      }).pipe(Effect.provide(sqliteClient(`${cli.root}/.prddd/prddd.db`)));
       const printed = Effect.map(TestConsole.logLines, Array.length);
       yield* Effect.flip(status(["--task", "t9"]));
       const before = yield* printed;
@@ -240,7 +240,7 @@ it.effect(
 );
 
 it.effect(
-  "status --task in a checkout with no .cairn reports not-initialized, as status does",
+  "status --task in a checkout with no .prddd reports not-initialized, as status does",
   () =>
     Effect.gen(function* () {
       const cli = yield* sandbox;

@@ -37,8 +37,8 @@ const specOf = (levels: ReadonlyArray<number>): string =>
 
 /** The index `prd plan` writes for `spec` with no tasks: every derived field, and empty prose. */
 const indexFor = (spec: string): SpecIndex => ({
-  manifest: ".cairn/manifest.json",
-  prd: ".cairn/prd.md",
+  manifest: ".prddd/manifest.json",
+  prd: ".prddd/prd.md",
   sections: Array.map(
     derivedOf({ manifest: { tasks: [] }, prd: PRD, previous: Option.none(), spec, written: [] }),
     (derived) => ({
@@ -50,7 +50,7 @@ const indexFor = (spec: string): SpecIndex => ({
       tests: [],
     }),
   ),
-  source: ".cairn/spec.md",
+  source: ".prddd/spec.md",
   tasks: [],
   version: 1,
 });

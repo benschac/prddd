@@ -33,13 +33,13 @@ import { cliLeg, sandbox, withPlatform } from "./equivalence.ts";
 import { clientFor } from "./fixtures/mcp-client.ts";
 
 /**
- * `fixtures/brief/.cairn/` is this repo's `.cairn/` cut down to what a brief of t283 reads: the
+ * `fixtures/brief/.prddd/` is this repo's `.prddd/` cut down to what a brief of t283 reads: the
  * manifest holds t283, t284 and t285, which stack on one another, and t118 and t127, which t283
  * needs from another stack; `prd.md` and `spec.md` hold the sections those three tasks implement
  * and are built from, copied as they are; `brief.md` is a repo's two steps. There are no
  * `events.jsonl` and no `spec.json`, so none of the five has landed. Each test works on a copy.
  */
-const FIXTURE = new URL("./fixtures/brief/.cairn", import.meta.url);
+const FIXTURE = new URL("./fixtures/brief/.prddd", import.meta.url);
 
 const STACK = ["t283", "t284", "t285"] as const;
 const SPEC_SECTIONS: Readonly<Record<string, string>> = {
@@ -55,7 +55,7 @@ interface Box {
   readonly root: string;
   /** The tasks `brief` lands on the in-memory `main` before it runs. */
   readonly landed: ReadonlyArray<string>;
-  /** Every file of `.cairn/` with its text. */
+  /** Every file of `.prddd/` with its text. */
   readonly snapshot: Effect.Effect<
     ReadonlyArray<readonly [string, string]>,
     PlatformError,
@@ -64,19 +64,19 @@ interface Box {
 }
 
 interface Setup {
-  /** Whether the checkout has `.cairn/brief.md`. */
+  /** Whether the checkout has `.prddd/brief.md`. */
   readonly brief?: boolean;
-  /** The text of `.cairn/brief.md`, in place of the fixture's. */
+  /** The text of `.prddd/brief.md`, in place of the fixture's. */
   readonly steps?: string;
-  /** Makes `.cairn/brief.md` a directory, which cannot be read as the repo's steps. */
+  /** Makes `.prddd/brief.md` a directory, which cannot be read as the repo's steps. */
   readonly briefIsDirectory?: boolean;
   /** Task IDs with a commit on `main` that carries their trailers, which lands them. */
   readonly landed?: ReadonlyArray<string>;
-  /** Changes the text of `.cairn/prd.md`. */
+  /** Changes the text of `.prddd/prd.md`. */
   readonly prd?: (text: string) => string;
 }
 
-/** Copies the fixture's `.cairn/` to `dir`, changed as `setup` says. */
+/** Copies the fixture's `.prddd/` to `dir`, changed as `setup` says. */
 const install = (dir: string, setup: Setup) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -97,23 +97,23 @@ const install = (dir: string, setup: Setup) =>
     }
   });
 
-/** A checkout with a copy of the fixture's `.cairn/`, changed as `setup` says. */
+/** A checkout with a copy of the fixture's `.prddd/`, changed as `setup` says. */
 const withFixture = <A, E, R>(setup: Setup, body: (box: Box) => Effect.Effect<A, E, R>) =>
   Effect.scoped(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const dir = path.join(root, ".cairn");
+      const dir = path.join(root, ".prddd");
       yield* install(dir, setup);
       const box: Box = {
         landed: setup.landed ?? [],
         root,
         snapshot: Effect.gen(function* () {
-          // `cairn.db` is the operation journal every operation keeps, not the plan.
+          // `prddd.db` is the operation journal every operation keeps, not the plan.
           const names = yield* fs.readDirectory(dir);
           const files = Array.sort(
-            Array.filter(names, (name) => !String.startsWith("cairn.db")(name)),
+            Array.filter(names, (name) => !String.startsWith("prddd.db")(name)),
             String.Order,
           );
           return yield* Effect.forEach(files, (name) =>
@@ -217,7 +217,7 @@ it.effect(
           const range = rangeInSpec(spec, section);
           expect(result.markdown).toContain(`- Branch: ${task.branch}, on `);
           expect(result.markdown).toContain(
-            `- ${section} · .cairn/spec.md lines ${range.start}–${range.end}\n`,
+            `- ${section} · .prddd/spec.md lines ${range.start}–${range.end}\n`,
           );
           expect(result.markdown).toContain(
             `End every commit with:\nCairn-Task: ${task.id}\nCairn-Section: ${section}`,
@@ -226,7 +226,7 @@ it.effect(
             Option.some(
               expect.objectContaining({
                 branch: task.branch,
-                specSections: [{ id: section, path: ".cairn/spec.md", range }],
+                specSections: [{ id: section, path: ".prddd/spec.md", range }],
                 trailers: [`Cairn-Task: ${task.id}`, `Cairn-Section: ${section}`],
               }),
             ),
@@ -257,7 +257,7 @@ it.effect(
     ),
 );
 
-it.effect("without .cairn/brief.md the brief is the plan's part alone", () =>
+it.effect("without .prddd/brief.md the brief is the plan's part alone", () =>
   withFixture({ brief: false }, (box) =>
     Effect.gen(function* () {
       const result = yield* brief(box, ["t283"]);
@@ -320,7 +320,7 @@ it.effect("an unknown ID fails with unknown-task naming it, and prints no brief"
       expect(alone).toMatchObject({
         code: "unknown-task",
         hint: "Run prd status to list the plan's tasks.",
-        message: "Unknown task t999: .cairn/manifest.json has no such task.",
+        message: "Unknown task t999: .prddd/manifest.json has no such task.",
       });
       // A task that exists does not make up for one that does not.
       const mixed = yield* Effect.flip(brief(box, ["t283", "t998", "t999"]));
@@ -332,13 +332,13 @@ it.effect("an unknown ID fails with unknown-task naming it, and prints no brief"
   ),
 );
 
-it.effect("an unknown ID fails with unknown-task even when .cairn/brief.md cannot be read", () =>
+it.effect("an unknown ID fails with unknown-task even when .prddd/brief.md cannot be read", () =>
   withFixture({ briefIsDirectory: true }, (box) =>
     Effect.gen(function* () {
       const error = yield* Effect.flip(brief(box, ["t283", "t999"]));
       expect(error).toMatchObject({
         code: "unknown-task",
-        message: "Unknown task t999: .cairn/manifest.json has no such task.",
+        message: "Unknown task t999: .prddd/manifest.json has no such task.",
       });
       // The file is read for a brief, so for known tasks its failure is not hidden.
       const known = yield* Effect.flip(brief(box, ["t283"]));
@@ -488,7 +488,7 @@ const stdoutOf = <A, E, R>(run: Effect.Effect<A, E, R>) =>
     return Array.join(written, "");
   });
 
-/** A real git checkout holding the fixture's `.cairn/`, changed as `setup` says. */
+/** A real git checkout holding the fixture's `.prddd/`, changed as `setup` says. */
 const inRepo = <A, E, R>(
   setup: Setup,
   body: (legs: ReturnType<typeof legsOf>) => Effect.Effect<A, E, R>,
@@ -497,7 +497,7 @@ const inRepo = <A, E, R>(
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const repo = yield* sandbox;
-      yield* install(path.join(repo.root, ".cairn"), setup);
+      yield* install(path.join(repo.root, ".prddd"), setup);
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       // A commit on main with a task's trailers lands it.
       yield* Effect.forEach(setup.landed ?? [], (taskId) =>
@@ -595,8 +595,8 @@ it.effect("an unknown task gives the same unknown-task code through the CLI, JSO
       expect(
         Array.flatMap(errors, (line) => (Predicate.isString(line) ? String.split("\n")(line) : [])),
       ).toEqual([
-        "Unknown task t998: .cairn/manifest.json has no such task.",
-        "Unknown task t999: .cairn/manifest.json has no such task.",
+        "Unknown task t998: .prddd/manifest.json has no such task.",
+        "Unknown task t999: .prddd/manifest.json has no such task.",
       ]);
       const printed = yield* TestConsole.logLines;
       expect(printed).toEqual([]);

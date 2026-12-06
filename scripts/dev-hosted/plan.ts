@@ -96,7 +96,7 @@ export const localPlanOf = (
         onNone: () => Effect.fail(new NoFreePorts({ root, tried: BLOCKS })),
         onSome: (block) =>
           Effect.succeed({
-            dataDir: join(root, ".cairn-dev", "hosted"),
+            dataDir: join(root, ".prddd-dev", "hosted"),
             ports: {
               web: FIRST_PORT + BLOCK_SIZE * block,
               worker: FIRST_PORT + BLOCK_SIZE * block + 1,

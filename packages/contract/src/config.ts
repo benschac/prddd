@@ -474,7 +474,7 @@ export const Subscription = Schema.Struct({
 export type Subscription = typeof Subscription.Type;
 
 /**
- * `.cairn/config.json`. Every field has a default, so `{}` decodes to the defaults, and a
+ * `.prddd/config.json`. Every field has a default, so `{}` decodes to the defaults, and a
  * missing file is read as `{}`.
  */
 const attemptLimit = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));
@@ -559,7 +559,7 @@ export const Config = Schema.Struct({
   subscriptions: Schema.Array(Subscription)
     .annotate({
       description:
-        "The subscriptions sessions run on, for allowance tracking and fee allocation, each with its own id. They stay in `cairn.db` and the private trace fields.",
+        "The subscriptions sessions run on, for allowance tracking and fee allocation, each with its own id. They stay in `prddd.db` and the private trace fields.",
     })
     .check(
       Schema.makeFilter((subscriptions) =>
@@ -584,5 +584,5 @@ export type ConflictsConfig = Config["conflicts"];
 
 export const ConfigJson = Schema.fromJsonString(Config);
 
-/** The config a missing `.cairn/config.json` decodes to. */
+/** The config a missing `.prddd/config.json` decodes to. */
 export const defaultConfig: Config = Schema.decodeSync(Config)({});

@@ -118,8 +118,8 @@ const snapshot = Effect.fn("planDecision.snapshot")(function* (payload: string) 
   const digest = createHash("sha256");
   const entries = yield* Effect.forEach(decisionFiles, (file) =>
     Effect.gen(function* () {
-      const exists = yield* checkedEntry(root, path.join(".cairn", file), "File", true);
-      const bytes = exists ? yield* fs.readFile(path.join(root, ".cairn", file)) : new Uint8Array();
+      const exists = yield* checkedEntry(root, path.join(".prddd", file), "File", true);
+      const bytes = exists ? yield* fs.readFile(path.join(root, ".prddd", file)) : new Uint8Array();
       digest.update(bytes);
       return [file, hash(bytes)] as const;
     }),
@@ -146,7 +146,7 @@ const issue = Effect.fn("planDecision.issue")(function* (
         ? SPEC_CHANGED
         : "The plan changed while the planner was working.",
       staleHint,
-      Array.map(changed, (file) => `.cairn/${file}`),
+      Array.map(changed, (file) => `.prddd/${file}`),
     );
   const text = yield* Schema.encodeEffect(envelope)({ payload, files });
   const id = DecisionId.make(`d_${String.replaceAll("-", "")(randomUUID())}`);
@@ -253,7 +253,7 @@ const stale = (claimed: boolean, checkpoint: string, changed: ReadonlyArray<stri
       ? "The interrupted review may have saved answers in prd.md. Restart planning to keep those answers."
       : "The plan changed after this review.",
     staleHint,
-    Array.map(changed, (file) => `.cairn/${file}`),
+    Array.map(changed, (file) => `.prddd/${file}`),
   );
 /**
  * The decision files that changed since `stored` was issued. While the interactive loop's spec
@@ -454,7 +454,7 @@ const decide = Effect.fn("planDecision.continue")(function* (answer: ContinueInp
     Array.every(
       changed,
       (file) =>
-        Array.some(published, ({ value }) => value === `.cairn/${file}`) &&
+        Array.some(published, ({ value }) => value === `.prddd/${file}`) &&
         Array.some(
           state.writes,
           (write) => write.file === file && hash(write.text) === current.files[file],

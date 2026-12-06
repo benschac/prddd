@@ -7,8 +7,8 @@ import { WriteLog, writeFileAtomic } from "../write-log.ts";
 import { checkedEntry } from "./paths.ts";
 import { fileFailure, notRegularFile } from "./io.ts";
 
-export const CAIRN_DIRECTORY = ".cairn";
-export const IGNORED_LINE = ".cairn/cairn.db";
+export const PRDDD_DIRECTORY = ".prddd";
+export const IGNORED_LINE = ".prddd/prddd.db";
 /** The part of the config `prd init` writes out, pretty-printed. */
 const InitConfigJson = Schema.fromJsonString(
   Schema.Struct({ version: Schema.Literal(1), humanPaths: Schema.Array(Schema.String) }),
@@ -24,7 +24,7 @@ export const DEFAULT_CONFIG = `${Schema.encodeSync(InitConfigJson)({
   humanPaths: defaultConfig.humanPaths,
 })}\n`;
 
-/** `.cairn/` is already there, so init changed nothing. */
+/** `.prddd/` is already there, so init changed nothing. */
 export class AlreadyInitialized extends Schema.TaggedError<
   AlreadyInitialized,
   { readonly brand: unique symbol }
@@ -64,13 +64,13 @@ export const withIgnoredLine = (existing: string): string =>
     : `${existing}${String.isEmpty(existing) || String.endsWith("\n")(existing) ? "" : "\n"}${IGNORED_LINE}\n`;
 
 /**
- * Creates `.cairn/` in the main checkout and ignores its database. Refuses, changing nothing, when `.cairn/` exists.
+ * Creates `.prddd/` in the main checkout and ignores its database. Refuses, changing nothing, when `.prddd/` exists.
  *
- * The new `.cairn/` is built whole in a staging directory in the repository root and renamed into place, so a
- * failed or interrupted init leaves no `.cairn/` behind for the next init to refuse. A rename onto a directory
+ * The new `.prddd/` is built whole in a staging directory in the repository root and renamed into place, so a
+ * failed or interrupted init leaves no `.prddd/` behind for the next init to refuse. A rename onto a directory
  * that is not empty fails (`ENOTEMPTY`, which the platform reports as `Unknown`) but one onto an empty
- * directory replaces it, so the check up front stays, and a rename that fails because `.cairn/` appeared since
- * is reported as `AlreadyInitialized`. `.gitignore` is written after the rename, by the init that made `.cairn/`.
+ * directory replaces it, so the check up front stays, and a rename that fails because `.prddd/` appeared since
+ * is reported as `AlreadyInitialized`. `.gitignore` is written after the rename, by the init that made `.prddd/`.
  */
 export const initialize = Effect.fn("initialize")(function* <R>(
   write: (file: string, contents: string) => Effect.Effect<unknown, PlatformError, R>,
@@ -83,7 +83,7 @@ export const initialize = Effect.fn("initialize")(function* <R>(
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* (yield* MainCheckout).root;
-  const directory = path.join(root, CAIRN_DIRECTORY);
+  const directory = path.join(root, PRDDD_DIRECTORY);
   yield* fs.exists(directory).pipe(
     Effect.filterOrFail(
       (taken) => !taken,
@@ -100,13 +100,13 @@ export const initialize = Effect.fn("initialize")(function* <R>(
     .pipe(
       Effect.flatMap((present) => (present ? fs.readFileString(gitignore) : Effect.succeed(""))),
     );
-  // A .gitignore init cannot read fails it here, before .cairn/ exists for the next init to refuse.
+  // A .gitignore init cannot read fails it here, before .prddd/ exists for the next init to refuse.
   yield* gitignoreText;
-  const created = [".cairn/prd.md", ".cairn/events.jsonl", ".cairn/config.json"];
+  const created = [".prddd/prd.md", ".prddd/events.jsonl", ".prddd/config.json"];
   yield* Effect.scoped(
     Effect.gen(function* () {
       const staging = yield* fs.makeTempDirectoryScoped({ directory: root, prefix: ".init-" });
-      const draft = path.join(staging, CAIRN_DIRECTORY);
+      const draft = path.join(staging, PRDDD_DIRECTORY);
       yield* fs.makeDirectory(draft);
       yield* fs.writeFileString(path.join(draft, "prd.md"), template);
       yield* fs.writeFileString(path.join(draft, "events.jsonl"), "");
@@ -132,7 +132,7 @@ export const initialize = Effect.fn("initialize")(function* <R>(
   return { created: ignored === existing ? created : Array.append(created, ".gitignore") };
 });
 
-/** Creates `.cairn/` and ignores its database, or refuses when `.cairn/` is already there. */
+/** Creates `.prddd/` and ignores its database, or refuses when `.prddd/` is already there. */
 const createWorkspace = Effect.fn("initOperation.createWorkspace")(function* () {
   const log = yield* WriteLog;
   yield* checkedEntry(log.root, ".gitignore", "File").pipe(
@@ -156,9 +156,9 @@ const installAgentFiles = Effect.fn("initOperation.installAgentFiles")(function*
 });
 
 /**
- * Creates `.cairn/` in a checkout without one, then, with `agentFiles`, writes the two agent files after
- * the rename, so an init that loses a race writes neither. In a checkout that has `.cairn/`, init with
- * `agentFiles` refreshes only those files and leaves `.cairn/` and `.gitignore` alone; without
+ * Creates `.prddd/` in a checkout without one, then, with `agentFiles`, writes the two agent files after
+ * the rename, so an init that loses a race writes neither. In a checkout that has `.prddd/`, init with
+ * `agentFiles` refreshes only those files and leaves `.prddd/` and `.gitignore` alone; without
  * `agentFiles` it fails with `AlreadyInitialized`.
  */
 const run = Effect.fn("initOperation")(function* (input: { readonly agentFiles: boolean }) {
@@ -166,7 +166,7 @@ const run = Effect.fn("initOperation")(function* (input: { readonly agentFiles: 
   const path = yield* Path.Path;
   const log = yield* WriteLog;
   const initialized = yield* fs
-    .exists(path.join(log.root, CAIRN_DIRECTORY))
+    .exists(path.join(log.root, PRDDD_DIRECTORY))
     .pipe(Effect.mapError(fileFailure));
   const created = initialized && input.agentFiles ? [] : (yield* createWorkspace()).created;
   const agentFiles = input.agentFiles ? yield* installAgentFiles() : [];

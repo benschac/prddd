@@ -1,7 +1,7 @@
 import { expect, it } from "@effect/vitest";
 import { Array, Exit, Order, Schema, Struct } from "effect";
 
-import repoSpecIndex from "../../../.cairn/spec.json" with { type: "json" };
+import repoSpecIndex from "../../../.prddd/spec.json" with { type: "json" };
 import {
   DerivedSection,
   IndexProse,
@@ -51,10 +51,10 @@ const section = {
   writtenFrom: { body: null, prd: { "prd.repo-layout": HASH } },
 };
 const index = {
-  manifest: ".cairn/manifest.json",
-  prd: ".cairn/prd.md",
+  manifest: ".prddd/manifest.json",
+  prd: ".prddd/prd.md",
   sections: [section],
-  source: ".cairn/spec.md",
+  source: ".prddd/spec.md",
   version: 1,
 };
 
@@ -62,7 +62,7 @@ const index = {
 const refusedSection = (patch: Record<string, unknown>) =>
   refused(IndexedSection, { ...section, ...patch });
 
-it("this repo's .cairn/spec.json decodes", () => {
+it("this repo's .prddd/spec.json decodes", () => {
   expect(refused(SpecIndex, repoSpecIndex)).toBe(false);
 });
 

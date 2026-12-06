@@ -49,19 +49,19 @@ it.effect(
       });
       const created = yield* call("init", { agentFiles: false });
       expect(created.structuredContent).toMatchObject({
-        created: expect.arrayContaining([".cairn/prd.md"]),
+        created: expect.arrayContaining([".prddd/prd.md"]),
       });
-      const prd = `${repo.root}/.cairn/prd.md`;
+      const prd = `${repo.root}/.prddd/prd.md`;
       yield* fs.writeFileString(prd, "# Bookshop\n");
       const assigned = yield* call("ids", { check: false });
       expect(assigned.structuredContent).toEqual({
-        added: [{ id: "prd.bookshop", file: ".cairn/prd.md", line: 1 }],
+        added: [{ id: "prd.bookshop", file: ".prddd/prd.md", line: 1 }],
         missing: 0,
       });
       expect(assigned.content).toEqual([{ type: "text", text: "IDs added: 1, missing: 0." }]);
       const assignedPrd = yield* fs.readFileString(prd);
       expect(assignedPrd).toContain("{#prd.bookshop}");
-      const events = yield* fs.readFileString(`${repo.root}/.cairn/events.jsonl`);
+      const events = yield* fs.readFileString(`${repo.root}/.prddd/events.jsonl`);
       expect(events).toBe("");
     }).pipe(withPlatform),
   30_000,
@@ -98,21 +98,21 @@ it.effect(
       );
       yield* Effect.forEach([local, remote], ({ root }) =>
         Effect.all([
-          fs.writeFileString(path.join(root, ".cairn/prd.md"), prd),
-          fs.writeFileString(path.join(root, ".cairn/spec.md"), spec),
-          fs.copyFile(manifest, path.join(root, ".cairn/manifest.json")),
+          fs.writeFileString(path.join(root, ".prddd/prd.md"), prd),
+          fs.writeFileString(path.join(root, ".prddd/spec.md"), spec),
+          fs.copyFile(manifest, path.join(root, ".prddd/manifest.json")),
         ]),
       );
       yield* Effect.flip(runCli(["ids", "--check"]));
       const check = yield* call("ids", { check: true });
       expect(check.structuredContent).toMatchObject({ missing: 1 });
-      const original = yield* fs.readFileString(path.join(remote.root, ".cairn/prd.md"));
+      const original = yield* fs.readFileString(path.join(remote.root, ".prddd/prd.md"));
       expect(original).toBe(prd);
       yield* compare;
       yield* runCli(["ids"]);
       yield* call("ids", { check: false });
       yield* compare;
-      const assigned = yield* fs.readFileString(path.join(remote.root, ".cairn/prd.md"));
+      const assigned = yield* fs.readFileString(path.join(remote.root, ".prddd/prd.md"));
       expect(assigned).toBe("# Store {#prd.store}\n");
       const lint = yield* call("lint", {});
       const cliLint = yield* Effect.result(runCli(["lint"]));
@@ -165,7 +165,7 @@ it.effect(
       const call = (name: string, args: Record<string, unknown>) =>
         Effect.promise(() => client.callTool({ name, arguments: args }));
       yield* call("init", { agentFiles: false });
-      yield* fs.writeFileString(path.join(repo.root, ".cairn", "prd.md"), reviewedPrd);
+      yield* fs.writeFileString(path.join(repo.root, ".prddd", "prd.md"), reviewedPrd);
       const decision = Effect.fn("mcpTest.decision")(function* (
         name: string,
         args: Record<string, unknown>,
@@ -207,7 +207,7 @@ it.effect(
         { decision: spec, answer: "yes", answers: {} },
         "tasks",
       );
-      const manifest = path.join(repo.root, ".cairn", "manifest.json");
+      const manifest = path.join(repo.root, ".prddd", "manifest.json");
       const exists = yield* fs.exists(manifest);
       expect(exists).toBe(false);
       const accepted = yield* call("plan_continue", {
@@ -224,7 +224,7 @@ it.effect(
       expect(status.structuredContent).toMatchObject({
         trace: { tasks: [{ title: "Keep a note" }] },
       });
-      const events = yield* fs.readFileString(path.join(repo.root, ".cairn", "events.jsonl"));
+      const events = yield* fs.readFileString(path.join(repo.root, ".prddd", "events.jsonl"));
       expect(events).toBe("");
     }).pipe(withPlatform),
   30_000,
@@ -259,7 +259,7 @@ Array.forEach(["cancel", "eof"] as const, (end) =>
         yield* Effect.promise(() =>
           client.callTool({ name: "init", arguments: { agentFiles: false } }),
         );
-        const prd = path.join(repo.root, ".cairn/prd.md");
+        const prd = path.join(repo.root, ".prddd/prd.md");
         yield* fs.writeFileString(
           prd,
           end === "cancel" ? reviewedPrd : "# Capture {#prd.capture}\n\nKeep a note.\n",
@@ -328,7 +328,7 @@ Array.forEach(["cancel", "eof"] as const, (end) =>
             expect.objectContaining({
               text: expect.stringContaining(
                 end === "cancel"
-                  ? "plan-continue was interrupted. Changed files: .cairn/prd.md"
+                  ? "plan-continue was interrupted. Changed files: .prddd/prd.md"
                   : "plan was interrupted. Changed files: none.",
               ),
             }),

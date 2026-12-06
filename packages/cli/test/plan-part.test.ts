@@ -287,13 +287,13 @@ const optionsOf = (given: Partial<PlanOptions> = {}): PlanOptions => ({
   ...given,
 });
 
-/** A repository whose `.cairn/` holds the given files, and a way to run `prd plan` in it. */
+/** A repository whose `.prddd/` holds the given files, and a way to run `prd plan` in it. */
 const setup = (files: Readonly<Record<string, string>>) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const cairn = path.join(root, ".cairn");
+    const cairn = path.join(root, ".prddd");
     yield* fs.makeDirectory(cairn);
     const write = (name: string, content: string) =>
       fs.writeFileString(path.join(cairn, name), content);
@@ -304,10 +304,10 @@ const setup = (files: Readonly<Record<string, string>>) =>
       fs
         .readFileString(path.join(cairn, name))
         .pipe(Effect.catchTag("PlatformError", () => Effect.succeed("")));
-    /** Every file of `.cairn/` by name, to compare byte for byte, but the operation journal `prd plan` keeps. */
+    /** Every file of `.prddd/` by name, to compare byte for byte, but the operation journal `prd plan` keeps. */
     const snapshot = Effect.gen(function* () {
       const listed = yield* fs.readDirectory(cairn);
-      const names = Array.filter(listed, (name) => !String.startsWith("cairn.db")(name));
+      const names = Array.filter(listed, (name) => !String.startsWith("prddd.db")(name));
       const entries = yield* Effect.forEach(Array.sort(names, Order.String), (name) =>
         Effect.map(text(name), (content) => [name, content] as const),
       );
@@ -501,7 +501,7 @@ it.effect(
         expect(Array.flatMap(manifest.tasks, (task) => task.prdSections)).toEqual(BETA);
         expect(Array.flatMap(manifest.tasks, (task) => task.specSections)).toEqual(["spec.beta"]);
         expect(asked.tasks).toEqual([{ existing: [], part: BETA, specSections: ["spec.beta"] }]);
-        expect(lines).toContain("Wrote .cairn/manifest.json");
+        expect(lines).toContain("Wrote .prddd/manifest.json");
         // Both reviews open with the part, and what lint finds outside it is listed after the stack.
         const first = indexFrom(lines, 0, isPartLine);
         const second = Option.flatMap(first, (at) => indexFrom(lines, at + 1, isPartLine));
@@ -930,7 +930,7 @@ it.effect.prop(
           Array.map(unknown, (id) =>
             Schema.is(SpecSectionId)(id)
               ? `${id} is a spec section. prd plan <id> takes PRD headings and list items.`
-              : `Unknown PRD ID ${id}: no heading or list item in .cairn/prd.md has it.`,
+              : `Unknown PRD ID ${id}: no heading or list item in .prddd/prd.md has it.`,
           ),
         );
         expect(Result.isFailure(result)).toBe(true);
@@ -953,7 +953,7 @@ it.effect(
         expect(refusedWith(result)).toEqual([
           "prd.beta#v1 is a done-when statement. Name its section, prd.beta.",
           "spec.x is a spec section. prd plan <id> takes PRD headings and list items.",
-          "Unknown PRD ID prd.nope: no heading or list item in .cairn/prd.md has it.",
+          "Unknown PRD ID prd.nope: no heading or list item in .prddd/prd.md has it.",
         ]);
         const after = yield* snapshot;
         expect(after).toEqual(before);

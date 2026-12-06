@@ -1,6 +1,6 @@
 const page = {
   markdown: "private markdown",
-  path: ".cairn/prd.md",
+  path: ".prddd/prd.md",
   sections: [],
   items: [],
   statements: [],

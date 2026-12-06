@@ -46,7 +46,7 @@ it.effect(
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const root = yield* fs.makeTempDirectoryScoped();
       const worktree = yield* fs.makeTempDirectoryScoped();
-      const directory = path.join(root, ".cairn");
+      const directory = path.join(root, ".prddd");
       yield* fs.makeDirectory(directory);
       yield* fs.writeFileString(path.join(directory, "manifest.json"), encode(manifest));
       const events = path.join(directory, "events.jsonl");

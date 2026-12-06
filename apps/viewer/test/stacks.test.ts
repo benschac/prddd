@@ -16,8 +16,8 @@ import {
   pipe,
 } from "effect";
 
-import manifestJson from "../../../.cairn/manifest.json" with { type: "json" };
-import specMarkdown from "../../../.cairn/spec.md?raw";
+import manifestJson from "../../../.prddd/manifest.json" with { type: "json" };
+import specMarkdown from "../../../.prddd/spec.md?raw";
 import { dependencyLinksOf } from "../src/arrows.ts";
 import { boxOf, stackBoxesOf } from "../src/boxes.ts";
 

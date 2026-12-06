@@ -676,7 +676,7 @@ const boundaryCases = [
   [
     "core: orchestrator entry",
     "packages/core/src/boundary-js.ts",
-    'import { appendEvent } from "@prddd/contract/js"\nimport { cairnDir } from "../../contract/src/js.ts"\nexport const f = [appendEvent, cairnDir]',
+    'import { appendEvent } from "@prddd/contract/js"\nimport { prdddDir } from "../../contract/src/js.ts"\nexport const f = [appendEvent, prdddDir]',
     ["@prddd/contract/js", "../../contract/src/js.ts"],
   ],
   [

@@ -76,8 +76,8 @@ const manifestOf = (tasks: ReadonlyArray<ReturnType<typeof task>>) =>
 const indexOf = (
   tests: ReadonlyArray<{ readonly proves: ReadonlyArray<string>; readonly section: string }>,
 ): SpecIndex => ({
-  manifest: ".cairn/manifest.json",
-  prd: ".cairn/prd.md",
+  manifest: ".prddd/manifest.json",
+  prd: ".prddd/prd.md",
   sections: Array.map(
     derivedOf({
       manifest: { tasks: [] },
@@ -105,7 +105,7 @@ const indexOf = (
       ),
     }),
   ),
-  source: ".cairn/spec.md",
+  source: ".prddd/spec.md",
   tasks: [],
   version: 1,
 });

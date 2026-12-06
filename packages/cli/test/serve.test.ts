@@ -26,17 +26,17 @@ const TempViewer = Layer.unwrap(
   }),
 );
 
-const CAIRN_FILES = ["prd.md", "spec.md", "manifest.json"];
+const PRDDD_FILES = ["prd.md", "spec.md", "manifest.json"];
 
 const TempWorkspace = Layer.unwrap(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const source = yield* path.fromFileUrl(new URL("../../../.cairn/", import.meta.url));
+    const source = yield* path.fromFileUrl(new URL("../../../.prddd/", import.meta.url));
     const root = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
-    yield* Effect.forEach(CAIRN_FILES, (name) =>
-      fs.copyFile(path.join(source, name), path.join(root, ".cairn", name)),
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
+    yield* Effect.forEach(PRDDD_FILES, (name) =>
+      fs.copyFile(path.join(source, name), path.join(root, ".prddd", name)),
     );
     return MainCheckout.fixed(root);
   }),

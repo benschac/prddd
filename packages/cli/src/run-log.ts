@@ -243,10 +243,10 @@ export class RunLog extends Context.Service<RunLog, RunLogShape>()("@prddd/cli/R
   static readonly memory = Layer.effect(RunLog, memoryLog);
 
   /**
-   * Makes `.cairn/runs/<run>/` under `root` and appends each entry to `run.jsonl` there as it is
+   * Makes `.prddd/runs/<run>/` under `root` and appends each entry to `run.jsonl` there as it is
    * recorded; a call's prompt and reply go in `calls/`. It takes the file system when it is built,
-   * so a dry run, which gives the steps an in-memory `.cairn/`, still writes its folder to disk.
-   * A project with no `.cairn/` yet is not given one, and a folder that cannot be made is a warning:
+   * so a dry run, which gives the steps an in-memory `.prddd/`, still writes its folder to disk.
+   * A project with no `.prddd/` yet is not given one, and a folder that cannot be made is a warning:
    * either way the run is kept in memory, because telemetry never stops a plan.
    */
   static readonly folder = (root: string) =>
@@ -255,19 +255,19 @@ export class RunLog extends Context.Service<RunLog, RunLogShape>()("@prddd/cli/R
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const runs = path.join(root, ".cairn", "runs");
+        const runs = path.join(root, ".prddd", "runs");
         const initialized = yield* fs
-          .exists(path.join(root, ".cairn"))
+          .exists(path.join(root, ".prddd"))
           .pipe(Effect.orElseSucceed(() => false));
         if (!initialized) {
           return yield* memoryLog;
         }
-        // A repository can commit `.cairn/runs` or its `.gitignore` as a symbolic link, and the
+        // A repository can commit `.prddd/runs` or its `.gitignore` as a symbolic link, and the
         // run writes the PRD and spec text: a link anywhere on the way keeps the run in memory.
         const plain = yield* Effect.forEach(
           [
-            [path.join(".cairn", "runs"), "Directory"],
-            [path.join(".cairn", "runs", ".gitignore"), "File"],
+            [path.join(".prddd", "runs"), "Directory"],
+            [path.join(".prddd", "runs", ".gitignore"), "File"],
           ] as const,
           ([relative, kind]) => checkedEntry(root, relative, kind),
           { discard: true },
@@ -277,7 +277,7 @@ export class RunLog extends Context.Service<RunLog, RunLogShape>()("@prddd/cli/R
         );
         if (!plain) {
           yield* Effect.logWarning(
-            "The run folder is not saved: .cairn/runs or its .gitignore is not a plain entry.",
+            "The run folder is not saved: .prddd/runs or its .gitignore is not a plain entry.",
           );
           return yield* memoryLog;
         }

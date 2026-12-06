@@ -15,7 +15,7 @@ Hosted links include the workspace and PRD identity; links to stored revisions a
   - Clicking a PRD section, list item or statement ID anywhere the viewer shows one, such as `prd.launch.workspaces#v3` in a task's done-when list or in a spec section's text, scrolls the PRD to it and marks it. {#prd.deep-links.targets.statements#v2}
 
 - A passage: text selected in the PRD or the spec. Its link is the section ID and the quoted text, so it survives edits elsewhere in the document.
-- A note or review in `cairn.db` (see the orchestrator contract), which opens where it is attached.
+- A note or review in `prddd.db` (see the orchestrator contract), which opens where it is attached.
 - A task, a stack, and a folded segment of finished tasks.
 - A task's stacked diff, a commit's diff, a file in either, and a line or range of lines in that file, in the unified or the split view.
 - A turn of an agent session.

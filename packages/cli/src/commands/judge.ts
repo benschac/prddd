@@ -32,7 +32,7 @@ import { Judge } from "../judge.ts";
 import { MainCheckout } from "../main-checkout.ts";
 import { checkedEntry } from "../operations/paths.ts";
 import {
-  CAIRN_DIRECTORY,
+  PRDDD_DIRECTORY,
   UnreadableFile,
   loadConfig,
   loadManifest,
@@ -52,7 +52,7 @@ export interface JudgeOptions {
 
 const JudgmentsFile = Schema.fromJsonString(Judgments, { space: 2 });
 
-/** `.cairn/judgments.json` as the file holds it: indented JSON ending in a newline. */
+/** `.prddd/judgments.json` as the file holds it: indented JSON ending in a newline. */
 const judgmentsText = (judgments: Judgments) =>
   Schema.encodeEffect(JudgmentsFile)(judgments).pipe(
     Effect.map((text) => (String.endsWith("\n")(text) ? text : `${text}\n`)),
@@ -66,7 +66,7 @@ const loadJudgments = Effect.fn("judge.loadJudgments")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* (yield* MainCheckout).root;
-  const relative = path.join(CAIRN_DIRECTORY, "judgments.json");
+  const relative = path.join(PRDDD_DIRECTORY, "judgments.json");
   const file = path.join(root, relative);
   const present = yield* checkedEntry(root, relative, "File").pipe(
     Effect.catchDefect(() =>
@@ -121,7 +121,7 @@ const reverdicted = (
     : judgment;
 };
 
-/** A file in `.cairn/` and the ID of the section a judgment points at in it. */
+/** A file in `.prddd/` and the ID of the section a judgment points at in it. */
 type Place = readonly [file: "prd.md" | "spec.md", id: string];
 
 /**
@@ -150,9 +150,9 @@ const placeOf = (
   });
   return Option.match(
     Option.flatMap(place, ([file, id]) =>
-      Option.map(HashMap.get(lines, id), (line) => `${CAIRN_DIRECTORY}/${file}:${line}`),
+      Option.map(HashMap.get(lines, id), (line) => `${PRDDD_DIRECTORY}/${file}:${line}`),
     ),
-    { onNone: () => `${CAIRN_DIRECTORY}/manifest.json`, onSome: Function.identity },
+    { onNone: () => `${PRDDD_DIRECTORY}/manifest.json`, onSome: Function.identity },
   );
 };
 
@@ -168,7 +168,7 @@ export const formatJudgment = (
   `${placeOf(judgment, manifest, lines)} judge:${judgment.question} ${judgment.verdict} ${judgment.message}`;
 
 /**
- * Judges the spec and manifest in `.cairn/` (`spec.judging.cairn-judge`), writes
+ * Judges the spec and manifest in `.prddd/` (`spec.judging.cairn-judge`), writes
  * `judgments.json` and prints a line per `flag` or `unsure`. It changes nothing else. Previous
  * judgments are reused unless `fresh`. With `strict`, a `flag` fails with `JudgeFlagged`, after
  * the file is written. Returns the judgments.
@@ -268,7 +268,7 @@ export const judgePlan = Effect.fn("judgePlan")(function* (options: JudgeOptions
   // Before the file is written and any judgment is shown: a label can then name its example.
   yield* storeExamples(written.judgments, judged.asked);
   const text = yield* judgmentsText(written);
-  const target = path.join(root, CAIRN_DIRECTORY, "judgments.json");
+  const target = path.join(root, PRDDD_DIRECTORY, "judgments.json");
   const recorder = yield* Effect.serviceOption(WriteLog);
   yield* Option.isSome(recorder)
     ? writeFileAtomic(target, text).pipe(Effect.provideService(WriteLog, recorder.value))

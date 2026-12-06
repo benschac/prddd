@@ -63,7 +63,7 @@ that state the usual rules:
 | `Model.FieldOption(s)`: null in a column, a missing key in JSON, an `Option` in memory | all | 344 |
 | `Model.BooleanSqlite`: `0` or `1` in SQLite | all | 372 |
 
-Use `Model` for a table in `cairn.db` or a hosted store, and `VariantSchema.make` with names of your own
+Use `Model` for a table in `prddd.db` or a hosted store, and `VariantSchema.make` with names of your own
 where the places are not a database's.
 
 ## In this repository
@@ -79,14 +79,14 @@ where the places are not a database's.
   and task IDs in the manifest, and the descriptions written for the model's prompt sit on the `draft`
   schema of `category`, `dependsOn` and `model` only. `TaskDraft`'s JSON Schema, which the model is given,
   is the one it was before.
-- `packages/cli/src/trace-store.ts`: the `sessions` table in `cairn.db`, a `Model.Struct`. `redactions` is
+- `packages/cli/src/trace-store.ts`: the `sessions` table in `prddd.db`, a `Model.Struct`. `redactions` is
   `Model.JsonFromString` and `storedAt` is `Model.GeneratedByApp`, so `SessionRecord` (`jsonCreate`, what
   `put` takes) has no `storedAt`, `StoredSession` (`json`) is what `get` returns, and `insert` and
   `select` are the row.
 - `packages/contract/src/note.ts`: the `notes` table, a `Model.Struct` in the contract because the trace and
   a session carry its `json` variant, `Note`. `id` and `at` are `Model.GeneratedByApp`, so `NoteRecord`
   (`jsonCreate`, what `prd note add` hands `TraceStore.addNote`) has neither, and the store extracts
-  `insert`, `update` and `select` for its rows. The tables still to come in `cairn.db` (attempts,
+  `insert`, `update` and `select` for its rows. The tables still to come in `prddd.db` (attempts,
   allowance snapshots) take the same shape.
 
 ## Traps

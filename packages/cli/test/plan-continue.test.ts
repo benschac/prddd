@@ -47,7 +47,7 @@ it.effect.each([false, true])(
       yield* fixturePath;
       const cli = yield* sandbox;
       const api = yield* sandbox;
-      const at = (repo: typeof cli, name: string) => path.join(repo.root, ".cairn", name);
+      const at = (repo: typeof cli, name: string) => path.join(repo.root, ".prddd", name);
       yield* Effect.forEach([cli, api], (repo) =>
         cliLeg(["init"]).pipe(
           Effect.provide(repo.checkout),
@@ -99,7 +99,7 @@ it.effect.each([false, true])(
         expect(error).toMatchObject({
           code: "stale-decision",
           changed: [],
-          message: expect.stringContaining(".cairn/spec.md"),
+          message: expect.stringContaining(".prddd/spec.md"),
         });
         return;
       }
@@ -133,7 +133,7 @@ it.effect.each([true, false])(
       const repo = yield* sandbox;
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const at = (name: string) => path.join(repo.root, ".cairn", name);
+      const at = (name: string) => path.join(repo.root, ".prddd", name);
       yield* cliLeg(["init"]).pipe(Effect.provide(repo.checkout));
       yield* fs.writeFileString(at("prd.md"), prd);
       const prompts: string[] = [];
@@ -192,7 +192,7 @@ it.effect(
       const repo = yield* sandbox;
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const file = path.join(repo.root, ".cairn", "prd.md");
+      const file = path.join(repo.root, ".prddd", "prd.md");
       yield* cliLeg(["init"]).pipe(Effect.provide(repo.checkout));
       yield* fs.writeFileString(file, prd + "- Draft: A second behavior. {#prd.capture#v2}\n");
       let prompts = 0;

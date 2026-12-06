@@ -83,8 +83,8 @@ const fixtureWith = Effect.fn("planDecisionsTest.fixture")(function* (
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* fs.makeTempDirectoryScoped();
-  const at = (name: string) => path.join(root, ".cairn", name);
-  yield* fs.makeDirectory(path.join(root, ".cairn"));
+  const at = (name: string) => path.join(root, ".prddd", name);
+  yield* fs.makeDirectory(path.join(root, ".prddd"));
   yield* fs.writeFileString(at("prd.md"), prd);
   yield* fs.writeFileString(at("events.jsonl"), "");
   const taskCalls = yield* Ref.make(0);
@@ -185,7 +185,7 @@ it.effect("plans through statements, spec and tasks once without changing approv
     expect(count).toBe(1);
     // The manifest is the one reviewed: the decision's stored write, holding the reviewed new tasks.
     const manifest = yield* fs.readFileString(at("manifest.json"));
-    const stored = yield* storedWrites(at("cairn.db"), offered.decision);
+    const stored = yield* storedWrites(at("prddd.db"), offered.decision);
     expect(Array.findFirst(stored, ({ file }) => file === "manifest.json")).toEqual(
       Option.some({ file: "manifest.json", text: manifest }),
     );
@@ -211,7 +211,7 @@ it.effect("identifies stale reviewed files before invoking the planner or writin
     yield* fs.writeFileString(at("spec.md"), "edited by the reviewer\n");
     const refused = yield* Effect.flip(next(reviewed.decision, "yes"));
     expect(refused.code).toBe("stale-decision");
-    expect(refused.message).toContain(".cairn/spec.md");
+    expect(refused.message).toContain(".prddd/spec.md");
     expect(refused.changed).toEqual([]);
     const count = yield* Ref.get(taskCalls);
     expect(count).toBe(0);
@@ -235,7 +235,7 @@ it.effect("retries the same accepted task decision after an interrupted file seq
         }),
       ),
     );
-    expect(stopped.changed).toContain(".cairn/manifest.json");
+    expect(stopped.changed).toContain(".prddd/manifest.json");
     const resumed = yield* next(offered.decision, "yes");
     expect(resumed.kind).toBe("done");
     const count = yield* Ref.get(taskCalls);
@@ -272,7 +272,7 @@ it.effect("competing task decisions cannot interleave their reviewed files", () 
     yield* Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
       yield* sql`insert into plan_decisions(id,checkpoint,revision,payload,created_at) select ${second},checkpoint,revision,payload,created_at from plan_decisions where id=${first.decision}`;
-    }).pipe(Effect.provide(sqliteClient(at("cairn.db"))));
+    }).pipe(Effect.provide(sqliteClient(at("prddd.db"))));
     const writing = yield* Deferred.make<void>();
     const proceed = yield* Deferred.make<void>();
     const worker = yield* next(first.decision, "yes").pipe(
@@ -402,7 +402,7 @@ it.effect("an edit to prd.md while the planner writes the spec makes its decisio
     const refused = yield* Effect.flip(next(statements.decision, null, {}));
     expect(refused).toMatchObject({
       code: "stale-decision",
-      message: expect.stringContaining(".cairn/prd.md"),
+      message: expect.stringContaining(".prddd/prd.md"),
     });
     const kept = yield* fs.readFileString(at("prd.md"));
     expect(kept).toContain("Edited while drafting.");
@@ -413,7 +413,7 @@ it.effect("a continuation that cannot mark its decision used leaves no successor
   Effect.gen(function* () {
     const { at, start, next } = yield* fixture;
     const statements = yield* Effect.map(start, requireDecision);
-    const database = sqliteClient(at("cairn.db"));
+    const database = sqliteClient(at("prddd.db"));
     // Marking the decision used fails, as a process killed after the successor's insert would.
     yield* Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
@@ -442,7 +442,7 @@ it.effect(
       yield* Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         yield* sql`insert into plan_decisions(id,checkpoint,revision,payload,created_at) select ${copy},checkpoint,revision,payload,created_at from plan_decisions where id=${first.decision}`;
-      }).pipe(Effect.provide(sqliteClient(at("cairn.db"))));
+      }).pipe(Effect.provide(sqliteClient(at("prddd.db"))));
       // The first approval stops before it writes anything.
       yield* Effect.flip(
         next(first.decision, "yes").pipe(
@@ -501,7 +501,7 @@ it.effect("an explicit --continue at a terminal refuses a spec.md edited after i
     const result = yield* Effect.result(continueAtTerminal(reviewed.decision, "yes"));
     expect(Option.getOrUndefined(reportedError(result))).toMatchObject({
       code: "stale-decision",
-      message: expect.stringContaining(".cairn/spec.md"),
+      message: expect.stringContaining(".prddd/spec.md"),
     });
     const drafted = yield* Ref.get(taskCalls);
     expect(drafted).toBe(0);
@@ -528,7 +528,7 @@ it.effect(
         return yield* sql<{
           checkpoint: string;
         }>`select checkpoint from plan_decisions where used_at is null and checkpoint != 'statements'`;
-      }).pipe(Effect.provide(sqliteClient(at("cairn.db"))));
+      }).pipe(Effect.provide(sqliteClient(at("prddd.db"))));
       expect(open).toEqual([]);
       const hasManifest = yield* fs.exists(at("manifest.json"));
       expect(hasManifest).toBe(false);
@@ -551,7 +551,7 @@ it.effect(
         });
       // The first approval publishes the manifest, then stops.
       const first = yield* Effect.flip(next(offered.decision, "yes").pipe(stoppingAt("spec.md")));
-      expect(first.changed).toContain(".cairn/manifest.json");
+      expect(first.changed).toContain(".prddd/manifest.json");
       // A retry recovers from it, then stops before it publishes anything itself.
       const second = yield* Effect.flip(
         next(offered.decision, "yes").pipe(stoppingAt("manifest.json")),
@@ -589,8 +589,8 @@ it.effect("a retry recovers a file whose publication the stopped claim never com
       }>`select claim from plan_decisions where id=${offered.decision}`;
       const claim = row?.claim ?? "";
       yield* sql`update operations set changed='[]',outcome=null,ended_at=null,owner_pid=999999,owner_birth=null where id=${claim}`;
-      yield* sql`insert into operation_replacements(operation_id,path,device,inode) values(${claim},'.cairn/manifest.json',${manifest.dev},${Option.getOrElse(manifest.ino, () => 0)})`;
-    }).pipe(Effect.provide(sqliteClient(at("cairn.db"))));
+      yield* sql`insert into operation_replacements(operation_id,path,device,inode) values(${claim},'.prddd/manifest.json',${manifest.dev},${Option.getOrElse(manifest.ino, () => 0)})`;
+    }).pipe(Effect.provide(sqliteClient(at("prddd.db"))));
     // The killed process renews its lease no more; its claim is taken once the lease lapses.
     yield* TestClock.adjust(Duration.seconds(31));
     const resumed = yield* next(offered.decision, "yes");
@@ -620,7 +620,7 @@ it.effect("a claim whose owner this process cannot see is not taken while its le
       const now = yield* Clock.currentTimeMillis;
       yield* sql`update operations set outcome=null,ended_at=null,owner_pid=2147483647,owner_birth=null,renewed_at=${now}
         where id=(select claim from plan_decisions where id=${offered.decision})`;
-    }).pipe(Effect.provide(sqliteClient(at("cairn.db"))));
+    }).pipe(Effect.provide(sqliteClient(at("prddd.db"))));
     yield* TestClock.adjust(Duration.seconds(30));
     const held = yield* Effect.flip(next(offered.decision, "yes"));
     expect(held.code).toBe("decision-used");
@@ -689,7 +689,7 @@ it.effect("a claim whose owner renews its lease while its takeover is decided is
         }),
       ),
     );
-    const spawner = yield* looksStopped(at("cairn.db"), offered.decision);
+    const spawner = yield* looksStopped(at("prddd.db"), offered.decision);
     const held = yield* Effect.flip(
       next(offered.decision, "yes").pipe(
         Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
@@ -711,7 +711,7 @@ it.effect(
       yield* Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         yield* sql`insert into plan_decisions(id,checkpoint,revision,payload,created_at) select ${second},checkpoint,revision,payload,created_at from plan_decisions where id=${first.decision}`;
-      }).pipe(Effect.provide(sqliteClient(at("cairn.db"))));
+      }).pipe(Effect.provide(sqliteClient(at("prddd.db"))));
       // The first review is claimed and stops before it publishes anything.
       yield* Effect.flip(
         next(first.decision, "yes").pipe(
@@ -721,7 +721,7 @@ it.effect(
           }),
         ),
       );
-      const spawner = yield* looksStopped(at("cairn.db"), first.decision);
+      const spawner = yield* looksStopped(at("prddd.db"), first.decision);
       const busy = yield* Effect.flip(
         next(second, "yes").pipe(
           Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
@@ -730,7 +730,7 @@ it.effect(
       const outcome = yield* Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         return yield* sql`select o.outcome from operations o join plan_decisions d on d.claim=o.id where d.id=${first.decision}`;
-      }).pipe(Effect.provide(sqliteClient(at("cairn.db"))));
+      }).pipe(Effect.provide(sqliteClient(at("prddd.db"))));
       expect({ code: busy.code, outcome }).toEqual({
         code: "decision-busy",
         outcome: [{ outcome: null }],

@@ -171,12 +171,12 @@ Kinds: **X** XState machine, **E** explicit tagged enum, **I** implicit.
 | Presence connection                                                                      | I     | Effect scope in `cli/src/presence.ts:70-107`                | per socket                            |
 | Draft statements                                                                         | I     | `Draft:` prefix and id in `prd.md`                          | plan, hand edits, `prd ids`           |
 | Spec section staleness                                                                   | I     | Hashes in `spec.json`, `core/src/replan.ts:266`             | plan                                  |
-| `prd plan` run                                                                           | I     | Which `.cairn/` files exist and how fresh                   | plan, ids, judge, status              |
+| `prd plan` run                                                                           | I     | Which `.prddd/` files exist and how fresh                   | plan, ids, judge, status              |
 | Judgments and judge cache                                                                | I     | `judgments.json`                                            | plan, `prd judge`                     |
 | Refine rounds, planner retry                                                             | I     | In memory (`refine.ts`, `planner.ts`)                       | one process                           |
-| Run log                                                                                  | I     | `.cairn/runs/<run>/run.jsonl`                               | one process                           |
-| Notes                                                                                    | I     | `notes.status` + `resolved_at` in `cairn.db`                | `prd note`                            |
-| `prd init`                                                                               | I     | `.cairn/` absent, staged, published                         | init                                  |
+| Run log                                                                                  | I     | `.prddd/runs/<run>/run.jsonl`                               | one process                           |
+| Notes                                                                                    | I     | `notes.status` + `resolved_at` in `prddd.db`                | `prd note`                            |
+| `prd init`                                                                               | I     | `.prddd/` absent, staged, published                         | init                                  |
 | Session log reader                                                                       | I     | Fold in `core/src/session.ts:283`                           | none                                  |
 | Trace load (`TraceData`)                                                                 | E     | `model.trace`                                               | poll                                  |
 | Pending link and address                                                                 | I     | `maybePendingLink`, URL derived by `linkOf`                 | many messages                         |
@@ -192,8 +192,8 @@ Kinds: **X** XState machine, **E** explicit tagged enum, **I** implicit.
 | Personal workspace                                                                       | I     | Existence of rows                                           | sign-up hooks, `POST /api/workspaces` |
 | Document access epoch, revocations, invitations, grants                                  | I     | D1 columns, no writer yet                                   | none                                  |
 | Hosted thread, entitlement status, invitation status                                     | I     | Contract schemas only                                       | none in this repo                     |
-| Checked-commit record                                                                    | I     | `cairn-checked` in git's common dir                         | `scripts/gate/gate.ts:131`            |
-| Check lock                                                                               | I     | `cairn-check.lock` and `.clearing`                          | every `pnpm check`                    |
+| Checked-commit record                                                                    | I     | `prddd-checked` in git's common dir                         | `scripts/gate/gate.ts:131`            |
+| Check lock                                                                               | I     | `prddd-check.lock` and `.clearing`                          | every `pnpm check`                    |
 | Stack landing                                                                            | I     | PR bases on GitHub, `origin/main`                           | `pnpm land`, GitHub                   |
 | Task claim status                                                                        | I     | Derived by `scripts/tasks/report.ts:218`                    | none (claims are out of band)         |
 | Board thread open or closed                                                              | I     | Latest reply text, regex or model                           | board posts                           |
@@ -204,7 +204,7 @@ Patterns that recur:
   threads, invitations, agents.
 - No `CHECK` constraint on any hosted status column.
 - `FINISHED = [done, landed]` is defined three times in core and six more in the viewer.
-- Read, compute for a while, replace the whole file: every `.cairn/` writer.
+- Read, compute for a while, replace the whole file: every `.prddd/` writer.
 
 ## 3. Modelled machines
 
@@ -344,7 +344,7 @@ Intent sources: `land.ts:278`, `293`.
 
 - **Found, not modelled:** everything in the inventory except the three above. The next
   ones by risk are the check lock (`scripts/gate/lock.ts`: a clearer stalled for more than
-  10 s can remove a live lock), the `.cairn/` whole-file writers (F7), and the viewer's
+  10 s can remove a live lock), the `.prddd/` whole-file writers (F7), and the viewer's
   pending-link and address logic.
 - **Model limits:** one task, one workspace dimension, three pull requests. `adjust`'s
   read-and-retry after a refusal, the merge poll after a push, and warnings were left out.

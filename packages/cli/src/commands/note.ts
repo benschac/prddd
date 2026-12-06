@@ -221,7 +221,7 @@ export const addAt = Effect.fn("note.addAt")(function* (
           Option.match(log, {
             onNone: () => Effect.void,
             onSome: ({ changed }) =>
-              Ref.update(changed, Array.append(`.cairn/cairn.db#notes/${added.id}`)),
+              Ref.update(changed, Array.append(`.prddd/prddd.db#notes/${added.id}`)),
           }),
         ),
       ),

@@ -20,7 +20,7 @@ import { CliNotFound } from "./cli-model.ts";
 import { MainCheckout } from "./main-checkout.ts";
 import { DEFAULT_KEY_VARIABLES } from "./models.ts";
 import { CLI_VERSION } from "./observability.ts";
-import { CAIRN_DIRECTORY, loadConfig } from "./workspace.ts";
+import { PRDDD_DIRECTORY, loadConfig } from "./workspace.ts";
 
 /** How a check came out: `warn` is reported but does not fail `prd doctor`. */
 export type CheckLevel = "ok" | "warn" | "fail";
@@ -111,11 +111,11 @@ const gitCheck = Effect.fn("doctor.git")(function* () {
 const configCheck = Effect.fn("doctor.config")(function* (root: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const directory = path.join(root, CAIRN_DIRECTORY);
+  const directory = path.join(root, PRDDD_DIRECTORY);
   if (!(yield* fs.exists(directory)))
     return {
       config: Option.some(defaultConfig),
-      result: check("config", "fail", `No .cairn directory in ${root}. Run prd init.`),
+      result: check("config", "fail", `No .prddd directory in ${root}. Run prd init.`),
     };
   if ((yield* fs.stat(directory)).type !== "Directory")
     return {
@@ -123,7 +123,7 @@ const configCheck = Effect.fn("doctor.config")(function* (root: string) {
       result: check(
         "config",
         "fail",
-        `${directory} must be a directory. Fix .cairn and run prd init.`,
+        `${directory} must be a directory. Fix .prddd and run prd init.`,
       ),
     };
   const config = yield* loadConfig.pipe(Effect.provide(MainCheckout.fixed(root)));
@@ -135,7 +135,7 @@ const configCheck = Effect.fn("doctor.config")(function* (root: string) {
       "config",
       "ok",
       present
-        ? `.cairn/config.json decodes (planner: ${planner.source} ${planner.source === "cli" ? planner.cli : planner.provider})`
+        ? `.prddd/config.json decodes (planner: ${planner.source} ${planner.source === "cli" ? planner.cli : planner.provider})`
         : "no config.json; using the defaults",
     ),
   };
@@ -164,7 +164,7 @@ const plannerCheck = Effect.fn("doctor.planner")(function* ({ planner }: PrdddCo
     return check(
       "planner",
       "fail",
-      `${variable} is not set. Set it in the environment, or name another variable in planner.keyEnv in .cairn/config.json.`,
+      `${variable} is not set. Set it in the environment, or name another variable in planner.keyEnv in .prddd/config.json.`,
     );
   if (
     Predicate.isNotUndefined(planner.gatewayTokenEnv) &&
@@ -173,7 +173,7 @@ const plannerCheck = Effect.fn("doctor.planner")(function* ({ planner }: PrdddCo
     return check(
       "planner",
       "fail",
-      `${planner.gatewayTokenEnv} is not set. Set it in the environment, or remove planner.gatewayTokenEnv from .cairn/config.json.`,
+      `${planner.gatewayTokenEnv} is not set. Set it in the environment, or remove planner.gatewayTokenEnv from .prddd/config.json.`,
     );
   return check(
     "planner",
@@ -271,14 +271,14 @@ export const doctor = Effect.fn("doctor")(function* (directory = ".", envFailed:
     Effect.catch((error) =>
       Effect.succeed({
         config: Option.none<PrdddConfig>(),
-        result: check("config", "fail", `${error.message} Fix .cairn/config.json.`),
+        result: check("config", "fail", `${error.message} Fix .prddd/config.json.`),
       }),
     ),
   );
   const planner = yield* Option.match(configuration.config, {
     onNone: () =>
       Effect.succeed(
-        check("planner", "fail", "Cannot check the planner until .cairn/config.json decodes."),
+        check("planner", "fail", "Cannot check the planner until .prddd/config.json decodes."),
       ),
     onSome: (config) =>
       envFailed

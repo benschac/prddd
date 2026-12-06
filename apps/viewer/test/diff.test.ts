@@ -41,8 +41,8 @@ it("git show output parses into the commit message and one entry per file", () =
 it("git diff output parses into its files and carries no message", () => {
   const patch = parsed(plainPatch);
   expect(Array.map(patch.files, (file) => file.name)).toEqual([
-    ".cairn/manifest.json",
-    ".cairn/spec.json",
+    ".prddd/manifest.json",
+    ".prddd/spec.json",
   ]);
   expect(Option.isNone(patch.maybeMessage)).toBe(true);
 });
@@ -104,7 +104,7 @@ const COMMIT_FILES = [
 it("several patches' files follow one another in order, a path two of them change twice", () => {
   const occurrences = occurrencesIn([commitPatch, plainPatch, commitPatch]);
   expect(Array.map(occurrences, ({ file }) => file.name)).toEqual(
-    Array.flatten([COMMIT_FILES, [".cairn/manifest.json", ".cairn/spec.json"], COMMIT_FILES]),
+    Array.flatten([COMMIT_FILES, [".prddd/manifest.json", ".prddd/spec.json"], COMMIT_FILES]),
   );
   expect(Array.map(occurrences, ({ sha: commit }) => commit)).toEqual(
     Array.flatten([
@@ -130,7 +130,7 @@ it("a path's newest occurrence holds diff:<path>, and each older one its commit'
   expect(ids).toEqual(
     Array.flatten([
       Array.map(COMMIT_FILES, (path) => olderItemIdOf(sha("a"), path)),
-      ["diff:.cairn/manifest.json", "diff:.cairn/spec.json"],
+      ["diff:.prddd/manifest.json", "diff:.prddd/spec.json"],
       Array.map(COMMIT_FILES, itemIdOf),
     ]),
   );

@@ -218,7 +218,7 @@ it.effect("the prompt the model gets holds the PRD and this repository's spec as
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const example = yield* fs.readFileString(
-      new URL("../../../.cairn/spec.md", import.meta.url).pathname,
+      new URL("../../../.prddd/spec.md", import.meta.url).pathname,
     );
     const prompts = yield* loadPrompts(defaultConfig.judge.models, defaultConfig.categories);
     const prompt = yield* prompts.spec("The PRD of a small tool.");

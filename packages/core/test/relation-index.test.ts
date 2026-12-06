@@ -322,7 +322,7 @@ it("marking a task's only unfinished dependency done makes it able to start, wit
 
 it("this repo's manifest with t71 made to depend on t73 has the cycle t71, t72, t73 (spec.status.relation-index#t5, prd.relations.index#v1)", () => {
   const manifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest))(
-    repo(".cairn/manifest.json"),
+    repo(".prddd/manifest.json"),
   );
   const t73 = TaskId.make("t73");
   const broken = Struct.evolve(manifest, {
@@ -444,7 +444,7 @@ const ownValues = (section: { readonly body: string }, key: string) =>
   );
 
 it("reads each spec section's own Implements and Depends on from this repo's spec as sectionsOf does", () => {
-  const markdown = repo(".cairn/spec.md");
+  const markdown = repo(".prddd/spec.md");
   const index = indexOf({
     trace: { prd: { items: [], sections: [], statements: [] }, spec: { markdown }, tasks: [] },
   });
