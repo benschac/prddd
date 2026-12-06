@@ -101,7 +101,7 @@ export const shownCommitOf = (task: TraceTask, shown: Shown): Option.Option<Trac
     WholeTask: ({ maybeHead }) => Array.last(commitsTo(task, maybeHead)),
   });
 
-/** The newest commit in the trace whose `Cairn-Session` is this session, and its task. */
+/** The newest commit in the trace whose `Prddd-Session` is this session, and its task. */
 export const sessionCommitOf = (
   trace: Trace,
   session: string,

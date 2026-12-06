@@ -28,7 +28,7 @@ export {
    */
   formatStatements,
   /**
-   * The `Cairn-Task`, `Cairn-Section` and `Cairn-Session` trailer lines for a commit, one per line.
+   * The `Prddd-Task`, `Prddd-Section` and `Prddd-Session` trailer lines for a commit, one per line.
    * Landing reads these to tell which task and spec sections a commit builds.
    *
    * @category commits

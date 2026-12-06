@@ -94,16 +94,16 @@ const messageOf = (authored: Omit<Authored, "files">) =>
         Array.flatten([
           Array.map(
             Option.toArray(Option.fromNullOr(authored.taskId)),
-            (id) => `Cairn-Task: ${id}`,
+            (id) => `Prddd-Task: ${id}`,
           ),
-          Array.map(authored.sections, (section) => `Cairn-Section: ${section}`),
+          Array.map(authored.sections, (section) => `Prddd-Section: ${section}`),
           Array.map(
             Option.toArray(Option.fromNullOr(authored.session)),
-            (id) => `Cairn-Session: ${id}`,
+            (id) => `Prddd-Session: ${id}`,
           ),
           Array.map(
             Option.toArray(Option.fromUndefinedOr(authored.malformedSession)),
-            (value) => `Cairn-Session: ${value}`,
+            (value) => `Prddd-Session: ${value}`,
           ),
         ]),
         { onEmpty: () => [], onNonEmpty: (lines) => ["", Array.join(lines, "\n")] },
@@ -439,7 +439,7 @@ const sessionInBoth = (session: Pick<Authored, "malformedSession" | "session">) 
   ]);
 
 it.effect(
-  "log keeps a malformed Cairn-Session apart from an absent one, in both layers",
+  "log keeps a malformed Prddd-Session apart from an absent one, in both layers",
   () =>
     Effect.gen(function* () {
       const malformed = { malformedSession: "s_typo", session: null };

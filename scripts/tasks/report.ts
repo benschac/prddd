@@ -64,9 +64,9 @@ export const parseWorktrees = (porcelain: string): Array<Worktree> =>
     }),
   );
 
-const TRAILER = /^Cairn-Task:[ \t]*(\S+)/u;
+const TRAILER = /^Prddd-Task:[ \t]*(\S+)/u;
 
-// The task ids on the Cairn-Task lines of `git log --format=%B`. It reads lines as the contract's parseTrailers does,
+// The task ids on the Prddd-Task lines of `git log --format=%B`. It reads lines as the contract's parseTrailers does,
 // not git's trailer block: a commit with a blank line between its Cairn lines and Co-Authored-By has no trailers for git.
 export const trailerTasks = (log: string): Array<string> =>
   Array.dedupe(
@@ -142,7 +142,7 @@ export const age = (from: DateTime.Utc, now: DateTime.Utc): string => {
 
 // What the report knows besides the manifest.
 export type Evidence = {
-  // The Cairn-Task ids on main's commits: see trailerTasks.
+  // The Prddd-Task ids on main's commits: see trailerTasks.
   readonly trailers: ReadonlyArray<string>;
   // The tasks .prddd/backfill.json names for main's commits from before the trailers.
   readonly backfilled: ReadonlyArray<string>;
@@ -156,7 +156,7 @@ export type Evidence = {
   readonly now: DateTime.Utc;
 };
 
-// finished: a commit on main carries its Cairn-Task trailer, or .prddd/backfill.json names it for one of main's
+// finished: a commit on main carries its Prddd-Task trailer, or .prddd/backfill.json names it for one of main's
 // commits. drifted: not finished, but a merged pull request of its branch is on main, so its commits lack the
 // trailer. claimed: an open pull request, a worktree or an open board thread. ready: unclaimed, and nothing it
 // depends on is unfinished. blocked: the rest.
@@ -223,7 +223,7 @@ export const classify = (manifest: Manifest, evidence: Evidence): Array<Row> => 
   // What Git says of a finished task: the base reaches one of its commits.
   const finished = (task: ManifestTask): Array<string> =>
     Array.appendAll(
-      HashSet.has(trailers, task.id) ? ["Cairn-Task trailer on main"] : [],
+      HashSet.has(trailers, task.id) ? ["Prddd-Task trailer on main"] : [],
       HashSet.has(backfilled, task.id) ? ["in .prddd/backfill.json"] : [],
     );
   const merged = (task: ManifestTask): Array<string> =>
@@ -359,7 +359,7 @@ export const renderOverview = (
     Array.flatten([
       [`${manifest.feature}: ${rows.length} tasks: ${listed(counts)}`],
       block(
-        "Drifted: merged to main, but no Cairn-Task trailer on main or backfill entry says so",
+        "Drifted: merged to main, but no Prddd-Task trailer on main or backfill entry says so",
         Array.map(inState(rows, "drifted"), (row) => line(row, listed(row.evidence))),
       ),
       block(

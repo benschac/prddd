@@ -5,7 +5,7 @@
 //
 // The Trace is built by `traceOf` from the PRD, the spec, the manifest, the spec index, `.prddd/backfill.json` and the
 // commits of HEAD's ancestry. The manifest is the plan only. A task's commits are those HEAD reaches that carry its
-// Cairn-Task trailer or that the backfill names for it, by the rule `derive` uses; a task with one has landed and the
+// Prddd-Task trailer or that the backfill names for it, by the rule `derive` uses; a task with one has landed and the
 // rest are pending. Only HEAD is read, never a branch name, `main` or `origin/*`, so one commit gives the same file on
 // every machine. A commit that carries a trailer and also regenerates this file is not in its own ancestry until it is
 // made, so the file is regenerated after it. The events are synthesized: a landed task gets `running` then `done` (a

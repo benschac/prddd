@@ -152,7 +152,7 @@ const setup = (files: Readonly<Record<string, string>>) =>
     // One in-memory repository for every run, so a commit a test makes is what the next run reads.
     const built = yield* Layer.build(Git.memory());
     const repository = Layer.succeedContext(built);
-    /** A commit on main with `task`'s Cairn-Task trailer: the base branch reaches it, so the task lands. */
+    /** A commit on main with `task`'s Prddd-Task trailer: the base branch reaches it, so the task lands. */
     const land = (task: string) =>
       Effect.gen(function* () {
         const history = yield* GitHistory;

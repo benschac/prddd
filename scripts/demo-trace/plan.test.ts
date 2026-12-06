@@ -110,6 +110,21 @@ await test("progressOf gives a task the commits its trailer or the backfill name
   );
 });
 
+await test("progressOf gives a backfilled commit the session the backfill records, and a trailer's commit its own", () => {
+  const task = Schema.decodeSync(TaskId)("t1");
+  const logged = [loggedOf("b", "t1", 1), loggedOf("a", null, 0)];
+  const backfill = Schema.decodeSync(Backfill)({
+    commits: { [shaOf("a")]: "t1" },
+    sessions: { [shaOf("a")]: session, [shaOf("b")]: session },
+    version: 1,
+  });
+  const own = Option.getOrThrow(Record.get(progressOf([{ id: task }], backfill, logged), task));
+  assert.deepEqual(
+    Array.map(own.commits, (commit) => commit.session),
+    [session, null],
+  );
+});
+
 await test("eventsOf gives a done task running then done, and a gated one a human approval", () => {
   const done = eventsOf(
     { id, model: "sonnet", reasoning: "low" },

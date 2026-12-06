@@ -9,9 +9,9 @@ Date:   Sat Nov 21 21:27:03 2026 -0500
     human: actor can later approve a blocked task.
     
     Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-    Cairn-Task: t8
-    Cairn-Section: spec.contract.events
-    Cairn-Session: s_c8dwmnm7
+    Prddd-Task: t8
+    Prddd-Section: spec.contract.events
+    Prddd-Session: s_c8dwmnm7
 
 diff --git a/packages/contract/src/events.ts b/packages/contract/src/events.ts
 new file mode 100644

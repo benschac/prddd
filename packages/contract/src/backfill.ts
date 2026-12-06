@@ -1,13 +1,14 @@
 import { Schema } from "effect";
 
 import { TaskId } from "./ids.ts";
-import { Sha } from "./trailers.ts";
+import { SessionId, Sha } from "./trailers.ts";
 
 /**
  * `.prddd/backfill.json`: the task of each commit on the base branch that predates the
- * `Cairn-Task` trailer. A commit with a trailer goes to the task it names; one without goes to
- * the task this file names, and only when the base branch reaches it. It is written once and
- * kept, so landed work is read from git and this file, never from the manifest.
+ * `Prddd-Task` trailer, and the session of those whose earlier trailers named one. A commit with a
+ * trailer goes to the task it names; one without goes to the task this file names, and only when
+ * the base branch reaches it. It is written once and kept, so landed work is read from git and
+ * this file, never from the manifest.
  */
 export const Backfill = Schema.Struct({
   /**
@@ -16,6 +17,8 @@ export const Backfill = Schema.Struct({
    * Selection is by the encoded key, so here every key is selected and a bad one fails.
    */
   commits: Schema.Record(Schema.String.pipe(Schema.decodeTo(Sha)), TaskId),
+  /** The session a backfilled commit's earlier trailer named, keyed as `commits` is. */
+  sessions: Schema.optionalKey(Schema.Record(Schema.String.pipe(Schema.decodeTo(Sha)), SessionId)),
   version: Schema.Literal(1),
 });
 export type Backfill = typeof Backfill.Type;

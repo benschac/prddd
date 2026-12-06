@@ -70,7 +70,7 @@ export const parsePatch = (text: string): Result.Result<PatchFiles, PatchNotPars
   );
 
 /**
- * One commit's patch as the diff mount is given it: the commit, the session its `Cairn-Session`
+ * One commit's patch as the diff mount is given it: the commit, the session its `Prddd-Session`
  * names (`null` for none), and the `git show --patch` text.
  */
 export const DiffPatch = Schema.Struct({

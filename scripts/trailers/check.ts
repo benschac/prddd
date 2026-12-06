@@ -3,9 +3,9 @@
 import type { ManifestTask } from "@prddd/contract";
 import { Array, Option, pipe, String } from "effect";
 
-const TRAILER_LINE = /^Cairn-(Task|Section):[ \t]*(.*?)[ \t]*$/u;
+const TRAILER_LINE = /^Prddd-(Task|Section):[ \t]*(.*?)[ \t]*$/u;
 
-// The value of every `Cairn-<key>:` line among the trailers, in order.
+// The value of every `Prddd-<key>:` line among the trailers, in order.
 const valuesOf = (trailers: string, key: "Task" | "Section"): Array<string> =>
   pipe(
     String.split(trailers, /\r?\n/u),
@@ -26,20 +26,20 @@ export const trailerProblems = (task: ManifestTask, trailers: string): Array<str
   const sections = valuesOf(trailers, "Section");
   return Array.appendAll(
     Array.match(tasks, {
-      onEmpty: () => [`no Cairn-Task trailer`],
+      onEmpty: () => [`no Prddd-Task trailer`],
       onNonEmpty: ([only, ...rest]) =>
         Array.isReadonlyArrayNonEmpty(rest)
-          ? ["more than one Cairn-Task trailer"]
+          ? ["more than one Prddd-Task trailer"]
           : only === task.id
             ? []
-            : [`Cairn-Task names ${only}, not ${task.id}`],
+            : [`Prddd-Task names ${only}, not ${task.id}`],
     }),
     Array.some(sections, (section) => Array.contains(task.specSections, section))
       ? []
       : [
           Array.isReadonlyArrayNonEmpty(sections)
-            ? `no Cairn-Section names a section of ${task.id}`
-            : "no Cairn-Section trailer",
+            ? `no Prddd-Section names a section of ${task.id}`
+            : "no Prddd-Section trailer",
         ],
   );
 };
@@ -48,8 +48,8 @@ export const trailerProblems = (task: ManifestTask, trailers: string): Array<str
 export const trailersToAdd = (task: ManifestTask): string =>
   Array.join(
     Array.prepend(
-      Array.map(task.specSections, (section) => `Cairn-Section: ${section}`),
-      `Cairn-Task: ${task.id}`,
+      Array.map(task.specSections, (section) => `Prddd-Section: ${section}`),
+      `Prddd-Task: ${task.id}`,
     ),
     "\n",
   );
@@ -62,7 +62,7 @@ export const refusal = (task: ManifestTask, trailers: string): Option.Option<str
       Array.join(
         [
           `Commit refused: the message lacks the trailers of ${task.id} (${task.branch}): ${Array.join(problems, "; ")}.`,
-          "Landing is read from trailers. End the message with a paragraph of trailers, keeping at least one Cairn-Section line:",
+          "Landing is read from trailers. End the message with a paragraph of trailers, keeping at least one Prddd-Section line:",
           "",
           trailersToAdd(task),
         ],

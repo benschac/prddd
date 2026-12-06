@@ -32,9 +32,9 @@ const LOG_FORMAT = `--format=%x1e${Array.join(
     "%H",
     "%P",
     "%s",
-    "%(trailers:key=Cairn-Task,valueonly)",
-    "%(trailers:key=Cairn-Section,valueonly)",
-    "%(trailers:key=Cairn-Session,valueonly)",
+    "%(trailers:key=Prddd-Task,valueonly)",
+    "%(trailers:key=Prddd-Section,valueonly)",
+    "%(trailers:key=Prddd-Session,valueonly)",
     "",
   ],
   "%x1f",
@@ -52,7 +52,7 @@ const GIT_BLANKS = /^[ \t\r]+|[ \t\r]+$/g;
 
 /**
  * A trailer's values as `valueonly` prints them, each ended by a newline. An empty value is kept,
- * so `Cairn-Session:` with nothing after it reads as malformed, not as absent, and only the blanks
+ * so `Prddd-Session:` with nothing after it reads as malformed, not as absent, and only the blanks
  * git trims are removed, so a value with a U+2028 at its end is not a valid id.
  */
 const valuesOf = (text: string): ReadonlyArray<string> =>
@@ -67,7 +67,7 @@ const firstOf =
   (values: ReadonlyArray<string>): A | null =>
     Option.getOrNull(Array.findFirst(values, is));
 
-/** The first `Cairn-Session` value that is not a session id. */
+/** The first `Prddd-Session` value that is not a session id. */
 const malformedOf = (values: ReadonlyArray<string>): Option.Option<string> =>
   Array.findFirst(values, Predicate.not(Schema.is(SessionId)));
 
@@ -160,7 +160,7 @@ export const layer = (directory = ".") =>
           [
             run(["for-each-ref", "--format=%(refname:lstrip=2)", "refs/heads/"]),
             run(["rev-list", base, "--"]),
-            read(["-E", "--grep=^Cairn-Task:", base]),
+            read(["-E", "--grep=^Prddd-Task:", base]),
           ],
           { concurrency: "unbounded" },
         );

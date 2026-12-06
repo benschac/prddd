@@ -22,28 +22,28 @@ it.prop("formatting trailers then parsing them round-trips", [Trailers], ([trail
   expect(parseTrailers(message)).toEqual(Result.succeed(trailers));
 });
 
-it.prop("a second Cairn-Task is refused", [Trailers], ([trailers]) => {
-  expect(failure(`${formatTrailers(trailers)}\nCairn-Task: t99`)).toBe("duplicate-task");
+it.prop("a second Prddd-Task is refused", [Trailers], ([trailers]) => {
+  expect(failure(`${formatTrailers(trailers)}\nPrddd-Task: t99`)).toBe("duplicate-task");
 });
 
-it.prop("a second Cairn-Session is refused", [Trailers], ([trailers]) => {
+it.prop("a second Prddd-Session is refused", [Trailers], ([trailers]) => {
   const withSession = formatTrailers(
     Struct.assign(trailers, { sessionId: Schema.decodeSync(SessionId)("s_abcdef") }),
   );
-  expect(failure(`${withSession}\nCairn-Session: s_abcdef`)).toBe("duplicate-session");
+  expect(failure(`${withSession}\nPrddd-Session: s_abcdef`)).toBe("duplicate-session");
 });
 
 it.prop("a message missing the task or sections is refused", [Trailers], ([t]) => {
   const lines = String.split(formatTrailers(t), "\n");
   const without = (key: string) =>
     Array.join(Array.filter(lines, Predicate.not(String.startsWith(key))), "\n");
-  expect(failure(without("Cairn-Task"))).toBe("missing-task");
-  expect(failure(without("Cairn-Section"))).toBe("missing-section");
+  expect(failure(without("Prddd-Task"))).toBe("missing-task");
+  expect(failure(without("Prddd-Section"))).toBe("missing-section");
 });
 
-it.prop("a message without a Cairn-Session parses with no session", [Trailers], ([t]) => {
+it.prop("a message without a Prddd-Session parses with no session", [Trailers], ([t]) => {
   const message = formatTrailers(Struct.omit(t, ["sessionId"]));
-  expect(String.includes("Cairn-Session")(message)).toBe(false);
+  expect(String.includes("Prddd-Session")(message)).toBe(false);
   expect(parseTrailers(message)).toEqual(Result.succeed(Struct.omit(t, ["sessionId"])));
 });
 
@@ -54,7 +54,7 @@ const mayPass = (id: string) =>
 
 it.prop("a session id that does not match is refused", [Schema.String], ([text]) => {
   Array.forEach(Array.filter([text, `s_${text}`], Predicate.not(mayPass)), (bad) => {
-    expect(failure(`Cairn-Task: t1\nCairn-Section: spec.a\nCairn-Session: ${bad}`)).not.toBe(
+    expect(failure(`Prddd-Task: t1\nPrddd-Section: spec.a\nPrddd-Session: ${bad}`)).not.toBe(
       "parsed",
     );
     expect(Schema.is(SessionId)(bad)).toBe(false);
@@ -62,14 +62,14 @@ it.prop("a session id that does not match is refused", [Schema.String], ([text])
 });
 
 const withSession = (value: string) =>
-  `Cairn-Task: t1\nCairn-Section: spec.a\nCairn-Session: ${value}`;
+  `Prddd-Task: t1\nPrddd-Section: spec.a\nPrddd-Session: ${value}`;
 
 it("a trailer value with a stray carriage return or line separator is refused, not dropped", () => {
   expect(failure(withSession("s_abcdef\rx"))).toBe("invalid");
   expect(failure(withSession("s_abc\u{2028}def"))).toBe("invalid");
   expect(failure(withSession("s_abcdef\u{2029}"))).toBe("invalid");
-  expect(failure("Cairn-Task: t1\rx\nCairn-Section: spec.a")).toBe("invalid");
-  expect(failure("Cairn-Task: t1\nCairn-Section: spec.a\u{2028}")).toBe("invalid");
+  expect(failure("Prddd-Task: t1\rx\nPrddd-Section: spec.a")).toBe("invalid");
+  expect(failure("Prddd-Task: t1\nPrddd-Section: spec.a\u{2028}")).toBe("invalid");
   expect(failure(withSession("s_abcdef"))).toBe("parsed");
 });
 
@@ -84,7 +84,7 @@ it("a message with no trailers is refused", () => {
 });
 
 it("a section that is neither a PRD nor a spec section is refused in the trailers", () => {
-  expect(failure("Cairn-Task: t1\nCairn-Section: docs.viewer\nCairn-Session: s_abcdef")).toBe(
+  expect(failure("Prddd-Task: t1\nPrddd-Section: docs.viewer\nPrddd-Session: s_abcdef")).toBe(
     "invalid",
   );
 });

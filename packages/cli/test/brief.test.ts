@@ -220,14 +220,14 @@ it.effect(
             `- ${section} · .prddd/spec.md lines ${range.start}–${range.end}\n`,
           );
           expect(result.markdown).toContain(
-            `End every commit with:\nCairn-Task: ${task.id}\nCairn-Section: ${section}`,
+            `End every commit with:\nPrddd-Task: ${task.id}\nPrddd-Section: ${section}`,
           );
           expect(Array.findFirst(result.tasks, (item) => item.id === task.id)).toEqual(
             Option.some(
               expect.objectContaining({
                 branch: task.branch,
                 specSections: [{ id: section, path: ".prddd/spec.md", range }],
-                trailers: [`Cairn-Task: ${task.id}`, `Cairn-Section: ${section}`],
+                trailers: [`Prddd-Task: ${task.id}`, `Prddd-Section: ${section}`],
               }),
             ),
           );
@@ -265,7 +265,7 @@ it.effect("without .prddd/brief.md the brief is the plan's part alone", () =>
       expect(Array.map(result.tasks, (task) => task.id)).toEqual(STACK);
       expect(result.markdown).not.toContain("\n---\n");
       expect(
-        String.endsWith("Cairn-Section: spec.viewer.deep-links.statement-links")(result.markdown),
+        String.endsWith("Prddd-Section: spec.viewer.deep-links.statement-links")(result.markdown),
       ).toBe(true);
     }),
   ),
@@ -434,9 +434,9 @@ it.effect(
               // The same lines are in the markdown the agent reads.
               expect(result.markdown).toContain(Array.join(printed.trailers, "\n"));
               // The check can fail: with the section line left out, it does.
-              const without = Array.filter(printed.trailers, String.startsWith("Cairn-Task:"));
+              const without = Array.filter(printed.trailers, String.startsWith("Prddd-Task:"));
               const partial = yield* trailersOf(`Add the thing\n\n${Array.join(without, "\n")}\n`);
-              expect(trailerProblems(task, partial)).toEqual(["no Cairn-Section trailer"]);
+              expect(trailerProblems(task, partial)).toEqual(["no Prddd-Section trailer"]);
             }),
           );
         }),
@@ -514,7 +514,7 @@ const inRepo = <A, E, R>(
             "-qm",
             `Land ${taskId}`,
             "-m",
-            `Cairn-Task: ${taskId}\nCairn-Section: ${landingOf(taskId).sections[0]}`,
+            `Prddd-Task: ${taskId}\nPrddd-Section: ${landingOf(taskId).sections[0]}`,
           ]),
         ),
       );

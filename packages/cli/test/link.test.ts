@@ -236,7 +236,7 @@ it.effect("refuses what it can check, naming the token", () =>
         [["prd.code-view", "--line", "4"], "--line must follow --file"],
         [["t76", "--file", "a.ts"], "t76 has no commits, so it has no diff yet"],
         [["--commit", UNKNOWN], `unknown commit ${UNKNOWN}`],
-        [["t74", "--commit", other], `commit ${other} does not carry t74's Cairn-Task trailer`],
+        [["t74", "--commit", other], `commit ${other} does not carry t74's Prddd-Task trailer`],
         [["--stack", "t75"], "t75 is not the root of a stack, its parent is t74"],
         [["prd.code-view", "--passage"], "--passage needs a value"],
         [["--passage", "x"], "--passage must follow a section"],

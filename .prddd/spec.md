@@ -109,7 +109,7 @@ Everything a file in `.prddd/` holds is decoded through a schema here. A decode 
 
 `SectionId` exists. Add `PrdSectionId` and `SpecSectionId`, which also check the prefix.
 
-`SectionId`, `TaskId` and the two prefixed IDs live in `ids.ts`, and `index.ts` re-exports them. Contract modules import IDs from `ids.ts`, never from `index.ts`, which re-exports them and would make a cycle. `TaskId` matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`, so it survives a `Cairn-Task` trailer.
+`SectionId`, `TaskId` and the two prefixed IDs live in `ids.ts`, and `index.ts` re-exports them. Contract modules import IDs from `ids.ts`, never from `index.ts`, which re-exports them and would make a cycle. `TaskId` matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`, so it survives a `Prddd-Task` trailer.
 
 ### Manifest {#spec.contract.manifest}
 
@@ -182,13 +182,13 @@ A task lands only when the base branch reaches one of its commits, which no even
 - Files: `packages/contract/src/trailers.ts`
 
 ```text
-Cairn-Task: t1
-Cairn-Section: spec.contract.manifest
-Cairn-Section: spec.contract.events
-Cairn-Session: s_8f2k1q
+Prddd-Task: t1
+Prddd-Section: spec.contract.manifest
+Prddd-Section: spec.contract.events
+Prddd-Session: s_8f2k1q
 ```
 
-Exactly one `Cairn-Task` and at most one `Cairn-Session`, which a commit made with no session leaves out. `Cairn-Section` repeats, once per spec section, since a task can have several, and appears at least once. `SessionId` matches `^s_[a-z0-9]{6,}$`. A `Cairn-Session` value that does not match is refused, and `prd status` warns about a commit that carries one; a commit with no `Cairn-Session` raises no warning.
+Exactly one `Prddd-Task` and at most one `Prddd-Session`, which a commit made with no session leaves out. `Prddd-Section` repeats, once per spec section, since a task can have several, and appears at least once. `SessionId` matches `^s_[a-z0-9]{6,}$`. A `Prddd-Session` value that does not match is refused, and `prd status` warns about a commit that carries one; a commit with no `Prddd-Session` raises no warning.
 
 ### Trace {#spec.contract.trace}
 
@@ -248,8 +248,8 @@ TraceCommit = {
   parents: Array<Sha>
   subject: string
   files: Array<string>
-  sections: Array<SpecSectionId> // from Cairn-Section trailers
-  session: SessionId | null // from Cairn-Session
+  sections: Array<SpecSectionId> // from Prddd-Section trailers
+  session: SessionId | null // from Prddd-Session
 }
 
 TraceWarning = {
@@ -454,7 +454,7 @@ Until the CLI exists, `spec.json` is written by hand in this format, and the lin
 `@prddd/contract/js` exports functions that need no Effect:
 
 - `parseManifest(input)`, `parseEvent(line)`, `parseConfig(input)` return the decoded value or throw a `PrdddContractError` with `path` (the field path) and a message.
-- `formatTrailers({ taskId, sections, sessionId? })` returns the trailer block, with no `Cairn-Session` line when there is no `sessionId`. `trailerArgs(...)` returns the same as `--trailer` arguments for `git commit`.
+- `formatTrailers({ taskId, sections, sessionId? })` returns the trailer block, with no `Prddd-Session` line when there is no `sessionId`. `trailerArgs(...)` returns the same as `--trailer` arguments for `git commit`.
 - `appendEvent(path, event)` validates the event and appends it in a single `O_APPEND` write, so concurrent writers never interleave lines.
 - `prdddDir(cwd)` returns the main checkout's `.prddd/` the same way the CLI finds it, so an orchestrator working in a worktree appends to the shared `events.jsonl`.
 - `migrateManifest(input)` upgrades older versions. Version 1 is the only one, so for now it checks the version and returns the input.
@@ -568,7 +568,7 @@ ownerOf(id: StatementId): PrdSectionId // the part before "#v": a section or a l
 TestId = `${SpecSectionId}#t${number}` // moved here from spec-index.ts, so trace.ts can import it
 ```
 
-`trailers.ts`: a `Cairn-Section` trailer decodes `PrdSectionId | SpecSectionId`, so a commit can name the item it builds.
+`trailers.ts`: a `Prddd-Section` trailer decodes `PrdSectionId | SpecSectionId`, so a commit can name the item it builds.
 
 `trace.ts` adds:
 
@@ -606,7 +606,7 @@ TraceTask += { statements: Array<StatementId> } // see spec.planning.done-when.t
 
 A trace or a `spec.json` written before these fields existed still decodes, with empty arrays. The JSON Schema files are generated again.
 
-Tests: `StatementId` accepts `prd.saved-views#v1` and `prd.cli.lint#v12`, and refuses `spec.x#v1`, `prd.x#v0` and `prd.x#t1`. `ownerOf` returns what comes before `#v`. A trace without the new fields decodes, and so does the demo trace. A `Cairn-Section: prd.cli.lint` trailer round-trips.
+Tests: `StatementId` accepts `prd.saved-views#v1` and `prd.cli.lint#v12`, and refuses `spec.x#v1`, `prd.x#v0` and `prd.x#t1`. `ownerOf` returns what comes before `#v`. A trace without the new fields decodes, and so does the demo trace. A `Prddd-Section: prd.cli.lint` trailer round-trips.
 
 ### Relation kinds {#spec.contract.relation-kinds}
 
@@ -3861,18 +3861,18 @@ Add `failed`: `running` goes there on `fail`, and `start` takes it back to `runn
 
 `derive(manifest, sections, config, events, commits, backfill, items)` recomputes every task from scratch each time:
 
-1. Group commits by their `Cairn-Task` trailer, with `commitsByTaskOf(backfill, commits)`. A commit with no `Cairn-Task` trailer goes to the task `backfill` names for it, as long as `baseBranch` reaches it, so a plan laid over work that predates the trailers keeps its history; one the backfill does not name, or one the base does not reach, is dropped. The manifest's tasks hold no commits, so it is never read for them. When the base reaches at least one of a task's commits, the task's commits are exactly those it reaches, so a copy left on a stale branch is not listed. The files they change give each task's effective gate.
+1. Group commits by their `Prddd-Task` trailer, with `commitsByTaskOf(backfill, commits)`. A commit with no `Prddd-Task` trailer goes to the task `backfill` names for it, as long as `baseBranch` reaches it, so a plan laid over work that predates the trailers keeps its history, and its session when `backfill` records one (`withBackfilledSession`); one the backfill does not name, or one the base does not reach, is dropped. The manifest's tasks hold no commits, so it is never read for them. When the base reaches at least one of a task's commits, the task's commits are exactly those it reaches, so a copy left on a stale branch is not listed. The files they change give each task's effective gate.
 2. Sort the task's events by `ts`, then by status and actor, so the order of lines in the file never matters.
 3. Fold them through the task machine. `running` sends `start`; `done` sends `approve` from `blocked_on_human` when the actor is human, and `finish` otherwise; `blocked_on_human` sends `finish`; `failed` sends `fail`. No event sends `land`, since none can report `landed` (see `spec.contract.events`).
 4. Send `land` when `baseBranch` reaches one of the task's own commits, by its trailer or by the backfill: its commits after a merge, the commit a squash merge made, or a commit from before the trailers, whatever the task's status. Git alone finishes a task, so a repo with no orchestrator writing events still sees its tasks land. A gated task that lands with no human approval still lands, with a `landed-without-approval` warning that names the commit that reached the base.
 
 An orchestrator that reports `done` for a gated task still leaves it in `blocked_on_human`: the machine enforces the gate, not the orchestrator.
 
-Anything the machine ignores becomes a warning in the result, not an error: an illegal transition, an approval from a non-human actor, an event, trailer or backfill entry for an unknown task, and a commit on a task branch without its `Cairn-Task` or `Cairn-Section` trailers. A commit with no `Cairn-Session` raises none.
+Anything the machine ignores becomes a warning in the result, not an error: an illegal transition, an approval from a non-human actor, an event, trailer or backfill entry for an unknown task, and a commit on a task branch without its `Prddd-Task` or `Prddd-Section` trailers. A commit with no `Prddd-Session` raises none.
 
 A `pending` task with a `blocked_on_human` task below it is marked `waiting`, so the viewer can show why it has not started.
 
-This repo built its first tasks before their commits carried trailers. `.prddd/backfill.json` maps each of those commits on `main` to its task, once: `{ version: 1, commits: Record<Sha, TaskId> }`, decoded by the contract's `Backfill` in `backfill.ts`. `loadBackfill` reads it; an absent file is an empty backfill, and a key that is not a full sha is a `MalformedFile` error, not dropped. `.prddd/events.jsonl` holds no `landed` line.
+This repo built its first tasks before their commits carried trailers, and the trailers of the next 400 used keys that `Git.log` no longer reads. `.prddd/backfill.json` maps each of those commits on `main` to its task, once, and the 18 whose trailers named a session to that session: `{ version: 1, commits: Record<Sha, TaskId>, sessions?: Record<Sha, SessionId> }`, decoded by the contract's `Backfill` in `backfill.ts`. `loadBackfill` reads it; an absent file is an empty backfill, and a key that is not a full sha is a `MalformedFile` error, not dropped. `.prddd/events.jsonl` holds no `landed` line.
 
 ### Section rollup {#spec.status.section-rollup}
 
@@ -3900,7 +3900,7 @@ A section's status comes from the tasks linked to it or to any section under it.
 
 `prd approve <taskId>` appends `{ status: "done", actor: "human:<git user.name>" }` and prints the new status. It refuses a task that is not `blocked_on_human`. The PRD has no way to approve a gate; this is it.
 
-`Git.log(manifest, backfill)` reads each task branch with `git log --format=%H%x1f%P%x1f%(trailers:key=Cairn-Task,key=Cairn-Section,key=Cairn-Session)` and `git show --name-only` for changed files. From `baseBranch` it lists the commits that carry a `Cairn-Task` trailer and those `backfill` names that the base reaches; the manifest's tasks name no commits. Its in-memory layer replaces the stand-in `Git` in `packages/core/test/derive.model.test.ts`.
+`Git.log(manifest, backfill)` reads each task branch with `git log --format=%H%x1f%P%x1f%(trailers:key=Prddd-Task,key=Prddd-Section,key=Prddd-Session)` and `git show --name-only` for changed files. From `baseBranch` it lists the commits that carry a `Prddd-Task` trailer and those `backfill` names that the base reaches; the manifest's tasks name no commits. Its in-memory layer replaces the stand-in `Git` in `packages/core/test/derive.model.test.ts`.
 
 ### Trailer check {#spec.status.trailer-check}
 
@@ -3908,7 +3908,7 @@ A section's status comes from the tasks linked to it or to any section under it.
 - Files: `scripts/trailers/commit-msg.ts`, `scripts/trailers/commit-msg.test.ts`, `lefthook.yml`, `package.json`, `AGENTS.md`
 - Depends on: `spec.contract.trailers`
 
-Landing is read from trailers, so a task commit without them never lands; only a commit from before the trailers, which `.prddd/backfill.json` names, lands without one. A `commit-msg` hook in `lefthook.yml` runs `scripts/trailers/commit-msg.ts` on the message. On a branch that is a task's `branch` in `.prddd/manifest.json`, it refuses a message without exactly one `Cairn-Task` trailer naming that task and at least one `Cairn-Section` trailer naming a spec section the task lists, and says which trailers to add. `Cairn-Session` is not required, since agents in this repo have no session ID in the form the contract takes. On any other branch, or with no branch checked out, as in a rebase, it passes. `AGENTS.md` says which trailers a task commit carries.
+Landing is read from trailers, so a task commit without them never lands; only a commit from before the trailers or their `Prddd-` keys, which `.prddd/backfill.json` names, lands without one. A `commit-msg` hook in `lefthook.yml` runs `scripts/trailers/commit-msg.ts` on the message. On a branch that is a task's `branch` in `.prddd/manifest.json`, it refuses a message without exactly one `Prddd-Task` trailer naming that task and at least one `Prddd-Section` trailer naming a spec section the task lists, and says which trailers to add. `Prddd-Session` is not required, since agents in this repo have no session ID in the form the contract takes. On any other branch, or with no branch checked out, as in a rebase, it passes. `AGENTS.md` says which trailers a task commit carries.
 
 ### Attempts {#spec.status.attempts}
 
@@ -4568,7 +4568,7 @@ The command checks what it can before it prints:
 
 - Each section ID is a heading in `prd.md` or `spec.md`.
 - Each task is in the manifest.
-- A commit is known to git and, after a task, carries that task's `Cairn-Task` trailer.
+- A commit is known to git and, after a task, carries that task's `Prddd-Task` trailer.
 - A stack or segment root has `parent: null`.
 - A task followed by `--file` has commits.
 - The steps are well formed.
@@ -5401,8 +5401,8 @@ Files the plan expects:
 - packages/contract/test/link.test.ts
 
 End every commit with:
-Cairn-Task: t283
-Cairn-Section: spec.contract.links.statement-step
+Prddd-Task: t283
+Prddd-Section: spec.contract.links.statement-step
 ```
 
 - Branch: the task's `branch`. Its parent is the parent task's branch, or `on <baseBranch>`, with the tasks on other stacks it waits for named when it has any.
@@ -5410,7 +5410,7 @@ Cairn-Section: spec.contract.links.statement-step
 - Done when: `formatStatements(task, trace, { order: "document" })`, so drafts are marked as drafts. A task with no statement prints `Done when: no statement names this task.`
 - Spec sections: each of the task's `specSections`, with its line range in `spec.md`. A range starts at the section's heading and ends on the line before the next heading of any level, or at the end of the file, so a parent's range does not repeat its children's. `specLines` is the number of lines in `spec.md`.
 - Files: the task's `files`.
-- Trailers: `Cairn-Task` and one `Cairn-Section` per spec section, in the order `formatTrailers` writes them. These are the trailers the commit-msg hook asks for (see `spec.status.trailer-check`). `Cairn-Session` is not printed: the orchestrator adds it when it gives the session an ID.
+- Trailers: `Prddd-Task` and one `Prddd-Section` per spec section, in the order `formatTrailers` writes them. These are the trailers the commit-msg hook asks for (see `spec.status.trailer-check`). `Prddd-Session` is not printed: the orchestrator adds it when it gives the session an ID.
 - Viewer: `base` followed by the link path of `[{ kind: "task", id }]` from `LinkFromPath`, as `prd link <task>` prints it. `base` is `http://localhost:4310` unless `--base` gives another, and `--base ""` prints the path alone.
 
 The repo's steps. When `.prddd/brief.md` exists, its text follows the plan's part as it is, after a line reading `---`. prddd adds no steps of its own, before or after it, and does not read the file's text beyond printing it. With no `.prddd/brief.md`, the output ends with the plan's part.
@@ -5432,7 +5432,7 @@ Tests:
   - For a single root, it returns exactly that stack's unlanded tasks.
   - In its order, every task comes after each selected task it needs.
   - Every spec range starts on its section's heading line, ends at or before the file's last line, and does not reach the next heading.
-- `prd brief t283` on a fixture copy of this repo's `.prddd/`, with `events.jsonl` cut so t283, t284 and t285 have not landed, and a `.prddd/brief.md` holding two steps, prints t283, t284 and t285 in that order. Each has its branch, its done-when statements, its spec sections with line ranges that match the headings' lines in the fixture's `spec.md`, and `Cairn-Task` and `Cairn-Section` lines. The output ends with `---` and the two steps, byte for byte. (proves prd.cli.brief#v1)
+- `prd brief t283` on a fixture copy of this repo's `.prddd/`, with `events.jsonl` cut so t283, t284 and t285 have not landed, and a `.prddd/brief.md` holding two steps, prints t283, t284 and t285 in that order. Each has its branch, its done-when statements, its spec sections with line ranges that match the headings' lines in the fixture's `spec.md`, and `Prddd-Task` and `Prddd-Section` lines. The output ends with `---` and the two steps, byte for byte. (proves prd.cli.brief#v1)
 - With no `.prddd/brief.md`, the same command prints the plan's part alone, with no `---` and nothing after the last task. `prd brief t999` prints `t999` on stderr, prints no brief and exits 1. (proves prd.cli.brief#v3)
 - The trailer lines printed for a task, written as a commit message on that task's branch, pass `scripts/trailers/commit-msg.ts`.
 - A task with a draft statement shows it marked as a draft.
@@ -6149,7 +6149,7 @@ Snabbdom hooks do not fire in Scene tests, so a Scene sees the mount element and
 - Files: `apps/viewer/src/view/sessionView.ts`
 - Depends on: `spec.contract.session`, `spec.viewer.code-view`, `spec.server`
 
-The right pane draws the selected commit's session, named by its `Cairn-Session` trailer. A commit with no session says so. A session with `format: "unknown"` says prddd cannot read that agent's log yet. The count of `skipped` lines shows at the bottom when it is not zero.
+The right pane draws the selected commit's session, named by its `Prddd-Session` trailer. A commit with no session says so. A session with `format: "unknown"` says prddd cannot read that agent's log yet. The count of `skipped` lines shows at the bottom when it is not zero.
 
 - At the top: the session ID, its notes and the redaction count per kind.
 - A prompt or a reply renders through the markdown renderer (`spec.viewer.markdown-rendering`), which writes no raw HTML, so a session cannot inject markup. A label and a rule tell prompts from replies, not colour alone.
@@ -6187,7 +6187,7 @@ Tests: a property over generated files and edit sequences applies the edits to a
 
 A task's detail shows the code it changed without leaving the plan.
 
-Code. The task's whole diff, its own commits' patches oldest first, is drawn by the mount the code view uses (`patchView`, see `spec.viewer.diff-view`), keyed by the route paths. `detailView` wraps it; `diffView.ts` is not changed here. When a task with commits becomes the last node of the trail, the update fetches each route of `patchPathsOf(task, WholeTask)` that `patches` does not already hold, and each reply comes back as `ReceivedPatch`. The panel and the code view share `patches`, so neither fetches what the other has loaded. The list scrolls itself, so it sits in a region 60% of the window's height, under a line with the commit count and the files changed. A failed fetch shows its error in that region and is tried again the next time the task is shown. A task with no commits says "No code yet. The task has not started."; a done task with none says no commit carries its `Cairn-Task` trailer.
+Code. The task's whole diff, its own commits' patches oldest first, is drawn by the mount the code view uses (`patchView`, see `spec.viewer.diff-view`), keyed by the route paths. `detailView` wraps it; `diffView.ts` is not changed here. When a task with commits becomes the last node of the trail, the update fetches each route of `patchPathsOf(task, WholeTask)` that `patches` does not already hold, and each reply comes back as `ReceivedPatch`. The panel and the code view share `patches`, so neither fetches what the other has loaded. The list scrolls itself, so it sits in a region 60% of the window's height, under a line with the commit count and the files changed. A failed fetch shows its error in that region and is tried again the next time the task is shown. A task with no commits says "No code yet. The task has not started."; a done task with none says no commit carries its `Prddd-Task` trailer.
 
 Session. Under the code, the agent session of the task's latest commit: the first `PromptTurn`'s text, held to six lines, then up to twelve `ToolTurn`s, one line each with the tool's name and its target, then "... N more tool calls" when there are more, and "Open the session", which opens the code view on that commit. It is loaded as the session pane loads it (see `spec.viewer.session-view`), through `ReceivedSession`, and shares the sessions already loaded. A commit with no session says its code is shown alone. In the demo build it says the demo has no sessions.
 
