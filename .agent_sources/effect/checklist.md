@@ -32,6 +32,7 @@ added | rg 'Schema\.(decode|encode)\w*Sync|as unknown as|as any|: any\b'       #
 added | rg 'Effect\.context\b|run(Fork|Promise|Sync|Callback)With|provideContext'  # stored effects: what context they carry
 added | rg 'status: [1-5][0-9]{2}'                                              # a status outside an error's Respondable method: let the error render it
 added | rg 'writeFile(String)?\(|fs\.exists\('                                # writes a reader can see half done
+added | rg 'aria-(expanded|pressed|activedescendant)|role", "(switch|dialog|listbox|combobox|menu|tab)"|"title",'  # a control the kit has: effect-ui/kit.md
 added | rg 'mapFields|Struct\.(pick|omit)\(\[|type \w+ = (Omit|Pick)<'          # a second shape of a schema: declare the fields once
 ```
 
@@ -206,6 +207,7 @@ cover (an append-only log, several files together, a power cut) and how to test 
 | Child arrays built with spreads | `Array.map` into `.children(...)` (an array is flattened), `Array.flatten` for a list of lists, `Array.getSomes` for optional children | `core/no-array-spread` | `apps/viewer/src/view/searchView.ts` |
 | A conditional attribute written with a spread or a ternary builder | `.attr(name, undefined)` leaves the attribute off; an attribute bundle is a function from the builder to the builder | | `apps/viewer/EFFECT-UI.md` "A view function" |
 | A colour, a size or a timing written in a view | The names of `spec.viewer.design-system`: a class, or `.attr("style", styleText({ ... }))` from `effect-ui/attributes.ts` | | `apps/viewer/src/effect-ui/attributes.ts` |
+| A control drawn by hand: a button with `aria-expanded`, `aria-pressed` or `role="switch"`, a `role="dialog"` or `role="listbox"` element, an arrow-key `keydown` table, a Command that focuses by selector, a `title` used as a tooltip | The `@effect/ui-kit` component for it (`Collapsible`, `Switch`, `Toggle`, `ToggleGroup`, `Tabs`, `Dialog`, `Popover`, `Menu`, `Combobox`, `Tooltip`, `Field`, `Meter`, `VirtualList`, ...); a click through a kit instance is tested in `HtmlPlay` | | [effect-ui/kit.md](../effect-ui/kit.md) |
 | Reading a DOM event in a handler | The payload (`({ value }) => Message...`, `({ key }) => ...`); return `undefined` to ignore the event; a gesture that needs more is a mount on the element | | `apps/viewer/EFFECT-UI.md` "Event data" |
 | A view test that calls `update` or inspects internals | `HtmlScene` from `@effect/ui/html/testing`: click what a person clicks, assert on what the view shows; `Story` for the Messages and Commands an update produces | | `apps/viewer/test/` |
 

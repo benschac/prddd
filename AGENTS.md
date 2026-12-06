@@ -33,7 +33,8 @@ and docs under `node_modules` instead of trusting memory.
 | Durable Object sync, outbox | `.agent_sources/github.com/MapleTechLabs/hazel/infra/durable-object-sync-plan.md`, then `packages/sync-do`; FSL, read, never copy   |
 | Effect idioms               | `node_modules/effect/AGENTS.md` and `node_modules/effect/ai-docs/src/`                                                              |
 | XState, `@xstate/effect`    | `.agent_sources/xstate/index.md`, `.agent_sources/xstate-effect/index.md`                                                           |
-| Effect UI, `@effect/ui-kit` | `.agent_sources/effect-ui/index.md`, then `apps/viewer/EFFECT-UI.md` for what the viewer's move needs                               |
+| Effect UI                   | `.agent_sources/effect-ui/index.md`, then `apps/viewer/EFFECT-UI.md` for what the viewer's move needs                               |
+| A control, `@effect/ui-kit` | `.agent_sources/effect-ui/kit.md`: the kit component for a disclosure, switch, toggle, tabs, dialog, menu, tooltip, field, ...      |
 | Model-based testing         | `node_modules/xstate/docs/model-based-testing.md`, then the `@xstate/test` README in `node_modules/@xstate/test/README.md`          |
 | Ratstack patterns           | `.agent_sources/ratstack/README.md`: offline `llms.txt` and `llms-full.txt` with line-range indexes                                 |
 | Upstream source             | `.agent_sources/github.com/`: clones of effect, xstate, rat-stack, alchemy, ui, janitor, hazel (gitignored)                         |
