@@ -40,7 +40,8 @@ Done when:
 
 ### Workspaces and PRDs {#prd.launch.workspaces}
 
-- Sign-up gives a person a personal workspace. They can create or join team workspaces and switch between them. A workspace owns its PRDs, membership, repository connections and subscription.
+- A workspace is a person or a team, as an account is on GitHub. Sign-up gives a person a personal workspace. They can create or join team workspaces and switch between them. A workspace owns its PRDs, membership, repository connections and subscription, and each PRD belongs to exactly one workspace. Nothing sits above a workspace at launch.
+- A PRD connects to at most one repository at launch. Nothing in a PRD's identity or address assumes one, so a team that keeps its code in several repositories can later connect one PRD to all of them (see the non-goals).
 - A workspace holds multiple independent PRDs. People can create a PRD, import markdown, rename and edit it, find it in the workspace and export its markdown. A PRD without a spec, manifest, task or repository is a valid document with discussion and sharing available.
 - Each PRD has a stable identity independent of its title, with its own sections, spec, tasks, comments, revisions and room. Local section/task names can repeat in other PRDs; routes and lookups include document and workspace context.
 - The existing reader is the per-PRD view inside the workspace. Empty states explain how to add a first PRD and how to connect implementation when wanted. A customer's workspace never silently falls back to the bundled demo.
@@ -51,6 +52,27 @@ Done when:
 - Draft: After signing up, a person sees their personal workspace, creates a team workspace named "Acme", and can switch between the two from the workspace switcher. {#prd.launch.workspaces#v1}
 - Draft: Importing a markdown file as a new PRD called "Roadmap" shows it in the workspace's PRD list, where it can be renamed, edited, opened with comments and sharing available, and exported back to markdown without any spec, tasks or repository. {#prd.launch.workspaces#v2}
 - Draft: When two people edit the same PRD and the second saves after the first, the second save is refused with a message showing the current revision, and their unsaved draft is still in the editor. {#prd.launch.workspaces#v3}
+
+### Workspace names and addresses {#prd.launch.addresses}
+
+The hosted app answers at `prddd.com`, and its addresses read like GitHub's: `prddd.com/<workspace>` is a workspace and `prddd.com/<workspace>/<prd>` is one of its PRDs.
+
+- Every workspace has a name, unique across the deployment: lowercase letters, digits and single hyphens, at most 39 characters. Personal and team workspaces share one namespace, so a personal workspace's name is its person's username.
+- Sign-up suggests a name from the person's email or provider username, and they can change it before their workspace opens. Creating a team workspace asks for its name.
+- A PRD's name is unique within its workspace and follows the same rules. It is suggested from the PRD's title and does not change when the title does.
+- A workspace cannot take a name the app uses for its own pages, such as `explore`, `settings`, `shared`, `invite`, `docs`, `api` and `sign-in`, and a PRD cannot take the name of one of its workspace's pages. The list is kept in code, with names held back for pages to come.
+- A name points to the workspace's or PRD's stable ID. Renaming either keeps its old addresses working: the old name redirects to the new one, and no other workspace or PRD can take it.
+- An address grants nothing. Signed out or without access, a private PRD's address and an address that names nothing show the same unavailable page.
+- A deep link is the PRD's address followed by the reader's steps (see Deep links). Nothing has launched, so the ID-based addresses the hosted viewer uses today are replaced, not kept beside the names.
+- prddd's own PRD is a public PRD in the `prddd` team workspace, at `prddd.com/prddd/prddd`, and a signed-out visitor to `prddd.com` lands on it, so the front page is what is being built. On every push to this repository's `main`, CI runs `prd connect sync`, so its text, plan and task statuses match `main` with no manual step.
+- The separate demo build retires once that PRD shows what the demo shows, code from GitHub included (see `prd.code-view.github`). Until then the demo moves to `demo.prddd.com`. `prdtrace.com`, `www.prddd.com` and `www.prdtrace.com` redirect to `prddd.com`.
+
+Done when:
+
+- Draft: Signing up as ada@example.com offers the name `ada`; after taking it, the personal workspace opens at `prddd.com/ada`. Creating a team workspace named `acme` opens it at `prddd.com/acme`, and naming another workspace `acme` or `settings` is refused with the reason. {#prd.launch.addresses#v1}
+- Draft: After the workspace `acme` is renamed `acme-inc` and its PRD `roadmap` is renamed `plan`, opening `prddd.com/acme/roadmap` lands on `prddd.com/acme-inc/plan`, and a new workspace cannot take the name `acme`. {#prd.launch.addresses#v2}
+- Draft: Signed out, opening a private PRD's address shows the same unavailable page as an address that names no workspace. {#prd.launch.addresses#v3}
+- Draft: Signed out, opening `prddd.com` shows prddd's own PRD at `prddd.com/prddd/prddd`, and after a push to `main` lands a task, reloading it shows that task landed without anyone syncing by hand. {#prd.launch.addresses#v4}
 
 ### Members, guests and agents {#prd.launch.membership}
 
@@ -1271,7 +1293,7 @@ prddd reads Claude Code session logs first. Other agents' logs come with their a
 
 ### Public code from GitHub {#prd.code-view.github}
 
-Where prddd runs without a checkout, it reads a public repository's code from GitHub. The first place is the demo at prdtrace.com: it shows prddd's own repository, which is public, with no room and no sign-in. A hosted room reading a connected public repository will use the same path (see `prd.v2-multiplayer-on-cloudflare.code-and-sessions`); the demo does not wait for rooms.
+Where prddd runs without a checkout, it reads a public repository's code from GitHub. The first place is the demo: it shows prddd's own repository, which is public, with no room and no sign-in. A hosted room reading a connected public repository will use the same path (see `prd.v2-multiplayer-on-cloudflare.code-and-sessions`), and prddd's own public PRD on `prddd.com` replaces the demo once it does (see `prd.launch.addresses`); the demo does not wait for rooms.
 
 - The site's Worker answers the same requests as the local server's patch routes, `api/commits/<sha>` and `api/diffs/<base>/<head>`, with the same patches, so the code view fetches code the same way under `prd serve` and on the site. The Worker fetches each patch from GitHub's REST API when it is asked for, so every pushed commit can be read as soon as it is on GitHub. The demo build no longer ships patches as static files.
 - A reader needs no GitHub App, GitHub account, sign-in or personal access token.
@@ -1286,7 +1308,7 @@ Where prddd runs without a checkout, it reads a public repository's code from Gi
 
 Done when:
 
-- Draft: On prdtrace.com, signed out, opening a task from prddd's own plan shows its diff fetched from GitHub, and opening the same diff again makes no new request to GitHub. {#prd.code-view.github#v1}
+- Draft: On the demo, signed out, opening a task from prddd's own plan shows its diff fetched from GitHub, and opening the same diff again makes no new request to GitHub. {#prd.code-view.github#v1}
 - Draft: Clicking a hunk's GitHub link opens the same lines on github.com at the commit the diff shows. {#prd.code-view.github#v2}
 - Draft: When GitHub's rate limit is exhausted, the diff pane says the code is temporarily unavailable and when to retry, instead of showing an empty diff. {#prd.code-view.github#v3}
 - Draft: A commit that GitHub does not have shows as missing, and a patch GitHub truncated is labelled incomplete. {#prd.code-view.github#v4}
@@ -1465,14 +1487,14 @@ Hosted links include the workspace and PRD identity; links to stored revisions a
 
 ## Documentation {#prd.docs}
 
-prddd has a docs site for the person setting it up in a repo and for the agents working there. It sits beside the demo on `prdtrace.com`.
+prddd has a docs site for the person setting it up in a repo and for the agents working there. The hosted app serves it at `prddd.com/docs`.
 
 This section is written ahead of its spec on purpose. It is the first section `prd plan` plans on this repo (see planning again): nobody writes its spec sections or tasks by hand.
 
 - It covers getting started (from `prd init` to a landed stack), every CLI command, the files in `.prddd/`, and how planning, judging and gates work.
 - The CLI reference is built from the command definitions in `packages/cli`, and the file formats from the schemas in `packages/contract`. A command or a field added there shows up in the docs without editing a page, and a page that names a command that no longer exists fails the build.
 - A picture of the viewer is the viewer: a page shows a sample plan in the real reader and stacks, not a screenshot, so it never goes out of date.
-- Pages are markdown. The site is an Effect UI app, prerendered to static pages, with search across every page, and is deployed by `apps/site` like the demo.
+- Pages are markdown. The site is an Effect UI app, prerendered to static pages, with search across every page, and is deployed with the hosted app.
 
 ## Implementation in Effect {#prd.implementation-in-effect}
 
@@ -1885,6 +1907,7 @@ Billing, set aside until there are paid tiers (#410):
 - A plan split across several PRD files, with one set of section IDs and one manifest.
 - Questions before the spec. After the done-when statements are settled and before the spec is written, `prd plan` lists what the part being planned leaves open: places where two careful readers would build different things, such as a state the PRD relies on without saying how prddd learns that it changed. The judge keeps a question only when it is confident the answers would change what gets built. Each question is shown under its section with the planner's proposed answer, and the person answers in their own words, accepts the proposal or skips it. An answer goes into `prd.md` as the person's text. A skipped question leaves the planner's assumption written in the spec section, and `prd plan` ends with a warning that counts them. Judging already reports whether an agent could build a spec section without asking a question, but only after the spec is written; this asks the person first. It changes the rule that drafts are the only text `prd plan` adds to the PRD.
 - Several independent plans in one local repo, for a monorepo that holds more than one product. Multiple independent PRDs in a hosted workspace already belong to launch.
+- Orgs above workspaces: several team workspaces under one bill and one sign-on, for a large customer. Addresses stay `prddd.com/<workspace>/<prd>`.
 
 ## Refactors {#prd.refactors}
 
