@@ -1,0 +1,21 @@
+apps/viewer/test/statement-links.scene.test.ts
+  s_6ddbf7619bfcb1::t_030e0d062a43af 323-360
+apps/viewer/src/view/detailView.ts
+  s_6ddbf7619bfcb1::t_e41cc26ac72ed8 30-31,667-669
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b0eed781f0369931567d08353dee520d1c2f2bba",
+  "prompts": {},
+  "sessions": {
+    "s_6ddbf7619bfcb1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8672782e-4962-4540-9ed5-6c90178fbf56",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
