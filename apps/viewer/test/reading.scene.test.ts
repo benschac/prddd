@@ -228,10 +228,10 @@ it.effect("the find field lists only the sections it matches", () =>
   Effect.gen(function* () {
     const s = yield* viewerScene(opened);
     s.pipe(readingMountedAt("prd.goal"))
-      .type(byRole("searchbox", { name: "Find a section or task" }), "Workspaces and")
+      .type(byRole("searchbox", { name: "Find a section or task" }), "Revisions and history")
       .expect(inside(outline, data("outline-entry")))
       .toHaveCount(1)
-      .expect(entry(WORKSPACES))
+      .expect(entry("prd.launch.history"))
       .toExist()
       .type(byRole("searchbox", { name: "Find a section or task" }), "no section says this")
       .expect(inside(outline, data("outline-entry")))
