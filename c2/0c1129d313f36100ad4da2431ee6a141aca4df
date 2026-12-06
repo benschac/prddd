@@ -1,0 +1,33 @@
+apps/site/alchemy.run.ts
+  s_ddc87f31981b14::t_7b3704b36af29e 23
+apps/hosted/alchemy.run.ts
+  s_ddc87f31981b14::t_d32c978f9f47cd 150
+  s_ddc87f31981b14::t_15e76bc815893d 5,7
+  s_ddc87f31981b14::t_a18ae69fbed6ea 89-101
+apps/site/package.json
+  s_ddc87f31981b14::t_96e5c60b68334e 8-10
+apps/docs/pages/12-self-hosting.md
+  s_ddc87f31981b14::t_5f33c9c5299a8c 10
+AGENTS.md
+  s_ddc87f31981b14::t_fbabdf409e6569 164-165
+.github/workflows/ci.yml
+  s_ddc87f31981b14::t_3dd08b0925992a 99
+  s_ddc87f31981b14::t_da3581d95dd06d 38-40
+  s_ddc87f31981b14::t_b8a61ec78612e4 117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c20c1129d313f36100ad4da2431ee6a141aca4df",
+  "prompts": {},
+  "sessions": {
+    "s_ddc87f31981b14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e700d3a-4b35-4888-b08e-e980e67a6a71",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
