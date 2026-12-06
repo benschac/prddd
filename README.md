@@ -5,9 +5,77 @@ build. Each PRD section traces to its commits and the agent session that wrote
 them. [VISION.md](VISION.md) says what prddd is for, and
 [AGENTS.md](AGENTS.md) says how work on it is done and checked.
 
-The project domain is [prddd.com](https://prddd.com), where the demo runs.
+The project domain is [prddd.com](https://prddd.com), where the hosted app runs.
 From a checkout, run `pnpm prd --help`
 to see the CLI commands.
+
+## Running the hosted app locally
+
+`pnpm dev` starts the hosted app on your machine, beside the checkout viewer:
+the Worker, its database and bucket, and the hosted viewer. `pnpm dev:hosted`
+starts the hosted app alone. Neither needs a Cloudflare account, a deploy or a
+secret. Run one of them, not both: one checkout runs one stack, and a second
+start stops with "prddd hosted is already running here" and the address to open.
+
+Once the stack answers, the terminal prints its address and the people to sign
+in as. Under `pnpm dev` each line starts with `@prddd/hosted:dev:`.
+
+```text
+prddd hosted, running locally
+  open     http://localhost:<port>
+  worker   http://localhost:<port>
+  data     .prddd-dev/hosted   (pnpm dev:hosted --reset starts from nothing)
+  sign in as
+    owner   owner@prddd.test
+    member  member@prddd.test
+    guest   guest@prddd.test
+  Enter an address on the sign-in screen. Its link is printed here.
+```
+
+### Signing in as a seeded person
+
+1. Open the address on the `open` line. Each worktree has its own port.
+2. Enter one of the three addresses on the sign-in screen. The screen says it
+   sent a link, but a local stack sends no email.
+3. The terminal running the stack prints the email instead, as one line. Search
+   it for `mail to`:
+   `mail to member@prddd.test · Sign in to prddd · http://localhost:<port>/…`
+4. Open that link in the same browser. It works once and expires in five
+   minutes; ask for another if it has.
+
+The first start seeds a workspace, Acme, with two PRDs. Each has three
+revisions and a comment thread.
+
+| Address             | Who they are                                                         |
+| ------------------- | -------------------------------------------------------------------- |
+| `owner@prddd.test`  | Owns Acme. Created both PRDs.                                        |
+| `member@prddd.test` | A member of Acme. Sees both PRDs.                                    |
+| `guest@prddd.test`  | Invited to Roadmap only, and may comment. Launch plan is not listed. |
+
+Roadmap is public and Launch plan is private. To be two people at once, use a
+second browser profile or a private window.
+
+### GitHub and Google sign-in
+
+Email is the only way in until you add your own OAuth app. Put its credentials
+in `apps/hosted/.env.local`, which git ignores:
+
+```sh
+GITHUB_CLIENT_ID=...
+GITHUB_CLIENT_SECRET=...
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+```
+
+A provider is offered only when both of its values are set. Restart the stack;
+it prints the callback address to register with each provider,
+`http://localhost:<port>/api/auth/callback/<provider>`. The port is the
+worktree's, so register the one your stack prints.
+
+### Starting over
+
+The data stays in `.prddd-dev/hosted/` between runs. Stop the stack with
+Ctrl-C and run `pnpm dev:hosted --reset` to delete it and seed again.
 
 ## Contributing
 
