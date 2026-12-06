@@ -1,0 +1,121 @@
+packages/contract/src/backfill.ts
+  s_eac8112a7195ba::t_0082acfe5fd2fb 20-21
+  s_eac8112a7195ba::t_57a739f3876d28 4
+  s_eac8112a7195ba::t_9eb840fad72c3a 8-11
+scripts/demo-trace/demo-trace.ts
+  s_eac8112a7195ba::t_964a171f484125 8
+apps/viewer/src/diff.ts
+  s_eac8112a7195ba::t_9f4458a71d3bf7 73
+apps/viewer/src/view/detailView.ts
+  s_eac8112a7195ba::t_4251a075398083 381
+apps/viewer/src/codeView.ts
+  s_eac8112a7195ba::t_71d195de8a6f71 104
+scripts/demo-trace/plan.ts
+  s_eac8112a7195ba::t_7bd93ad965792c 3
+  s_eac8112a7195ba::t_42cd06912c49dd 5
+  s_eac8112a7195ba::t_a9abad6c68bc16 89
+  s_eac8112a7195ba::t_6ee5e778ad3802 17,24,28,67
+  s_eac8112a7195ba::t_4abc90678e8880 96
+  s_eac8112a7195ba::t_03ed8fc78ee1a1 95
+packages/cli/src/git-live.ts
+  s_eac8112a7195ba::t_45593f9ee38efc 35-37,55,70,163
+packages/core/test/derive-commits.test.ts
+  s_eac8112a7195ba::t_a073557d7c0396 573
+  s_eac8112a7195ba::t_90d4cb836edbad 1-9
+  s_eac8112a7195ba::t_2437daf528fc53 556
+  s_eac8112a7195ba::t_c3a33451b903d6 433,436
+  s_eac8112a7195ba::t_de3165fbda20d4 553-555,557-572,574-578
+packages/core/src/brief-format.ts
+  s_eac8112a7195ba::t_fedefd7bb67d81 98,110
+scripts/tasks/report.ts
+  s_eac8112a7195ba::t_58e5097f95960a 67,69,145,159,226,362
+packages/core/test/derive-history.test.ts
+  s_eac8112a7195ba::t_7217ee6c1558db 42
+packages/contract/src/js.ts
+  s_eac8112a7195ba::t_9d1e74de60a676 31
+scripts/trailers/commit-msg.test.ts
+  s_eac8112a7195ba::t_482c457d17a36f 46,50-53,61-65,68-69,71-72,79,114-116,124,127,129,131,133
+scripts/trailers/check.ts
+  s_eac8112a7195ba::t_a8c9d59bdae44c 6,8,29,32,35,41-42,51-52,65
+packages/cli/test/brief.test.ts
+  s_eac8112a7195ba::t_2f51b85f6c9c10 223,230,268,437,439,517
+packages/contract/src/trailers.ts
+  s_eac8112a7195ba::t_a76cc47e61b639 45-46,50,60,66,88,101,121
+apps/viewer/test/fixtures/commit.patch
+  s_eac8112a7195ba::t_4b7036449ba911 12-14
+scripts/demo-trace/plan.test.ts
+  s_eac8112a7195ba::t_1729e9d02c55c8 113-127
+packages/cli/test/link.test.ts
+  s_eac8112a7195ba::t_75a52d56ec4a20 239
+packages/cli/test/git.test.ts
+  s_eac8112a7195ba::t_0a5dca1c6b1565 97,99,102,106,442
+apps/viewer/src/view/sessionView.ts
+  s_eac8112a7195ba::t_a29e168c545ad6 293
+packages/contract/src/operations.ts
+  s_eac8112a7195ba::t_0b41f51436210b 243
+.prddd/spec.md
+  s_eac8112a7195ba::t_c4ffcfb127ac39 3911
+  s_eac8112a7195ba::t_f90aa6d5cd34c1 112,185-188,191,251-252,457,571,609,3871,3903,4571,5404-5405,5413,5435,6152,6190
+  s_eac8112a7195ba::t_f339b7ed00505a 3864
+  s_eac8112a7195ba::t_0d1349ef6e5310 3875
+packages/contract/test/backfill.test.ts
+  s_eac8112a7195ba::t_82e01cae9f14dd 22-31
+lefthook.yml
+  s_eac8112a7195ba::t_dd549035655dad 7
+scripts/trailers/commit-msg.ts
+  s_eac8112a7195ba::t_3d48114f5d5e3e 5,7
+scripts/tasks/tasks.ts
+  s_eac8112a7195ba::t_d88cef2689a95e 6
+apps/viewer/test/fixtures.ts
+  s_eac8112a7195ba::t_e9c5d3e59113ec 70
+.prddd/spec.json
+  s_eac8112a7195ba::t_9406bfbca1bc6b 950,976,1007,1016,1437,1456,1461,1466,1471,1499,1506,1513,1521,1600,1833,1839,3920,3986,4072,4270,4296,4298,6034,6256,17929,17968,17973,18083,18262,18380,18390,18395,18405,18471,18483,20257,20552,22395,23340,23518,28878,28883,29066,29117,29142,29151,29157,35615,35754,35982
+  s_eac8112a7195ba::t_c48b2225fcee41 38130,42314
+packages/cli/src/link-args.ts
+  s_eac8112a7195ba::t_8c13d9999da0fe 21,96
+packages/cli/test/plan.test.ts
+  s_eac8112a7195ba::t_ea5b481483c938 155
+packages/core/test/brief-format.test.ts
+  s_eac8112a7195ba::t_aa06f27a43f83b 174-175,196-198,460,468
+.prddd/prd.md
+  s_eac8112a7195ba::t_03e96047f5be77 243,341,635-637,640,1257,1522
+apps/viewer/test/detail-code.scene.test.ts
+  s_eac8112a7195ba::t_3215bd9fcec368 184
+packages/cli/src/git.ts
+  s_eac8112a7195ba::t_2480cfdc182bcb 90,141
+packages/contract/test/trailers.test.ts
+  s_eac8112a7195ba::t_f6eed201e329ab 25-26,29,33,40-41,44,46,57,65,71-72,87
+packages/core/src/derive.ts
+  s_eac8112a7195ba::t_bc25e34c56f28f 360-363
+  s_eac8112a7195ba::t_1b56f579e9798b 38,41,185,202,219,230,274,310,335
+  s_eac8112a7195ba::t_2da11af0d7702c 283-299
+  s_eac8112a7195ba::t_a3da6745e21528 282
+packages/contract/test/items.test.ts
+  s_eac8112a7195ba::t_40ae0c5306677c 122,124
+.prddd/backfill.json
+  s_eac8112a7195ba::t_e6976c5b1f50ca 4,6,9-11,13-30,32-41,43-49,51-59,61-63,65,67,69-84,86,88-94,96-98,100-110,112,114-125,127-132,134-163,165-167,170-177,179-187,189-200,202-224,226-234,236,238-243,245-256,258-260,262-268,270-272,274-277,279-287,290-310,312,314-328,330,333-334,336-340,342-344,348-357,359-367,370,372-373,375-378,381-383,386-388,390-409,411-417,419,422-423,425-433,436-438,440-442,444-489
+scripts/tasks/report.test.ts
+  s_eac8112a7195ba::t_d06555448d666b 104,106,175,197
+AGENTS.md
+  s_eac8112a7195ba::t_e281b404d26023 109-110,113-114,116
+docs/graphify-and-code-discovery.md
+  s_eac8112a7195ba::t_ddbf788b2bddac 47-48,53,55,69,72
+apps/viewer/src/demo-trace.json
+  s_eac8112a7195ba::t_73ccf035993f95 70,353,5461,5649,7425
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cf0c7293713f15d6084bdfdc07b1b380989c7475",
+  "prompts": {},
+  "sessions": {
+    "s_eac8112a7195ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2a46ce1-3a2a-477b-866b-bdbe41ff233f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
