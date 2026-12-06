@@ -7056,7 +7056,9 @@
         "apps/hosted/src/auth.ts",
         "packages/contract/src/hosted/workspace.ts",
         "packages/contract/src/hosted/document.ts",
-        "apps/hosted/test/names.test.ts"
+        "apps/hosted/test/names.test.ts",
+        "apps/hosted/src/d1/directory.ts",
+        "apps/hosted/src/d1/queries.ts"
       ],
       "branch": "prddd-mvp/309-add-name-columns-and-claim-a-default-workspace-name-at-sign-up",
       "parent": null,
@@ -7184,7 +7186,10 @@
       "files": [
         "apps/hosted/src/render/page.ts",
         "apps/hosted/src/worker.ts",
-        "apps/hosted/test/unavailable.test.ts"
+        "apps/hosted/test/unavailable.test.ts",
+        "apps/hosted/src/http/public.ts",
+        "apps/hosted/src/d1/search.ts",
+        "packages/contract/src/hosted/api.ts"
       ],
       "branch": "prddd-mvp/315-serve-one-unavailable-page-for-unknown-names-and-private-prds",
       "parent": null,
