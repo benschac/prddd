@@ -1,0 +1,403 @@
+packages/core/src/trace.ts
+  s_eac8112a7195ba::t_9f50d839c8a820 31-32,48,56,62
+packages/cli/test/api.test.ts
+  s_eac8112a7195ba::t_d0c3b68ada0ddb 98,100,105,107-109,136,152,158,244,247,264,344,385,398
+packages/cli/src/commands/note.ts
+  s_eac8112a7195ba::t_8fdd6616119127 224
+packages/cli/test/cli-model.test.ts
+  s_eac8112a7195ba::t_4dcb8f94813c5c 590,593
+packages/core/test/written-from.test.ts
+  s_eac8112a7195ba::t_665ba0ee2c560d 77-78,90
+packages/cli/test/connect-sync.test.ts
+  s_eac8112a7195ba::t_79ad0cb8e1987d 213,238,328,637,703,722,725,729-730,734,738,741
+packages/core/test/relation-index.test.ts
+  s_eac8112a7195ba::t_52d2c2b79e454a 325,447
+packages/contract/test/trace.test.ts
+  s_eac8112a7195ba::t_29f786350e1337 40,42
+packages/core/test/trace.test.ts
+  s_eac8112a7195ba::t_566f9b0bbcf36e 141-142
+oxlint.config.ts
+  s_eac8112a7195ba::t_71e7aefbf0702c 146
+packages/core/test/stack-diagram.test.ts
+  s_eac8112a7195ba::t_50f4c252a37e0e 84,99,103
+apps/docs/pages/17-trace-database.md
+  s_eac8112a7195ba::t_4c644e67b2e518 1,3
+packages/contract/test/spec-index.test.ts
+  s_eac8112a7195ba::t_41c095a00c430f 4,54-55,57,65
+packages/cli/test/plan-dry-run.test.ts
+  s_eac8112a7195ba::t_126b66aae2de7d 66,72,75,79,82,89,124,137,241-242,293-294
+packages/core/test/lint-diagrams.test.ts
+  s_eac8112a7195ba::t_e726f808fde87c 160,163,229,236
+packages/cli/test/stats.test.ts
+  s_eac8112a7195ba::t_003d669bf2444b 77,112,129,155,334-335,342,351,560
+packages/core/test/lint-fences.test.ts
+  s_eac8112a7195ba::t_92a73fd2e9194e 162-163
+packages/cli/test/plan.test.ts
+  s_eac8112a7195ba::t_84c6a16481aa56 130,136,139,142,144,150,245-246,587-589,829
+packages/cli/src/operations/run.ts
+  s_eac8112a7195ba::t_aeafa7fe91e380 55,57,133-134,148,158-159,167
+apps/viewer/test/panes.scene.test.ts
+  s_eac8112a7195ba::t_79f05683a7075e 34,48
+packages/cli/src/commands/brief.ts
+  s_eac8112a7195ba::t_507d1c23752942 21
+packages/cli/test/planner.test.ts
+  s_eac8112a7195ba::t_19a2c9780c5516 108,241,260,830
+packages/contract/schema/config.schema.json
+  s_eac8112a7195ba::t_8d2f3cf321c251 543
+apps/docs/pages/03-planning.md
+  s_eac8112a7195ba::t_f80ea24f97cee0 12,14
+packages/cli/test/operation-recovery.test.ts
+  s_eac8112a7195ba::t_8d4ef61c93f34e 15,23,61,77,84,96,125,134,161,176,208
+packages/cli/test/orchestrator-contract.test.ts
+  s_eac8112a7195ba::t_1aabfc05f6bdc4 49
+AGENTS.md
+  s_eac8112a7195ba::t_b3c2901e4a61f1 5-6,114,125,196-197
+packages/cli/test/plan-again.test.ts
+  s_eac8112a7195ba::t_1e012cb0f01f19 217,223,225,230,235,502,504,702,706,1149-1150,1152
+packages/cli/test/orchestrator.test.ts
+  s_eac8112a7195ba::t_4f585dce50e9ea 7,163,226
+packages/cli/test/labels-export.test.ts
+  s_eac8112a7195ba::t_4652e3bf52bcee 75-77,95,99,101,143,194,267,328,418,437,442
+packages/cli/src/commands/status.ts
+  s_eac8112a7195ba::t_0cef121bd4c61a 74
+.agent_sources/patterns/shared-config.md
+  s_eac8112a7195ba::t_bfcbebbe7d68d0 104
+docs/plan-speed-and-scale.md
+  s_eac8112a7195ba::t_efaf2973bd5c84 164,480,582,611,645,749,842
+packages/cli/test/plan-diagrams.test.ts
+  s_eac8112a7195ba::t_c27d5feb739e21 204,210,213,217,223,283,315
+packages/cli/test/redactor.test.ts
+  s_eac8112a7195ba::t_d037c8cbe2fe40 15,37,61,100
+apps/docs/pages/15-prd-file.md
+  s_eac8112a7195ba::t_3776ed3101b0d1 3
+packages/cli/src/operations/brief.ts
+  s_eac8112a7195ba::t_8b80d84c41f7fd 13,34
+packages/contract/src/config.ts
+  s_eac8112a7195ba::t_ee93ce47b85fd4 477,562,587
+scripts/gate/checked.ts
+  s_eac8112a7195ba::t_106543a091a3e5 4
+packages/cli/test/plan-decisions.test.ts
+  s_eac8112a7195ba::t_f364a556347c60 86-87,188,214,238,275,405,416,445,504,531,554,592-593,623,692,714,724,733
+packages/cli/src/commands/approve.ts
+  s_eac8112a7195ba::t_ea2a0f647d3a39 23,41,78
+packages/cli/src/cli-model.ts
+  s_eac8112a7195ba::t_198d0083549c88 101,538
+packages/cli/src/load-trace.ts
+  s_eac8112a7195ba::t_b06a23faee54a1 98,101,107,119,125,143
+packages/cli/src/mcp/tools.ts
+  s_eac8112a7195ba::t_98b51c7beb9c11 38
+packages/cli/src/commands/lint.ts
+  s_eac8112a7195ba::t_1f313a2a3a0f7f 10,23,25,31
+packages/cli/src/models.ts
+  s_eac8112a7195ba::t_3797839b5a054a 142,155,344,350
+packages/cli/test/trace-usage.test.ts
+  s_eac8112a7195ba::t_d4b6647826f8cc 409,422
+packages/core/test/task-machine.test.ts
+  s_eac8112a7195ba::t_5ada11235b6e75 8
+apps/viewer/test/fixtures/plain.patch
+  s_eac8112a7195ba::t_033c8dda988419 1,3-4,85,87-88
+scripts/guard/policy.test.ts
+  s_eac8112a7195ba::t_45d5a8dcd32a2b 42-45,68-69
+packages/cli/src/planner.ts
+  s_eac8112a7195ba::t_2ab48a4bc6d15f 309,314
+packages/contract/src/note.ts
+  s_eac8112a7195ba::t_52aa54ee24afbe 10,36
+scripts/guard/policy.ts
+  s_eac8112a7195ba::t_686b663b3e71dc 10
+packages/cli/test/brief.test.ts
+  s_eac8112a7195ba::t_0ca99335227161 36,42,58,67,69,71,75,79,100,107,113,116,220,229,260,323,335,341,491,500,598-599
+packages/cli/test/agent-files.test.ts
+  s_eac8112a7195ba::t_975a44b7a74d50 186,190-191,208-209,352,359,365,375
+packages/cli/test/serve.test.ts
+  s_eac8112a7195ba::t_608a28b0eb3144 29,35,37-39
+scripts/demo-trace/plan.test.ts
+  s_eac8112a7195ba::t_00cd9b3f34c3f6 205
+packages/cli/src/commands/connect.ts
+  s_eac8112a7195ba::t_47a8ac38c81330 79,178
+packages/cli/test/side-answers.test.ts
+  s_eac8112a7195ba::t_1f30228f63b3cc 98-100,356,369,446-447,466-467
+packages/core/test/replan.test.ts
+  s_eac8112a7195ba::t_8356c975f011f0 143-144,179,564-565,567,785-786,806
+packages/cli/test/doctor.test.ts
+  s_eac8112a7195ba::t_20944a858930f1 36,104,112,190,292,297,338
+apps/viewer/test/demo.test.ts
+  s_eac8112a7195ba::t_869f7d54fb1c32 69,79,100-101,116
+packages/cli/test/link.test.ts
+  s_eac8112a7195ba::t_5ac394856c7209 78,85,129,318
+packages/cli/skill/cairn/SKILL.md
+  s_eac8112a7195ba::t_38d9fa9fb6ed7c 10,20,23
+state-machine-audit/TaskLifecycle.tla
+  s_eac8112a7195ba::t_b58ee456115213 2
+packages/cli/src/operations/ids.ts
+  s_eac8112a7195ba::t_240e880fd2a794 62
+packages/core/test/brief-format.test.ts
+  s_eac8112a7195ba::t_e4a6d2b0532a7f 169,188-189,223,260
+apps/viewer/test/stacks.test.ts
+  s_eac8112a7195ba::t_27c959620c763e 19-20
+apps/viewer/test/markdown.test.ts
+  s_eac8112a7195ba::t_ce9d8f87c59b8f 1080,1096
+.agent_sources/effect/variant-schemas.md
+  s_eac8112a7195ba::t_2279128e74ff22 66,82,89
+packages/contract/test/js.test.ts
+  s_eac8112a7195ba::t_0371d3eb5478e7 20,88,99-101,104,106
+.agent_sources/effect/checklist.md
+  s_eac8112a7195ba::t_e0b637827589bb 186
+packages/core/test/lint-index.test.ts
+  s_eac8112a7195ba::t_e39e8b989d1332 40-41,53
+packages/contract/src/trace.ts
+  s_eac8112a7195ba::t_9ae1acd34ea982 307
+packages/core/src/brief-format.ts
+  s_eac8112a7195ba::t_3c662d58cb5968 23
+scripts/trailers/commit-msg.ts
+  s_eac8112a7195ba::t_2dd4baf749d899 6,29
+packages/cli/test/trace-stream.test.ts
+  s_eac8112a7195ba::t_37f6883d923a9c 49,109,121,173,187,204,212,217,344,410
+apps/viewer/turbo.json
+  s_eac8112a7195ba::t_cfddb68c3c8b36 9-10
+packages/cli/src/commands/judge.ts
+  s_eac8112a7195ba::t_5dc087741fed98 35,55,69,124,153,155,171,271
+packages/cli/src/trace-store.ts
+  s_eac8112a7195ba::t_01a33adc4a62df 157,183,227,474,480
+packages/cli/test/approve.test.ts
+  s_eac8112a7195ba::t_f1089988167225 91,94,106,247
+packages/cli/test/operation-adapters.test.ts
+  s_eac8112a7195ba::t_fd99fde4cf3ba3 59,76,93,140-141,184,200,228,243
+apps/docs/pages/08-orchestrator.md
+  s_eac8112a7195ba::t_626d4155af51a9 5
+packages/cli/test/ask-statements.test.ts
+  s_eac8112a7195ba::t_1a208ed67d109c 109,115-116,119,229
+.gitignore
+  s_eac8112a7195ba::t_b4c26470c99925 13,23-24,26,32
+packages/cli/src/agent-files.ts
+  s_eac8112a7195ba::t_b7da6815f64d27 42,59,74
+packages/cli/src/connect-files.ts
+  s_eac8112a7195ba::t_512962e7eaf0b3 25
+apps/viewer/test/markdown-documents.test.ts
+  s_eac8112a7195ba::t_c60ca3478db73c 20
+packages/core/test/derive-history.test.ts
+  s_eac8112a7195ba::t_19bad4c76bedca 7,14,19
+apps/docs/pages/11-hosted-getting-started.md
+  s_eac8112a7195ba::t_aa0a4befbcb030 15,17
+packages/cli/src/trace-stream.ts
+  s_eac8112a7195ba::t_385463db4e4e67 32,34,59,72
+packages/cli/test/examples.test.ts
+  s_eac8112a7195ba::t_1859558fa19eaa 81-83,116,128,204,269,309,401-402,432
+apps/viewer/test/diff.test.ts
+  s_eac8112a7195ba::t_f66c9e70c349ff 44-45,107,133
+packages/cli/test/ids.test.ts
+  s_eac8112a7195ba::t_01bb0e2e2db86e 14,20-23,60,201
+packages/cli/test/run-log.test.ts
+  s_eac8112a7195ba::t_d5d3ba04a1b95d 92,126,147-148,157,163-164,176,185-186
+packages/core/src/trace-usage.ts
+  s_eac8112a7195ba::t_e69dc3f2fb492d 44,58
+packages/cli/src/operations/plan-state.ts
+  s_eac8112a7195ba::t_ca88f778afce3e 44
+packages/cli/test/connect.test.ts
+  s_eac8112a7195ba::t_47da098291b37b 183-185
+scripts/tasks/report.test.ts
+  s_eac8112a7195ba::t_0e2e0e3a34072d 175,313-315,365-366
+.agent_sources/README.md
+  s_eac8112a7195ba::t_19fd79dd1c3bc8 140
+apps/docs/pages/10-agents.md
+  s_eac8112a7195ba::t_f9d9e7d7383356 28,41,44
+packages/cli/test/operations-publish-interrupt.test.ts
+  s_eac8112a7195ba::t_6ef039c3546f00 17,38,58,64-65
+scripts/tasks/report.ts
+  s_eac8112a7195ba::t_3be373abf6940b 147,159,227
+apps/viewer/vite.config.ts
+  s_eac8112a7195ba::t_11a081d0e5bb5d 83,87
+apps/hosted/test/plan-fixture.ts
+  s_eac8112a7195ba::t_5bfe8d22016556 3
+apps/viewer/test/diagram.test.ts
+  s_eac8112a7195ba::t_f51e02b531f1bb 20
+packages/cli/src/ask-statements.ts
+  s_eac8112a7195ba::t_426ce39b3b51c2 46
+packages/cli/src/commands/stats.ts
+  s_eac8112a7195ba::t_c91f6aaac9b502 46,213,278,282,286
+packages/cli/src/main-checkout.ts
+  s_eac8112a7195ba::t_4dea290777d133 52
+packages/cli/test/init.test.ts
+  s_eac8112a7195ba::t_9679c1783b7a27 95-98,184,190-191,202,223,241,246,256,285,291,304,314,321,327,336,346,351,354,388,422-423,492,542,567,588,597
+packages/cli/src/run-log.ts
+  s_eac8112a7195ba::t_e64376f5dca995 246,248-249,258,260,265,269-270,280
+apps/docs/scripts/reference.ts
+  s_eac8112a7195ba::t_f01d4e3dc5b910 186
+packages/cli/test/note.test.ts
+  s_eac8112a7195ba::t_f84d5c4ef21bf1 101,108,412,465,468,479,522
+packages/cli/test/equivalence.ts
+  s_eac8112a7195ba::t_01baacbc3cb322 53,73
+apps/viewer/test/stack-layout.test.ts
+  s_eac8112a7195ba::t_23be95df9225a2 6
+packages/cli/test/watch/terminal.test.ts
+  s_eac8112a7195ba::t_413823a9f45dbb 143,279
+scripts/gate/lock.ts
+  s_eac8112a7195ba::t_168ee7b8727d0d 11
+.agent_sources/effect/atomic-writes.md
+  s_eac8112a7195ba::t_2e769cf8b668d0 25,68,90
+apps/docs/pages/04-judging.md
+  s_eac8112a7195ba::t_6a8947c9b693ab 11
+apps/viewer/src/view/prdPaneView.ts
+  s_eac8112a7195ba::t_6b4f5e5af31e54 635,645
+packages/cli/src/connect-sync.ts
+  s_eac8112a7195ba::t_2cc3baa0a39c47 46,253,276,341,344,368,443,449,619,622
+packages/cli/test/session.test.ts
+  s_eac8112a7195ba::t_ec3d1ce1802d9c 23,47,53,65,74,88,142,221,231
+packages/cli/src/operations/init.ts
+  s_eac8112a7195ba::t_a4f3648b4a2efa 10-11,27,67,69-70,72-73,86,103,105,109,135,159-161,169
+packages/cli/src/operations/paths.ts
+  s_eac8112a7195ba::t_8ba02cf4250253 42-43
+packages/cli/src/doctor.ts
+  s_eac8112a7195ba::t_81a06ba52adfda 23,114,118,126,138,167,176,274,281
+packages/core/test/section-links.test.ts
+  s_eac8112a7195ba::t_c087bb2777ca44 312,315,317,322,435,438,440,445
+state-machine-audit/REPORT.md
+  s_eac8112a7195ba::t_5d60e3ee9fb945 174,177-179,195-196,207,347
+apps/docs/pages/01-getting-started.md
+  s_eac8112a7195ba::t_264d5199fc22e9 9
+packages/cli/src/operations/tool-error.ts
+  s_eac8112a7195ba::t_a17dd7b408f863 63
+packages/cli/src/operations/plan.ts
+  s_eac8112a7195ba::t_76a132fb2f80b2 121-122,149,256,457
+turbo.json
+  s_eac8112a7195ba::t_9019142a6368ec 6-7,34-35
+packages/cli/src/commands/link.ts
+  s_eac8112a7195ba::t_d344e0ea41992f 16,54,61
+packages/cli/test/plan-part.test.ts
+  s_eac8112a7195ba::t_48366b5aaa229d 290,296,307,310,504,933,956
+scripts/tasks/tasks.ts
+  s_eac8112a7195ba::t_07e774fe6df981 6-7,54-57,208
+packages/cli/src/commands/init.ts
+  s_eac8112a7195ba::t_9ffb9d8094c012 10,19,50
+packages/cli/test/mcp-transport.test.ts
+  s_eac8112a7195ba::t_1e6634b97dbd24 39
+packages/contract/scripts/generate-schema.ts
+  s_eac8112a7195ba::t_446e94f92b5f5e 1
+packages/contract/src/judgments.ts
+  s_eac8112a7195ba::t_6495dade7aece1 127
+packages/contract/test/decode.test.ts
+  s_eac8112a7195ba::t_5741083bc78df7 13,30
+scripts/dev-hosted/plan.test.ts
+  s_eac8112a7195ba::t_943cb70927381e 36
+scripts/tasks/reply-questions.ts
+  s_eac8112a7195ba::t_208208462a6de7 90
+packages/cli/test/label.test.ts
+  s_eac8112a7195ba::t_b6b72db5cbbc5d 73-75,96,118,125,235,312,326,373
+packages/contract/src/operations.ts
+  s_eac8112a7195ba::t_dbfd558a148754 53
+packages/cli/src/api.ts
+  s_eac8112a7195ba::t_9a8aa9b5e6f21e 185,193,212,218,253
+packages/cli/src/commands/plan.ts
+  s_eac8112a7195ba::t_ab25287d438ce6 144,227,233,480,583-584,586,681-682,685,921,928,992,1034,1407-1408,1462,1578,1614-1615,2311,2316,2488,2562,2565,2567,2638
+packages/cli/src/workspace.ts
+  s_eac8112a7195ba::t_9bf84c450e8d33 29,31,131,136-137,186,189,192,198,204,212,218,223,230
+apps/docs/pages/05-human-gates.md
+  s_eac8112a7195ba::t_94b05fd189f0d9 3
+scripts/trailers/commit-msg.test.ts
+  s_eac8112a7195ba::t_e2fd9676f0b59a 106-107
+LICENSING.md
+  s_eac8112a7195ba::t_32f827f28d0711 60
+packages/cli/src/spec-index.ts
+  s_eac8112a7195ba::t_8867de7c574cbd 29,231-232,234
+docs/graphify-and-code-discovery.md
+  s_eac8112a7195ba::t_81a0336a75a4e9 60,210
+packages/cli/test/judge-command.test.ts
+  s_eac8112a7195ba::t_00b4c281376583 134,141,143,146,149,177,180,182,184,304,355,362,369,376,445,642
+packages/cli/test/operations.test.ts
+  s_eac8112a7195ba::t_aa9337272775a0 37-38,68,71,73,84,90,105,108,118,131-132,142,145,156,161-162,170,177,186-187,195,200,209,214,228,255,277,290,299-300,302,312,325,327,332,335-336,345,353,393,403,414,445
+packages/core/test/lint.test.ts
+  s_eac8112a7195ba::t_b750285c9e7565 79-80,108
+packages/cli/test/atomic-write.test.ts
+  s_eac8112a7195ba::t_6d8fed41f027f3 167,174
+packages/core/test/part.test.ts
+  s_eac8112a7195ba::t_645ff1be8e45ff 302,366-367,389,545-546,564
+scripts/demo-trace/demo-trace.ts
+  s_eac8112a7195ba::t_6b1a4396ad13c3 1,6,93-96,180,226
+docs/separable-dependencies.md
+  s_eac8112a7195ba::t_f77ebd32ab235e 173
+packages/cli/test/mcp-tools.test.ts
+  s_eac8112a7195ba::t_5484c9368ab41e 44,178,204
+packages/cli/test/plan-continue.test.ts
+  s_eac8112a7195ba::t_3f13ecbcc8666b 50,102,136,195
+packages/cli/test/workspace.test.ts
+  s_eac8112a7195ba::t_6200a376d7339f 32,42,44,66,98,115,190,205
+packages/contract/test/manifest.test.ts
+  s_eac8112a7195ba::t_52943de9bef7fe 4,27
+packages/cli/src/commands/label.ts
+  s_eac8112a7195ba::t_52405d15f60f03 28,111,181,184
+.agent_sources/patterns/layers-that-register.md
+  s_eac8112a7195ba::t_7e2b495cd3a8aa 137
+packages/cli/src/commands/admin.ts
+  s_eac8112a7195ba::t_0e0ee790d576f9 39
+packages/cli/test/mcp.test.ts
+  s_eac8112a7195ba::t_bdf6afb9a84c0a 52,54,58,64,101-103,109,115,168,210,227,262,331
+packages/cli/src/commands/labels.ts
+  s_eac8112a7195ba::t_6fc9604e9749de 30,33,92,98,111,119,127,266
+lint/effect-core-plugin.test.mjs
+  s_eac8112a7195ba::t_9b481dc77b1671 679
+packages/cli/test/planner-live.test.ts
+  s_eac8112a7195ba::t_bf9dede90d2b76 221
+packages/cli/test/status.test.ts
+  s_eac8112a7195ba::t_ffd1e9ae09eb11 63,76,79,91,282,321,337,359-360,370,379,448
+.agent_sources/effect/schemas-from-the-model.md
+  s_eac8112a7195ba::t_1d15beacd66099 198
+packages/contract/src/decode.ts
+  s_eac8112a7195ba::t_522d81188bd823 4
+packages/contract/src/js.ts
+  s_eac8112a7195ba::t_c6b041d92a2ced 3,5,44,79,121,162,168,179-180,188,202
+packages/cli/test/spec-index.test.ts
+  s_eac8112a7195ba::t_ed1c79e746f77f 78
+apps/docs/pages/16-spec-file.md
+  s_eac8112a7195ba::t_9af8930810517a 3
+packages/contract/src/backfill.ts
+  s_eac8112a7195ba::t_9431bb1b13ec71 7,25
+packages/contract/test/written-files.test.ts
+  s_eac8112a7195ba::t_9508f5261b0525 4-5
+packages/core/src/part.ts
+  s_eac8112a7195ba::t_17aa2af1cb3545 175
+packages/core/test/index-answers.test.ts
+  s_eac8112a7195ba::t_dd92ebf354952b 176,179,193-194
+scripts/dev-hosted/plan.ts
+  s_eac8112a7195ba::t_b7ddd95155dc8e 99
+packages/cli/test/operations-concurrency.test.ts
+  s_eac8112a7195ba::t_49665fd6e3654d 13,25,37,55,68
+packages/cli/test/lint.test.ts
+  s_eac8112a7195ba::t_141f6433613f61 60,67,69,154,163,173
+packages/cli/src/notes-snapshot.ts
+  s_eac8112a7195ba::t_8015acb348ac9e 106
+packages/cli/test/trace-store.test.ts
+  s_eac8112a7195ba::t_e91cc9dee74fdf 90,240,306,342
+packages/cli/src/commands/ids.ts
+  s_eac8112a7195ba::t_d5e7c73ee672b7 10,31,69
+packages/cli/test/plan-undo.test.ts
+  s_eac8112a7195ba::t_f623f99a205281 48-50,66
+.prddd/spec.json
+  s_eac8112a7195ba::t_fceded45a89853 3-5,375,464,516,562,681,820,852,857,901,904,1437,1521,1560,1686,1933,1952,1997,2274,2284,2300,2305,2355,2397-2398,2543,2818,2933,3156,3172,3212,3313-3314,3317-3318,3371,3388,5088,5495,6546,6920,6924,7440,7450,7577,7584,7918,7923,8054,8471,8486,8491,8568-8569,8584,8602,8622,8679,8702,8707,9058,9181,9991,10256,10809,11096,11159,11322,11347,11366,11630,11659,11664,11694,11699,11704,11802,11888,11895,11902,11906,11963,11980,11986,12076,12230,12711,13559,13569,13619,13643-13644,13669,13848,14721,14736,14808,14951,14971,15082,15278,15543,15569,15574,15639,15645,15652,15696,15698,15702,16146,16148,16248,16297,16304,16389,16391,16398,16624,16634,16639,16687,16698,16843,16868,16875,16996,17000,17231-17232,17236,17318,17778,17783,17929,17946-17947,18018,18034-18035,18083,18390,18395,18483,18784,19054,19225,19247,20058,20078,20118,20140-20141,20245,20257,20261,20552,20742,21141,21176,21178,21420,21499,21544,21707,21710,21977,22171,22395,22735,23132,23142,23147,23152,23162,23167,23172,23177,23184,23191,23195,23201,23208-23209,23215,23222,23238-23239,23249,23518,23617,23637,23657,23674,23695,23702,23709,23751,23761,24409,24514,24620,24822,25290,25308,25368,25427,25462,25630,25636,25676,25704,25752,25757,25957,26055,26286,26291,26311,26444,26467,26989,27011,27031,27041,27051,27227,27590,27887,28012,28028,28116,28121,28126,28136,28141,28191,28299,28362,28377,28384,28387,28505,28510,28711,28717,28755,28760,28763,28766,28770,28808,28893,28898,28903,28913,28977-28978,28997,29066,29072,29122,29142,29151,29153,29157,32528,32565,35406,36442,36447,36509,39717,42314,42345,42537,42551,42791,42806,42899,42935,42955,50492,50507,50512,50552,50577,50652,50666,50681,50736,50757,50785,50883,52494,52661,52693,52779,53129,53191,53223,53391,53425,54285,54463,54530,54535,54573-54574,54578-54579,54608
+apps/viewer/src/demo-trace.json
+  s_eac8112a7195ba::t_0072eadd43a891 14,22,30,102,110,126,134,198,230,294,353-354,2944,2962,2971,2980,2989,3007,3025,3043,3052,3061,3079,3124,3142,3160,3169,3178,3227,3464,5461-5462,5569,5689,5709,5771,6317,6649,6695,6873,6976,7042,7173,7359-7360,7617,7899,7979,8268,8363,8571,9320,10625,12475,13436,19466,22846,23063,23850,42443,46332
+.prddd/manifest.json
+  s_eac8112a7195ba::t_df6767cd2da036 264,448,1595,2297,2341,2495,6025,6769
+.prddd/prd.md
+  s_eac8112a7195ba::t_174308b74ef584 200,210,296,300,303,307-308,310,314-315,330,333,345,353,360,366,370,372,386,394,401,411,418,431,435,437,443,451,457-458,516,534,564,570,640-641,653,676,754,799,813,839,851,863,890,897,920,976,1007,1027,1037,1089,1219,1323,1439,1472,1481-1482,1510,1522,1537,1568,1621,1625,1637,1651,1706-1707,1714,1902,1930,1970-1971,1977,1983,1994,2000
+.prddd/research/launch-readiness.md
+  s_eac8112a7195ba::t_f48e1e4f901854 28
+.prddd/spec.md
+  s_eac8112a7195ba::t_48c3796b02306a 47,77,103,215,275,351,407,459,969,1097,1127,1228,1736,1806,2420,2468,2525,2529,2543,2617,2862,2866,2914,2974,2976-2978,3146,3322,3382,3457,3472-3473,3591,3658,3859,3875,3911,4031,4162,4184,4260,4360,4370,4539,4541,4587,4611,4720,4745,4751,4757,4845,4848,4861,4872,4894,4897,4927-4928,4983,5083,5085-5086,5213,5250,5257-5258,5271-5273,5276-5278,5287,5296-5297,5339-5340,5363-5364,5397,5416,5421,5435-5436,5816,6142,6223,6933,6956,6963,7937,7942,7946,7952,8264,8281,8394,8407,8504,8523,8536-8537,8548
+packages/cli/test/fixtures/brief/.prddd/prd.md
+  s_eac8112a7195ba::t_196b67f1ad3803 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "358dac740f7c35b3c00fbe9b55a328cd50bfc353",
+  "prompts": {},
+  "sessions": {
+    "s_eac8112a7195ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2a46ce1-3a2a-477b-866b-bdbe41ff233f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
