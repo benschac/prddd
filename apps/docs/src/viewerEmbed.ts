@@ -30,7 +30,7 @@ export const viewerEmbeds = Effect.fn("viewerEmbeds")(function* (page: Page, ori
       url.search !== "" ||
       url.hash !== ""
     )
-      return yield* Effect.fail(`${page.slug}: VITE_DEMO_ORIGIN must be an HTTP or HTTPS origin`);
+      return yield* Effect.fail(`${page.slug}: VITE_VIEWER_ORIGIN must be an HTTP or HTTPS origin`);
     base = url.origin;
   }
   const entries = yield* Effect.forEach(sources, (source) =>
@@ -52,7 +52,7 @@ export const viewerEmbeds = Effect.fn("viewerEmbeds")(function* (page: Page, ori
         .attr("src", href)
         .attr("height", "640")
         .attr("loading", "lazy")
-        .attr("title", `Demo viewer at ${path}`),
+        .attr("title", `Viewer at ${path}`),
     );
   };
 });

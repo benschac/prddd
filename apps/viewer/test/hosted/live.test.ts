@@ -76,7 +76,7 @@ it.effect("a frame is a message the room sends, and nothing else is heard", () =
   }),
 );
 
-it.effect("the local and demo builds declare no room socket", () =>
+it.effect("the local build declares no room socket", () =>
   Effect.sync(() => {
     expect(liveSubscription(init().model).key).toBe("live-idle");
   }),

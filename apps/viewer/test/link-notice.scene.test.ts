@@ -25,7 +25,7 @@ import {
 import { noticeOf, resolveLink, type Loaded } from "../src/links.ts";
 import { linkNoticeView } from "../src/view/linkNoticeView.ts";
 
-const NOTHING_LOADED: Loaded = { isDemo: false, patches: {}, sessions: {} };
+const NOTHING_LOADED: Loaded = { patches: {}, sessions: {} };
 
 /** The notice a path opens with over the demo trace, when it has one. */
 const noticeFor = (path: string): Option.Option<string> =>

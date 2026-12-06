@@ -2,7 +2,6 @@ import { UiStruct } from "@effect/ui";
 import { PrdSectionId, Sha, TaskId } from "@prddd/contract";
 import { expect as assert, it } from "@effect/vitest";
 import { Array, Effect, Option, Predicate, Record, Result, String, Struct } from "effect";
-import { vi } from "vitest";
 
 import { FetchPatch, FetchSession } from "../src/command.ts";
 import { demoTrace } from "../src/demo.ts";
@@ -546,34 +545,31 @@ it.effect(
     }),
 );
 
-it.effect(
-  "the demo build fetches the patch's path as the server's build does, and says it is loading",
-  () =>
-    Effect.gen(function* () {
-      vi.stubGlobal("__PRDDD_SOURCE__", "demo");
-      const opened = appUpdate(
-        model,
-        Message.ClickedOpenCode({ id: stacked.id, maybeSha: Option.some(sha("a")) }),
-      );
-      // The path the model marks loading is the one FetchPatch is issued for.
-      assert(Record.keys(opened.model.patches)).toEqual([commitPath("a")]);
-      assert(opened.model.patches[commitPath("a")]).toEqual(PatchData.Loading());
-      const s = yield* viewerScene(model);
-      s.pipe(
-        readerMounted,
-        sent(Message.ClickedOpenCode({ id: stacked.id, maybeSha: Option.none() })),
-        pushedUrl,
+it.effect("opening the code view fetches the patch's path and says it is loading", () =>
+  Effect.gen(function* () {
+    const opened = appUpdate(
+      model,
+      Message.ClickedOpenCode({ id: stacked.id, maybeSha: Option.some(sha("a")) }),
+    );
+    // The path the model marks loading is the one FetchPatch is issued for.
+    assert(Record.keys(opened.model.patches)).toEqual([commitPath("a")]);
+    assert(opened.model.patches[commitPath("a")]).toEqual(PatchData.Loading());
+    const s = yield* viewerScene(model);
+    s.pipe(
+      readerMounted,
+      sent(Message.ClickedOpenCode({ id: stacked.id, maybeSha: Option.none() })),
+      pushedUrl,
+    )
+      .expect(patch)
+      .toHaveText(containing("Loading"))
+      .expect(patch)
+      .toHaveText(notContaining("prd serve"))
+      .pipe(
+        fetched(commitPath("a"), Result.succeed(commitPatch)),
+        fetched(commitPath("b"), Result.succeed(plainPatch)),
+        drawnDiff,
       )
-        .expect(patch)
-        .toHaveText(containing("Loading"))
-        .expect(patch)
-        .toHaveText(notContaining("prd serve"))
-        .pipe(
-          fetched(commitPath("a"), Result.succeed(commitPatch)),
-          fetched(commitPath("b"), Result.succeed(plainPatch)),
-          drawnDiff,
-        )
-        .expect(patch)
-        .toHaveAttribute("data-patch-path", wholePath);
-    }).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllGlobals()))),
+      .expect(patch)
+      .toHaveAttribute("data-patch-path", wholePath);
+  }),
 );

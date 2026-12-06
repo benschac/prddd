@@ -29,7 +29,7 @@ import {
 } from "../src/notes.ts";
 import { loaded, oneCommitTask, wholePathOf } from "./fixtures.ts";
 
-const NOTHING_LOADED: Loaded = { isDemo: false, patches: {}, sessions: {} };
+const NOTHING_LOADED: Loaded = { patches: {}, sessions: {} };
 
 const encode = Schema.encodeSync(LinkFromPath);
 const decodeLink = Schema.decodeUnknownSync(Link);

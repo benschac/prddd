@@ -16,7 +16,7 @@ export class TraceNotDecoded extends Schema.TaggedError<TraceNotDecoded>()("Trac
 
 export type TraceError = TraceNotLoaded | TraceNotDecoded;
 
-/** Decode a trace as the server (or the demo build) hands it over. */
+/** Decode a trace as the server hands it over. */
 export const decodeTrace = (input: unknown) =>
   Schema.decodeUnknownEffect(Trace)(input).pipe(
     Effect.mapError((error) => new TraceNotDecoded({ issue: error.message })),
@@ -26,7 +26,7 @@ export const decodeTrace = (input: unknown) =>
 export const describeTraceError = (error: TraceError) =>
   Match.valueTags(error, {
     TraceNotDecoded: ({ issue }) => `The trace did not decode: ${issue}`,
-    TraceNotLoaded: ({ cause }) => `The demo trace did not load: ${globalThis.String(cause)}`,
+    TraceNotLoaded: ({ cause }) => `The trace did not load: ${globalThis.String(cause)}`,
   });
 
 /**
@@ -35,39 +35,13 @@ export const describeTraceError = (error: TraceError) =>
  */
 export const currentSource = (): Source => ({ kind: __PRDDD_SOURCE__ });
 
-/** Whether this is the demo build, which has no server behind it: nothing under `/api` can be fetched. */
-export const isDemoBuild = (): boolean => currentSource().kind === "demo";
-
-// THE DEMO SOURCE
-
-/**
- * The demo loads its bundled trace once and never polls. The file is imported here and nowhere
- * else, and only the demo build reaches this function.
- */
-export const loadDemoTrace = (): Effect.Effect<Trace, TraceError> =>
-  Effect.tryPromise({
-    catch: (cause) => new TraceNotLoaded({ cause }),
-    try: () => import("./demo-trace.json"),
-  }).pipe(Effect.flatMap(({ default: json }) => decodeTrace(json)));
-
-/** What the pane says when the demo build has no file for a commit's code. */
-export const MISSING_PATCH = "This build does not have that commit's code.";
-
-/**
- * The demo site answers a path it has no file for with its HTML page, so a reply of that type is a
- * missing patch. The server's patch routes answer `text/plain`.
- */
-const isHtml = (contentType: string | undefined): boolean =>
-  Option.exists(Option.fromUndefinedOr(contentType), String.startsWith("text/html"));
-
 // THE ROUTES THEY SHARE
 
 /** The status from which a response is an error, and its body the reason. */
 const FIRST_ERROR_STATUS = 400;
 
-/** What a text route answered: its status, its body and its content type. */
+/** What a text route answered: its status and its body. */
 interface TextReply {
-  readonly contentType: string | undefined;
   readonly status: number;
   readonly text: string;
 }
@@ -77,7 +51,7 @@ const replyFrom = Effect.fnUntraced(
     const client = yield* HttpClient.HttpClient;
     const response = yield* client.get(path);
     const text = yield* response.text;
-    return { contentType: response.headers["content-type"], status: response.status, text };
+    return { status: response.status, text };
   },
   Effect.mapError((error) => error.message),
 );
@@ -89,25 +63,12 @@ const textOf = ({ status, text }: TextReply): Effect.Effect<string, string> =>
     : Effect.succeed(text);
 
 /**
- * Fetch a patch route's text from `prd serve` (or the hosted service). A network failure or a
+ * Fetch a patch route's text from `prd serve` or the hosted service. A network failure or a
  * `4xx`/`5xx` response fails with a sentence for the pane: the response body, which holds git's
  * message, or its status when the body is empty.
  */
-const fetchServedPatch = (path: string): Effect.Effect<string, string> =>
-  replyFrom(path).pipe(Effect.flatMap(textOf), Effect.provide(FetchHttpClient.layer));
-
-/** Fetch a patch file of the demo site, where an HTML reply is a patch the build does not have. */
-export const fetchDemoPatch = (path: string): Effect.Effect<string, string> =>
-  replyFrom(path).pipe(
-    Effect.flatMap((reply) =>
-      isHtml(reply.contentType) ? Effect.fail(MISSING_PATCH) : textOf(reply),
-    ),
-    Effect.provide(FetchHttpClient.layer),
-  );
-
-/** Fetch a patch route's text from this build's source. */
 export const fetchPatch = (path: string): Effect.Effect<string, string> =>
-  __PRDDD_SOURCE__ === "demo" ? fetchDemoPatch(path) : fetchServedPatch(path);
+  replyFrom(path).pipe(Effect.flatMap(textOf), Effect.provide(FetchHttpClient.layer));
 
 // THE LOCAL SOURCE
 
@@ -177,19 +138,6 @@ export const pollTrace = (
   interval: Duration.Input,
 ): Stream.Stream<Result.Result<Trace, string>, never, HttpClient.HttpClient> =>
   Stream.tick(interval).pipe(Stream.mapAccumEffect(Option.none<string>, pollOnce));
-
-// THE LOAD A SOURCE MAKES ONCE
-
-/**
- * The trace the demo loads once. No other source loads a trace once: `prd serve` polls for one,
- * and the hosted build has no plan until a document is open (its one load is `GET /api/me`, in
- * `hosted/api.ts`). A source never answers with another's data: the demo's file is imported only
- * on the demo's branch.
- */
-export const loadTraceOnce = (): Effect.Effect<Trace, string> =>
-  __PRDDD_SOURCE__ === "demo"
-    ? loadDemoTrace().pipe(Effect.mapError(describeTraceError))
-    : Effect.fail("This build loads no trace once.");
 
 /**
  * Fetch a session by ID from the sessions route and decode it. A failed fetch fails as

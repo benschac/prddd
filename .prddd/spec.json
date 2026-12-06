@@ -23574,7 +23574,7 @@
       "defers": [],
       "context": [],
       "tasks": [],
-      "summary": "Builds the prddd docs site, served under /docs/ on prdtrace.com beside the demo, for people setting prddd up and for agents working in a repo. Its reference pages are generated from the code and it shows the real viewer.",
+      "summary": "Builds the prddd docs site, served by the hosted app under /docs/ on prddd.com, for people setting prddd up and for agents working in a repo. Its reference pages are generated from the code and it shows the real viewer.",
       "requirements": [
         {
           "id": "spec.cli.documentation#r1",
@@ -23584,7 +23584,7 @@
         {
           "id": "spec.cli.documentation#r2",
           "level": "must",
-          "text": "The docs site must be served on prdtrace.com under the /docs/ path, beside the demo."
+          "text": "The docs site must be served by the hosted app on prddd.com under the /docs/ path."
         },
         {
           "id": "spec.cli.documentation#r3",
@@ -23599,7 +23599,7 @@
       ],
       "artifacts": [
         {
-          "description": "The path on prdtrace.com where the docs site is served, beside the demo.",
+          "description": "The path on prddd.com where the hosted app serves the docs site.",
           "id": "spec.cli.documentation#route:docs",
           "kind": "route",
           "location": null,
@@ -23620,16 +23620,17 @@
         },
         {
           "id": "spec.cli.documentation#d3",
-          "text": "The docs site is hosted on prdtrace.com under /docs/, beside the demo.",
+          "text": "The hosted app serves the docs site on prddd.com under /docs/.",
           "why": null
         }
       ],
       "writtenFrom": {
-        "body": "635de137f48600a6098568f052f9e819a061a09fc4e30dcc3a4b516dbbb40dcd",
+        "body": "05f74c0ef438a6a1bd74b31006334918800745793fefb3b23e8ca9943cce4510",
         "prd": {
           "prd.docs": "2c86a0da8dc7a9a91ee2afbbd6133896b3b21e1835a80471a28f8566eec5903e"
         }
-      }
+      },
+      "indexedFrom": "635de137f48600a6098568f052f9e819a061a09fc4e30dcc3a4b516dbbb40dcd"
     },
     {
       "id": "spec.cli.documentation.reference-from-code",
@@ -24023,11 +24024,12 @@
         }
       ],
       "writtenFrom": {
-        "body": "9ae3bad4c063020d0fce777cf329f49badb4eccfb226239514db5a1037c861b0",
+        "body": "f93e6b8077245e8fbba9217081542f1476a73497c8367775d16377715ea217ae",
         "prd": {
           "prd.docs": "2c86a0da8dc7a9a91ee2afbbd6133896b3b21e1835a80471a28f8566eec5903e"
         }
-      }
+      },
+      "indexedFrom": "9ae3bad4c063020d0fce777cf329f49badb4eccfb226239514db5a1037c861b0"
     },
     {
       "id": "spec.cli.documentation.pages",
@@ -24185,7 +24187,7 @@
         {
           "id": "spec.cli.documentation.the-viewer-on-a-page#r6",
           "level": "must",
-          "text": "In dev, the iframe's origin comes from `VITE_DEMO_ORIGIN`, the viewer's dev server."
+          "text": "In dev, the iframe's origin comes from `VITE_VIEWER_ORIGIN`, the viewer's dev server."
         },
         {
           "id": "spec.cli.documentation.the-viewer-on-a-page#r7",
@@ -24210,10 +24212,10 @@
         },
         {
           "description": "In dev, the origin of the viewer's dev server used as the iframe's origin.",
-          "id": "spec.cli.documentation.the-viewer-on-a-page#config-key:vite-demo-origin",
+          "id": "spec.cli.documentation.the-viewer-on-a-page#config-key:vite-viewer-origin",
           "kind": "config-key",
           "location": null,
-          "name": "VITE_DEMO_ORIGIN"
+          "name": "VITE_VIEWER_ORIGIN"
         },
         {
           "description": "Decodes a viewer link path; a `prddd-viewer` block's path must decode through it or the build fails.",
@@ -24245,11 +24247,12 @@
         }
       ],
       "writtenFrom": {
-        "body": "2ffe85b6e2a11d7848b55132e8a21aeae02ccf0fb9e683cd0f6958cb12e6e961",
+        "body": "216f20e9ceab79103df0b29532630ed95c974f4719bd4a417f7d4c061dd81fcf",
         "prd": {
           "prd.docs": "2c86a0da8dc7a9a91ee2afbbd6133896b3b21e1835a80471a28f8566eec5903e"
         }
-      }
+      },
+      "indexedFrom": "2ffe85b6e2a11d7848b55132e8a21aeae02ccf0fb9e683cd0f6958cb12e6e961"
     },
     {
       "id": "spec.cli.agent-access",
@@ -28455,7 +28458,7 @@
         {
           "id": "spec.cli.agent-files#r2",
           "level": "must",
-          "text": "The shipped block text says the repo plans with prddd, names the skill at `.claude/skills/prddd/SKILL.md`, names the agent guide by its address `https://prdtrace.com/docs/agents/`, and says an agent starts a task from `prd brief <task>`."
+          "text": "The shipped block text says the repo plans with prddd, names the skill at `.claude/skills/prddd/SKILL.md`, names the agent guide by its address `https://prddd.com/docs/agents/`, and says an agent starts a task from `prd brief <task>`."
         },
         {
           "id": "spec.cli.agent-files#r3",
@@ -28780,7 +28783,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "f6ffccd760395a9e425474365701e97ca38dcf72bd203cfab0cdc43c83ab9fc7",
+        "body": "1d478e1b8da7df10e388bfd12a1658f970fa87a5b4bd8c21e22dd19b92979cec",
         "prd": {},
         "spec": {
           "spec.cli": "ad18cd7b9862ccccc37092563c4dff472e73366bb1fde948ac6dfbfc07a322d2",
@@ -35511,7 +35514,7 @@
       "id": "spec.viewer.diff-view",
       "title": "Diff view",
       "level": 3,
-      "line": 6166,
+      "line": 6163,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35824,7 +35827,7 @@
       "id": "spec.viewer.session-view",
       "title": "Session pane",
       "level": 3,
-      "line": 6192,
+      "line": 6189,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35984,7 +35987,7 @@
       "id": "spec.viewer.attribution",
       "title": "Hunks and turns",
       "level": 3,
-      "line": 6208,
+      "line": 6205,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36147,7 +36150,7 @@
       "id": "spec.viewer.detail-code",
       "title": "Code in the detail panel",
       "level": 3,
-      "line": 6228,
+      "line": 6225,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36367,7 +36370,7 @@
       "id": "spec.viewer.canvas-removal",
       "title": "Replacing the canvas",
       "level": 3,
-      "line": 6242,
+      "line": 6239,
       "parent": "spec.viewer",
       "children": [],
       "human": true,
@@ -36652,7 +36655,7 @@
       "id": "spec.viewer.demo-data",
       "title": "Demo data",
       "level": 3,
-      "line": 6263,
+      "line": 6260,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36660,24 +36663,22 @@
       "files": [
         "apps/viewer/src/demo.ts",
         "apps/viewer/src/demo-trace.json",
-        "scripts/demo-patches/demo-patches.ts",
         "apps/viewer/package.json",
         "apps/viewer/src/load.ts",
         "apps/viewer/src/update.ts",
         "apps/viewer/src/view/diffView.ts",
-        ".github/workflows/ci.yml",
         ".gitignore"
       ],
       "dependsOn": ["spec.contract.trace", "spec.patch-routes", "spec.viewer.diff-view"],
       "defers": [],
       "context": [],
       "tasks": ["t44", "t81", "t82"],
-      "summary": "Replaces the viewer's hand-written demo rows with a Trace built from this repo's own .prddd/ by traceOf, and writes per-commit patch files at build time so the deployed demo can show diffs without a server.",
+      "summary": "This repo's own plan, built into a Trace from .prddd/ by `pnpm demo-trace`, is the fixture the viewer's tests and scenes run on; no build ships it.",
       "requirements": [
         {
           "id": "spec.viewer.demo-data#r1",
           "level": "must",
-          "text": "The demo and the deployed site must load a Trace built from this repo's own .prddd/ by traceOf, the builder `prd status --json` uses, replacing the three hand-written rows in demo.ts."
+          "text": "The viewer's tests and scenes must run on a Trace built from this repo's own .prddd/ by traceOf, the builder `prd status --json` uses, replacing the three hand-written rows in demo.ts."
         },
         {
           "id": "spec.viewer.demo-data#r2",
@@ -36691,102 +36692,17 @@
         },
         {
           "id": "spec.viewer.demo-data#r4",
-          "level": "must",
-          "text": "Every task without a recorded running event must show the plan's choice as planned."
-        },
-        {
-          "id": "spec.viewer.demo-data#r5",
-          "level": "must",
-          "text": "The demo build must write the patches the viewer would fetch as files at the same paths, `api/commits/<sha>`, for each commit in the demo trace."
-        },
-        {
-          "id": "spec.viewer.demo-data#r6",
           "level": "must-not",
-          "text": "A task must not need a diff file of its own; its whole diff is its commits' patches."
-        },
-        {
-          "id": "spec.viewer.demo-data#r7",
-          "level": "must",
-          "text": "The demo-patches script must read demo-trace.json, run `git show --patch` with the arguments spec.patch-routes gives it, and write the output under apps/viewer/public/api/, which is gitignored."
-        },
-        {
-          "id": "spec.viewer.demo-data#r8",
-          "level": "must",
-          "text": "The demo-patches script must run before the demo is built: the viewer's build script runs it first, and it also runs in the Alchemy website resource if that resource builds with Vite itself."
-        },
-        {
-          "id": "spec.viewer.demo-data#r9",
-          "level": "must",
-          "text": "A commit git does not have must be skipped and named in the output, and the script must still succeed, as in a shallow clone such as the check job's."
-        },
-        {
-          "id": "spec.viewer.demo-data#r10",
-          "level": "must",
-          "text": "The deploy job must check out the whole history (fetch-depth: 0) so the deployed demo has every patch; this edit to .github/workflows/ci.yml is a gated path and needs human approval."
-        },
-        {
-          "id": "spec.viewer.demo-data#r11",
-          "level": "must",
-          "text": "In the demo build the viewer must fetch patch paths as it does under `prd serve`: withPatchRequested in update.ts must no longer skip the demo."
-        },
-        {
-          "id": "spec.viewer.demo-data#r12",
-          "level": "must-not",
-          "text": "diffView.ts must no longer say the diff needs `prd serve`."
-        },
-        {
-          "id": "spec.viewer.demo-data#r13",
-          "level": "must",
-          "text": "A patch reply whose Content-Type is text/html must be treated as a missing patch, and its pane must say this build does not have that commit's code."
-        },
-        {
-          "id": "spec.viewer.demo-data#r14",
-          "level": "must-not",
-          "text": "No session may be shipped in the demo."
+          "text": "No build may ship the demo trace, and no patch files are written for it."
         }
       ],
       "artifacts": [
         {
-          "description": "The builder `prd status --json` uses, reused to build the demo Trace from .prddd/.",
-          "id": "spec.viewer.demo-data#function:trace-of",
-          "kind": "function",
-          "location": null,
-          "name": "traceOf"
-        },
-        {
-          "description": "Builds demo-trace.json from the commits `git log HEAD` lists and .prddd/backfill.json.",
-          "id": "spec.viewer.demo-data#command:pnpm-demo-trace",
-          "kind": "command",
-          "location": "apps/viewer/package.json",
-          "name": "pnpm demo-trace"
-        },
-        {
-          "description": "The generated demo Trace built from this repo's .prddd/.",
+          "description": "Trace fixture built from this repo's .prddd/ by `pnpm demo-trace`.",
           "id": "spec.viewer.demo-data#file:demo-trace-json",
           "kind": "file",
           "location": "apps/viewer/src/demo-trace.json",
           "name": "demo-trace.json"
-        },
-        {
-          "description": "Effect script that writes one patch file per demo-trace commit under apps/viewer/public/api/.",
-          "id": "spec.viewer.demo-data#file:demo-patches-ts",
-          "kind": "file",
-          "location": "scripts/demo-patches/demo-patches.ts",
-          "name": "demo-patches.ts"
-        },
-        {
-          "description": "Static patch file path for each commit in the demo trace, same as the path the viewer fetches under prd serve.",
-          "id": "spec.viewer.demo-data#route:api-commits-sha",
-          "kind": "route",
-          "location": "apps/viewer/public/api/",
-          "name": "api/commits/<sha>"
-        },
-        {
-          "description": "Requests a patch; no longer skips the demo.",
-          "id": "spec.viewer.demo-data#function:with-patch-requested",
-          "kind": "function",
-          "location": "apps/viewer/src/update.ts",
-          "name": "withPatchRequested"
         },
         {
           "description": "Demo data module whose three hand-written rows are replaced by the generated trace.",
@@ -36794,84 +36710,21 @@
           "kind": "file",
           "location": "apps/viewer/src/demo.ts",
           "name": "demo.ts"
-        },
-        {
-          "description": "Diff view; shows a missing-patch message for text/html replies instead of saying the diff needs prd serve.",
-          "id": "spec.viewer.demo-data#file:diff-view-ts",
-          "kind": "file",
-          "location": "apps/viewer/src/view/diffView.ts",
-          "name": "diffView.ts"
-        },
-        {
-          "description": "Set to 0 on the deploy job's checkout to get the whole history.",
-          "id": "spec.viewer.demo-data#config-key:fetch-depth",
-          "kind": "config-key",
-          "location": ".github/workflows/ci.yml",
-          "name": "fetch-depth",
-          "values": ["0"]
         }
       ],
       "tests": [
         {
           "id": "spec.viewer.demo-data#t1",
-          "kind": "integration",
+          "kind": "check",
           "proves": [],
-          "text": "Run the demo-patches script against a temporary repository with two commits: it writes one file per commit."
-        },
-        {
-          "id": "spec.viewer.demo-data#t2",
-          "kind": "integration",
-          "proves": [],
-          "text": "Run the demo-patches script with a SHA git does not have: it skips that SHA without failing."
-        },
-        {
-          "id": "spec.viewer.demo-data#t3",
-          "kind": "scene",
-          "proves": [],
-          "text": "A Scene test in the demo build finds the diff mount requesting a commit's path."
-        },
-        {
-          "id": "spec.viewer.demo-data#t4",
-          "kind": "scene",
-          "proves": [],
-          "text": "A Scene test in the demo build shows a text/html reply as a missing patch."
+          "text": "The demo trace decodes through Trace (see spec.contract.trace)."
         }
       ],
       "decisions": [
         {
-          "id": "spec.viewer.demo-data#d1",
-          "text": "Build the demo trace from the commits `git log HEAD` lists, never from a branch name.",
-          "why": "One commit gives the same file on every machine."
-        },
-        {
-          "id": "spec.viewer.demo-data#d2",
-          "text": "Write patches as static files at the same paths the viewer fetches, one per commit, with no per-task diff file.",
-          "why": "The deployed demo has no server; a task's whole diff is its commits' patches."
-        },
-        {
-          "id": "spec.viewer.demo-data#d3",
-          "text": "Skip and name a commit git does not have, and still succeed.",
-          "why": "A shallow clone, such as the check job's, lacks commits."
-        },
-        {
-          "id": "spec.viewer.demo-data#d4",
-          "text": "Treat a text/html reply as a missing patch.",
-          "why": "The site answers a path it has no file for with its HTML page."
-        },
-        {
           "id": "spec.viewer.demo-data#d5",
           "text": "Ship no session in the demo.",
           "why": "Session logs are not in the repository and are not redacted yet (see spec.sessions.redaction)."
-        },
-        {
-          "id": "spec.viewer.demo-data#d6",
-          "text": "Use the session records' model and reasoning for the first builds' running events until an orchestrator writes them.",
-          "why": "Orchestrators do not yet write model and reasoning on running events (spec.contract.events)."
-        },
-        {
-          "id": "spec.viewer.demo-data#d7",
-          "text": "Read Cloudflare.Website.Foldkit in the installed Alchemy to decide whether the script also runs in the website resource.",
-          "why": "It depends on whether the resource builds with Vite itself."
         }
       ],
       "writtenFrom": {
@@ -36887,7 +36740,7 @@
       "id": "spec.viewer.deep-links",
       "title": "Deep links",
       "level": 3,
-      "line": 6284,
+      "line": 6274,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.deep-links.resolving-a-link",
@@ -36968,7 +36821,7 @@
       "id": "spec.viewer.deep-links.resolving-a-link",
       "title": "Resolving a link",
       "level": 4,
-      "line": 6296,
+      "line": 6286,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -37358,7 +37211,7 @@
       "id": "spec.viewer.deep-links.opening-a-link",
       "title": "Opening a link",
       "level": 4,
-      "line": 6355,
+      "line": 6343,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -37771,7 +37624,7 @@
       "id": "spec.viewer.deep-links.copying-a-link",
       "title": "Copying a link",
       "level": 4,
-      "line": 6441,
+      "line": 6429,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -38128,7 +37981,7 @@
       "id": "spec.viewer.deep-links.statement-links",
       "title": "Statement links",
       "level": 4,
-      "line": 6482,
+      "line": 6470,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -38437,7 +38290,7 @@
       "id": "spec.viewer.list-items",
       "title": "List items",
       "level": 3,
-      "line": 6525,
+      "line": 6513,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -38691,7 +38544,7 @@
       "id": "spec.viewer.cost-on-the-graph",
       "title": "Cost on the graph",
       "level": 3,
-      "line": 6551,
+      "line": 6539,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -38929,7 +38782,7 @@
       "id": "spec.viewer.attempts-in-the-detail-panel",
       "title": "Attempts in the detail panel",
       "level": 3,
-      "line": 6589,
+      "line": 6577,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39069,7 +38922,7 @@
       "id": "spec.viewer.what-depends-on-what",
       "title": "What depends on what",
       "level": 3,
-      "line": 6611,
+      "line": 6599,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39305,7 +39158,7 @@
       "id": "spec.viewer.command-menu",
       "title": "Command menu",
       "level": 3,
-      "line": 6635,
+      "line": 6623,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39789,7 +39642,7 @@
       "id": "spec.viewer.notes",
       "title": "Notes",
       "level": 3,
-      "line": 6714,
+      "line": 6702,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -40019,7 +39872,7 @@
       "id": "spec.viewer.effect-ui",
       "title": "Effect UI",
       "level": 3,
-      "line": 6749,
+      "line": 6737,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.effect-ui.effect-upgrade",
@@ -40206,7 +40059,7 @@
       "id": "spec.viewer.effect-ui.effect-upgrade",
       "title": "Effect 4.1.6",
       "level": 4,
-      "line": 6767,
+      "line": 6755,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40366,7 +40219,7 @@
       "id": "spec.viewer.effect-ui.spike",
       "title": "Spike",
       "level": 4,
-      "line": 6778,
+      "line": 6766,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": true,
@@ -40583,7 +40436,7 @@
       "id": "spec.viewer.effect-ui.host",
       "title": "The host",
       "level": 4,
-      "line": 6802,
+      "line": 6790,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40829,7 +40682,7 @@
       "id": "spec.viewer.effect-ui.scene-tests",
       "title": "Scene tests",
       "level": 4,
-      "line": 6820,
+      "line": 6808,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40964,7 +40817,7 @@
       "id": "spec.viewer.effect-ui.views",
       "title": "Views",
       "level": 4,
-      "line": 6832,
+      "line": 6820,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41134,7 +40987,7 @@
       "id": "spec.viewer.effect-ui.foldkit-removal",
       "title": "Removing Foldkit",
       "level": 4,
-      "line": 6852,
+      "line": 6840,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41379,7 +41232,7 @@
       "id": "spec.viewer.effect-ui.components",
       "title": "Components",
       "level": 4,
-      "line": 6870,
+      "line": 6858,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41548,7 +41401,7 @@
       "id": "spec.testing",
       "title": "Testing",
       "level": 2,
-      "line": 6884,
+      "line": 6872,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.testing.model-based",
@@ -41594,7 +41447,7 @@
       "id": "spec.testing.model-based",
       "title": "Model-based tests",
       "level": 3,
-      "line": 6888,
+      "line": 6876,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -41848,7 +41701,7 @@
       "id": "spec.testing.presence-model",
       "title": "Presence against the room machine",
       "level": 3,
-      "line": 6908,
+      "line": 6896,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -42036,7 +41889,7 @@
       "id": "spec.testing.viewer-models",
       "title": "Reader interactions against models",
       "level": 3,
-      "line": 6924,
+      "line": 6912,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -42372,7 +42225,7 @@
       "id": "spec.testing.derivation-model",
       "title": "Derivation against a model of its inputs",
       "level": 3,
-      "line": 6954,
+      "line": 6942,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -42636,7 +42489,7 @@
       "id": "spec.acceptance",
       "title": "Acceptance",
       "level": 2,
-      "line": 6972,
+      "line": 6960,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -43041,7 +42894,7 @@
       "id": "spec.hosted-launch",
       "title": "Hosted launch",
       "level": 2,
-      "line": 6998,
+      "line": 6986,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.hosted-launch.hosted-contract",
@@ -43281,7 +43134,7 @@
       "id": "spec.hosted-launch.hosted-contract",
       "title": "Hosted contract",
       "level": 3,
-      "line": 7036,
+      "line": 7024,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -44701,7 +44554,7 @@
       "id": "spec.hosted-launch.policy",
       "title": "Policy",
       "level": 3,
-      "line": 7193,
+      "line": 7181,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -45032,7 +44885,7 @@
       "id": "spec.hosted-launch.worker-and-storage",
       "title": "Worker and storage",
       "level": 3,
-      "line": 7258,
+      "line": 7246,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -45851,7 +45704,7 @@
       "id": "spec.hosted-launch.accounts-and-workspaces",
       "title": "Accounts and workspaces",
       "level": 3,
-      "line": 7301,
+      "line": 7289,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46130,7 +45983,7 @@
       "id": "spec.hosted-launch.cloudflare-sign-in",
       "title": "Cloudflare sign-in",
       "level": 3,
-      "line": 7333,
+      "line": 7321,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46308,7 +46161,7 @@
       "id": "spec.hosted-launch.entitlements",
       "title": "Entitlements",
       "level": 3,
-      "line": 7357,
+      "line": 7345,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46646,7 +46499,7 @@
       "id": "spec.hosted-launch.room",
       "title": "Room",
       "level": 3,
-      "line": 7390,
+      "line": 7378,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47096,7 +46949,7 @@
       "id": "spec.hosted-launch.revisions",
       "title": "Revisions",
       "level": 3,
-      "line": 7459,
+      "line": 7447,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47442,7 +47295,7 @@
       "id": "spec.hosted-launch.document-directory",
       "title": "Document directory",
       "level": 3,
-      "line": 7507,
+      "line": 7495,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47698,7 +47551,7 @@
       "id": "spec.hosted-launch.members-and-invitations",
       "title": "Members and invitations",
       "level": 3,
-      "line": 7533,
+      "line": 7521,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48017,7 +47870,7 @@
       "id": "spec.hosted-launch.agent-credentials-and-gate-approvals",
       "title": "Agent credentials and gate approvals",
       "level": 3,
-      "line": 7580,
+      "line": 7568,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48359,7 +48212,7 @@
       "id": "spec.hosted-launch.visibility",
       "title": "Visibility",
       "level": 3,
-      "line": 7619,
+      "line": 7607,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48764,7 +48617,7 @@
       "id": "spec.hosted-launch.discussion",
       "title": "Discussion",
       "level": 3,
-      "line": 7691,
+      "line": 7679,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49160,7 +49013,7 @@
       "id": "spec.hosted-launch.links-between-prds",
       "title": "Links between PRDs",
       "level": 3,
-      "line": 7735,
+      "line": 7723,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49394,7 +49247,7 @@
       "id": "spec.hosted-launch.data-sources",
       "title": "Data sources",
       "level": 3,
-      "line": 7758,
+      "line": 7746,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49608,18 +49461,19 @@
         }
       ],
       "writtenFrom": {
-        "body": "661eb0ee822ac228da56d4f9a7e80bc03ac1a627a4a2c42c5d41b56fd918e3c0",
+        "body": "aa98bc6ff6241a2ef489f8d9172fd20cad5091dcf816a8f293882e61e146e81d",
         "prd": {
           "prd.launch.workspaces": "4141ebf8a4edd0701da9496f66211fb0100eb9968742e53b94a2dbdeb69bb934",
           "prd.launch.acceptance": "d21953278a31b4c6851f3077f30045e55d20ff1c202679ab6f932597c377f9a9"
         }
-      }
+      },
+      "indexedFrom": "661eb0ee822ac228da56d4f9a7e80bc03ac1a627a4a2c42c5d41b56fd918e3c0"
     },
     {
       "id": "spec.hosted-launch.workspace-screens",
       "title": "Workspace screens",
       "level": 3,
-      "line": 7785,
+      "line": 7771,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49971,7 +49825,7 @@
       "id": "spec.hosted-launch.route-guard",
       "title": "Who can open a screen",
       "level": 3,
-      "line": 7842,
+      "line": 7828,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50175,7 +50029,7 @@
       "id": "spec.hosted-launch.workspace-settings",
       "title": "Workspace settings",
       "level": 3,
-      "line": 7884,
+      "line": 7870,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50383,7 +50237,7 @@
       "id": "spec.hosted-launch.sharing-dialog",
       "title": "Sharing dialog",
       "level": 3,
-      "line": 7905,
+      "line": 7891,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50583,7 +50437,7 @@
       "id": "spec.hosted-launch.comments-in-the-reader",
       "title": "Comments in the reader",
       "level": 3,
-      "line": 7941,
+      "line": 7927,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50780,7 +50634,7 @@
       "id": "spec.hosted-launch.prd-connect",
       "title": "`prd connect`",
       "level": 3,
-      "line": 7977,
+      "line": 7963,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51210,7 +51064,7 @@
       "id": "spec.hosted-launch.plan-source",
       "title": "Plan source",
       "level": 3,
-      "line": 8019,
+      "line": 8005,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51446,7 +51300,7 @@
       "id": "spec.hosted-launch.billing",
       "title": "Billing",
       "level": 3,
-      "line": 8051,
+      "line": 8037,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51818,7 +51672,7 @@
       "id": "spec.hosted-launch.self-hosting",
       "title": "Self-hosting",
       "level": 3,
-      "line": 8105,
+      "line": 8091,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -52207,7 +52061,7 @@
       "id": "spec.hosted-launch.launch-acceptance",
       "title": "Launch acceptance",
       "level": 3,
-      "line": 8164,
+      "line": 8150,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -52357,7 +52211,7 @@
       "id": "spec.hosted-launch.local-development",
       "title": "Local development",
       "level": 3,
-      "line": 8206,
+      "line": 8192,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.local-development.one-declaration",
@@ -52492,7 +52346,7 @@
       "id": "spec.hosted-launch.local-development.one-declaration",
       "title": "One declaration",
       "level": 4,
-      "line": 8234,
+      "line": 8217,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -52752,7 +52606,7 @@
       "id": "spec.hosted-launch.local-development.pnpm-dev-hosted",
       "title": "`pnpm dev:hosted`",
       "level": 4,
-      "line": 8298,
+      "line": 8281,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -53090,7 +52944,7 @@
       "id": "spec.hosted-launch.local-development.sign-in-and-seed-data",
       "title": "Sign-in and seed data",
       "level": 4,
-      "line": 8367,
+      "line": 8350,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -53502,7 +53356,7 @@
       "id": "spec.hosted-launch.local-development.worktrees-and-agents",
       "title": "Worktrees and agents",
       "level": 4,
-      "line": 8442,
+      "line": 8425,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -53736,7 +53590,7 @@
       "id": "spec.hosted-launch.address-name-rules",
       "title": "Address name rules",
       "level": 3,
-      "line": 8483,
+      "line": 8466,
       "parent": "spec.hosted-launch",
       "children": ["spec.hosted-launch.addresses.names"],
       "human": false,
@@ -53829,7 +53683,7 @@
       "id": "spec.hosted-launch.addresses.names",
       "title": "Name rules",
       "level": 4,
-      "line": 8501,
+      "line": 8484,
       "parent": "spec.hosted-launch.address-name-rules",
       "children": [],
       "human": false,
@@ -54081,7 +53935,7 @@
       "id": "spec.hosted-launch.address-name-records",
       "title": "Address name records",
       "level": 3,
-      "line": 8546,
+      "line": 8529,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.name-columns-and-claiming",
@@ -54212,7 +54066,7 @@
       "id": "spec.hosted-launch.addresses.name-columns-and-claiming",
       "title": "Name columns and claiming",
       "level": 4,
-      "line": 8568,
+      "line": 8551,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54491,7 +54345,7 @@
       "id": "spec.hosted-launch.addresses.naming-on-create-and-rename",
       "title": "Naming on create and rename",
       "level": 4,
-      "line": 8603,
+      "line": 8586,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54726,7 +54580,7 @@
       "id": "spec.hosted-launch.addresses.resolving-names",
       "title": "Resolving names",
       "level": 4,
-      "line": 8637,
+      "line": 8620,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54834,7 +54688,7 @@
       "id": "spec.hosted-launch.addresses.rename-settings",
       "title": "Rename settings",
       "level": 4,
-      "line": 8655,
+      "line": 8638,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54952,7 +54806,7 @@
       "id": "spec.hosted-launch.address-routes-by-name",
       "title": "Address routes by name",
       "level": 3,
-      "line": 8675,
+      "line": 8658,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.route-table",
@@ -55081,7 +54935,7 @@
       "id": "spec.hosted-launch.addresses.route-table",
       "title": "Route table and reading paths",
       "level": 4,
-      "line": 8697,
+      "line": 8680,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55282,7 +55136,7 @@
       "id": "spec.hosted-launch.addresses.viewer-names",
       "title": "Viewer name resolution and links",
       "level": 4,
-      "line": 8733,
+      "line": 8716,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55457,7 +55311,7 @@
       "id": "spec.hosted-launch.addresses.unavailable-page",
       "title": "Unavailable page",
       "level": 4,
-      "line": 8755,
+      "line": 8738,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55669,7 +55523,7 @@
       "id": "spec.hosted-launch.addresses.connect-by-address",
       "title": "Connect by address",
       "level": 4,
-      "line": 8782,
+      "line": 8765,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55795,7 +55649,7 @@
       "id": "spec.refactors",
       "title": "Refactors",
       "level": 2,
-      "line": 8796,
+      "line": 8779,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.refactors.service-factories",
@@ -55828,7 +55682,7 @@
       "id": "spec.refactors.service-factories",
       "title": "Service factories",
       "level": 3,
-      "line": 8798,
+      "line": 8781,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56008,7 +55862,7 @@
       "id": "spec.refactors.optional-services",
       "title": "Optional services",
       "level": 3,
-      "line": 8818,
+      "line": 8801,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56182,7 +56036,7 @@
       "id": "spec.refactors.branching-conversations",
       "title": "Branching conversations",
       "level": 3,
-      "line": 8831,
+      "line": 8814,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56447,7 +56301,7 @@
       "id": "spec.refactors.carrying-context",
       "title": "Carrying context",
       "level": 3,
-      "line": 8844,
+      "line": 8827,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56595,7 +56449,7 @@
       "id": "spec.refactors.errors-that-render-themselves",
       "title": "Errors that render themselves",
       "level": 3,
-      "line": 8857,
+      "line": 8840,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56833,7 +56687,7 @@
       "id": "spec.refactors.atomic-writes",
       "title": "Atomic writes",
       "level": 3,
-      "line": 8872,
+      "line": 8855,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56982,7 +56836,7 @@
       "id": "spec.refactors.variant-schemas",
       "title": "Variant schemas",
       "level": 3,
-      "line": 8910,
+      "line": 8893,
       "parent": "spec.refactors",
       "children": [],
       "human": false,

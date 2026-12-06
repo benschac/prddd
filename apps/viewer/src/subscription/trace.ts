@@ -8,8 +8,8 @@ import { loadsOnce } from "../source.ts";
 import { inPage } from "./page.ts";
 
 /**
- * Under `prd serve` the trace is polled for as long as the page lives. The demo and the hosted
- * service load once, in `LoadTrace`.
+ * Under `prd serve` the trace is polled for as long as the page lives. The hosted service loads no
+ * trace once: it has none until a document is open.
  */
 export const traceMessages = (isLoadedOnce: boolean) =>
   isLoadedOnce

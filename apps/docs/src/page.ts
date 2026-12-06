@@ -8,10 +8,10 @@ import { type Page, pageHref } from "./content.ts";
 export const renderPage = Effect.fn("renderPage")(function* (
   page: Page,
   pages: ReadonlyArray<Page>,
-  demoOrigin = "",
+  viewerOrigin = "",
   route = pageHref(page.slug),
 ) {
-  const fence = yield* viewerEmbeds(page, demoOrigin);
+  const fence = yield* viewerEmbeds(page, viewerOrigin);
   const diagrams = yield* Effect.forEach(Array.dedupe(pageFences(page, "mermaid")), (source) =>
     drawDiagram(source, 0).pipe(
       Effect.map(

@@ -26,4 +26,4 @@ worktree's hosted data. To wipe that data, stop the stack and run
 
 Open the checkout viewer in two windows to see two cursors. `?name=Ada` sets
 a name, and `?kind=agent` shows the client as an agent. For a direct Vite
-command, select `--mode demo`, `--mode serve`, or `--mode hosted`.
+command, select `--mode serve` or `--mode hosted`.

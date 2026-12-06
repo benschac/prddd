@@ -2,21 +2,16 @@ import { ParticipantId } from "@prddd/contract";
 import { Story } from "@effect/ui/testing";
 import { expect as assert, it } from "@effect/vitest";
 import { Effect, Option, Result, Schema } from "effect";
-import { vi } from "vitest";
 
 import { Viewer } from "../src/app.ts";
 import { demoTrace } from "../src/demo.ts";
-import { loadDemoTrace } from "../src/load.ts";
 import { Message } from "../src/message.ts";
 import { PresenceConnection, TraceData } from "../src/model.ts";
 import { Node } from "../src/trace.ts";
-import { LoadTrace } from "../src/update.ts";
 import { ordinary, viewerProps } from "./fixtures.ts";
 
 const settled = (result: Result.Result<typeof demoTrace, string>) =>
   Message.SettledLoadTrace({ result });
-
-const loadTrace = LoadTrace;
 
 /**
  * A story on `Viewer`. Its `init` runs the Commands `init.ts` returns, so they are pending on the
@@ -24,28 +19,21 @@ const loadTrace = LoadTrace;
  */
 const started = Story.make(Viewer, viewerProps);
 
-/** Starts a story in the demo build, the only one whose init loads the bundled trace. */
-const startedInDemoBuild = Effect.acquireUseRelease(
-  Effect.sync(() => vi.stubGlobal("__PRDDD_SOURCE__", "demo")),
-  () => started,
-  () => Effect.sync(() => vi.unstubAllGlobals()),
-);
-
 // LOADING
 
-it.effect("in the demo build init issues LoadTrace, and a failed first load is a Failure", () =>
+it.effect("a failed first load is a Failure", () =>
   Effect.gen(function* () {
-    const s = yield* startedInDemoBuild;
-    s.expectExact(loadTrace)
-      .resolve(loadTrace, settled(Result.fail("boom")))
+    const s = yield* started;
+    s.expectNone()
+      .send(settled(Result.fail("boom")))
       .check(({ model }) => assert(model.trace).toEqual(TraceData.Failure({ error: "boom" })));
   }),
 );
 
 it.effect("a successful first load is a Success", () =>
   Effect.gen(function* () {
-    const s = yield* startedInDemoBuild;
-    s.resolve(loadTrace, settled(Result.succeed(demoTrace))).check(({ model }) =>
+    const s = yield* started;
+    s.send(settled(Result.succeed(demoTrace))).check(({ model }) =>
       assert(model.trace).toEqual(TraceData.Success({ data: demoTrace })),
     );
   }),
@@ -56,8 +44,8 @@ it.effect.prop(
   [Schema.String],
   ([error]) =>
     Effect.gen(function* () {
-      const s = yield* startedInDemoBuild;
-      s.resolve(loadTrace, settled(Result.succeed(demoTrace)))
+      const s = yield* started;
+      s.send(settled(Result.succeed(demoTrace)))
         .send(settled(Result.fail(error)))
         .check(({ model }) =>
           assert(model.trace).toEqual(TraceData.Stale({ data: demoTrace, error })),
@@ -69,20 +57,14 @@ it.effect.prop(
   { arbitrary: { runs: 25 } },
 );
 
-it.effect(
-  "outside the demo build init loads nothing, so the first poll is the first load and the bundled trace cannot replace a live one",
-  () =>
-    Effect.gen(function* () {
-      const s = yield* started;
-      s.expectNone()
-        .check(({ model }) => assert(model.trace).toEqual(TraceData.Loading()))
-        .send(settled(Result.succeed(demoTrace)))
-        .check(({ model }) => assert(model.trace).toEqual(TraceData.Success({ data: demoTrace })));
-    }),
-);
-
-it.effect("the integration of loadDemoTrace decodes the bundled demo file", () =>
-  Effect.map(loadDemoTrace(), (trace) => assert(trace).toEqual(demoTrace)),
+it.effect("init loads nothing, so the first poll is the first load", () =>
+  Effect.gen(function* () {
+    const s = yield* started;
+    s.expectNone()
+      .check(({ model }) => assert(model.trace).toEqual(TraceData.Loading()))
+      .send(settled(Result.succeed(demoTrace)))
+      .check(({ model }) => assert(model.trace).toEqual(TraceData.Success({ data: demoTrace })));
+  }),
 );
 
 // HOVER

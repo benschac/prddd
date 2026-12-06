@@ -196,7 +196,7 @@ Exactly one `Prddd-Task` and at most one `Prddd-Session`, which a commit made wi
 - Files: `packages/contract/src/trace.ts`
 - Depends on: `spec.contract.manifest`, `spec.contract.events`, `spec.contract.trailers`
 
-`Trace` is what the server sends and the viewer draws. `prd status --json` prints it, and the demo loads one from a file.
+`Trace` is what the server sends and the viewer draws. `prd status --json` prints it, and the viewer's tests load one from a file.
 
 ```ts
 Trace = {
@@ -4642,7 +4642,7 @@ Tests, in `link.test.ts`, with the in-memory `Git` layer and a temporary `.prddd
 
 - Implements: `prd.docs`
 
-The docs site serves the person setting prddd up and the agents working in a repo. It sits beside the demo on `prdtrace.com`, under `/docs/`. Its reference pages are built from the code, and its picture of the viewer is the viewer, so neither goes out of date.
+The docs site serves the person setting prddd up and the agents working in a repo. The hosted app serves it on `prddd.com`, under `/docs/`. Its reference pages are built from the code, and its picture of the viewer is the viewer, so neither goes out of date.
 
 #### Reference from code {#spec.cli.documentation.reference-from-code}
 
@@ -4679,7 +4679,7 @@ Tests:
 
 Prerendering. Read Foldkit's declarations for rendering a view to a string. If it has one, the build writes `docs/<page>/index.html` for each page with it. If it does not, the build renders each page's virtual nodes in Node with `snabbdom-to-html` (MIT), since Foldkit draws with Snabbdom. The client takes over when it loads.
 
-Deploy. `apps/site`, which already deploys the demo, builds the docs and serves them under `/docs/`, with the demo at the root. Read the installed Alchemy's `Cloudflare.Website` to see where built assets go. If the `deploy` job in `.github/workflows/ci.yml` needs a step for this, that edit is to a gated path, and a person approves the task.
+Deploy. The hosted app's build stages the docs with `apps/site/stage-docs.ts --hosted`, and its Worker serves them under `/docs/` on `prddd.com`.
 
 Tests:
 
@@ -4715,13 +4715,13 @@ Tests: the page check from `spec.cli.documentation.reference-from-code` passes o
 - Files: `apps/docs/src/viewerEmbed.ts`, `apps/docs/test/viewer-embed.test.ts`
 - Depends on: `spec.cli.documentation.docs-site`, `spec.viewer.demo-data`, `spec.viewer.deep-links.opening-a-link`
 
-A fenced block tagged `prddd-viewer` holds a link path, such as `/section/prd.viewer`. The docs render it as an `iframe` of the demo viewer at that path, with a title and a fixed height of 640px. The sample plan is the demo trace, which is this repo's own plan, so the reader and the stacks on the page are the real ones and change with each deploy. In dev, the iframe's origin comes from `VITE_DEMO_ORIGIN`, the viewer's dev server. The hosted docs build takes it from `VITE_DEMO_ORIGIN` too, and uses `https://prdtrace.com` when it is unset.
+A fenced block tagged `prddd-viewer` holds a link path, such as `/section/prd.viewer`. The docs render it as an `iframe` of the viewer at that path, with a title and a fixed height of 640px. In dev, the iframe's origin comes from `VITE_VIEWER_ORIGIN`, the viewer's dev server, which shows this repo's own plan. The hosted docs build takes it from `VITE_VIEWER_ORIGIN` too, and uses `https://prddd.com` when it is unset.
 
-I chose an iframe over mounting the viewer's update and view inside the docs app. It runs the same build the demo ships, with no second integration to keep in step.
+I chose an iframe over mounting the viewer's update and view inside the docs app. It runs the same viewer people read their plans in, with no second integration to keep in step.
 
 Tests:
 
-- A `prddd-viewer` block renders an iframe whose `src` is the decoded link on the demo origin.
+- A `prddd-viewer` block renders an iframe whose `src` is the decoded link on the viewer origin.
 - A block whose path does not decode through `LinkFromPath` fails the build, naming the page and the step.
 
 ### Agent access {#spec.cli.agent-access}
@@ -5361,7 +5361,7 @@ What prddd ships. The CLI package already ships `skill/prddd/SKILL.md`, the skil
 
 - it says the repo plans with prddd;
 - it names the skill at `.claude/skills/prddd/SKILL.md`;
-- it names the agent guide by its docs address, `https://prdtrace.com/docs/agents/`;
+- it names the agent guide by its docs address, `https://prddd.com/docs/agents/`;
 - it says an agent starts a task from `prd brief <task>` (see `spec.cli.prd-brief`).
 
 The block. `withAgentBlock(text, block)` in `packages/core/src/agent-block.ts` is pure. The block sits between `<!-- prddd:agents -->` and `<!-- /prddd:agents -->`, each on a line of its own, as the stack diagram sits between its markers.
@@ -5543,7 +5543,7 @@ Layout as the PRD gives it: the PRD pane, the spec pane, then the stacks pane. E
 
 The stacks pane draws the plan's stack diagram: one box per stack, the boxes in rows over the base branch. `stacksOf(tasks)` lays it out (see `spec.viewer.stacks`).
 
-Loading: under `prd serve`, a subscription in `load.ts` fetches `/api/trace` every two seconds with `If-None-Match` (see `spec.server`). A `200` is decoded through the `Trace` schema and sends `SettledLoadTrace` with the trace; a `304` sends nothing; a network or decode error sends `SettledLoadTrace` with the error, and the view shows the error above the last good trace. The demo build (`vite build --mode demo`) loads `demo-trace.json` once and never polls.
+Loading: under `prd serve`, a subscription in `load.ts` fetches `/api/trace` every two seconds with `If-None-Match` (see `spec.server`). A `200` is decoded through the `Trace` schema and sends `SettledLoadTrace` with the trace; a `304` sends nothing; a network or decode error sends `SettledLoadTrace` with the error, and the view shows the error above the last good trace.
 
 ### Markdown rendering {#spec.viewer.markdown-rendering}
 
@@ -6158,9 +6158,6 @@ The screen is three panes across the window, under a top bar with "Back to the p
 - Session, 420px wide, with its own scroll: see `spec.viewer.session-view`. For a whole task it shows the session of the task's latest commit.
 
 Loading: selecting a whole task fetches `/api/commits/:sha` for each of its own commits up to the head, oldest first, which `patchPathsOf(task, shown)` in `codeView.ts` lists; a commit of another task between them in history is never one of them. Selecting one commit fetches that commit's `/api/commits/:sha` (see `spec.patch-routes`). Each fetch sends `ReceivedPatch` with the route's path and the patch text or the error, and a whole task's diff is drawn once every one of its patches is here. When the selected commit has a session not yet loaded, it fetches `/api/sessions/:id` and sends `ReceivedSession` with the `Session`, decoded through its schema, or the error. The model keeps each patch and session it has received, keyed by route path and session ID, so going back to a task or commit draws it without a fetch. A failed fetch shows its error in its pane and is tried again the next time it is selected.
-
-In the demo build there is no server: the tree works, the diff pane shows the patches the build shipped (see `spec.viewer.demo-data`), and the session pane says the demo has no sessions.
-
 Tests: Scene tests open the code view from a commit in the detail panel and from "Open in code view", select a task, a commit and a file in the tree and check the selection and the route each requests, and go back to the plan and find the pinned section and the panel as they were.
 
 ### Diff view {#spec.viewer.diff-view}
@@ -6263,23 +6260,16 @@ Tests: a Scene test for a behaviour the reader keeps is moved to the reader, not
 ### Demo data {#spec.viewer.demo-data}
 
 - Implements: `prd.viewer`, `prd.viewer.task-detail`
-- Files: `apps/viewer/src/demo.ts`, `apps/viewer/src/demo-trace.json`, `scripts/demo-patches/demo-patches.ts`, `apps/viewer/package.json`, `apps/viewer/src/load.ts`, `apps/viewer/src/update.ts`, `apps/viewer/src/view/diffView.ts`, `.github/workflows/ci.yml`, `.gitignore`
+- Files: `apps/viewer/src/demo.ts`, `apps/viewer/src/demo-trace.json`, `apps/viewer/package.json`, `apps/viewer/src/load.ts`, `apps/viewer/src/update.ts`, `apps/viewer/src/view/diffView.ts`, `.gitignore`
 - Depends on: `spec.contract.trace`, `spec.patch-routes`, `spec.viewer.diff-view`
 
-The demo and the deployed site load a `Trace` built from this repo's own `.prddd/` by `traceOf`, the builder `prd status --json` uses. This replaces the three hand-written rows in `demo.ts`. `pnpm demo-trace` builds it from the commits `git log HEAD` lists and `.prddd/backfill.json`, never from a branch name, so one commit gives the same file on every machine.
+The viewer's tests and scenes run on a `Trace` built from this repo's own `.prddd/` by `traceOf`, the builder `prd status --json` uses. This replaces the three hand-written rows in `demo.ts`. `pnpm demo-trace` builds it from the commits `git log HEAD` lists and `.prddd/backfill.json`, never from a branch name, so one commit gives the same file on every machine.
 
 What ran. Until an orchestrator writes `model` and `reasoning` on its `running` events (see `spec.contract.events`), the demo trace's `running` events carry what the session records of the first builds say, for the tasks that have such an event: t6 sonnet low, t8 sonnet low, t9 sonnet medium, t10 sonnet medium, t13 sonnet low, t42 sonnet medium, t43 sonnet medium, t44 haiku low, t45 sonnet medium, t46 sonnet medium, t47 sonnet low, t48 sonnet medium, t49 sonnet medium, t50 sonnet high, t51 sonnet medium and t52 sonnet medium. Every other task shows the plan's choice as planned.
 
-Code in the demo. The deployed demo has no server, so its build writes the patches the viewer would fetch as files at the same paths: `api/commits/<sha>` for each commit in the demo trace. A task's whole diff is its commits' patches, so it needs no file of its own.
+No build ships the demo trace. prddd's own plan is read on the hosted app, so no bundle holds this file and no patch files are written for it.
 
-- `scripts/demo-patches/demo-patches.ts` is an Effect script. It reads `demo-trace.json`, runs `git show --patch` with the arguments `spec.patch-routes` gives it, and writes the output under `apps/viewer/public/api/`, which is gitignored.
-- It runs before the demo is built. The viewer's `build` script runs it first; if the Alchemy website resource builds with Vite itself, it runs there too. Read `Cloudflare.Website.Foldkit` in the installed Alchemy to see which.
-- A commit git does not have is skipped and named in the output, and the script still succeeds. That is the case in a shallow clone, such as the `check` job's.
-- The `deploy` job checks out the whole history (`fetch-depth: 0`), so the deployed demo has every patch. That edit is to `.github/workflows/ci.yml`, a gated path, so a human approves this task.
-- In the demo build the viewer fetches these paths as it does under `prd serve`: `withPatchRequested` in `update.ts` no longer skips the demo, and `diffView.ts` no longer says the diff needs `prd serve`. The site answers a path it has no file for with its HTML page, so a reply whose `Content-Type` is `text/html` is a missing patch, and its pane says this build does not have that commit's code.
-- No session is shipped. Session logs are not in the repository, and they are not redacted yet (see `spec.sessions.redaction`).
-
-Tests: the script against a temporary repository with two commits writes one file per commit, and skips a SHA git does not have without failing. A Scene test in the demo build finds the diff mount requesting a commit's path, and a `text/html` reply shown as a missing patch.
+Tests: the demo trace decodes through `Trace` (see `spec.contract.trace`).
 
 ### Deep links {#spec.viewer.deep-links}
 
@@ -6307,19 +6297,19 @@ The canvas screen has no links. While it is open the viewer writes no link and l
 
 A miss is `{ index, step, reason, message }`:
 
-| Step    | Resolves when                                                                                | Reason otherwise                                                                             |
-| ------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| section | A section in `trace.prd` or `trace.spec` has the ID                                          | `section-missing`: no section has this ID, so it was deleted                                 |
-| passage | Its section resolves and the quote is found in it                                            | `passage-changed`, which does not stop resolution: the step opens as its section             |
-| task    | `trace.tasks` has it                                                                         | `task-missing`                                                                               |
-| stack   | `stacksOf(trace.tasks)` has a stack with that root                                           | `stack-missing`                                                                              |
-| segment | That stack's finished trunk holds two or more tasks                                          | `segment-missing`                                                                            |
-| diff    | `head` is one of the preceding task's commits                                                | `commit-not-on-task`: the branch was restacked or rewritten after the link was copied        |
-| commit  | A task in the trace has the commit, and it is the preceding task when one precedes it        | `commit-missing` or `commit-not-on-task`                                                     |
-| file    | Every patch of the diff or commit before it is loaded and one has the path                   | `patch-unavailable`, with the fetch error or the demo's missing patch, or `file-not-in-diff` |
-| lines   | The file's hunks show every line from `start` to `end` on that side                          | `lines-not-in-diff`                                                                          |
-| turn    | A commit in the trace has the session, the session is loaded, and it has a turn with that ID | `session-missing`, `sessions-unavailable` in the demo, or `turn-missing`                     |
-| note    | Never yet                                                                                    | `notes-unavailable`: notes are not stored yet                                                |
+| Step    | Resolves when                                                                                | Reason otherwise                                                                      |
+| ------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| section | A section in `trace.prd` or `trace.spec` has the ID                                          | `section-missing`: no section has this ID, so it was deleted                          |
+| passage | Its section resolves and the quote is found in it                                            | `passage-changed`, which does not stop resolution: the step opens as its section      |
+| task    | `trace.tasks` has it                                                                         | `task-missing`                                                                        |
+| stack   | `stacksOf(trace.tasks)` has a stack with that root                                           | `stack-missing`                                                                       |
+| segment | That stack's finished trunk holds two or more tasks                                          | `segment-missing`                                                                     |
+| diff    | `head` is one of the preceding task's commits                                                | `commit-not-on-task`: the branch was restacked or rewritten after the link was copied |
+| commit  | A task in the trace has the commit, and it is the preceding task when one precedes it        | `commit-missing` or `commit-not-on-task`                                              |
+| file    | Every patch of the diff or commit before it is loaded and one has the path                   | `patch-unavailable`, with the fetch error, or `file-not-in-diff`                      |
+| lines   | The file's hunks show every line from `start` to `end` on that side                          | `lines-not-in-diff`                                                                   |
+| turn    | A commit in the trace has the session, the session is loaded, and it has a turn with that ID | `session-missing` or `turn-missing`                                                   |
+| note    | Never yet                                                                                    | `notes-unavailable`: notes are not stored yet                                         |
 
 A step whose patch or session is not in `loaded` makes `waiting` that step's index, and resolution stops there until the data arrives. A file two of a whole diff's commits change, and the lines in it, resolve on its newest occurrence, where the diff view draws them (see `spec.viewer.diff-view`).
 
@@ -6348,9 +6338,7 @@ Tests:
   - A trace with a section removed gives `section-missing` at that step.
   - A diff head that is not on the task gives `commit-not-on-task`.
   - A loaded patch without the file gives `file-not-in-diff`.
-  - Lines outside every hunk give `lines-not-in-diff`.
-  - A turn in the demo gives `sessions-unavailable`.
-- Scene tests find the notice's text for a missing task and for a malformed path, and find that "Dismiss" removes it.
+  - Lines outside every hunk give `lines-not-in-diff`.- Scene tests find the notice's text for a missing task and for a malformed path, and find that "Dismiss" removes it.
 
 #### Opening a link {#spec.viewer.deep-links.opening-a-link}
 
@@ -6360,7 +6348,7 @@ Tests:
 
 Routes. The viewer becomes a Foldkit application that owns the URL. `route.ts` defines `linkRoute`, the viewer's only route, over `LinkFromPath`. Read Foldkit's route and navigation declarations before writing it. If Foldkit's route combinators can express a list of steps that print and parse from one definition, `linkRoute` is built from them, with each argument's schema taken from the contract. If they cannot, `linkRoute` is one wildcard path run through `LinkFromPath`, and that Schema stays the single definition. URL changes arrive as `ChangedUrl`. `pushUrl` and `replaceUrl` are commands.
 
-A link carries no host, so it opens the same way under `pnpm dev`, under `prd serve` and on the demo site. All three answer any path that is not a file with the viewer's page: Vite by default, the server through its `GET /*` (see `spec.server`), and the demo site as `spec.viewer.demo-data` describes.
+A link carries no host, so it opens the same way under `pnpm dev` and under `prd serve`. Both answer any path that is not a file with the viewer's page: Vite by default, and the server through its `GET /*` (see `spec.server`).
 
 New model state:
 
@@ -7764,17 +7752,15 @@ Tests:
 The viewer's data source is chosen once, when it is built, and is never inferred:
 
 ```ts
-Source = { kind: "demo" } | { kind: "local" } | { kind: "hosted" };
+Source = { kind: "local" } | { kind: "hosted" };
 ```
 
-- `vite.config.ts` sets `__PRDDD_SOURCE__` from `--mode demo`, `local` or `hosted`. A build without one of these modes fails. `import.meta.env.PROD` is never read to choose a source.
-- Each source has its own loader in `load.ts`:
-  - demo loads `demo-trace.json` once;
-  - local polls `/api/trace` (see `spec.server`);
+- `vite.config.ts` sets `__PRDDD_SOURCE__` from `--mode serve` (local) or `hosted`. A build without one of these modes fails. `import.meta.env.PROD` is never read to choose a source.
+- Each source has its own loader in `load.ts`: - local polls `/api/trace` (see `spec.server`);
   - hosted loads the workspace and document APIs (see `spec.hosted-launch.workspace-screens`).
 - A failed load shows its error above whatever it last loaded, or alone. No loader ever falls back to another source.
-- `demo-trace.json` is imported only behind `__PRDDD_SOURCE__ === "demo"`, so the local and hosted bundles do not contain it.
-- `apps/site` builds `demo`. `prd serve` serves the `local` build. The hosted Worker serves `hosted`.
+- `demo-trace.json` is imported only by tests, so neither bundle contains it.
+- `prd serve` serves the `local` build. The hosted Worker serves `hosted`.
 
 Tests:
 
@@ -8217,10 +8203,7 @@ The work comes in four parts:
 3. Sign-in works by a printed link, and a first start seeds people and PRDs.
 4. Each worktree gets its own stack, the agent docs say how to use it, and one CI check keeps it working.
 
-Two things prddd has on Cloudflare need nothing here:
-
-- The demo site is the viewer's `demo` build, which Vite already serves (see `spec.hosted-launch.data-sources`).
-- The planner's AI Gateway has no local form. Planning from a laptop keeps calling the real gateway or the configured direct provider (see `spec.judging.cloudflare-ai-gateway`).
+The planner's AI Gateway, the other thing prddd has on Cloudflare, needs nothing here. It has no local form: planning from a laptop keeps calling the real gateway or the configured direct provider (see `spec.judging.cloudflare-ai-gateway`).
 
 prddd runs no Cloudflare Container, so nothing starts Docker and the command never looks for it. When a Container is added to the declaration, `alchemy dev` starts it, and Docker is needed from then.
 

@@ -59,7 +59,6 @@ import { Account, Switcher, type HostedModel } from "./hosted/model.ts";
 import { HostedRoute } from "./hosted/route.ts";
 import { Dialog } from "./hosted/sharing.ts";
 import { hostedUpdate } from "./hosted/update.ts";
-import { isDemoBuild, loadTraceOnce } from "./load.ts";
 import {
   MENU_TRIGGER_ID,
   MenuAction,
@@ -160,8 +159,7 @@ interface Fetches {
 
 /**
  * A patch the code view is on must be in the model. A path that is loading or loaded is left
- * alone; one that is new, or failed before, is marked loading and fetched. The demo build fetches
- * the static files its build wrote at the same paths.
+ * alone; one that is new, or failed before, is marked loading and fetched.
  */
 const patchRequested = (model: Model, path: string): Fetches =>
   Option.exists(Record.get(model.patches, path), (data) => !PatchData.guards.Failed(data))
@@ -193,7 +191,6 @@ const withPatchRequested = (model: Model): Fetches =>
  * is loading or loaded is left alone, and one that is new, or failed before, is fetched.
  */
 const sessionRequested = (model: Model, id: string): Fetches =>
-  isDemoBuild() ||
   Option.exists(Record.get(model.sessions, id), (data) => !SessionData.guards.Failed(data))
     ? { commands: Array.empty(), model }
     : {
@@ -1893,11 +1890,4 @@ export const CopyLink = Command.make(
         Message.CompletedCopyLink({ path, isCopied: Result.isSuccess(result), request }),
       ),
     ),
-);
-
-export const LoadTrace = Command.make("LoadTrace", { args: {} }, () =>
-  loadTraceOnce().pipe(
-    Effect.result,
-    Effect.map((result) => Message.SettledLoadTrace({ result })),
-  ),
 );

@@ -26,7 +26,7 @@ import { agentToolsTable, referencePages, type ReferencePage } from "./reference
 /** `generated` holds pages made outside this build, such as the JavaScript API page docgen writes. */
 export const buildDocs = Effect.fn("buildDocs")(function* (
   root: string,
-  demoOrigin = "",
+  viewerOrigin = "",
   generated: ReadonlyArray<ReferencePage> = [],
 ) {
   const fs = yield* FileSystem.FileSystem;
@@ -100,10 +100,10 @@ export const buildDocs = Effect.fn("buildDocs")(function* (
       yield* fs.makeDirectory(target, { recursive: true });
       if (page.slug === "agents/tools")
         yield* fs.writeFileString(path.join(output, "agents/tools.md"), page.markdown);
-      const html = yield* renderPage(page, pages, demoOrigin);
+      const html = yield* renderPage(page, pages, viewerOrigin);
       yield* fs.writeFileString(path.join(target, "index.html"), html);
       if (page.slug === home.slug) {
-        const landing = yield* renderPage(page, pages, demoOrigin, "/docs/");
+        const landing = yield* renderPage(page, pages, viewerOrigin, "/docs/");
         yield* fs.writeFileString(path.join(output, "index.html"), landing);
       }
       return yield* Effect.void;
@@ -119,8 +119,8 @@ export const buildHostedDocs = Effect.fn("buildHostedDocs")(function* (
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const filename = path.resolve(root, "../hosted/.env");
-  /** The managed demo, unless the operator names another viewer that serves the sample plan. */
-  const build = Config.String("VITE_DEMO_ORIGIN").pipe(
+  /** The hosted reader on prddd.com, unless the operator names another viewer that serves the sample plan. */
+  const build = Config.String("VITE_VIEWER_ORIGIN").pipe(
     Config.withDefault("https://prddd.com"),
     Effect.flatMap((origin) => buildDocs(root, origin, generated)),
   );
@@ -139,7 +139,7 @@ if (import.meta.main)
     if (Array.contains(process.argv, "--development")) {
       const { loadEnv } = yield* Effect.promise(() => import("vite"));
       const env = loadEnv("development", root, "VITE_");
-      return yield* buildDocs(root, env.VITE_DEMO_ORIGIN, generated);
+      return yield* buildDocs(root, env.VITE_VIEWER_ORIGIN, generated);
     }
     return yield* Array.contains(process.argv, "--hosted")
       ? buildHostedDocs(root, generated)

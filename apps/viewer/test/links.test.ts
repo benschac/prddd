@@ -94,11 +94,10 @@ const Choices = Schema.Struct({
 type Choices = typeof Choices.Type;
 
 /**
- * What the model has received: every patch route in one state, and every session in one. The
- * demo is one case in four and a loaded patch half of the patch states, so files and lines open.
+ * What the model has received: every patch route in one state, and every session in one. A loaded
+ * patch is half of the patch states, so files and lines open.
  */
 const Received = Schema.Struct({
-  demo: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(3)),
   patch: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(5)),
   session: Schema.Literals(["absent", "failed"]),
 });
@@ -224,7 +223,6 @@ const PATCH_STATES: ReadonlyArray<Option.Option<PatchData>> = Array.appendAll(
 );
 
 const loadedOf = (received: Received): Loaded => ({
-  isDemo: received.demo === 0,
   patches: Option.match(Option.flatten(Array.get(PATCH_STATES, received.patch)), {
     onNone: () => ({}),
     onSome: (state) => Record.fromIterableWith(patchPaths, (path) => [path, state]),
@@ -235,7 +233,7 @@ const loadedOf = (received: Received): Loaded => ({
       : Record.fromIterableWith(sessions, (id) => [id, Result.fail("HTTP 404")]),
 });
 
-const NOTHING_LOADED: Loaded = { isDemo: false, patches: {}, sessions: {} };
+const NOTHING_LOADED: Loaded = { patches: {}, sessions: {} };
 
 /** The index of the miss that stopped resolution, or where it is waiting, or the link's end. */
 const stopOf = (link: Link, resolution: Resolution): number =>
@@ -317,18 +315,11 @@ it.prop(
   },
 );
 
-it.prop(
-  "the demo reads its patches like any build, so a loaded patch is never unavailable in it",
-  [Choices, Received],
-  ([choices, received]) => {
-    const loaded = loadedOf(Struct.evolve(received, { demo: () => 0, patch: () => 4 }));
-    const resolution = resolveLink(demoTrace, linkOf(choices), loaded);
-    expect(loaded.isDemo).toBe(true);
-    expect(Array.some(resolution.missing, (miss) => miss.reason === "patch-unavailable")).toBe(
-      false,
-    );
-  },
-);
+it.prop("a loaded patch is never unavailable", [Choices, Received], ([choices, received]) => {
+  const loaded = loadedOf(Struct.evolve(received, { patch: () => 4 }));
+  const resolution = resolveLink(demoTrace, linkOf(choices), loaded);
+  expect(Array.some(resolution.missing, (miss) => miss.reason === "patch-unavailable")).toBe(false);
+});
 
 // COPYING
 
@@ -551,7 +542,6 @@ const linesStep = (side: "new" | "old", start: number, end: number) =>
 
 /** The patch fixture at the route of the task's older commit, all its diff at that commit reads. */
 const atOlder: Loaded = {
-  isDemo: false,
   patches: Record.fromEntries([[commitPathOf(older.sha), PatchData.Loaded({ text: commitPatch })]]),
   sessions: {},
 };
@@ -580,7 +570,6 @@ it("a diff head that is not on the task gives commit-not-on-task", () => {
 
 /** The task's older commit's patch, as `atOlder` has it, and its newer commit's as given. */
 const withNewer = (newerData: PatchData): Loaded => ({
-  isDemo: false,
   patches: Record.fromEntries([
     [commitPathOf(older.sha), PatchData.Loaded({ text: commitPatch })],
     [commitPathOf(newer.sha), newerData],
@@ -666,12 +655,9 @@ it("lines outside every hunk give lines-not-in-diff, and lines inside one open",
   expect(reasonsOf(demoTrace, toLines([linesStep("old", 55, 57)]), atOlder)).toEqual([]);
 });
 
-it("a turn in the demo gives sessions-unavailable", () => {
+it("a turn waits for its session", () => {
   const session = Option.getOrThrow(Array.head(sessions));
   const turn = decodeStep({ kind: "turn", session, turn: "t-1" });
-  expect(reasonsOf(demoTrace, [turn], { isDemo: true, patches: {}, sessions: {} })).toEqual([
-    { index: 0, reason: "sessions-unavailable" },
-  ]);
   expect(resolveLink(demoTrace, [turn], NOTHING_LOADED).waiting).toEqual(
     Option.some({ index: 0, resource: { _tag: "Session", id: session } }),
   );
