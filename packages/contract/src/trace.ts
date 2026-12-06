@@ -226,7 +226,7 @@ const usageIn = Variants.Field({
 
 /**
  * A manifest task with its derived state. The manifest holds only the plan; the status, gate and
- * commits are computed from Git and the events every time, never stored.
++ * commits are computed from Git and the events every time, never stored in the manifest.
  */
 const TraceTaskFields = Variants.Struct({
   ...ManifestTask.fields,
