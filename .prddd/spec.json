@@ -7299,7 +7299,7 @@
       "id": "spec.planning.prd-plan",
       "title": "`prd plan`",
       "level": 3,
-      "line": 2455,
+      "line": 2456,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -7607,7 +7607,7 @@
       "id": "spec.planning.again",
       "title": "Planning again",
       "level": 3,
-      "line": 2486,
+      "line": 2487,
       "parent": "spec.planning",
       "children": ["spec.planning.again.cosmetic-edits", "spec.planning.again.mapping-items"],
       "human": false,
@@ -7822,7 +7822,7 @@
       "id": "spec.planning.again.cosmetic-edits",
       "title": "Cosmetic PRD edits",
       "level": 4,
-      "line": 2509,
+      "line": 2510,
       "parent": "spec.planning.again",
       "children": [],
       "human": false,
@@ -7991,7 +7991,7 @@
       "id": "spec.planning.again.mapping-items",
       "title": "Mapping new items",
       "level": 4,
-      "line": 2527,
+      "line": 2528,
       "parent": "spec.planning.again",
       "children": [],
       "human": false,
@@ -8183,7 +8183,7 @@
       "id": "spec.planning.stack-diagram",
       "title": "Stack diagram",
       "level": 3,
-      "line": 2551,
+      "line": 2552,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -8392,7 +8392,7 @@
       "id": "spec.planning.dry-run",
       "title": "Dry runs",
       "level": 3,
-      "line": 2568,
+      "line": 2569,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -8559,7 +8559,7 @@
       "id": "spec.planning.done-when",
       "title": "Done when",
       "level": 3,
-      "line": 2580,
+      "line": 2581,
       "parent": "spec.planning",
       "children": [
         "spec.planning.done-when.statements",
@@ -8648,7 +8648,7 @@
       "id": "spec.planning.done-when.statements",
       "title": "Statements",
       "level": 4,
-      "line": 2594,
+      "line": 2595,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -8887,7 +8887,7 @@
       "id": "spec.planning.done-when.asking-the-person",
       "title": "Asking the person",
       "level": 4,
-      "line": 2629,
+      "line": 2630,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9118,7 +9118,7 @@
       "id": "spec.planning.done-when.judging-drafts",
       "title": "Judging drafts",
       "level": 4,
-      "line": 2675,
+      "line": 2676,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9296,7 +9296,7 @@
       "id": "spec.planning.done-when.tracing-statements",
       "title": "Tracing statements",
       "level": 4,
-      "line": 2698,
+      "line": 2699,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9547,7 +9547,7 @@
       "id": "spec.planning.done-when.statements-in-briefs-and-reviews",
       "title": "Statements in briefs and reviews",
       "level": 4,
-      "line": 2732,
+      "line": 2733,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9712,7 +9712,7 @@
       "id": "spec.planning.task-categories",
       "title": "Task categories",
       "level": 3,
-      "line": 2760,
+      "line": 2761,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -9931,7 +9931,7 @@
       "id": "spec.planning.conflict-scores",
       "title": "Conflict scores",
       "level": 3,
-      "line": 2786,
+      "line": 2787,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -10196,7 +10196,7 @@
       "id": "spec.planning.conflict-ordering",
       "title": "Conflict ordering",
       "level": 3,
-      "line": 2828,
+      "line": 2829,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -10677,7 +10677,7 @@
       "id": "spec.planning.planning-a-part",
       "title": "Planning a part",
       "level": 3,
-      "line": 2889,
+      "line": 2890,
       "parent": "spec.planning",
       "children": ["spec.planning.planning-a-part.index"],
       "human": false,
@@ -11096,7 +11096,7 @@
       "id": "spec.planning.planning-a-part.index",
       "title": "Reading the index in a part run",
       "level": 4,
-      "line": 2967,
+      "line": 2968,
       "parent": "spec.planning.planning-a-part",
       "children": [],
       "human": false,
@@ -11263,7 +11263,7 @@
       "id": "spec.planning.telemetry",
       "title": "Run telemetry",
       "level": 3,
-      "line": 2995,
+      "line": 2996,
       "parent": "spec.planning",
       "children": [
         "spec.planning.telemetry.cli-usage",
@@ -11311,7 +11311,7 @@
       "id": "spec.planning.telemetry.cli-usage",
       "title": "Usage from the agent CLI",
       "level": 4,
-      "line": 3002,
+      "line": 3003,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -11571,7 +11571,7 @@
       "id": "spec.planning.telemetry.run-folder",
       "title": "The run folder",
       "level": 4,
-      "line": 3015,
+      "line": 3016,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -11923,7 +11923,7 @@
       "id": "spec.planning.telemetry.breakdown",
       "title": "Waits, judging and the breakdown",
       "level": 4,
-      "line": 3046,
+      "line": 3047,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -12019,7 +12019,7 @@
       "id": "spec.planning.telemetry.otlp",
       "title": "OpenTelemetry export",
       "level": 4,
-      "line": 3059,
+      "line": 3060,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -12173,7 +12173,7 @@
       "id": "spec.lint",
       "title": "Lint",
       "level": 2,
-      "line": 3072,
+      "line": 3073,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -12581,7 +12581,7 @@
       "id": "spec.judging",
       "title": "Judging",
       "level": 2,
-      "line": 3102,
+      "line": 3103,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.judging.questions",
@@ -12649,7 +12649,7 @@
       "id": "spec.judging.questions",
       "title": "Questions",
       "level": 3,
-      "line": 3108,
+      "line": 3109,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -12820,7 +12820,7 @@
       "id": "spec.judging.verdicts",
       "title": "Verdicts",
       "level": 3,
-      "line": 3137,
+      "line": 3138,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13030,7 +13030,7 @@
       "id": "spec.judging.judge-service",
       "title": "Judge service",
       "level": 3,
-      "line": 3156,
+      "line": 3157,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13245,7 +13245,7 @@
       "id": "spec.judging.checkpoints",
       "title": "Checkpoints",
       "level": 3,
-      "line": 3167,
+      "line": 3168,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13478,7 +13478,7 @@
       "id": "spec.judging.prd-judge",
       "title": "`prd judge`",
       "level": 3,
-      "line": 3189,
+      "line": 3190,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13604,7 +13604,7 @@
       "id": "spec.judging.asking-during-planning",
       "title": "Asking during planning",
       "level": 3,
-      "line": 3203,
+      "line": 3204,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13786,7 +13786,7 @@
       "id": "spec.judging.model-catalog",
       "title": "Model catalog",
       "level": 3,
-      "line": 3229,
+      "line": 3230,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -14301,7 +14301,7 @@
       "id": "spec.judging.openai-decisions",
       "title": "OpenAI Decisions",
       "level": 3,
-      "line": 3315,
+      "line": 3316,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -14630,7 +14630,7 @@
       "id": "spec.judging.comparing-decision-providers",
       "title": "Comparing decision providers",
       "level": 3,
-      "line": 3363,
+      "line": 3364,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -14910,7 +14910,7 @@
       "id": "spec.judging.cloudflare-ai-gateway",
       "title": "Cloudflare AI Gateway",
       "level": 3,
-      "line": 3397,
+      "line": 3398,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -15213,7 +15213,7 @@
       "id": "spec.judging.routing-from-history",
       "title": "Routing from history",
       "level": 3,
-      "line": 3444,
+      "line": 3445,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -15481,7 +15481,7 @@
       "id": "spec.judging.labels",
       "title": "Labels",
       "level": 3,
-      "line": 3502,
+      "line": 3503,
       "parent": "spec.judging",
       "children": [
         "spec.judging.labels.example-store",
@@ -15637,7 +15637,7 @@
       "id": "spec.judging.labels.example-store",
       "title": "Example store",
       "level": 4,
-      "line": 3537,
+      "line": 3538,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16087,7 +16087,7 @@
       "id": "spec.judging.labels.prd-label",
       "title": "`prd label`",
       "level": 4,
-      "line": 3617,
+      "line": 3618,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16330,7 +16330,7 @@
       "id": "spec.judging.labels.outcome-labels",
       "title": "Outcome labels",
       "level": 4,
-      "line": 3664,
+      "line": 3665,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16528,7 +16528,7 @@
       "id": "spec.judging.labels.export",
       "title": "Export",
       "level": 4,
-      "line": 3701,
+      "line": 3702,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16807,7 +16807,7 @@
       "id": "spec.judging.labels.review-hints",
       "title": "Review hints",
       "level": 4,
-      "line": 3743,
+      "line": 3744,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16935,7 +16935,7 @@
       "id": "spec.judging.labels.judge-stats",
       "title": "Judge stats",
       "level": 4,
-      "line": 3758,
+      "line": 3759,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -17172,7 +17172,7 @@
       "id": "spec.judging.side-questions",
       "title": "Side questions",
       "level": 3,
-      "line": 3809,
+      "line": 3810,
       "parent": "spec.judging",
       "children": [
         "spec.judging.side-questions.declaring",
@@ -17254,7 +17254,7 @@
       "id": "spec.judging.side-questions.declaring",
       "title": "Declaring side questions",
       "level": 4,
-      "line": 3825,
+      "line": 3826,
       "parent": "spec.judging.side-questions",
       "children": [],
       "human": false,
@@ -17465,7 +17465,7 @@
       "id": "spec.judging.side-questions.recording",
       "title": "Recording side answers",
       "level": 4,
-      "line": 3860,
+      "line": 3861,
       "parent": "spec.judging.side-questions",
       "children": [],
       "human": false,
@@ -17719,7 +17719,7 @@
       "id": "spec.status",
       "title": "Status",
       "level": 2,
-      "line": 3895,
+      "line": 3896,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.status.task-machine",
@@ -17757,7 +17757,7 @@
       "id": "spec.status.task-machine",
       "title": "Task machine",
       "level": 3,
-      "line": 3897,
+      "line": 3898,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -17864,7 +17864,7 @@
       "id": "spec.status.derivation",
       "title": "Derivation",
       "level": 3,
-      "line": 3905,
+      "line": 3906,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18126,7 +18126,7 @@
       "id": "spec.status.section-rollup",
       "title": "Section rollup",
       "level": 3,
-      "line": 3926,
+      "line": 3927,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18231,7 +18231,7 @@
       "id": "spec.status.prd-status-and-prd-approve",
       "title": "`prd status` and `prd approve`",
       "level": 3,
-      "line": 3942,
+      "line": 3943,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18395,7 +18395,7 @@
       "id": "spec.status.trailer-check",
       "title": "Trailer check",
       "level": 3,
-      "line": 3954,
+      "line": 3955,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18523,7 +18523,7 @@
       "id": "spec.status.attempts",
       "title": "Attempts",
       "level": 3,
-      "line": 3962,
+      "line": 3963,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18828,7 +18828,7 @@
       "id": "spec.status.outcome-metrics",
       "title": "Outcome metrics",
       "level": 3,
-      "line": 4001,
+      "line": 4002,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19098,7 +19098,7 @@
       "id": "spec.status.prd-stats",
       "title": "`prd stats`",
       "level": 3,
-      "line": 4043,
+      "line": 4044,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19288,7 +19288,7 @@
       "id": "spec.status.relation-index",
       "title": "Relation index",
       "level": 3,
-      "line": 4084,
+      "line": 4085,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19524,7 +19524,7 @@
       "id": "spec.status.section-links",
       "title": "Section links",
       "level": 3,
-      "line": 4132,
+      "line": 4133,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19688,7 +19688,7 @@
       "id": "spec.status.answers-from-the-index",
       "title": "Answers from the index",
       "level": 3,
-      "line": 4152,
+      "line": 4153,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19938,7 +19938,7 @@
       "id": "spec.status.conflict-record",
       "title": "Conflict record",
       "level": 3,
-      "line": 4172,
+      "line": 4173,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -20049,7 +20049,7 @@
       "id": "spec.sessions",
       "title": "Sessions",
       "level": 2,
-      "line": 4202,
+      "line": 4203,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.sessions.trace-store",
@@ -20083,7 +20083,7 @@
       "id": "spec.sessions.trace-store",
       "title": "Trace store",
       "level": 3,
-      "line": 4204,
+      "line": 4205,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -20302,7 +20302,7 @@
       "id": "spec.sessions.redaction",
       "title": "Redaction",
       "level": 3,
-      "line": 4235,
+      "line": 4236,
       "parent": "spec.sessions",
       "children": [],
       "human": true,
@@ -20507,7 +20507,7 @@
       "id": "spec.sessions.prd-session",
       "title": "`prd session`",
       "level": 3,
-      "line": 4255,
+      "line": 4256,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -20596,7 +20596,7 @@
       "id": "spec.sessions.reading",
       "title": "Reading a session",
       "level": 3,
-      "line": 4265,
+      "line": 4266,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -20745,7 +20745,7 @@
       "id": "spec.sessions.usage-records",
       "title": "Usage records",
       "level": 3,
-      "line": 4290,
+      "line": 4291,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -21221,7 +21221,7 @@
       "id": "spec.sessions.api-equivalent-cost",
       "title": "API-equivalent cost",
       "level": 3,
-      "line": 4352,
+      "line": 4353,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -21463,7 +21463,7 @@
       "id": "spec.sessions.subscription-allowance",
       "title": "Subscription allowance",
       "level": 3,
-      "line": 4378,
+      "line": 4379,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -21751,7 +21751,7 @@
       "id": "spec.sessions.notes",
       "title": "Notes",
       "level": 3,
-      "line": 4429,
+      "line": 4430,
       "parent": "spec.sessions",
       "children": ["spec.sessions.notes.labels"],
       "human": false,
@@ -22021,7 +22021,7 @@
       "id": "spec.sessions.notes.labels",
       "title": "Note labels",
       "level": 4,
-      "line": 4468,
+      "line": 4469,
       "parent": "spec.sessions.notes",
       "children": [],
       "human": false,
@@ -22215,7 +22215,7 @@
       "id": "spec.orchestrator-adapter",
       "title": "Orchestrator adapter",
       "level": 2,
-      "line": 4482,
+      "line": 4483,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.orchestrator-adapter.attempts-and-verification",
@@ -22439,7 +22439,7 @@
       "id": "spec.orchestrator-adapter.attempts-and-verification",
       "title": "Attempts and verification",
       "level": 3,
-      "line": 4500,
+      "line": 4501,
       "parent": "spec.orchestrator-adapter",
       "children": [],
       "human": false,
@@ -22778,7 +22778,7 @@
       "id": "spec.orchestrator-adapter.conflict-aware-running",
       "title": "Conflict-aware running",
       "level": 3,
-      "line": 4524,
+      "line": 4525,
       "parent": "spec.orchestrator-adapter",
       "children": [],
       "human": false,
@@ -23145,7 +23145,7 @@
       "id": "spec.cli",
       "title": "CLI",
       "level": 2,
-      "line": 4583,
+      "line": 4584,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.cli.prd-link",
@@ -23290,7 +23290,7 @@
       "id": "spec.cli.prd-link",
       "title": "`prd link`",
       "level": 3,
-      "line": 4592,
+      "line": 4593,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -23559,7 +23559,7 @@
       "id": "spec.cli.documentation",
       "title": "Documentation",
       "level": 3,
-      "line": 4644,
+      "line": 4645,
       "parent": "spec.cli",
       "children": [
         "spec.cli.documentation.reference-from-code",
@@ -23635,7 +23635,7 @@
       "id": "spec.cli.documentation.reference-from-code",
       "title": "Reference from code",
       "level": 4,
-      "line": 4650,
+      "line": 4651,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -23806,7 +23806,7 @@
       "id": "spec.cli.documentation.docs-site",
       "title": "Docs site",
       "level": 4,
-      "line": 4670,
+      "line": 4671,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24033,7 +24033,7 @@
       "id": "spec.cli.documentation.pages",
       "title": "Pages",
       "level": 4,
-      "line": 4693,
+      "line": 4694,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24141,7 +24141,7 @@
       "id": "spec.cli.documentation.the-viewer-on-a-page",
       "title": "The viewer on a page",
       "level": 4,
-      "line": 4715,
+      "line": 4716,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24255,7 +24255,7 @@
       "id": "spec.cli.agent-access",
       "title": "Agent access",
       "level": 3,
-      "line": 4730,
+      "line": 4731,
       "parent": "spec.cli",
       "children": [
         "spec.cli.agent-access.operations",
@@ -24403,7 +24403,7 @@
       "id": "spec.cli.agent-access.operations",
       "title": "Operations",
       "level": 4,
-      "line": 4744,
+      "line": 4745,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -24909,7 +24909,7 @@
       "id": "spec.cli.agent-access.review-checkpoints",
       "title": "Review checkpoints",
       "level": 4,
-      "line": 4810,
+      "line": 4811,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -25399,7 +25399,7 @@
       "id": "spec.cli.agent-access.mcp-server",
       "title": "MCP server",
       "level": 4,
-      "line": 4900,
+      "line": 4901,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -25735,7 +25735,7 @@
       "id": "spec.cli.agent-access.more-tools",
       "title": "More tools",
       "level": 4,
-      "line": 4958,
+      "line": 4959,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -26086,7 +26086,7 @@
       "id": "spec.cli.agent-access.agent-guide",
       "title": "Agent guide",
       "level": 4,
-      "line": 4992,
+      "line": 4993,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -26294,7 +26294,7 @@
       "id": "spec.cli.terminal-view",
       "title": "Terminal view",
       "level": 3,
-      "line": 5022,
+      "line": 5023,
       "parent": "spec.cli",
       "children": [
         "spec.cli.terminal-view.rendering-library",
@@ -26502,7 +26502,7 @@
       "id": "spec.cli.terminal-view.rendering-library",
       "title": "Rendering library",
       "level": 4,
-      "line": 5059,
+      "line": 5060,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -26847,7 +26847,7 @@
       "id": "spec.cli.terminal-view.shared-derivations",
       "title": "Shared derivations",
       "level": 4,
-      "line": 5103,
+      "line": 5104,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -27022,7 +27022,7 @@
       "id": "spec.cli.terminal-view.trace-stream",
       "title": "Trace stream",
       "level": 4,
-      "line": 5124,
+      "line": 5125,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -27256,7 +27256,7 @@
       "id": "spec.cli.terminal-view.model-update-and-view",
       "title": "Model, update and view",
       "level": 4,
-      "line": 5152,
+      "line": 5153,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -27618,7 +27618,7 @@
       "id": "spec.cli.terminal-view.keys",
       "title": "Keys",
       "level": 4,
-      "line": 5200,
+      "line": 5201,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -27844,7 +27844,7 @@
       "id": "spec.cli.terminal-view.prd-watch",
       "title": "`prd watch`",
       "level": 4,
-      "line": 5239,
+      "line": 5240,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -28054,7 +28054,7 @@
       "id": "spec.cli.prd-doctor",
       "title": "`prd doctor`",
       "level": 3,
-      "line": 5287,
+      "line": 5288,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -28413,7 +28413,7 @@
       "id": "spec.cli.agent-files",
       "title": "Agent files",
       "level": 3,
-      "line": 5355,
+      "line": 5356,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -28796,7 +28796,7 @@
       "id": "spec.cli.prd-brief",
       "title": "`prd brief`",
       "level": 3,
-      "line": 5417,
+      "line": 5418,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -29183,7 +29183,7 @@
       "id": "spec.patch-routes",
       "title": "Patch routes",
       "level": 2,
-      "line": 5491,
+      "line": 5492,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -29349,7 +29349,7 @@
       "id": "spec.server",
       "title": "Server",
       "level": 2,
-      "line": 5511,
+      "line": 5512,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -29551,7 +29551,7 @@
       "id": "spec.viewer",
       "title": "Viewer",
       "level": 2,
-      "line": 5533,
+      "line": 5534,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.viewer.model-and-messages",
@@ -29606,7 +29606,7 @@
       "id": "spec.viewer.model-and-messages",
       "title": "Model and messages",
       "level": 3,
-      "line": 5535,
+      "line": 5536,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -29871,7 +29871,7 @@
       "id": "spec.viewer.markdown-rendering",
       "title": "Markdown rendering",
       "level": 3,
-      "line": 5551,
+      "line": 5552,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -30037,7 +30037,7 @@
       "id": "spec.viewer.design-system",
       "title": "Design system",
       "level": 3,
-      "line": 5560,
+      "line": 5561,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -30722,7 +30722,7 @@
       "id": "spec.viewer.reader",
       "title": "Reader",
       "level": 3,
-      "line": 5660,
+      "line": 5661,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31259,7 +31259,7 @@
       "id": "spec.viewer.spec-cards",
       "title": "Spec cards",
       "level": 3,
-      "line": 5712,
+      "line": 5713,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31545,7 +31545,7 @@
       "id": "spec.viewer.fuzzy-matching",
       "title": "Fuzzy matching",
       "level": 3,
-      "line": 5739,
+      "line": 5740,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31717,7 +31717,7 @@
       "id": "spec.viewer.search-interaction",
       "title": "Search controls and chain highlighting",
       "level": 3,
-      "line": 5758,
+      "line": 5759,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31972,7 +31972,7 @@
       "id": "spec.viewer.prose-search",
       "title": "Prose search and inline highlights",
       "level": 3,
-      "line": 5780,
+      "line": 5781,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -32180,7 +32180,7 @@
       "id": "spec.viewer.curves",
       "title": "Curves",
       "level": 3,
-      "line": 5802,
+      "line": 5803,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -32486,7 +32486,7 @@
       "id": "spec.viewer.stacks",
       "title": "Stacks",
       "level": 3,
-      "line": 5829,
+      "line": 5830,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.stacks.boxes",
@@ -32789,7 +32789,7 @@
       "id": "spec.viewer.stacks.boxes",
       "title": "Boxes, forks and finished trunks",
       "level": 4,
-      "line": 5869,
+      "line": 5870,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -33166,7 +33166,7 @@
       "id": "spec.viewer.stacks.box-view",
       "title": "Drawing a box",
       "level": 4,
-      "line": 5911,
+      "line": 5912,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -33426,7 +33426,7 @@
       "id": "spec.viewer.stacks.arrows",
       "title": "Parent arrows",
       "level": 4,
-      "line": 5935,
+      "line": 5936,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -33662,7 +33662,7 @@
       "id": "spec.viewer.stacks.dependencies",
       "title": "Dependency arrows",
       "level": 4,
-      "line": 5959,
+      "line": 5960,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -33921,7 +33921,7 @@
       "id": "spec.viewer.stacks.focus",
       "title": "Focusing a task's chain",
       "level": 4,
-      "line": 5984,
+      "line": 5985,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -34143,7 +34143,7 @@
       "id": "spec.viewer.models",
       "title": "Models and reasoning",
       "level": 3,
-      "line": 6052,
+      "line": 6053,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -34368,7 +34368,7 @@
       "id": "spec.viewer.panes",
       "title": "Panes",
       "level": 3,
-      "line": 6072,
+      "line": 6073,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -34667,7 +34667,7 @@
       "id": "spec.viewer.presence",
       "title": "Presence in the reader",
       "level": 3,
-      "line": 6093,
+      "line": 6094,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -34839,7 +34839,7 @@
       "id": "spec.viewer.detail-panel",
       "title": "Detail panel",
       "level": 3,
-      "line": 6108,
+      "line": 6109,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35129,7 +35129,7 @@
       "id": "spec.viewer.code-view",
       "title": "Code view",
       "level": 3,
-      "line": 6142,
+      "line": 6143,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35511,7 +35511,7 @@
       "id": "spec.viewer.diff-view",
       "title": "Diff view",
       "level": 3,
-      "line": 6169,
+      "line": 6170,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35824,7 +35824,7 @@
       "id": "spec.viewer.session-view",
       "title": "Session pane",
       "level": 3,
-      "line": 6195,
+      "line": 6196,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35984,7 +35984,7 @@
       "id": "spec.viewer.attribution",
       "title": "Hunks and turns",
       "level": 3,
-      "line": 6211,
+      "line": 6212,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36147,7 +36147,7 @@
       "id": "spec.viewer.detail-code",
       "title": "Code in the detail panel",
       "level": 3,
-      "line": 6231,
+      "line": 6232,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36367,7 +36367,7 @@
       "id": "spec.viewer.canvas-removal",
       "title": "Replacing the canvas",
       "level": 3,
-      "line": 6245,
+      "line": 6246,
       "parent": "spec.viewer",
       "children": [],
       "human": true,
@@ -36652,7 +36652,7 @@
       "id": "spec.viewer.demo-data",
       "title": "Demo data",
       "level": 3,
-      "line": 6266,
+      "line": 6267,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36887,7 +36887,7 @@
       "id": "spec.viewer.deep-links",
       "title": "Deep links",
       "level": 3,
-      "line": 6287,
+      "line": 6288,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.deep-links.resolving-a-link",
@@ -36968,7 +36968,7 @@
       "id": "spec.viewer.deep-links.resolving-a-link",
       "title": "Resolving a link",
       "level": 4,
-      "line": 6299,
+      "line": 6300,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -37358,7 +37358,7 @@
       "id": "spec.viewer.deep-links.opening-a-link",
       "title": "Opening a link",
       "level": 4,
-      "line": 6358,
+      "line": 6359,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -37771,7 +37771,7 @@
       "id": "spec.viewer.deep-links.copying-a-link",
       "title": "Copying a link",
       "level": 4,
-      "line": 6444,
+      "line": 6445,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -38128,7 +38128,7 @@
       "id": "spec.viewer.deep-links.statement-links",
       "title": "Statement links",
       "level": 4,
-      "line": 6485,
+      "line": 6486,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -38437,7 +38437,7 @@
       "id": "spec.viewer.list-items",
       "title": "List items",
       "level": 3,
-      "line": 6528,
+      "line": 6529,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -38691,7 +38691,7 @@
       "id": "spec.viewer.cost-on-the-graph",
       "title": "Cost on the graph",
       "level": 3,
-      "line": 6554,
+      "line": 6555,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -38929,7 +38929,7 @@
       "id": "spec.viewer.attempts-in-the-detail-panel",
       "title": "Attempts in the detail panel",
       "level": 3,
-      "line": 6592,
+      "line": 6593,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39069,7 +39069,7 @@
       "id": "spec.viewer.what-depends-on-what",
       "title": "What depends on what",
       "level": 3,
-      "line": 6614,
+      "line": 6615,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39305,7 +39305,7 @@
       "id": "spec.viewer.command-menu",
       "title": "Command menu",
       "level": 3,
-      "line": 6638,
+      "line": 6639,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39789,7 +39789,7 @@
       "id": "spec.viewer.notes",
       "title": "Notes",
       "level": 3,
-      "line": 6717,
+      "line": 6718,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -40019,7 +40019,7 @@
       "id": "spec.viewer.effect-ui",
       "title": "Effect UI",
       "level": 3,
-      "line": 6752,
+      "line": 6753,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.effect-ui.effect-upgrade",
@@ -40206,7 +40206,7 @@
       "id": "spec.viewer.effect-ui.effect-upgrade",
       "title": "Effect 4.1.6",
       "level": 4,
-      "line": 6770,
+      "line": 6771,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40366,7 +40366,7 @@
       "id": "spec.viewer.effect-ui.spike",
       "title": "Spike",
       "level": 4,
-      "line": 6781,
+      "line": 6782,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": true,
@@ -40583,7 +40583,7 @@
       "id": "spec.viewer.effect-ui.host",
       "title": "The host",
       "level": 4,
-      "line": 6805,
+      "line": 6806,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40829,7 +40829,7 @@
       "id": "spec.viewer.effect-ui.scene-tests",
       "title": "Scene tests",
       "level": 4,
-      "line": 6823,
+      "line": 6824,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40964,7 +40964,7 @@
       "id": "spec.viewer.effect-ui.views",
       "title": "Views",
       "level": 4,
-      "line": 6835,
+      "line": 6836,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41134,7 +41134,7 @@
       "id": "spec.viewer.effect-ui.foldkit-removal",
       "title": "Removing Foldkit",
       "level": 4,
-      "line": 6855,
+      "line": 6856,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41379,7 +41379,7 @@
       "id": "spec.viewer.effect-ui.components",
       "title": "Components",
       "level": 4,
-      "line": 6873,
+      "line": 6874,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41548,7 +41548,7 @@
       "id": "spec.testing",
       "title": "Testing",
       "level": 2,
-      "line": 6887,
+      "line": 6888,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.testing.model-based",
@@ -41594,7 +41594,7 @@
       "id": "spec.testing.model-based",
       "title": "Model-based tests",
       "level": 3,
-      "line": 6891,
+      "line": 6892,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -41848,7 +41848,7 @@
       "id": "spec.testing.presence-model",
       "title": "Presence against the room machine",
       "level": 3,
-      "line": 6911,
+      "line": 6912,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -42036,7 +42036,7 @@
       "id": "spec.testing.viewer-models",
       "title": "Reader interactions against models",
       "level": 3,
-      "line": 6927,
+      "line": 6928,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -42372,7 +42372,7 @@
       "id": "spec.testing.derivation-model",
       "title": "Derivation against a model of its inputs",
       "level": 3,
-      "line": 6957,
+      "line": 6958,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -42636,7 +42636,7 @@
       "id": "spec.acceptance",
       "title": "Acceptance",
       "level": 2,
-      "line": 6975,
+      "line": 6976,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -43041,7 +43041,7 @@
       "id": "spec.hosted-launch",
       "title": "Hosted launch",
       "level": 2,
-      "line": 7001,
+      "line": 7002,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.hosted-launch.hosted-contract",
@@ -43281,7 +43281,7 @@
       "id": "spec.hosted-launch.hosted-contract",
       "title": "Hosted contract",
       "level": 3,
-      "line": 7039,
+      "line": 7040,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -44701,7 +44701,7 @@
       "id": "spec.hosted-launch.policy",
       "title": "Policy",
       "level": 3,
-      "line": 7196,
+      "line": 7197,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -45032,7 +45032,7 @@
       "id": "spec.hosted-launch.worker-and-storage",
       "title": "Worker and storage",
       "level": 3,
-      "line": 7261,
+      "line": 7262,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -45851,7 +45851,7 @@
       "id": "spec.hosted-launch.accounts-and-workspaces",
       "title": "Accounts and workspaces",
       "level": 3,
-      "line": 7304,
+      "line": 7305,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46130,7 +46130,7 @@
       "id": "spec.hosted-launch.cloudflare-sign-in",
       "title": "Cloudflare sign-in",
       "level": 3,
-      "line": 7336,
+      "line": 7337,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46308,7 +46308,7 @@
       "id": "spec.hosted-launch.entitlements",
       "title": "Entitlements",
       "level": 3,
-      "line": 7360,
+      "line": 7361,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46646,7 +46646,7 @@
       "id": "spec.hosted-launch.room",
       "title": "Room",
       "level": 3,
-      "line": 7393,
+      "line": 7394,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47096,7 +47096,7 @@
       "id": "spec.hosted-launch.revisions",
       "title": "Revisions",
       "level": 3,
-      "line": 7462,
+      "line": 7463,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47442,7 +47442,7 @@
       "id": "spec.hosted-launch.document-directory",
       "title": "Document directory",
       "level": 3,
-      "line": 7510,
+      "line": 7511,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47698,7 +47698,7 @@
       "id": "spec.hosted-launch.members-and-invitations",
       "title": "Members and invitations",
       "level": 3,
-      "line": 7536,
+      "line": 7537,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48017,7 +48017,7 @@
       "id": "spec.hosted-launch.agent-credentials-and-gate-approvals",
       "title": "Agent credentials and gate approvals",
       "level": 3,
-      "line": 7583,
+      "line": 7584,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48359,7 +48359,7 @@
       "id": "spec.hosted-launch.visibility",
       "title": "Visibility",
       "level": 3,
-      "line": 7622,
+      "line": 7623,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48764,7 +48764,7 @@
       "id": "spec.hosted-launch.discussion",
       "title": "Discussion",
       "level": 3,
-      "line": 7694,
+      "line": 7695,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49160,7 +49160,7 @@
       "id": "spec.hosted-launch.links-between-prds",
       "title": "Links between PRDs",
       "level": 3,
-      "line": 7738,
+      "line": 7739,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49394,7 +49394,7 @@
       "id": "spec.hosted-launch.data-sources",
       "title": "Data sources",
       "level": 3,
-      "line": 7761,
+      "line": 7762,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49619,7 +49619,7 @@
       "id": "spec.hosted-launch.workspace-screens",
       "title": "Workspace screens",
       "level": 3,
-      "line": 7788,
+      "line": 7789,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49971,7 +49971,7 @@
       "id": "spec.hosted-launch.route-guard",
       "title": "Who can open a screen",
       "level": 3,
-      "line": 7845,
+      "line": 7846,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50175,7 +50175,7 @@
       "id": "spec.hosted-launch.workspace-settings",
       "title": "Workspace settings",
       "level": 3,
-      "line": 7887,
+      "line": 7888,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50383,7 +50383,7 @@
       "id": "spec.hosted-launch.sharing-dialog",
       "title": "Sharing dialog",
       "level": 3,
-      "line": 7908,
+      "line": 7909,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50583,7 +50583,7 @@
       "id": "spec.hosted-launch.comments-in-the-reader",
       "title": "Comments in the reader",
       "level": 3,
-      "line": 7944,
+      "line": 7945,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50780,7 +50780,7 @@
       "id": "spec.hosted-launch.prd-connect",
       "title": "`prd connect`",
       "level": 3,
-      "line": 7980,
+      "line": 7981,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51210,7 +51210,7 @@
       "id": "spec.hosted-launch.plan-source",
       "title": "Plan source",
       "level": 3,
-      "line": 8022,
+      "line": 8023,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51446,7 +51446,7 @@
       "id": "spec.hosted-launch.billing",
       "title": "Billing",
       "level": 3,
-      "line": 8054,
+      "line": 8055,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51818,7 +51818,7 @@
       "id": "spec.hosted-launch.self-hosting",
       "title": "Self-hosting",
       "level": 3,
-      "line": 8108,
+      "line": 8109,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -52207,7 +52207,7 @@
       "id": "spec.hosted-launch.launch-acceptance",
       "title": "Launch acceptance",
       "level": 3,
-      "line": 8167,
+      "line": 8168,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -52357,7 +52357,7 @@
       "id": "spec.hosted-launch.local-development",
       "title": "Local development",
       "level": 3,
-      "line": 8209,
+      "line": 8210,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.local-development.one-declaration",
@@ -52492,7 +52492,7 @@
       "id": "spec.hosted-launch.local-development.one-declaration",
       "title": "One declaration",
       "level": 4,
-      "line": 8237,
+      "line": 8238,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -52752,7 +52752,7 @@
       "id": "spec.hosted-launch.local-development.pnpm-dev-hosted",
       "title": "`pnpm dev:hosted`",
       "level": 4,
-      "line": 8301,
+      "line": 8302,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -53090,7 +53090,7 @@
       "id": "spec.hosted-launch.local-development.sign-in-and-seed-data",
       "title": "Sign-in and seed data",
       "level": 4,
-      "line": 8370,
+      "line": 8371,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -53502,7 +53502,7 @@
       "id": "spec.hosted-launch.local-development.worktrees-and-agents",
       "title": "Worktrees and agents",
       "level": 4,
-      "line": 8445,
+      "line": 8446,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -53736,7 +53736,7 @@
       "id": "spec.hosted-launch.address-name-rules",
       "title": "Address name rules",
       "level": 3,
-      "line": 8486,
+      "line": 8487,
       "parent": "spec.hosted-launch",
       "children": ["spec.hosted-launch.addresses.names"],
       "human": false,
@@ -53751,12 +53751,12 @@
         {
           "id": "spec.hosted-launch.address-name-rules#r1",
           "level": "must",
-          "text": "The address `prddd.com/<workspace>` must identify a workspace."
+          "text": "The address prddd.com/<workspace> must identify a workspace."
         },
         {
           "id": "spec.hosted-launch.address-name-rules#r2",
           "level": "must",
-          "text": "The address `prddd.com/<workspace>/<prd>` must identify one PRD of that workspace."
+          "text": "The address prddd.com/<workspace>/<prd> must identify one PRD of that workspace."
         },
         {
           "id": "spec.hosted-launch.address-name-rules#r3",
@@ -53766,42 +53766,28 @@
         {
           "id": "spec.hosted-launch.address-name-rules#r4",
           "level": "must",
-          "text": "A workspace name must be only a pointer to a stable `WorkspaceId`, and a PRD name only a pointer to a stable `DocumentId`."
+          "text": "A workspace name must be treated only as a pointer to a WorkspaceId, and a PRD name only as a pointer to a DocumentId."
         },
         {
           "id": "spec.hosted-launch.address-name-rules#r5",
           "level": "must-not",
-          "text": "`WorkspaceId` and `DocumentId` must not change."
+          "text": "WorkspaceId and DocumentId must not change when a name changes; the IDs are stable."
         }
       ],
       "artifacts": [
         {
-          "description": "Stable, unchanging ID of a workspace; a workspace name points to it.",
+          "description": "Stable ID of a workspace; a workspace name points to it.",
           "id": "spec.hosted-launch.address-name-rules#type:workspace-id",
           "kind": "type",
           "location": null,
           "name": "WorkspaceId"
         },
         {
-          "description": "Stable, unchanging ID of a PRD document; a PRD name points to it.",
+          "description": "Stable ID of a PRD document; a PRD name points to it.",
           "id": "spec.hosted-launch.address-name-rules#type:document-id",
           "kind": "type",
           "location": null,
           "name": "DocumentId"
-        },
-        {
-          "description": "Address of a workspace.",
-          "id": "spec.hosted-launch.address-name-rules#route:prddd-com-workspace",
-          "kind": "route",
-          "location": null,
-          "name": "prddd.com/<workspace>"
-        },
-        {
-          "description": "Address of one PRD in a workspace; a deep link is this address followed by the reader's steps.",
-          "id": "spec.hosted-launch.address-name-rules#route:prddd-com-workspace-prd",
-          "kind": "route",
-          "location": null,
-          "name": "prddd.com/<workspace>/<prd>"
         }
       ],
       "tests": [
@@ -53815,18 +53801,18 @@
           "id": "spec.hosted-launch.address-name-rules#t2",
           "kind": "check",
           "proves": [],
-          "text": "Names are treated as pointers to `WorkspaceId` and `DocumentId`."
+          "text": "Names are treated as pointers to WorkspaceId and DocumentId."
         }
       ],
       "decisions": [
         {
           "id": "spec.hosted-launch.address-name-rules#d1",
-          "text": "A name is only a pointer to a stable ID (`WorkspaceId`, `DocumentId`), and the IDs never change.",
+          "text": "A name is only a pointer to a stable ID (WorkspaceId, DocumentId), and the IDs do not change.",
           "why": null
         },
         {
           "id": "spec.hosted-launch.address-name-rules#d2",
-          "text": "Storing names, renaming, routing and the demo are left out of this section; they belong to `spec.hosted-launch.address-name-records`, `spec.hosted-launch.address-routes-by-name` and `prd.launch.home-prd`.",
+          "text": "This section leaves out storing names, renaming, routing and the demo; these belong to spec.hosted-launch.address-name-records, spec.hosted-launch.address-routes-by-name and prd.launch.home-prd.",
           "why": null
         }
       ],
@@ -53843,7 +53829,7 @@
       "id": "spec.hosted-launch.addresses.names",
       "title": "Name rules",
       "level": 4,
-      "line": 8504,
+      "line": 8505,
       "parent": "spec.hosted-launch.address-name-rules",
       "children": [],
       "human": false,
@@ -53858,7 +53844,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t308"],
-      "summary": "Declares the shared name rules (Name, WorkspaceName, PrdName), the nameOf and withSuffix helpers, and the reserved-name lists, in one place that the Worker, viewer and `prd connect` all read.",
+      "summary": "Declares the shared name rules (Name, WorkspaceName, PrdName), the nameOf and withSuffix helpers, and the reserved-name lists, so the Worker, viewer and `prd connect` all use one definition. Invalid names fail to decode with a message naming the broken rule.",
       "requirements": [
         {
           "id": "spec.hosted-launch.addresses.names#r1",
@@ -53878,17 +53864,17 @@
         {
           "id": "spec.hosted-launch.addresses.names#r4",
           "level": "must",
-          "text": "nameOf must build a suggestion by lowercasing the text and removing diacritics after NFKD, then turning every run of characters other than a-z0-9 into one hyphen and trimming hyphens from both ends, then cutting to 39 characters and trimming a trailing hyphen."
+          "text": "nameOf must build a suggestion by lowercasing the text and removing diacritics after NFKD, then turning every run of characters other than a-z0-9 into one hyphen and trimming hyphens from both ends, then cutting the result to 39 characters and trimming a trailing hyphen."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r5",
           "level": "must",
-          "text": "nameOf must return null when nothing is left after processing."
+          "text": "nameOf must return null when nothing is left after the steps."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r6",
           "level": "must",
-          "text": "withSuffix must shorten the base so that <base>-<n> fits in 39 characters."
+          "text": "withSuffix must shorten the base so that `<base>-<n>` fits in 39 characters, for example \"roadmap\" and 2 give \"roadmap-2\"."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r7",
@@ -53898,12 +53884,12 @@
         {
           "id": "spec.hosted-launch.addresses.names#r8",
           "level": "must",
-          "text": "reservedWorkspaceNames must include every step name LinkFromPath writes (section, passage, task, stack, segment, diff, commit, file, lines, turn, note, statement), read from link.ts's step table rather than copied, so a later step is reserved with it."
+          "text": "reservedWorkspaceNames must hold every step name LinkFromPath writes (section, passage, task, stack, segment, diff, commit, file, lines, turn, note, statement), read from link.ts's step table rather than copied, so a step added later is reserved with it."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r9",
           "level": "must",
-          "text": "reservedWorkspaceNames must hold back names for pages to come: billing, teams, orgs, blog, changelog, security and terms."
+          "text": "reservedWorkspaceNames must hold names held back for pages to come: billing, teams, orgs, blog, changelog, security and terms."
         },
         {
           "id": "spec.hosted-launch.addresses.names#r10",
@@ -53913,12 +53899,17 @@
         {
           "id": "spec.hosted-launch.addresses.names#r11",
           "level": "must",
-          "text": "A name that breaks a rule must fail to decode, with a message naming the rule broken: 'must be at most 39 characters', 'may use only lowercase letters, digits and single hyphens', or 'is used by the app'."
+          "text": "A name that breaks a rule must fail to decode, with a message naming the rule broken: `must be at most 39 characters`, `may use only lowercase letters, digits and single hyphens`, or `is used by the app`."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.names#r12",
+          "level": "must",
+          "text": "The Worker, the viewer and `prd connect` must read the name rules from names.ts."
         }
       ],
       "artifacts": [
         {
-          "description": "Declares the name rules once for the Worker, viewer and prd connect.",
+          "description": "Declares the name rules once for the Worker, viewer and `prd connect`.",
           "id": "spec.hosted-launch.addresses.names#file:names-ts",
           "kind": "file",
           "location": "packages/contract/src/hosted/names.ts",
@@ -53930,23 +53921,21 @@
           "kind": "type",
           "location": "packages/contract/src/hosted/names.ts",
           "name": "Name",
-          "signature": "Name = string"
+          "signature": "string"
         },
         {
           "description": "A Name not in reservedWorkspaceNames.",
           "id": "spec.hosted-launch.addresses.names#type:workspace-name",
           "kind": "type",
           "location": "packages/contract/src/hosted/names.ts",
-          "name": "WorkspaceName",
-          "signature": "WorkspaceName = Name"
+          "name": "WorkspaceName"
         },
         {
           "description": "A Name not in reservedPrdNames.",
           "id": "spec.hosted-launch.addresses.names#type:prd-name",
           "kind": "type",
           "location": "packages/contract/src/hosted/names.ts",
-          "name": "PrdName",
-          "signature": "PrdName = Name"
+          "name": "PrdName"
         },
         {
           "description": "Builds a Name suggestion from free text, or null when nothing is left.",
@@ -53965,18 +53954,43 @@
           "signature": "withSuffix(name: Name, n: number): Name"
         },
         {
-          "description": "List of names reserved at the top level for the app's own pages, link step names and future pages.",
+          "description": "Code list of names refused as workspace names: app pages, link step names, and names held for future pages.",
           "id": "spec.hosted-launch.addresses.names#config-key:reserved-workspace-names",
           "kind": "config-key",
           "location": "packages/contract/src/hosted/names.ts",
           "name": "reservedWorkspaceNames"
         },
         {
-          "description": "List of names reserved inside a workspace for its own pages.",
+          "description": "Code list of names refused as PRD names: a workspace's own pages.",
           "id": "spec.hosted-launch.addresses.names#config-key:reserved-prd-names",
           "kind": "config-key",
           "location": "packages/contract/src/hosted/names.ts",
-          "name": "reservedPrdNames"
+          "name": "reservedPrdNames",
+          "values": [
+            "settings",
+            "members",
+            "agents",
+            "billing",
+            "new",
+            "import",
+            "shared",
+            "invite",
+            "explore"
+          ]
+        },
+        {
+          "description": "Hosted contract index file listed for this section.",
+          "id": "spec.hosted-launch.addresses.names#file:index-ts",
+          "kind": "file",
+          "location": "packages/contract/src/hosted/index.ts",
+          "name": "index.ts"
+        },
+        {
+          "description": "Tests for the name rules.",
+          "id": "spec.hosted-launch.addresses.names#file:names-test-ts",
+          "kind": "file",
+          "location": "packages/contract/test/names.test.ts",
+          "name": "names.test.ts"
         }
       ],
       "tests": [
@@ -53996,19 +54010,19 @@
           "id": "spec.hosted-launch.addresses.names#t3",
           "kind": "example",
           "proves": [],
-          "text": "'Acme Inc.' gives 'acme-inc', 'Ünïcode Ñame' gives 'unicode-name', and '---' gives null."
+          "text": "`Acme Inc.` gives `acme-inc`, `Ünïcode Ñame` gives `unicode-name`, and `---` gives null."
         },
         {
           "id": "spec.hosted-launch.addresses.names#t4",
           "kind": "example",
           "proves": [],
-          "text": "'settings', 'api' and 'section' are refused as workspace names; 'members' is refused as a PRD name and 'section' is accepted as one."
+          "text": "`settings`, `api` and `section` are refused as workspace names; `members` is refused as a PRD name and `section` is accepted as one."
         },
         {
           "id": "spec.hosted-launch.addresses.names#t5",
           "kind": "example",
           "proves": [],
-          "text": "A 40-character name, 'a--b', '-a' and 'A' are each refused, and each message names its rule."
+          "text": "A name of 40 characters, `a--b`, `-a` and `A` are each refused, and each message names its rule."
         },
         {
           "id": "spec.hosted-launch.addresses.names#t6",
@@ -54021,21 +54035,21 @@
         {
           "id": "spec.hosted-launch.addresses.names#d1",
           "text": "Link step names are read from link.ts's step table rather than copied into reservedWorkspaceNames.",
-          "why": "So a step added later is reserved with it."
+          "why": "A step added later is reserved with it."
         },
         {
           "id": "spec.hosted-launch.addresses.names#d2",
-          "text": "Link step names are reserved as workspace names but not as PRD names.",
+          "text": "Link step names are reserved as workspace names, but not as PRD names.",
           "why": "So a link shared before the move still works (see prd.launch.home-prd)."
         },
         {
           "id": "spec.hosted-launch.addresses.names#d3",
-          "text": "Names for pages to come (billing, teams, orgs, blog, changelog, security, terms) are reserved in advance.",
-          "why": "They are held back for pages to come."
+          "text": "Some names (billing, teams, orgs, blog, changelog, security, terms) are reserved for pages to come.",
+          "why": "They are held back for future pages."
         },
         {
           "id": "spec.hosted-launch.addresses.names#d4",
-          "text": "The name rules are declared once in names.ts, and the Worker, viewer and prd connect all read them from there.",
+          "text": "Reserved names are kept in code as two lists, one for workspaces and one for PRDs.",
           "why": null
         }
       ],
@@ -54049,13 +54063,13 @@
           "spec.contract.links": "48197c27387b2cb994ccf19ab2925c80e20c7457948bf25b2cd0eaf40ba934d0"
         }
       },
-      "indexedFrom": "45d41a6bf266715e2d1fef5e90f796e4a8f44d3e750800d4c6b3529ee8069f03"
+      "indexedFrom": "35754b3ee3847b276d7304bcef9529059e5700ff211d9b32a4cbd319b0db4668"
     },
     {
       "id": "spec.hosted-launch.address-name-records",
       "title": "Address name records",
       "level": 3,
-      "line": 8550,
+      "line": 8551,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.name-columns-and-claiming",
@@ -54186,7 +54200,7 @@
       "id": "spec.hosted-launch.addresses.name-columns-and-claiming",
       "title": "Name columns and claiming",
       "level": 4,
-      "line": 8572,
+      "line": 8573,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54209,72 +54223,121 @@
       "defers": [],
       "context": [],
       "tasks": ["t309"],
-      "summary": "Adds name columns and unique indexes to workspaces and documents via a D1 migration, extends the contract types with names, and implements claimName for race-safe name claiming plus default sign-up names derived from GitHub login or user ID.",
+      "summary": "Adds a D1 migration with unique name columns for workspaces and documents, renames the workspace display field to title, and implements name claiming with numeric suffixes. Default personal workspace names at sign-up come from the GitHub login or Better Auth user ID.",
       "requirements": [
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r1",
           "level": "must",
-          "text": "A new D1 migration must add a name column to workspaces, backfill it as 'w-' followed by the id without its first two characters, and create a unique index workspaces_name on workspaces(name)."
+          "text": "A new D1 migration, numbered next in apps/hosted/src/d1/migrations/, renames workspaces.name to title, adds workspaces.name and documents.name, backfills them ('w-' || substr(id,3) and 'doc-' || substr(id,5)), and creates unique indexes workspaces_name on workspaces(name) and documents_name on documents(workspace_id, name)."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r2",
           "level": "must",
-          "text": "The migration must add a name column to documents, backfill it as 'doc-' followed by the id without its first four characters, and create a unique index documents_name on documents(workspace_id, name)."
+          "text": "Personal and team workspaces share the one unique workspaces_name index, so a person's username and a team's name are one namespace."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r3",
           "level": "must",
-          "text": "Personal and team workspaces must share the one workspaces_name index, so a person's username and a team's name are one namespace."
+          "text": "The contract's Workspace renames its display field name to title and gains name: WorkspaceName; Document gains name: PrdName."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r4",
           "level": "must",
-          "text": "The contract's Workspace must gain name: WorkspaceName, and Document must gain name: PrdName."
+          "text": "Every reader of the old workspace display field moves to title in this section, as the type checker lists them, so the commit passes its checks."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r5",
           "level": "must",
-          "text": "claimName(table, scope, candidates) must insert with the first candidate that is not reserved, and when the unique index refuses a candidate it must try the next."
+          "text": "NewWorkspace still carries the display text as name, checked as Workspace.fields.title."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r6",
           "level": "must",
-          "text": "The unique index must decide between concurrent claims, so two sign-ups never share a name."
+          "text": "personalWorkspaceName becomes the personal workspace's title."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r7",
           "level": "must",
-          "text": "Candidates must be a base, then withSuffix(base, 2) up to withSuffix(base, 99)."
+          "text": "directory.ts reads name in its document columns, and its insert claims a PRD name from the title using nameOf(title), or 'prd' when that is null, so no document is stored without a name."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r8",
           "level": "must",
-          "text": "When a person signed up with GitHub, the default name base must be nameOf of their GitHub login."
+          "text": "claimName(table, scope, candidates) inserts with the first candidate that is not reserved, and tries the next candidate when the unique index refuses it."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r9",
           "level": "must",
-          "text": "For any other sign-up, including email, the default name base must be 'u-' followed by nameOf of their Better Auth user ID."
+          "text": "The unique index decides between concurrent claims, so two sign-ups never share a name."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r10",
+          "level": "must",
+          "text": "Claim candidates are a base, then withSuffix(base, 2) up to withSuffix(base, 99)."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r11",
+          "level": "must",
+          "text": "When a person signs up with GitHub, the default name base is nameOf of their GitHub login."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r12",
+          "level": "must",
+          "text": "For any other sign-up, including email, the default name base is 'u-' followed by nameOf of their Better Auth user ID."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r13",
           "level": "must-not",
           "text": "Sign-up must never stop to ask the person for a name."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#r14",
+          "level": "must-not",
+          "text": "This section must not add routes that take a name from a request, renames or resolving; those belong to later sections."
         }
       ],
       "artifacts": [
         {
-          "description": "New migration adding name columns, backfills and unique indexes to workspaces and documents.",
-          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#file:d1-migration",
+          "description": "Directory receiving the new D1 migration, with the next number, that adds the name columns.",
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#file:migrations",
           "kind": "file",
           "location": "apps/hosted/src/d1/migrations/",
-          "name": "D1 migration"
+          "name": "apps/hosted/src/d1/migrations/"
         },
         {
-          "description": "Workspaces table gaining a name column shared by personal and team workspaces.",
+          "description": "Inserts a row using the first non-reserved candidate name, moving to the next candidate when the unique index refuses one.",
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#function:claim-name",
+          "kind": "function",
+          "location": "apps/hosted/src/d1/names.ts",
+          "name": "claimName",
+          "signature": "claimName(table, scope, candidates)"
+        },
+        {
+          "description": "Produces a suffixed candidate from a base name, used with 2 to 99.",
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#function:with-suffix",
+          "kind": "function",
+          "location": null,
+          "name": "withSuffix",
+          "signature": "withSuffix(base, n)"
+        },
+        {
+          "description": "Derives a name from text such as a title, GitHub login or user ID; returns null when none can be made.",
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#function:name-of",
+          "kind": "function",
+          "location": null,
+          "name": "nameOf"
+        },
+        {
+          "description": "Workspaces table: display column name becomes title, and a new unique name column is added.",
           "fields": [
             {
-              "description": "Workspace name, unique across all workspaces; backfilled as 'w-' || substr(id, 3).",
+              "description": "Display text, renamed from name.",
+              "name": "title",
+              "optional": false,
+              "type": "text"
+            },
+            {
+              "description": "Unique workspace name shared by personal and team workspaces.",
               "name": "name",
               "optional": false,
               "type": "text"
@@ -54286,10 +54349,10 @@
           "name": "workspaces"
         },
         {
-          "description": "Documents table gaining a name column unique per workspace.",
+          "description": "Documents table gains a name column unique within a workspace.",
           "fields": [
             {
-              "description": "Document name, unique within workspace_id; backfilled as 'doc-' || substr(id, 5).",
+              "description": "PRD name, unique per workspace_id.",
               "name": "name",
               "optional": false,
               "type": "text"
@@ -54301,74 +54364,57 @@
           "name": "documents"
         },
         {
-          "description": "Unique index on workspaces(name).",
-          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#schema:workspaces-name",
-          "kind": "schema",
-          "location": "apps/hosted/src/d1/migrations/",
-          "name": "workspaces_name"
-        },
-        {
-          "description": "Unique index on documents(workspace_id, name).",
-          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#schema:documents-name",
-          "kind": "schema",
-          "location": "apps/hosted/src/d1/migrations/",
-          "name": "documents_name"
-        },
-        {
-          "description": "Contract type that gains a name field.",
+          "description": "Contract workspace type with display field renamed to title and a new name.",
           "fields": [
             {
-              "description": "The workspace's name.",
+              "description": "Display text, formerly name.",
+              "name": "title",
+              "optional": false,
+              "type": "string"
+            },
+            {
+              "description": "Workspace's unique name.",
               "name": "name",
               "optional": false,
               "type": "WorkspaceName"
             }
           ],
-          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#type:workspace",
-          "kind": "type",
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#schema:workspace",
+          "kind": "schema",
           "location": "packages/contract/src/hosted/workspace.ts",
           "name": "Workspace"
         },
         {
-          "description": "Contract type that gains a name field.",
+          "description": "Contract document type gaining a name.",
           "fields": [
             {
-              "description": "The document's name.",
+              "description": "Document's PRD name.",
               "name": "name",
               "optional": false,
               "type": "PrdName"
             }
           ],
-          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#type:document",
-          "kind": "type",
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#schema:document",
+          "kind": "schema",
           "location": "packages/contract/src/hosted/document.ts",
           "name": "Document"
         },
         {
-          "description": "Inserts a row using the first unreserved candidate name, falling through to the next when the unique index refuses.",
-          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#function:claim-name",
-          "kind": "function",
-          "location": "apps/hosted/src/d1/names.ts",
-          "name": "claimName",
-          "signature": "claimName(table, scope, candidates)"
+          "description": "Request type that still carries display text as name, checked as Workspace.fields.title.",
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#schema:new-workspace",
+          "kind": "schema",
+          "location": "packages/contract/src/hosted/workspace.ts",
+          "name": "NewWorkspace"
         },
         {
-          "description": "Produces a suffixed candidate from a base and a number, used for 2 through 99.",
-          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#function:with-suffix",
-          "kind": "function",
-          "location": null,
-          "name": "withSuffix",
-          "signature": "withSuffix(base, n)"
-        },
-        {
-          "description": "Turns a GitHub login or Better Auth user ID into a name base.",
-          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#function:name-of",
+          "description": "Yields the personal workspace's title.",
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#function:personal-workspace-name",
           "kind": "function",
           "location": null,
-          "name": "nameOf"
+          "name": "personalWorkspaceName"
         },
         {
-          "description": "Test file for names, which later sections add to.",
+          "description": "Test file for this section, extended by later sections.",
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#file:names-test",
           "kind": "file",
           "location": "apps/hosted/test/names.test.ts",
@@ -54380,28 +54426,38 @@
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#t1",
           "kind": "example",
           "proves": ["prd.launch.addresses#v1"],
-          "text": "A magic-link sign-up's personal workspace is named 'u-' followed by its user ID, lowercased. A GitHub sign-up as 'Ada-L' is named 'ada-l', and a second GitHub user whose login is also 'ada-l' gets 'ada-l-2'."
+          "text": "A magic-link sign-up's personal workspace is named 'u-' followed by its user ID, lowercased. A GitHub sign-up as 'Ada-L' is named 'ada-l', and a second GitHub user with login 'ada-l' gets 'ada-l-2'."
         }
       ],
       "decisions": [
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#d1",
-          "text": "Personal and team workspaces share one unique name index, making usernames and team names one namespace.",
-          "why": null
+          "text": "workspaces.name is renamed to title first, then a new name column is added.",
+          "why": "workspaces.name already holds the display text."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#d2",
-          "text": "The unique index, not application logic, arbitrates concurrent claims.",
-          "why": "So two sign-ups never share a name."
+          "text": "Personal and team workspaces share one unique index, making usernames and team names one namespace.",
+          "why": null
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#d3",
-          "text": "Sign-up assigns a default name and never prompts for one.",
-          "why": "This is the reading prd.launch.addresses#v1 gives the PRD's 'suggests a name … before their workspace opens'."
+          "text": "Concurrent claims are decided by the unique index, not by a prior check.",
+          "why": "So two sign-ups never share a name."
         },
         {
           "id": "spec.hosted-launch.addresses.name-columns-and-claiming#d4",
-          "text": "Routes that take a name from a request, renames and resolving are left out of this section and covered by dependent sections.",
+          "text": "Sign-up never asks for a name; a default is assigned from the GitHub login or user ID.",
+          "why": "This is the reading prd.launch.addresses#v1 gives the PRD's 'suggests a name … before their workspace opens'."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#d5",
+          "text": "NewWorkspace keeps carrying display text as name in this section; the request change is left to the next section.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.addresses.name-columns-and-claiming#d6",
+          "text": "Taking a document name from the request, along with routes for renames and resolving, is left to later sections; directory insert derives the name from the title.",
           "why": null
         }
       ],
@@ -54417,13 +54473,13 @@
           "spec.hosted-launch.policy": "2c1b73a12ac9d158f8e6c43e3c4f5e3100ecd4d024cc2447295c7d3b0b45cf29"
         }
       },
-      "indexedFrom": "fa86ba73e36210a4f63520bad5c7cd83709da7247273177ce7b1aea23dc3a28d"
+      "indexedFrom": "cce5a068de1664de2494eacdbd68e3d08ee51e18e14d11b3a77eceecd5c2415f"
     },
     {
       "id": "spec.hosted-launch.addresses.naming-on-create-and-rename",
       "title": "Naming on create and rename",
       "level": 4,
-      "line": 8607,
+      "line": 8608,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54431,147 +54487,168 @@
       "files": [
         "apps/hosted/src/http/workspaces.ts",
         "apps/hosted/src/http/documents.ts",
+        "packages/contract/src/hosted/api.ts",
+        "apps/viewer/src/hosted/api.ts",
+        "apps/viewer/src/hosted/update.ts",
+        "apps/viewer/src/hosted/view/switcherView.ts",
+        "scripts/dev-hosted/seed.ts",
         "apps/hosted/test/names.test.ts"
       ],
       "dependsOn": ["spec.hosted-launch.addresses.name-columns-and-claiming"],
       "defers": [],
       "context": [],
       "tasks": ["t310"],
-      "summary": "Defines how workspaces and PRDs get their names on create and rename: team workspace creation takes a name, PRD names are optional and derived from the title, and renames are single-statement writes that leave no redirect or record of the old name.",
+      "summary": "Team workspaces and PRDs get names at creation, and both can be renamed through PATCH routes. Names are claimed atomically, conflicts return 409, and a rename leaves no redirect or record of the old name.",
       "requirements": [
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r1",
           "level": "must",
-          "text": "POST /api/workspaces must take { name: WorkspaceName; title: string } to create a team workspace."
+          "text": "POST /api/workspaces must take `{ name: Name; title: string }`."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r2",
           "level": "must",
-          "text": "Creating a workspace with a name that is taken must return 409 conflict with field \"name\" and the message `<name> is taken` (e.g. `acme is taken`)."
+          "text": "Request bodies must decode `Name` for its format alone, so a malformed name returns the usual `400 InvalidInput` naming the rule it breaks."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r3",
           "level": "must",
-          "text": "Creating a workspace with a reserved name must return 409 conflict with field \"name\" and the message `<name> is used by the app` (e.g. `acme is used by the app`)."
+          "text": "After decoding, the workspace create route must check the reserved list and claim the name itself."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r4",
-          "level": "may",
-          "text": "POST /api/workspaces/:id/documents may take an optional `name`."
+          "level": "must",
+          "text": "A reserved or taken workspace name must return `409 conflict` with `field: \"name\"` and the message `acme is used by the app` (reserved) or `acme is taken` (taken)."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r5",
           "level": "must",
-          "text": "When no name is given on PRD creation, the base name must be nameOf(title), or `prd` when that is null, claimed within the workspace."
+          "text": "`NewWorkspace` in the contract must become `{ name, title }`, and its callers (the viewer's `createWorkspace` and the dev seeder) must move with it."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r6",
-          "level": "must-not",
-          "text": "PATCH /api/documents/:id with { title } must not change the PRD's name."
+          "level": "must",
+          "text": "The viewer's new-workspace form must ask for a title and a name, and suggest the name from the title with `nameOf`."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r7",
           "level": "must",
-          "text": "PATCH /api/workspaces/:id with { name } must rename the workspace, guarded by the workspace.billing policy, and is done by the owner."
+          "text": "The dev seeder must create Acme as `{ name: \"acme\", title: \"Acme\" }`."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r8",
           "level": "must",
-          "text": "PATCH /api/documents/:id with { name } must rename the PRD, guarded by the document.manage policy."
+          "text": "POST /api/workspaces/:id/documents must take an optional `name`."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r9",
           "level": "must",
-          "text": "A rename must write the new name in one statement."
+          "text": "When no PRD name is given, the base name must be `nameOf(title)`, or `prd` when that is null, claimed within the workspace."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r10",
-          "level": "must",
-          "text": "After a rename the old name must be free at once, and nothing may record it."
+          "level": "must-not",
+          "text": "PATCH /api/documents/:id with `{ title }` must never change the PRD's name."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r11",
           "level": "must",
-          "text": "Requests for an old address must get what an address naming nothing gets."
+          "text": "PATCH /api/workspaces/:id must take `{ name }` from the owner, under the `workspace.billing` policy."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r12",
+          "level": "must",
+          "text": "PATCH /api/documents/:id must take `{ name }` under the `document.manage` policy."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r13",
+          "level": "must",
+          "text": "A rename must write the new name in one statement, and the old name must be free at once."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#r14",
           "level": "must-not",
-          "text": "A rename must not create a redirect from the old name."
+          "text": "A rename must not record the old name or make a redirect; requests for the old address get what an address naming nothing gets."
         }
       ],
       "artifacts": [
         {
-          "description": "Creates a team workspace from a name and title; 409 on taken or reserved name.",
-          "fields": [
-            {
-              "description": "The workspace's address name.",
-              "name": "name",
-              "optional": false,
-              "type": "WorkspaceName"
-            },
-            {
-              "description": "The workspace title.",
-              "name": "title",
-              "optional": false,
-              "type": "string"
-            }
-          ],
+          "description": "Creates a team workspace from a name and title, claiming the name.",
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#route:post-api-workspaces",
           "kind": "route",
           "location": "apps/hosted/src/http/workspaces.ts",
           "name": "POST /api/workspaces"
         },
         {
-          "description": "Creates a PRD in a workspace, with an optional name.",
-          "fields": [
-            {
-              "description": "The PRD's name; derived from the title when absent.",
-              "name": "name",
-              "optional": true,
-              "type": "string"
-            }
-          ],
+          "description": "Creates a PRD with an optional name, defaulting from the title.",
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#route:post-api-workspaces-id-documents",
           "kind": "route",
           "location": "apps/hosted/src/http/documents.ts",
           "name": "POST /api/workspaces/:id/documents"
         },
         {
-          "description": "Updates a PRD's title (never the name) or renames it with { name } under document.manage.",
-          "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#route:patch-api-documents-id",
-          "kind": "route",
-          "location": "apps/hosted/src/http/documents.ts",
-          "name": "PATCH /api/documents/:id"
-        },
-        {
-          "description": "Renames a workspace with { name } under workspace.billing, by the owner.",
+          "description": "Renames a workspace; takes `{ name }` from the owner under `workspace.billing`.",
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#route:patch-api-workspaces-id",
           "kind": "route",
           "location": "apps/hosted/src/http/workspaces.ts",
           "name": "PATCH /api/workspaces/:id"
         },
         {
-          "description": "Derives a name from a title, returning null when none can be made.",
+          "description": "Updates a PRD's title, which never changes the name, or renames it with `{ name }` under `document.manage`.",
+          "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#route:patch-api-documents-id",
+          "kind": "route",
+          "location": "apps/hosted/src/http/documents.ts",
+          "name": "PATCH /api/documents/:id"
+        },
+        {
+          "description": "Contract type for creating a workspace.",
+          "fields": [
+            {
+              "description": "The workspace's address name.",
+              "name": "name",
+              "optional": false,
+              "type": "Name"
+            },
+            {
+              "description": "The workspace's title.",
+              "name": "title",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#type:new-workspace",
+          "kind": "type",
+          "location": "packages/contract/src/hosted/api.ts",
+          "name": "NewWorkspace"
+        },
+        {
+          "description": "The viewer's call that creates a workspace, moved to the `{ name, title }` shape.",
+          "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#function:create-workspace",
+          "kind": "function",
+          "location": "apps/viewer/src/hosted/api.ts",
+          "name": "createWorkspace"
+        },
+        {
+          "description": "Suggests a name from a title; returns null when none can be made.",
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#function:name-of",
           "kind": "function",
           "location": null,
           "name": "nameOf",
-          "signature": "nameOf(title)"
+          "signature": "nameOf(title: string): Name | null"
         },
         {
-          "description": "The type of a workspace's name.",
-          "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#type:workspace-name",
-          "kind": "type",
-          "location": null,
-          "name": "WorkspaceName"
-        },
-        {
-          "description": "Tests for naming on create and rename.",
+          "description": "Test file receiving this section's tests.",
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#file:names-test",
           "kind": "file",
           "location": "apps/hosted/test/names.test.ts",
           "name": "apps/hosted/test/names.test.ts"
+        },
+        {
+          "description": "Dev seeder that creates Acme with the new shape.",
+          "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#file:seed",
+          "kind": "file",
+          "location": "scripts/dev-hosted/seed.ts",
+          "name": "scripts/dev-hosted/seed.ts"
         }
       ],
       "tests": [
@@ -54579,7 +54656,7 @@
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#t1",
           "kind": "example",
           "proves": ["prd.launch.addresses#v1"],
-          "text": "The owner of a personal workspace sets the name to `ada` with PATCH, and /api/me then lists `ada`."
+          "text": "The owner of a personal workspace sets the name to `ada` with PATCH, and `/api/me` then lists `ada`."
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#t2",
@@ -54603,16 +54680,21 @@
       "decisions": [
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#d1",
-          "text": "A rename records nothing about the old name and makes no redirect; the old name is free at once and requests for it behave like any address naming nothing.",
-          "why": "Per prd.launch.addresses#v2."
+          "text": "Request bodies decode `Name` for format only; the route checks the reserved list and claims the name.",
+          "why": null
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#d2",
-          "text": "Changing a PRD's title never changes its name; only an explicit name PATCH does.",
+          "text": "Changing a PRD's title never changes its name.",
           "why": null
         },
         {
           "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#d3",
+          "text": "A rename frees the old name at once, records nothing and makes no redirect.",
+          "why": "prd.launch.addresses#v2"
+        },
+        {
+          "id": "spec.hosted-launch.addresses.naming-on-create-and-rename#d4",
           "text": "Resolving names to IDs is left out of this section and covered in the next one.",
           "why": null
         }
@@ -54626,13 +54708,13 @@
           "spec.hosted-launch.addresses.name-columns-and-claiming": "fa86ba73e36210a4f63520bad5c7cd83709da7247273177ce7b1aea23dc3a28d"
         }
       },
-      "indexedFrom": "bc1bd154743a4a21665fadb1d12f2e5567fe3ec1dfd180ae041cee6264bef089"
+      "indexedFrom": "05c8670d0992c03a2fab5e1f4b20fe0453247b77e3d463b07594ddc33f1e3bf6"
     },
     {
       "id": "spec.hosted-launch.addresses.resolving-names",
       "title": "Resolving names",
       "level": 4,
-      "line": 8639,
+      "line": 8642,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54740,7 +54822,7 @@
       "id": "spec.hosted-launch.addresses.rename-settings",
       "title": "Rename settings",
       "level": 4,
-      "line": 8657,
+      "line": 8660,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54858,7 +54940,7 @@
       "id": "spec.hosted-launch.address-routes-by-name",
       "title": "Address routes by name",
       "level": 3,
-      "line": 8677,
+      "line": 8680,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.route-table",
@@ -54987,7 +55069,7 @@
       "id": "spec.hosted-launch.addresses.route-table",
       "title": "Route table and reading paths",
       "level": 4,
-      "line": 8699,
+      "line": 8702,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55009,95 +55091,65 @@
       "defers": [],
       "context": [],
       "tasks": ["t312"],
-      "summary": "Defines the hosted route table, with workspace-scoped PRD list, settings, reader, editor and history routes. It also sets the order in which route.ts reads a path and how guard treats the new routes when signed out.",
+      "summary": "Defines the hosted route table and how route.ts reads a path (app page, workspace, workspace page, PRD) plus legacy forms kept until names resolve, and how guard treats the new routes for signed-out users.",
       "requirements": [
         {
           "id": "spec.hosted-launch.addresses.route-table#r1",
           "level": "must",
-          "text": "The routes `/`, `/explore`, `/shared` and `/invite/<tok>` must behave as in spec.hosted-launch.workspace-screens, apart from `/`, which is covered by `the-prddd-prd`."
+          "text": "route.ts must read a path in order: a first segment in reservedWorkspaceNames is an app page; otherwise the first segment is a workspace name."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#r2",
           "level": "must",
-          "text": "`/<ws>` must show the PRD list."
+          "text": "route.ts must treat a second segment in reservedPrdNames as a workspace page; otherwise the second segment is a PRD name."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#r3",
           "level": "must",
-          "text": "`/<ws>/settings` must show the General settings page: the workspace's name and, for a personal workspace, the person's username."
+          "text": "The hosted routes must be: /, /explore, /shared and /invite/<tok> as in workspace-screens; /<ws> as the PRD list; /<ws>/settings as General (workspace name, and the username for a personal workspace); /<ws>/settings/members, agents and billing as the settings pages; /<ws>/<prd>/<link steps> as the reader; /<ws>/<prd>/edit, /history and /history/<rev> as editor and history."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#r4",
           "level": "must",
-          "text": "`/<ws>/settings/members`, `/<ws>/settings/agents` and `/<ws>/settings/billing` must show the settings pages, moved from `/settings/w/<ws>/…`."
+          "text": "The reader route must read its link steps through linkRoute."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#r5",
           "level": "must",
-          "text": "`/<ws>/<prd>/<link steps>` must show the reader, with the steps read through `linkRoute`."
+          "text": "Until the viewer resolves names, route.ts must keep reading the old forms /w/<ws>, /w/<ws>/d/<doc>-<slug> and /settings/w/<ws>/… before the names, so every commit in between still navigates."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#r6",
           "level": "must",
-          "text": "`/<ws>/<prd>/edit`, `/<ws>/<prd>/history` and `/<ws>/<prd>/history/<rev>` must show the editor and history."
+          "text": "Signed out, guard must return SignInFirst for /<ws> and /<ws>/settings…, whether or not the workspace exists."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#r7",
           "level": "must",
-          "text": "route.ts must treat a first segment in `reservedWorkspaceNames` as an app page."
-        },
-        {
-          "id": "spec.hosted-launch.addresses.route-table#r8",
-          "level": "must",
-          "text": "When the first segment is not reserved, route.ts must read it as a workspace name."
-        },
-        {
-          "id": "spec.hosted-launch.addresses.route-table#r9",
-          "level": "must",
-          "text": "route.ts must treat a second segment in `reservedPrdNames` as a workspace page."
-        },
-        {
-          "id": "spec.hosted-launch.addresses.route-table#r10",
-          "level": "must",
-          "text": "When the second segment is not reserved, route.ts must read it as a PRD name."
-        },
-        {
-          "id": "spec.hosted-launch.addresses.route-table#r11",
-          "level": "must",
-          "text": "`edit` and `history` must not be link step names, so that a third segment is unambiguous."
-        },
-        {
-          "id": "spec.hosted-launch.addresses.route-table#r12",
-          "level": "must",
-          "text": "When signed out, guard must return `SignInFirst` for `/<ws>` and `/<ws>/settings…`, whether or not the workspace exists."
-        },
-        {
-          "id": "spec.hosted-launch.addresses.route-table#r13",
-          "level": "must",
-          "text": "When signed out, guard must return `Open` for `/<ws>/<prd>/…`."
+          "text": "Signed out, guard must return Open for /<ws>/<prd>/…."
         }
       ],
       "artifacts": [
         {
-          "description": "Reads a path into an app page, workspace page, or PRD screen, in a fixed segment order.",
+          "description": "Reads a hosted path into an app page, workspace page, or PRD route, including legacy forms.",
           "id": "spec.hosted-launch.addresses.route-table#file:route-ts",
           "kind": "file",
           "location": "apps/viewer/src/hosted/route.ts",
-          "name": "apps/viewer/src/hosted/route.ts"
+          "name": "route.ts"
         },
         {
-          "description": "The guard that decides SignInFirst or Open for the new routes.",
+          "description": "Route guard that decides SignInFirst or Open for the new routes.",
           "id": "spec.hosted-launch.addresses.route-table#file:guard-ts",
           "kind": "file",
           "location": "apps/viewer/src/hosted/guard.ts",
-          "name": "apps/viewer/src/hosted/guard.ts"
+          "name": "guard.ts"
         },
         {
           "description": "Tests for route reading.",
           "id": "spec.hosted-launch.addresses.route-table#file:route-test-ts",
           "kind": "file",
           "location": "apps/viewer/test/hosted/route.test.ts",
-          "name": "apps/viewer/test/hosted/route.test.ts"
+          "name": "route.test.ts"
         },
         {
           "description": "Reads the link steps of a reader route.",
@@ -55107,36 +55159,42 @@
           "name": "linkRoute"
         },
         {
-          "description": "Set of first-segment names that are app pages rather than workspaces.",
+          "description": "Reserved first-segment names that identify app pages rather than workspaces.",
           "id": "spec.hosted-launch.addresses.route-table#config-key:reserved-workspace-names",
           "kind": "config-key",
           "location": null,
           "name": "reservedWorkspaceNames"
         },
         {
-          "description": "Set of second-segment names that are workspace pages rather than PRDs.",
+          "description": "Reserved second-segment names that identify workspace pages rather than PRDs.",
           "id": "spec.hosted-launch.addresses.route-table#config-key:reserved-prd-names",
           "kind": "config-key",
           "location": null,
           "name": "reservedPrdNames"
         },
         {
-          "description": "Decides access for a route, returning SignInFirst or Open when signed out.",
-          "id": "spec.hosted-launch.addresses.route-table#function:guard",
-          "kind": "function",
-          "location": "apps/viewer/src/hosted/guard.ts",
-          "name": "guard",
-          "values": ["SignInFirst", "Open"]
+          "description": "Guard result sending a signed-out user to sign in.",
+          "id": "spec.hosted-launch.addresses.route-table#status:sign-in-first",
+          "kind": "status",
+          "location": null,
+          "name": "SignInFirst"
         },
         {
-          "description": "The PRD list of a workspace.",
+          "description": "Guard result allowing access.",
+          "id": "spec.hosted-launch.addresses.route-table#status:open",
+          "kind": "status",
+          "location": null,
+          "name": "Open"
+        },
+        {
+          "description": "The PRD list for a workspace.",
           "id": "spec.hosted-launch.addresses.route-table#route:ws",
           "kind": "route",
           "location": null,
           "name": "/<ws>"
         },
         {
-          "description": "General settings page.",
+          "description": "General settings: workspace name, and username for a personal workspace.",
           "id": "spec.hosted-launch.addresses.route-table#route:ws-settings",
           "kind": "route",
           "location": null,
@@ -55150,14 +55208,14 @@
           "name": "/<ws>/settings/members, agents, billing"
         },
         {
-          "description": "The reader.",
+          "description": "The reader, with steps read through linkRoute.",
           "id": "spec.hosted-launch.addresses.route-table#route:ws-prd-link-steps",
           "kind": "route",
           "location": null,
           "name": "/<ws>/<prd>/<link steps>"
         },
         {
-          "description": "The editor and history.",
+          "description": "The editor and history screens.",
           "id": "spec.hosted-launch.addresses.route-table#route:ws-prd-edit-history",
           "kind": "route",
           "location": null,
@@ -55169,40 +55227,41 @@
           "id": "spec.hosted-launch.addresses.route-table#t1",
           "kind": "example",
           "proves": [],
-          "text": "`/acme/roadmap/section/prd.goal` reads as the reader with one section step."
+          "text": "/acme/roadmap/section/prd.goal reads as the reader with one section step."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#t2",
           "kind": "example",
           "proves": [],
-          "text": "`/acme/settings/members` reads as the members settings page."
+          "text": "/acme/settings/members reads as the members settings page."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#t3",
           "kind": "example",
           "proves": [],
-          "text": "`/settings` reads as an app page."
+          "text": "/settings reads as an app page."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.route-table#t4",
+          "kind": "example",
+          "proves": [],
+          "text": "/w/<ws>/d/<doc>-roadmap still reads as the reader."
         }
       ],
       "decisions": [
         {
           "id": "spec.hosted-launch.addresses.route-table#d1",
-          "text": "Settings pages move from `/settings/w/<ws>/…` to `/<ws>/settings/…`.",
-          "why": null
+          "text": "Old route forms are read before names so they never shadow a workspace name.",
+          "why": "The old forms start with w and settings, which are reserved names."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#d2",
-          "text": "Paths are read in a fixed order: reserved first segment, then workspace name, then reserved second segment, then PRD name.",
-          "why": null
+          "text": "A third segment is unambiguous, so edit and history can sit beside link steps.",
+          "why": "edit and history are not link step names."
         },
         {
           "id": "spec.hosted-launch.addresses.route-table#d3",
-          "text": "`edit` and `history` are not link step names.",
-          "why": "A third segment is then unambiguous."
-        },
-        {
-          "id": "spec.hosted-launch.addresses.route-table#d4",
-          "text": "This section leaves out name resolution, the unavailable page, the settings screens and `prd connect`.",
+          "text": "This section leaves out name resolution, the unavailable page, the settings screens and prd connect.",
           "why": null
         }
       ],
@@ -55221,13 +55280,13 @@
           "spec.viewer.deep-links.opening-a-link": "f40a0dd026edc0249b8e9d326d27e65ffb31ba6f53e0dbe4cac1f7681baafc9d"
         }
       },
-      "indexedFrom": "bce9df584092be4f29f7d667f17f2d7c04b6a41050d1dd93d0ffef62813ccd51"
+      "indexedFrom": "e69f39decf0dd45268d08137933c02ad982a96dd6800dc21cdce01ce9cce8cc6"
     },
     {
       "id": "spec.hosted-launch.addresses.viewer-names",
       "title": "Viewer name resolution and links",
       "level": 4,
-      "line": 8736,
+      "line": 8742,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55235,14 +55294,18 @@
       "files": [
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/src/hosted/api.ts",
+        "apps/viewer/src/hosted/route.ts",
         "apps/viewer/src/hosted/view/documentListView.ts",
-        "apps/viewer/test/hosted/names.scene.test.ts"
+        "apps/hosted/src/http/billing.ts",
+        "apps/hosted/src/entitlements.ts",
+        "apps/viewer/test/hosted/names.scene.test.ts",
+        "apps/hosted/test/names.test.ts"
       ],
       "dependsOn": ["spec.hosted-launch.addresses.route-table"],
       "defers": [],
       "context": [],
       "tasks": ["t313"],
-      "summary": "The hosted viewer resolves names in an address through /api/resolve, keeps IDs in its Model, and writes every link using names. It shows each PRD's name in the list and draws the same unavailable screen whenever resolve refuses.",
+      "summary": "The viewer resolves names in addresses via /api/resolve, keeps IDs in its Model, and writes all links with names. It also removes the old route forms, moves server settings links to name-based billing URLs, and shows the unavailable wording when resolve refuses.",
       "requirements": [
         {
           "id": "spec.hosted-launch.addresses.viewer-names#r1",
@@ -55252,7 +55315,7 @@
         {
           "id": "spec.hosted-launch.addresses.viewer-names#r2",
           "level": "must",
-          "text": "The viewer must keep the resolved IDs in its Model, so that every API call stays keyed by ID."
+          "text": "The viewer must keep the resolved IDs in its Model, so every API call stays keyed by ID."
         },
         {
           "id": "spec.hosted-launch.addresses.viewer-names#r3",
@@ -55272,17 +55335,32 @@
         {
           "id": "spec.hosted-launch.addresses.viewer-names#r6",
           "level": "must",
-          "text": "When `/api/resolve` refuses, the viewer must draw the same words as the unavailable page: title `Not available`, the text `This page is not available. It may not exist, or you may not have access.`, and \"Sign in\" when signed out."
+          "text": "The old route forms, including `/w/<ws>`, must be removed from `route.ts`."
         },
         {
           "id": "spec.hosted-launch.addresses.viewer-names#r7",
+          "level": "must",
+          "text": "The billing return URL in `billing.ts` must be `<origin>/<ws>/settings/billing`, built from the workspace's name."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.viewer-names#r8",
+          "level": "must",
+          "text": "The upgrade URL of `limit-reached` in `entitlements.ts` must be `<origin>/<ws>/settings/billing`, built from the workspace's name."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.viewer-names#r9",
+          "level": "must",
+          "text": "When `/api/resolve` refuses, the viewer must draw the same words as the unavailable page: title `Not available`, the text `This page is not available. It may not exist, or you may not have access.`, and \"Sign in\" when signed out."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.viewer-names#r10",
           "level": "must-not",
-          "text": "When `/api/resolve` refuses, the viewer must not show a title or any word of the PRD."
+          "text": "When `/api/resolve` refuses, the viewer must not show any title or any word of the PRD."
         }
       ],
       "artifacts": [
         {
-          "description": "API route the viewer calls to resolve the names in an address to IDs; it may refuse.",
+          "description": "Endpoint the viewer uses to resolve the names in an address to IDs; it can refuse.",
           "id": "spec.hosted-launch.addresses.viewer-names#route:api-resolve",
           "kind": "route",
           "location": null,
@@ -55296,32 +55374,39 @@
           "name": "linkRoute"
         },
         {
-          "description": "Hosted viewer update file touched by this section.",
-          "id": "spec.hosted-launch.addresses.viewer-names#file:apps-viewer-src-hosted-update-ts",
+          "description": "Viewer route file from which the old route forms are removed.",
+          "id": "spec.hosted-launch.addresses.viewer-names#file:route-ts",
           "kind": "file",
-          "location": "apps/viewer/src/hosted/update.ts",
-          "name": "apps/viewer/src/hosted/update.ts"
+          "location": "apps/viewer/src/hosted/route.ts",
+          "name": "apps/viewer/src/hosted/route.ts"
         },
         {
-          "description": "Hosted viewer API file touched by this section.",
-          "id": "spec.hosted-launch.addresses.viewer-names#file:apps-viewer-src-hosted-api-ts",
+          "description": "Holds the billing return URL, which becomes name-based.",
+          "id": "spec.hosted-launch.addresses.viewer-names#file:billing-ts",
           "kind": "file",
-          "location": "apps/viewer/src/hosted/api.ts",
-          "name": "apps/viewer/src/hosted/api.ts"
+          "location": "apps/hosted/src/http/billing.ts",
+          "name": "apps/hosted/src/http/billing.ts"
+        },
+        {
+          "description": "Holds the upgrade URL of `limit-reached`, which becomes name-based.",
+          "id": "spec.hosted-launch.addresses.viewer-names#file:entitlements-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/entitlements.ts",
+          "name": "apps/hosted/src/entitlements.ts"
         },
         {
           "description": "PRD list view that shows each PRD's name beside its title.",
-          "id": "spec.hosted-launch.addresses.viewer-names#file:apps-viewer-src-hosted-view-document-list-view-ts",
+          "id": "spec.hosted-launch.addresses.viewer-names#file:document-list-view-ts",
           "kind": "file",
           "location": "apps/viewer/src/hosted/view/documentListView.ts",
           "name": "apps/viewer/src/hosted/view/documentListView.ts"
         },
         {
-          "description": "Scene test file for name resolution and links.",
-          "id": "spec.hosted-launch.addresses.viewer-names#file:apps-viewer-test-hosted-names-scene-test-ts",
-          "kind": "file",
-          "location": "apps/viewer/test/hosted/names.scene.test.ts",
-          "name": "apps/viewer/test/hosted/names.scene.test.ts"
+          "description": "Error whose upgrade URL points to the workspace's billing settings by name.",
+          "id": "spec.hosted-launch.addresses.viewer-names#status:limit-reached",
+          "kind": "status",
+          "location": "apps/hosted/src/entitlements.ts",
+          "name": "limit-reached"
         }
       ],
       "tests": [
@@ -55329,29 +55414,40 @@
           "id": "spec.hosted-launch.addresses.viewer-names#t1",
           "kind": "scene",
           "proves": ["prd.launch.addresses#v3"],
-          "text": "With the stub API, a name that names nothing and a private PRD give the same unavailable screen, with no title."
+          "text": "A Scene test with the stub API finds the same unavailable screen, with no title, for a name that names nothing and for a private PRD."
         },
         {
           "id": "spec.hosted-launch.addresses.viewer-names#t2",
           "kind": "example",
           "proves": [],
           "text": "A link the viewer copies is the name address followed by its steps, and it opens on the same steps."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.viewer-names#t3",
+          "kind": "example",
+          "proves": [],
+          "text": "A `limit-reached` error's upgrade URL and the billing return URL for Acme are `/acme/settings/billing`, and `/w/<ws>` no longer reads as a route."
         }
       ],
       "decisions": [
         {
           "id": "spec.hosted-launch.addresses.viewer-names#d1",
-          "text": "The Model keeps IDs and API calls stay keyed by ID, while links use names.",
+          "text": "The viewer keeps IDs in its Model and keys every API call by ID, while links use names.",
           "why": null
         },
         {
           "id": "spec.hosted-launch.addresses.viewer-names#d2",
-          "text": "A refused resolve draws the same words as the unavailable page, with no title, so a missing name and a private PRD look the same.",
+          "text": "The old route forms are removed from `route.ts` now that the viewer is on names.",
           "why": null
         },
         {
           "id": "spec.hosted-launch.addresses.viewer-names#d3",
-          "text": "The section leaves out the hosted page response, the settings screens and `prd connect`; the unavailable page itself is built in `spec.hosted-launch.addresses.unavailable-page`.",
+          "text": "The section leaves out the hosted page response, the settings screens and `prd connect`.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.addresses.viewer-names#d4",
+          "text": "The unavailable page itself is built in `spec.hosted-launch.addresses.unavailable-page`; this section only reuses its words in the viewer.",
           "why": null
         }
       ],
@@ -55364,13 +55460,13 @@
           "spec.hosted-launch.addresses.route-table": "bce9df584092be4f29f7d667f17f2d7c04b6a41050d1dd93d0ffef62813ccd51"
         }
       },
-      "indexedFrom": "d064696b034429ca4f940ef25cfd2c96188d3755dc9a537906931bd514e7c6e8"
+      "indexedFrom": "d5861862331fd7f1fec0a84b01b18d62ae17961a19579bf0b02df15f3737dd14"
     },
     {
       "id": "spec.hosted-launch.addresses.unavailable-page",
       "title": "Unavailable page",
       "level": 4,
-      "line": 8755,
+      "line": 8764,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55380,77 +55476,148 @@
         "apps/hosted/src/worker.ts",
         "apps/hosted/src/http/public.ts",
         "apps/hosted/src/d1/search.ts",
+        "apps/hosted/src/viewer-assets.ts",
+        "apps/viewer/src/public-article.ts",
         "packages/contract/src/hosted/api.ts",
         "apps/hosted/test/unavailable.test.ts"
       ],
-      "dependsOn": ["spec.hosted-launch.addresses.route-table"],
+      "dependsOn": [
+        "spec.hosted-launch.addresses.route-table",
+        "spec.hosted-launch.addresses.viewer-names"
+      ],
       "defers": [],
       "context": [],
       "tasks": ["t315"],
-      "summary": "Builds a single uniform \"Not available\" 404 page for unknown workspaces, unknown PRDs, and private PRDs the reader cannot open, so the three cases are indistinguishable. The worker serves it for those cases.",
+      "summary": "Builds one identical unavailable page (404, noindex) for unknown workspace, unknown PRD, and inaccessible private PRD addresses. Moves the public reader, canonical URLs, sitemap, search rows and article links to name-based addresses, and makes the Worker run first for every non-build path.",
       "requirements": [
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#r1",
           "level": "must",
-          "text": "page.ts must give one response to everything a reader cannot open: an address whose workspace name names nothing, an address whose PRD name names nothing, and a private PRD for a reader who is signed out or without access."
+          "text": "page.ts must give one response for every address a reader cannot open: a workspace name that names nothing, a PRD name that names nothing, and a private PRD for a signed-out reader or one without access."
         },
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#r2",
           "level": "must",
-          "text": "The unavailable response must have status 404."
+          "text": "The unavailable response must be status 404, noindex, with the title `Not available` and the text `This page is not available. It may not exist, or you may not have access.`, and show \"Sign in\" when the reader is signed out."
         },
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#r3",
           "level": "must",
-          "text": "The unavailable response must be noindex."
+          "text": "The unavailable response's bytes must be the same in every case, so it reveals no word of the PRD."
         },
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#r4",
           "level": "must",
-          "text": "The unavailable response must have the title `Not available`."
+          "text": "worker.ts must serve the unavailable page for the three unavailable cases."
         },
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#r5",
           "level": "must",
-          "text": "The unavailable response must contain the text `This page is not available. It may not exist, or you may not have access.`"
+          "text": "The server-rendered public reader in public.ts must move from /w/:ws/d/:doc to /<ws>/<prd> and its steps."
         },
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#r6",
           "level": "must",
-          "text": "The unavailable response must show \"Sign in\" when the reader is signed out."
+          "text": "Canonical URLs and /sitemap.xml entries must be written by name, with no URL of the /w/ form."
         },
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#r7",
           "level": "must",
-          "text": "The bytes of the unavailable response must be the same in every one of the three cases."
+          "text": "Search rows, and the contract's search result, must carry the workspace and PRD names so every link the server gives out is an address by name."
         },
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#r8",
           "level": "must",
-          "text": "worker.ts must serve the unavailable response for the three cases: unknown workspace, unknown PRD, and private PRD without access."
+          "text": "A public article's links to other PRDs in public-article.ts must be written as addresses by name, from names its links now carry."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.unavailable-page#r9",
+          "level": "must",
+          "text": "runWorkerFirst in viewer-assets.ts must drop /w/* and run the Worker first for every path except the build's own files."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.unavailable-page#r10",
+          "level": "must",
+          "text": "The Worker must answer a public PRD's page and the unavailable page itself, and hand every other navigation to the viewer's index.html through the assets binding."
         }
       ],
       "artifacts": [
         {
-          "description": "Renders the single unavailable response for everything a reader cannot open.",
+          "description": "Renders the single unavailable response.",
           "id": "spec.hosted-launch.addresses.unavailable-page#file:page-ts",
           "kind": "file",
           "location": "apps/hosted/src/render/page.ts",
           "name": "page.ts"
         },
         {
-          "description": "Worker that serves the unavailable response for the three unopenable cases.",
+          "description": "Worker that serves the unavailable page, public PRD pages, and hands other navigations to the assets binding.",
           "id": "spec.hosted-launch.addresses.unavailable-page#file:worker-ts",
           "kind": "file",
           "location": "apps/hosted/src/worker.ts",
           "name": "worker.ts"
         },
         {
-          "description": "Tests for the unavailable page.",
+          "description": "Server-rendered public reader, moved to name-based addresses, canonical URLs and sitemap.",
+          "id": "spec.hosted-launch.addresses.unavailable-page#file:public-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/http/public.ts",
+          "name": "public.ts"
+        },
+        {
+          "description": "Search rows that carry workspace and PRD names.",
+          "id": "spec.hosted-launch.addresses.unavailable-page#file:search-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/d1/search.ts",
+          "name": "search.ts"
+        },
+        {
+          "description": "Holds runWorkerFirst for the assets binding.",
+          "id": "spec.hosted-launch.addresses.unavailable-page#file:viewer-assets-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/viewer-assets.ts",
+          "name": "viewer-assets.ts"
+        },
+        {
+          "description": "Public article rendering, with links to other PRDs written by name.",
+          "id": "spec.hosted-launch.addresses.unavailable-page#file:public-article-ts",
+          "kind": "file",
+          "location": "apps/viewer/src/public-article.ts",
+          "name": "public-article.ts"
+        },
+        {
+          "description": "Contract whose search result carries workspace and PRD names.",
+          "id": "spec.hosted-launch.addresses.unavailable-page#file:api-ts",
+          "kind": "file",
+          "location": "packages/contract/src/hosted/api.ts",
+          "name": "api.ts"
+        },
+        {
+          "description": "Tests for the unavailable page and name-based addresses.",
           "id": "spec.hosted-launch.addresses.unavailable-page#file:unavailable-test-ts",
           "kind": "file",
           "location": "apps/hosted/test/unavailable.test.ts",
           "name": "unavailable.test.ts"
+        },
+        {
+          "description": "Assets setting listing which paths run the Worker first; now every path except the build's own files.",
+          "id": "spec.hosted-launch.addresses.unavailable-page#config-key:run-worker-first",
+          "kind": "config-key",
+          "location": "apps/hosted/src/viewer-assets.ts",
+          "name": "runWorkerFirst"
+        },
+        {
+          "description": "Sitemap listing public PRDs by name-based URL.",
+          "id": "spec.hosted-launch.addresses.unavailable-page#route:sitemap-xml",
+          "kind": "route",
+          "location": "apps/hosted/src/http/public.ts",
+          "name": "/sitemap.xml"
+        },
+        {
+          "description": "Name-based address of the public reader and its steps, replacing /w/:ws/d/:doc.",
+          "id": "spec.hosted-launch.addresses.unavailable-page#route:ws-prd",
+          "kind": "route",
+          "location": "apps/hosted/src/http/public.ts",
+          "name": "/<ws>/<prd>"
         }
       ],
       "tests": [
@@ -55458,19 +55625,41 @@
           "id": "spec.hosted-launch.addresses.unavailable-page#t1",
           "kind": "example",
           "proves": ["prd.launch.addresses#v3"],
-          "text": "Signed out, GET /nope/roadmap and GET /acme/launch-plan (Launch plan is private) give byte-for-byte identical responses: 404, title `Not available`, no word of the PRD."
+          "text": "Signed out, GET /nope/roadmap and GET /acme/launch-plan (Launch plan private) give byte-for-byte identical responses: 404, title `Not available`, no word of the PRD."
         },
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#t2",
           "kind": "property",
           "proves": [],
           "text": "Over generated names and private PRDs, the signed-out response for a private PRD's address equals the one for a random unused name."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.unavailable-page#t3",
+          "kind": "example",
+          "proves": [],
+          "text": "/sitemap.xml and a public search for Roadmap list /acme/roadmap, and no URL of the /w/ form."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.unavailable-page#t4",
+          "kind": "integration",
+          "proves": [],
+          "text": "In the Workers pool, a browser navigation (Accept: text/html) to /nope/roadmap gets the unavailable page with 404, and one to /acme/settings gets the viewer's index.html."
         }
       ],
       "decisions": [
         {
           "id": "spec.hosted-launch.addresses.unavailable-page#d1",
-          "text": "The viewer's drawing of the same words is left out of this section; it is in spec.hosted-launch.addresses.viewer-names.",
+          "text": "Unknown workspace, unknown PRD and inaccessible private PRD share one byte-identical 404 response.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.addresses.unavailable-page#d2",
+          "text": "runWorkerFirst drops /w/* and runs the Worker first for every path except the build's own files, since an address by name is any path.",
+          "why": "An address by name is any path."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.unavailable-page#d3",
+          "text": "The viewer's drawing of the same words is left out of this section and belongs to spec.hosted-launch.addresses.viewer-names.",
           "why": null
         }
       ],
@@ -55483,13 +55672,13 @@
           "spec.hosted-launch.addresses.route-table": "bce9df584092be4f29f7d667f17f2d7c04b6a41050d1dd93d0ffef62813ccd51"
         }
       },
-      "indexedFrom": "c52f9a16c9f02448241fda7f5f5e4af068e53783f4f2410326aa133401a5c10e"
+      "indexedFrom": "0f2586d7267999799bd67d78183557bfd03990754dd1e4aa3e23d2d29ac65e61"
     },
     {
       "id": "spec.hosted-launch.addresses.connect-by-address",
       "title": "Connect by address",
       "level": 4,
-      "line": 8779,
+      "line": 8791,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55503,27 +55692,32 @@
       "defers": [],
       "context": [],
       "tasks": ["t316"],
-      "summary": "Makes `prd connect <address>` parse an address of the form `<origin>/<ws>/<prd>`, resolve it through `/api/resolve`, and only then sign in. Old `/w/…` addresses are refused with a message naming the expected form.",
+      "summary": "Adds `prd connect <address>`, which reads an address of the form `<origin>/<ws>/<prd>`, signs the person in through the existing device sign-in, and then resolves the address with `/api/resolve` as that person. Old `/w/…` addresses are refused.",
       "requirements": [
         {
           "id": "spec.hosted-launch.addresses.connect-by-address#r1",
           "level": "must",
-          "text": "`prd connect <address>` must read the address as `<origin>/<ws>/<prd>`."
+          "text": "`prd connect <address>` must read an address of the form `<origin>/<ws>/<prd>`."
         },
         {
           "id": "spec.hosted-launch.addresses.connect-by-address#r2",
           "level": "must",
-          "text": "`prd connect` must resolve the address with `/api/resolve` before it signs in."
+          "text": "`prd connect` must sign the person in first, through the existing `asPerson` device sign-in in `commands/connect.ts`, before it resolves the address."
         },
         {
           "id": "spec.hosted-launch.addresses.connect-by-address#r3",
           "level": "must",
-          "text": "`prd connect` must refuse an address of the old `/w/…` form, and the refusal must name the form it expects."
+          "text": "After signing in, `prd connect` must resolve the address with `/api/resolve` as that person, because the resolver answers a private PRD only to someone who can read it."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.connect-by-address#r4",
+          "level": "must",
+          "text": "An address of the old `/w/…` form must be refused, and the refusal must name the form the command expects."
         }
       ],
       "artifacts": [
         {
-          "description": "CLI command that takes an address `<origin>/<ws>/<prd>`, resolves it, then signs in.",
+          "description": "CLI command that takes an address `<origin>/<ws>/<prd>`, signs in, and resolves the address as that person.",
           "id": "spec.hosted-launch.addresses.connect-by-address#command:prd-connect",
           "kind": "command",
           "location": "packages/cli/src/commands/connect.ts",
@@ -55531,18 +55725,32 @@
           "signature": "prd connect <address>"
         },
         {
-          "description": "Endpoint that `prd connect` calls to resolve an address before signing in.",
+          "description": "The existing device sign-in that connect uses before resolving an address.",
+          "id": "spec.hosted-launch.addresses.connect-by-address#function:as-person",
+          "kind": "function",
+          "location": "packages/cli/src/commands/connect.ts",
+          "name": "asPerson"
+        },
+        {
+          "description": "Resolver endpoint that answers a private PRD only to someone who can read it.",
           "id": "spec.hosted-launch.addresses.connect-by-address#route:api-resolve",
           "kind": "route",
           "location": null,
           "name": "/api/resolve"
         },
         {
-          "description": "CLI hosted client file in the section's file list.",
+          "description": "Hosted client file this section changes.",
           "id": "spec.hosted-launch.addresses.connect-by-address#file:hosted-client-ts",
           "kind": "file",
           "location": "packages/cli/src/hosted-client.ts",
           "name": "packages/cli/src/hosted-client.ts"
+        },
+        {
+          "description": "Connect command file this section changes.",
+          "id": "spec.hosted-launch.addresses.connect-by-address#file:connect-ts",
+          "kind": "file",
+          "location": "packages/cli/src/commands/connect.ts",
+          "name": "packages/cli/src/commands/connect.ts"
         },
         {
           "description": "Test file for the connect command.",
@@ -55558,11 +55766,32 @@
           "kind": "example",
           "proves": [],
           "text": "`prd connect http://localhost:4460/acme/roadmap` resolves the document, and a `/w/…` address is refused."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.connect-by-address#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "With no stored credentials, connecting to the person's own private PRD by its address signs in and then resolves it."
         }
       ],
       "decisions": [
         {
           "id": "spec.hosted-launch.addresses.connect-by-address#d1",
+          "text": "Sign in before resolving, so the address is resolved as the signed-in person.",
+          "why": "The resolver answers a private PRD only to someone who can read it."
+        },
+        {
+          "id": "spec.hosted-launch.addresses.connect-by-address#d2",
+          "text": "Reuse the existing `asPerson` device sign-in in `commands/connect.ts` rather than adding a new sign-in.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.addresses.connect-by-address#d3",
+          "text": "Refuse the old `/w/…` address form, naming the expected form, instead of accepting it.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.addresses.connect-by-address#d4",
           "text": "This section leaves out the viewer and the hosted page.",
           "why": null
         }
@@ -55576,13 +55805,13 @@
           "spec.hosted-launch.addresses.route-table": "bce9df584092be4f29f7d667f17f2d7c04b6a41050d1dd93d0ffef62813ccd51"
         }
       },
-      "indexedFrom": "389f8c0df35b09934ab4010dc8c1000f6904d74946065c65e7062302b5d971e0"
+      "indexedFrom": "d5336a4c43892609cb6cc48de1f1adbf0fd5ca030796bb04882685db50a16552"
     },
     {
       "id": "spec.refactors",
       "title": "Refactors",
       "level": 2,
-      "line": 8794,
+      "line": 8806,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.refactors.service-factories",
@@ -55615,7 +55844,7 @@
       "id": "spec.refactors.service-factories",
       "title": "Service factories",
       "level": 3,
-      "line": 8796,
+      "line": 8808,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -55795,7 +56024,7 @@
       "id": "spec.refactors.optional-services",
       "title": "Optional services",
       "level": 3,
-      "line": 8816,
+      "line": 8828,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -55969,7 +56198,7 @@
       "id": "spec.refactors.branching-conversations",
       "title": "Branching conversations",
       "level": 3,
-      "line": 8829,
+      "line": 8841,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56234,7 +56463,7 @@
       "id": "spec.refactors.carrying-context",
       "title": "Carrying context",
       "level": 3,
-      "line": 8842,
+      "line": 8854,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56382,7 +56611,7 @@
       "id": "spec.refactors.errors-that-render-themselves",
       "title": "Errors that render themselves",
       "level": 3,
-      "line": 8855,
+      "line": 8867,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56620,7 +56849,7 @@
       "id": "spec.refactors.atomic-writes",
       "title": "Atomic writes",
       "level": 3,
-      "line": 8870,
+      "line": 8882,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56769,7 +56998,7 @@
       "id": "spec.refactors.variant-schemas",
       "title": "Variant schemas",
       "level": 3,
-      "line": 8908,
+      "line": 8920,
       "parent": "spec.refactors",
       "children": [],
       "human": false,

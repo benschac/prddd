@@ -1865,7 +1865,7 @@ flowchart BT
   end
   subgraph s171["Stack 171 · hosted-launch"]
     direction BT
-    t316["t316 · 316-connect-a-repo-by-a-prd-s-name-address<br/>Connect a repo by a PRD's name address<br/>wt-92"]
+    t316["t316 · 316-connect-a-repo-to-a-hosted-prd-by-its-workspace-and-prd-address<br/>Connect a repo to a hosted PRD by its workspace and PRD address<br/>wt-92"]
   end
   main --> t1
   main --> t2
@@ -2437,6 +2437,7 @@ flowchart BT
   t313 -.-> t314
   t215 -.-> t315
   t311 -.-> t315
+  t313 -.-> t315
   t227 -.-> t316
   t311 -.-> t316
   class t1,t3,t20,t31,t32,t58,t60,t62,t80,t105,t111,t112,t116,t118,t120,t121,t122,t138,t139,t140,t142,t144,t145,t148,t149,t150,t152,t154,t155,t158,t171,t175,t176,t179,t196,t198,t199,t200,t201,t203,t205,t206,t207,t208,t209,t212,t228,t231,t237,t238,t246,t247,t248,t249,t253,t257,t258,t281,t299,t306,t307 opus
@@ -8587,7 +8588,7 @@ update documents set name = 'doc-' || substr(id, 5);
 create unique index documents_name on documents(workspace_id, name);
 ```
 
-Personal and team workspaces share the one index, so a person's username and a team's name are one namespace. The contract's `Workspace` renames its display `name` to `title` and gains `name: WorkspaceName`; `Document` gains `name: PrdName`. Every reader of the old display field moves to `title` in this section, as the type checker lists them, so the commit passes its checks. `personalWorkspaceName` becomes the personal workspace's title.
+Personal and team workspaces share the one index, so a person's username and a team's name are one namespace. The contract's `Workspace` renames its display `name` to `title` and gains `name: WorkspaceName`; `Document` gains `name: PrdName`. Every reader of the old display field moves to `title` in this section, as the type checker lists them, so the commit passes its checks. `NewWorkspace` still carries the display text as `name` here, checked as `Workspace.fields.title`; the next section changes the request. `personalWorkspaceName` becomes the personal workspace's title.
 
 `directory.ts` reads `name` in its document columns, and its insert claims a PRD name from the title as below (`nameOf(title)`, or `prd` when that is null), so no document is ever stored without a name. Taking a name from the request is the next section's.
 
@@ -8607,10 +8608,12 @@ This section leaves out the routes that take a name from a request, renames and 
 #### Naming on create and rename {#spec.hosted-launch.addresses.naming-on-create-and-rename}
 
 - Implements: `prd.launch.addresses`
-- Files: `apps/hosted/src/http/workspaces.ts`, `apps/hosted/src/http/documents.ts`, `apps/hosted/test/names.test.ts`
+- Files: `apps/hosted/src/http/workspaces.ts`, `apps/hosted/src/http/documents.ts`, `packages/contract/src/hosted/api.ts`, `apps/viewer/src/hosted/api.ts`, `apps/viewer/src/hosted/update.ts`, `apps/viewer/src/hosted/view/switcherView.ts`, `scripts/dev-hosted/seed.ts`, `apps/hosted/test/names.test.ts`
 - Depends on: `spec.hosted-launch.addresses.name-columns-and-claiming`
 
 A team workspace asks for its name. `POST /api/workspaces` takes `{ name: Name; title: string }`. Request bodies decode `Name`, the format alone, so a malformed name is the usual `400 InvalidInput` naming the rule it breaks. The route then checks the reserved list and claims the name itself: a reserved or taken name is `409 conflict` with `field: "name"` and the message `acme is used by the app`, or `acme is taken`.
+
+`NewWorkspace` in the contract becomes `{ name, title }` in this section, and its callers move with it: the viewer's `createWorkspace`, whose new-workspace form asks for a title and a name and suggests the name from the title with `nameOf`, and the dev seeder in `scripts/dev-hosted/seed.ts`, which creates Acme as `{ name: "acme", title: "Acme" }`.
 
 A PRD's name:
 
@@ -8722,6 +8725,8 @@ The hosted routes become:
 
 `edit` and `history` are not link step names, so a third segment is unambiguous.
 
+Until the viewer resolves names (`spec.hosted-launch.addresses.viewer-names`), `route.ts` keeps reading the old forms, `/w/<ws>`, `/w/<ws>/d/<doc>-<slug>` and `/settings/w/<ws>/…`, before the names, so every commit in between still navigates. The old forms start with `w` and `settings`, which are reserved, so they never shadow a name.
+
 `guard` reads the new routes the way it read the old ones:
 
 - Signed out, `/<ws>` and `/<ws>/settings…` are `SignInFirst`, whether the workspace exists or not.
@@ -8732,16 +8737,19 @@ This section leaves out name resolution, the unavailable page, the settings scre
 Tests:
 
 - `route.test.ts` checks that `/acme/roadmap/section/prd.goal` reads as the reader with one section step, `/acme/settings/members` reads as members, and `/settings` reads as an app page.
+- `/w/<ws>/d/<doc>-roadmap` still reads as the reader.
 
 #### Viewer name resolution and links {#spec.hosted-launch.addresses.viewer-names}
 
 - Implements: `prd.launch.addresses`
-- Files: `apps/viewer/src/hosted/update.ts`, `apps/viewer/src/hosted/api.ts`, `apps/viewer/src/hosted/view/documentListView.ts`, `apps/viewer/test/hosted/names.scene.test.ts`
+- Files: `apps/viewer/src/hosted/update.ts`, `apps/viewer/src/hosted/api.ts`, `apps/viewer/src/hosted/route.ts`, `apps/viewer/src/hosted/view/documentListView.ts`, `apps/hosted/src/http/billing.ts`, `apps/hosted/src/entitlements.ts`, `apps/viewer/test/hosted/names.scene.test.ts`, `apps/hosted/test/names.test.ts`
 - Depends on: `spec.hosted-launch.addresses.route-table`
 
 The viewer resolves the names in an address with `/api/resolve` and keeps the IDs in its Model, so every API call stays keyed by ID. Every link the viewer writes, copies or pushes uses the names. The steps of a reader address are read through `linkRoute`.
 
 The PRD list shows each PRD's name beside its title.
+
+With the viewer on names, this section removes the old forms from `route.ts`. The server's own links to settings move too: the billing return URL in `billing.ts` and the upgrade URL of `limit-reached` in `entitlements.ts` become `<origin>/<ws>/settings/billing`, built from the workspace's name.
 
 When `/api/resolve` refuses, the viewer draws the same words as the unavailable page: title `Not available`, the text `This page is not available. It may not exist, or you may not have access.` and "Sign in" when signed out. It shows no title and no word of the PRD. The page itself is built in `spec.hosted-launch.addresses.unavailable-page`.
 
@@ -8751,12 +8759,13 @@ Tests:
 
 - A Scene test with the stub API finds the same unavailable screen for a name that names nothing and for a private PRD, with no title. (proves prd.launch.addresses#v3)
 - A link the viewer copies is the name address followed by its steps, and it opens on the same steps.
+- A `limit-reached` error's upgrade URL and the billing return URL for Acme are `/acme/settings/billing`, and `/w/<ws>` no longer reads as a route.
 
 #### Unavailable page {#spec.hosted-launch.addresses.unavailable-page}
 
 - Implements: `prd.launch.addresses`
-- Files: `apps/hosted/src/render/page.ts`, `apps/hosted/src/worker.ts`, `apps/hosted/src/http/public.ts`, `apps/hosted/src/d1/search.ts`, `packages/contract/src/hosted/api.ts`, `apps/hosted/test/unavailable.test.ts`
-- Depends on: `spec.hosted-launch.addresses.route-table`
+- Files: `apps/hosted/src/render/page.ts`, `apps/hosted/src/worker.ts`, `apps/hosted/src/http/public.ts`, `apps/hosted/src/d1/search.ts`, `apps/hosted/src/viewer-assets.ts`, `apps/viewer/src/public-article.ts`, `packages/contract/src/hosted/api.ts`, `apps/hosted/test/unavailable.test.ts`
+- Depends on: `spec.hosted-launch.addresses.route-table`, `spec.hosted-launch.addresses.viewer-names`
 
 `page.ts` gives one response to everything a reader cannot open:
 
@@ -8766,7 +8775,9 @@ Tests:
 
 That response is status `404`, `noindex`, the title `Not available`, the text `This page is not available. It may not exist, or you may not have access.` and "Sign in" when signed out. Its bytes are the same in every case. `worker.ts` serves it for these three cases.
 
-The server-rendered public reader in `public.ts` moves from `/w/:ws/d/:doc` to `/<ws>/<prd>` and its steps, and its canonical URLs and `/sitemap.xml` entries are written by name. Search rows carry the workspace and PRD names, and the contract's search result with them, so every link the server gives out is an address by name.
+The server-rendered public reader in `public.ts` moves from `/w/:ws/d/:doc` to `/<ws>/<prd>` and its steps, and its canonical URLs and `/sitemap.xml` entries are written by name. Search rows carry the workspace and PRD names, and the contract's search result with them, so every link the server gives out is an address by name. A public article's links to other PRDs in `public-article.ts` are written the same way, from names its links now carry.
+
+`viewer-assets.ts` today runs the Worker first only for `/api/*`, `/w/*` and a few fixed paths, and sends every other navigation to the viewer's `index.html`. An address by name is any path, so `runWorkerFirst` drops `/w/*` and runs the Worker first for every path except the build's own files. The Worker answers a public PRD's page and the unavailable page itself, and hands every other navigation to the viewer's `index.html` through the assets binding.
 
 This section leaves out the viewer's drawing of the same words, which is in `spec.hosted-launch.addresses.viewer-names`.
 
@@ -8775,6 +8786,7 @@ Tests:
 - Signed out, `GET /nope/roadmap` and `GET /acme/launch-plan`, where Launch plan is private, give byte-for-byte identical responses: `404`, title `Not available`, no word of the PRD. (proves prd.launch.addresses#v3)
 - A property over generated names and private PRDs: the signed-out response for a private PRD's address equals the one for a random unused name.
 - `/sitemap.xml` and a public search for Roadmap list `/acme/roadmap`, and no URL of the `/w/` form.
+- In the Workers pool, a browser navigation (`Accept: text/html`) to `/nope/roadmap` gets the unavailable page with `404`, and one to `/acme/settings` gets the viewer's `index.html`.
 
 #### Connect by address {#spec.hosted-launch.addresses.connect-by-address}
 
