@@ -3,7 +3,7 @@
   "feature": "prddd-mvp",
   "baseBranch": "main",
   "source": {
-    "prd": "0b1493b0dfedbe273d9e009917a22aaf13d914420aafaab5afe78a6868021dfc"
+    "prd": "8f20dc4305a0506b45b34ee1ba4243fc9ec0dd52efdc14f7ae2b4938b87b0916"
   },
   "tasks": [
     {
@@ -7016,6 +7016,204 @@
       "worktree": "wt-55",
       "model": "opus",
       "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t308",
+      "title": "Add the workspace and PRD name rules to the hosted contract",
+      "prdSections": ["prd.launch.addresses"],
+      "specSections": ["spec.hosted-launch.addresses.names"],
+      "files": [
+        "packages/contract/src/hosted/names.ts",
+        "packages/contract/src/hosted/index.ts",
+        "packages/contract/schema/",
+        "packages/contract/test/names.test.ts"
+      ],
+      "branch": "prddd-mvp/308-add-the-workspace-and-prd-name-rules-to-the-hosted-contract",
+      "parent": null,
+      "dependsOn": ["t118", "t193", "t283"],
+      "worktree": "wt-91",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "schema"
+    },
+    {
+      "id": "t309",
+      "title": "Add name columns and claim a default workspace name at sign-up",
+      "prdSections": ["prd.launch.addresses"],
+      "specSections": ["spec.hosted-launch.addresses.name-columns-and-claiming"],
+      "files": [
+        "apps/hosted/src/d1/migrations/",
+        "apps/hosted/src/d1/names.ts",
+        "apps/hosted/src/auth.ts",
+        "packages/contract/src/hosted/workspace.ts",
+        "packages/contract/src/hosted/document.ts",
+        "apps/hosted/test/names.test.ts"
+      ],
+      "branch": "prddd-mvp/309-add-name-columns-and-claim-a-default-workspace-name-at-sign-up",
+      "parent": null,
+      "dependsOn": ["t197", "t204", "t308"],
+      "worktree": "wt-91",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["path:**/migrations/**"]
+      },
+      "category": "schema"
+    },
+    {
+      "id": "t310",
+      "title": "Name workspaces and PRDs on create and rename them",
+      "prdSections": ["prd.launch.addresses"],
+      "specSections": ["spec.hosted-launch.addresses.naming-on-create-and-rename"],
+      "files": [
+        "apps/hosted/src/http/workspaces.ts",
+        "apps/hosted/src/http/documents.ts",
+        "apps/hosted/test/names.test.ts"
+      ],
+      "branch": "prddd-mvp/310-name-workspaces-and-prds-on-create-and-rename-them",
+      "parent": null,
+      "dependsOn": ["t198", "t309"],
+      "worktree": "wt-91",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t311",
+      "title": "Resolve workspace and PRD names to IDs by access",
+      "prdSections": ["prd.launch.addresses"],
+      "specSections": ["spec.hosted-launch.addresses.resolving-names"],
+      "files": ["apps/hosted/src/http/resolve.ts", "apps/hosted/test/names.test.ts"],
+      "branch": "prddd-mvp/311-resolve-workspace-and-prd-names-to-ids-by-access",
+      "parent": "t310",
+      "dependsOn": ["t310"],
+      "worktree": "wt-91",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t312",
+      "title": "Read hosted paths by workspace and PRD name",
+      "prdSections": ["prd.launch.addresses"],
+      "specSections": ["spec.hosted-launch.addresses.route-table"],
+      "files": [
+        "apps/viewer/src/hosted/route.ts",
+        "apps/viewer/src/hosted/guard.ts",
+        "apps/viewer/test/hosted/route.test.ts"
+      ],
+      "branch": "prddd-mvp/312-read-hosted-paths-by-workspace-and-prd-name",
+      "parent": null,
+      "dependsOn": ["t122", "t217", "t222", "t305", "t308"],
+      "worktree": "wt-89",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t313",
+      "title": "Resolve names in the viewer and write links by name",
+      "prdSections": ["prd.launch.addresses"],
+      "specSections": ["spec.hosted-launch.addresses.viewer-names"],
+      "files": [
+        "apps/viewer/src/hosted/update.ts",
+        "apps/viewer/src/hosted/api.ts",
+        "apps/viewer/src/hosted/view/documentListView.ts",
+        "apps/viewer/test/hosted/names.scene.test.ts"
+      ],
+      "branch": "prddd-mvp/313-resolve-names-in-the-viewer-and-write-links-by-name",
+      "parent": null,
+      "dependsOn": ["t218", "t311", "t312"],
+      "worktree": "wt-89",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t314",
+      "title": "Add the workspace name settings screen",
+      "prdSections": ["prd.launch.addresses"],
+      "specSections": ["spec.hosted-launch.addresses.rename-settings"],
+      "files": [
+        "apps/viewer/src/hosted/view/settingsView.ts",
+        "apps/viewer/test/hosted/names.scene.test.ts"
+      ],
+      "branch": "prddd-mvp/314-add-the-workspace-name-settings-screen",
+      "parent": null,
+      "dependsOn": ["t223", "t313"],
+      "worktree": "wt-89",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t315",
+      "title": "Serve one unavailable page for unknown names and private PRDs",
+      "prdSections": ["prd.launch.addresses"],
+      "specSections": ["spec.hosted-launch.addresses.unavailable-page"],
+      "files": [
+        "apps/hosted/src/render/page.ts",
+        "apps/hosted/src/worker.ts",
+        "apps/hosted/test/unavailable.test.ts"
+      ],
+      "branch": "prddd-mvp/315-serve-one-unavailable-page-for-unknown-names-and-private-prds",
+      "parent": null,
+      "dependsOn": ["t215", "t311"],
+      "worktree": "wt-91",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t316",
+      "title": "Connect a repo by a PRD's name address",
+      "prdSections": ["prd.launch.addresses"],
+      "specSections": ["spec.hosted-launch.addresses.connect-by-address"],
+      "files": [
+        "packages/cli/src/hosted-client.ts",
+        "packages/cli/src/commands/connect.ts",
+        "packages/cli/test/connect.test.ts"
+      ],
+      "branch": "prddd-mvp/316-connect-a-repo-by-a-prd-s-name-address",
+      "parent": null,
+      "dependsOn": ["t227", "t311"],
+      "worktree": "wt-92",
+      "model": "sonnet",
+      "reasoning": "medium",
       "humanGate": {
         "required": false,
         "reasons": []
