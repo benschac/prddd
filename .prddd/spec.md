@@ -1863,6 +1863,30 @@ flowchart BT
     direction BT
     t316["t316 · 316-connect-a-repo-to-a-hosted-prd-by-its-name-address<br/>Connect a repo to a hosted PRD by its name address<br/>wt-59"]
   end
+  subgraph s171["Stack 171 · hosted-launch"]
+    direction BT
+    t317["t317 · 317-add-the-plan-bundle-schema-and-the-connect-json-part-hashes<br/>Add the plan bundle schema and the connect.json part hashes<br/>wt-92"]
+  end
+  subgraph s172["Stack 172 · hosted-launch"]
+    direction BT
+    t318["t318 · 318-apply-a-plan-bundle-in-one-room-turn · GATE<br/>Apply a plan bundle in one room turn<br/>wt-92"]
+  end
+  subgraph s173["Stack 173 · hosted-launch"]
+    direction BT
+    t319["t319 · 319-add-the-sync-route-and-serve-plan-parts-and-their-hashes<br/>Add the sync route and serve plan parts and their hashes<br/>wt-92"]
+  end
+  subgraph s174["Stack 174 · hosted-launch"]
+    direction BT
+    t320["t320 · 320-send-the-whole-plan-as-one-bundle-from-prd-connect-sync<br/>Send the whole plan as one bundle from prd connect sync<br/>wt-92"]
+  end
+  subgraph s175["Stack 175 · hosted-launch"]
+    direction BT
+    t321["t321 · 321-load-a-hosted-prd-s-plan-into-the-reader-and-refetch-it-on-trace-messages<br/>Load a hosted PRD's plan into the reader and refetch it on trace messages<br/>wt-93"]
+  end
+  subgraph s176["Stack 176 · hosted-launch"]
+    direction BT
+    t322["t322 · 322-test-that-a-synced-hosted-plan-matches-prd-serve-s-trace-and-diffs<br/>Test that a synced hosted plan matches prd serve's trace and diffs<br/>wt-93"]
+  end
   main --> t1
   main --> t2
   t1 --> t3
@@ -2436,10 +2460,30 @@ flowchart BT
   t227 -.-> t316
   t278 -.-> t316
   t311 -.-> t316
-  class t1,t3,t20,t31,t32,t58,t60,t62,t80,t105,t111,t112,t116,t118,t120,t121,t122,t138,t139,t140,t142,t144,t145,t148,t149,t150,t152,t154,t155,t158,t171,t175,t176,t179,t196,t198,t199,t200,t201,t203,t205,t206,t207,t208,t209,t212,t228,t231,t237,t238,t246,t247,t248,t249,t253,t257,t258,t281,t299,t306,t307 opus
-  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316 sonnet
+  t126 -.-> t317
+  t156 -.-> t317
+  t193 -.-> t317
+  t227 -.-> t317
+  t201 -.-> t318
+  t202 -.-> t318
+  t208 -.-> t318
+  t211 -.-> t318
+  t317 -.-> t318
+  t198 -.-> t319
+  t209 -.-> t319
+  t318 -.-> t319
+  t185 -.-> t320
+  t228 -.-> t320
+  t319 -.-> t320
+  t221 -.-> t321
+  t305 -.-> t321
+  t319 -.-> t321
+  t320 -.-> t322
+  t321 -.-> t322
+  class t1,t3,t20,t31,t32,t58,t60,t62,t80,t105,t111,t112,t116,t118,t120,t121,t122,t138,t139,t140,t142,t144,t145,t148,t149,t150,t152,t154,t155,t158,t171,t175,t176,t179,t196,t198,t199,t200,t201,t203,t205,t206,t207,t208,t209,t212,t228,t231,t237,t238,t246,t247,t248,t249,t253,t257,t258,t281,t299,t306,t307,t318,t320 opus
+  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316,t317,t319,t321,t322 sonnet
   class t11,t24,t27,t44,t56,t66,t102,t107,t210 haiku
-  class t1,t2,t3,t81,t97,t126,t144,t147,t153,t155,t162,t175,t176,t194,t195,t200,t202,t205,t206,t214,t232,t237,t259,t276,t286,t287,t288,t289,t297,t309 gate
+  class t1,t2,t3,t81,t97,t126,t144,t147,t153,t155,t162,t175,t176,t194,t195,t200,t202,t205,t206,t214,t232,t237,t259,t276,t286,t287,t288,t289,t297,t309,t318 gate
   classDef opus fill:#7c3aed,color:#ffffff,stroke:#4c1d95
   classDef sonnet fill:#2563eb,color:#ffffff,stroke:#1e3a8a
   classDef haiku fill:#facc15,color:#111111,stroke:#a16207
@@ -8775,6 +8819,232 @@ Tests:
 
 - `prd connect http://localhost:4460/acme/roadmap` resolves the document.
 - With no stored credentials, connecting to the person's own private PRD by its address signs in and then resolves it.
+
+### Whole plan {#spec.hosted-launch.whole-plan}
+
+- Implements: `prd.launch.whole-plan`
+- Depends on: `spec.hosted-launch.prd-connect`, `spec.hosted-launch.plan-source`
+
+A connected PRD's hosted copy holds the whole plan from its repository's `.prddd/`:
+
+- the PRD and the spec, as revisions;
+- the manifest and the spec index;
+- the judgments and the events;
+- the notes from `prddd.db`;
+- the trace built from all of them.
+
+Today `prd connect sync` sends these in four separate steps, and the plan is only a trace snapshot. This section replaces those steps with one bundle per sync. The room applies the bundle in one turn, all of it or none of it. The hosted reader then shows that plan the way `prd serve` shows the checkout.
+
+Assumes: `prd.code-view.github` makes the hosted Worker answer `api/commits/<sha>` from GitHub with the same patch `prd serve` returns; not planned yet.
+
+Assumes: `prd.v2-multiplayer-on-cloudflare.code-and-sessions` gives a public PRD a code-sharing permission; not planned yet. Until it exists, an anonymous reader gets the public trace. That trace keeps only a commit count, so a signed-out reader sees no diff.
+
+Assumes: `prd.plan-files.records.loader` gives one loader for the plan's records; not planned yet. The bundle reads the manifest, the spec index and the judgments through whatever the CLI loads today. When that loader lands, the bundle reads through it, and the bundle's shape does not change.
+
+This diagram shows one sync:
+
+```mermaid
+sequenceDiagram
+  participant C as prd connect sync
+  participant W as Worker
+  participant R as PrdRoom
+  C->>W: GET state
+  W->>R: state
+  R-->>C: current revisions and part hashes
+  C->>C: build bundle of changed parts
+  C->>W: POST sync with bundle
+  W->>R: applyBundle in one turn
+  R-->>W: applied, or stale-revision with nothing written
+  W-->>C: result
+  C->>C: record hashes in connect.json
+```
+
+#### Plan bundle {#spec.hosted-launch.whole-plan.bundle}
+
+- Implements: `prd.launch.whole-plan`
+- Files: `packages/contract/src/hosted/bundle.ts`, `packages/contract/src/hosted/index.ts`, `packages/contract/src/connect.ts`, `packages/contract/schema/`, `packages/contract/test/bundle.test.ts`
+- Depends on: `spec.hosted-launch.hosted-contract`, `spec.contract.trace`, `spec.contract.spec-index`, `spec.contract.judgments`, `spec.contract.manifest`, `spec.sessions.notes`
+
+`bundle.ts` defines what one sync sends:
+
+```ts
+PartName = "manifest" | "specIndex" | "judgments" | "notes" | "trace"
+Part<A> = { hash: Sha256Hex; body: A | null } // body null: unchanged since the base the client names
+
+PlanBundle = {
+  clientId: string
+  documents: {
+    prd: { base: RevisionId; markdown: string | null } // markdown null: unchanged locally
+    spec: { base: RevisionId | null; markdown: string | null } | null
+  }
+  events: Array<{ id: EventId; event: Event }> // lines the room may not have yet
+  parts: {
+    manifest: Part<Manifest> | null // null: the repo has no plan
+    specIndex: Part<SpecIndex> | null
+    judgments: Part<Judgments> | null
+    notes: Part<Array<Note>>
+    trace: Part<Trace> | null // the shared variant: no private fields
+  }
+  source: { prd: Sha256Hex | null } // as in spec.hosted-launch.plan-source
+}
+
+BundleResult = {
+  seq: number
+  revisions: { prd: RevisionId; spec: RevisionId | null }
+  events: { stored: number; skipped: number }
+  parts: Record<PartName, Sha256Hex | null> // what the room now holds
+  plan: PlanRecordId | null // a new record when any plan part changed
+}
+```
+
+Each part's hash is the SHA-256 of its body as the contract encodes it. A part sent with `body: null` must carry the hash the room already holds for it. A hash that does not match is `conflict`, naming the part.
+
+`connect.json` gains `parts: Record<PartName, Sha256Hex | null>` and `events: { lines: number; prefix: Sha256Hex }`. `prefix` is the SHA-256 of the first `lines` lines of `events.jsonl`. An older `connect.json` decodes with every part `null` and `lines: 0`, so its next sync sends everything.
+
+Tests:
+
+- A property: every `PlanBundle` round-trips through its schema.
+- A bundle whose trace holds a private field fails to decode.
+- An older `connect.json` decodes with empty parts.
+
+#### Applying a bundle {#spec.hosted-launch.whole-plan.applying}
+
+- Implements: `prd.launch.whole-plan`
+- Files: `apps/hosted/src/room/plan.ts`, `apps/hosted/src/room/migrations/`, `apps/hosted/src/http/sync.ts`, `apps/hosted/src/http/plan.ts`, `apps/hosted/src/http/state.ts`, `apps/hosted/src/http/progress.ts`, `apps/hosted/src/room/room.ts`, `packages/contract/src/hosted/api.ts`, `apps/hosted/test/sync.test.ts`, `apps/hosted/test/plan.test.ts`
+- Depends on: `spec.hosted-launch.whole-plan.bundle`, `spec.hosted-launch.plan-source`, `spec.hosted-launch.revisions`, `spec.hosted-launch.room`, `spec.hosted-launch.agent-credentials-and-gate-approvals`
+
+`POST /api/documents/:id/sync` takes a `PlanBundle`.
+
+Who may sync:
+
+- A person needs `plan.write`.
+- A bundle that changes a document needs `document.edit`.
+- An agent may send events and plan parts, but not documents. An agent's bundle with a non-null `markdown` is `403`.
+
+Events follow the rules of `POST /events`. The server sets the actor from the principal, and a `landed` line does not decode.
+
+A new room migration adds:
+
+```sql
+create table plan_parts (name text primary key, hash text not null, body text, body_key text, at text not null);
+```
+
+The room RPC `applyBundle` runs in one storage transaction, in one turn:
+
+1. Return the stored result when the `clientId` has one.
+2. Check each document's `base` against `current`. When any differs, fail with `stale-revision` and the current body, and write nothing: no revision, no event, no part.
+3. Check each unchanged part's hash against `plan_parts`. A mismatch is `conflict`, naming the part, and nothing is written.
+4. Save each changed document as a new revision, as `save` does, with `assignSectionIds`.
+5. Insert the events with `on conflict do nothing`.
+6. Upsert each changed part. A body over 512 KiB goes to R2 at `plan/<document>/<name>/<hash>.json`, as revision bodies do. A part the bundle sends as `null` is deleted.
+7. When the manifest, spec index, judgments or trace changed, insert a `PlanRecord`, matching `source.prd` as `spec.hosted-launch.plan-source` says.
+8. Broadcast once: `revision` for each new revision, `event` for each new event and one `trace` with the new trace hash.
+
+`GET /api/documents/:id/state` gains `parts: Record<PartName, Sha256Hex | null>`.
+
+`GET /api/documents/:id/plan` now returns the stored trace with the record:
+
+- To an anonymous reader, it returns `publicTraceOf` of the trace.
+- To anyone who can read the document, it returns the stored shared variant.
+- `?part=<name>` returns one part's body to readers with at least `read` who are not anonymous.
+
+`POST /sync` replaces `POST /events` and `POST /plan`, whose only client is `prd connect sync`. Nothing has launched, so the change that makes `prd connect sync` send bundles (see `spec.hosted-launch.whole-plan.syncing`) removes the two routes and the room RPCs behind them, and moves their tests to `/sync`.
+
+Tests:
+
+- A bundle with a changed spec, three new events and a new trace makes one spec revision, stores three events and one record, and broadcasts one `trace`.
+- A bundle whose PRD base is stale changes nothing: same revisions, same event count, same parts.
+- A retried `clientId` stores nothing twice.
+- A wrong unchanged-part hash is `conflict` naming the part.
+- An agent's bundle with markdown is `403`, and one with only events and a trace is applied.
+- A 700 KiB trace goes to R2 and reads back unchanged.
+
+#### Syncing the whole plan {#spec.hosted-launch.whole-plan.syncing}
+
+- Implements: `prd.launch.whole-plan`
+- Files: `packages/cli/src/connect-sync.ts`, `packages/cli/src/commands/connect.ts`, `packages/cli/src/hosted-client.ts`, `packages/cli/test/connect-whole-plan.test.ts`
+- Depends on: `spec.hosted-launch.whole-plan.applying`, `spec.hosted-launch.prd-connect`, `spec.contract.usage-in-the-trace`, `spec.cli.terminal-view.trace-stream`
+
+`prd connect`'s first sync and `prd connect sync` both build one `PlanBundle` and send it in one request. That request replaces the document, event and plan steps of `spec.hosted-launch.prd-connect`. The approvals step stays as it is and runs after the request succeeds.
+
+Building the bundle:
+
+1. Fetch `state`. For each document, compare the hosted revision and the local hash with `connect.json`, as before.
+   - When both a document and its hosted copy changed, the client writes the conflict copy, prints the existing message and exits 1. It sends nothing.
+   - When only the hosted copy changed, the client writes the file and records it, and then goes on, so the bundle is built from the merged files.
+2. Events:
+   - When the first `lines` lines of `events.jsonl` still hash to `prefix`, the client sends the lines after them.
+   - Otherwise the file was rewritten, and the client sends every line. The room skips the IDs it has.
+3. Parts. The client reads `manifest.json`, `spec.json` and `judgments.json` through the contract's decoders. It reads the notes from `prddd.db` through `TraceStore`. The trace comes from `buildTrace`, encoded with its `shared` variant. A part whose hash equals `connect.json`'s goes with `body: null`.
+4. `source.prd` is the manifest's `source.prd`, or `null` when there is none.
+
+The request:
+
+- When the bundle has no new document text, no events and no changed part, the client sends nothing and prints `Up to date.`
+- When the request is applied, `connect.json` records the returned revisions, the part hashes and the event `lines` and `prefix`. It is written with `replaceFile`.
+- A `stale-revision` reply means the hosted copy changed between the read and the write. The client writes the conflict copy, leaves `connect.json` unchanged and exits 1.
+- On any other failure, the client leaves `connect.json` unchanged, so the next sync sends the same parts again.
+
+The client prints one line per applied sync:
+
+```text
+synced spec revision 7, 2 events, manifest, judgments, trace
+```
+
+`--watch` builds a bundle each time it runs, with the trace stream's debounce.
+
+Tests run against the hosted Worker in the test pool, with a temporary repo:
+
+- A first `prd connect` sends the PRD, spec, manifest, spec index, judgments, notes, events and trace in one `POST /sync`, and `GET /plan?part=` returns each part equal to the local file's decoded value.
+- After a task's events report it `done`, its commit lands on the base branch, and a spec section is edited, one `prd connect sync` sends one request. Reloading `GET /plan` then shows the task `landed` and the trace's spec section with the edited text, and `GET /revisions?kind=spec` holds a new revision. (proves prd.launch.whole-plan#v2)
+- A second sync with nothing changed sends no request.
+- Rewriting `events.jsonl` shorter makes the next sync send every line, and the room stores none twice.
+- A stale PRD base leaves `prd.md` and `connect.json` byte for byte as they were, and the room unchanged.
+
+#### The plan in the hosted reader {#spec.hosted-launch.whole-plan.reader}
+
+- Implements: `prd.launch.whole-plan`
+- Files: `apps/viewer/src/hosted/api.ts`, `apps/viewer/src/hosted/update.ts`, `apps/viewer/src/hosted/live.ts`, `apps/viewer/src/hosted/view/documentView.ts`, `apps/viewer/test/hosted/whole-plan.scene.test.ts`, `apps/hosted/test/acceptance/whole-plan.test.ts`
+- Depends on: `spec.hosted-launch.whole-plan.syncing`, `spec.hosted-launch.workspace-screens`, `spec.hosted-launch.route-guard`, `spec.viewer.reader`, `spec.viewer.spec-cards`, `spec.viewer.stacks`, `spec.viewer.detail-panel`, `spec.viewer.code-view`, `spec.server`
+
+A hosted PRD whose `DocumentView` has `hasPlan: true` loads `GET /api/documents/:id/plan`. It sends the trace to the reader as `SettledLoadTrace`, the message the local loader sends. From there the reader is the one `prd serve` runs:
+
+- the PRD pane with its status lines;
+- the spec pane's cards with their tasks;
+- the stacks;
+- models and reasoning;
+- the detail panel, with each task's status, model, events, judgments, statements and commits;
+- the code view.
+
+No hosted-only view of the plan is written. The PRD pane's markdown stays the current hosted revision. The spec pane reads the trace's spec, so an edit synced in one bundle shows in both.
+
+Live updates:
+
+- A `trace` room message with a hash that differs from the loaded one refetches the plan. The view stays where it is, as a poll under `prd serve` leaves it.
+- A failed fetch shows its error above the last good trace.
+
+Diffs:
+
+- The code view requests `api/commits/<sha>` for a landed task's commits, as it does locally.
+- The anonymous trace keeps no commits. A signed-out reader of a public PRD therefore sees no "Open in code view", and the detail panel reads `Code is not shared with signed-out readers.`
+- The spec, tasks and statuses need no such permission.
+
+A PRD with no plan opens as the document alone, with the "Connect implementation" card, as `spec.hosted-launch.workspace-screens` says.
+
+Tests:
+
+- `whole-plan.test.ts`, in the Worker test pool, does the following:
+  1. Connects a fixture repo with a manifest, a landed task and a judgment, then syncs.
+  2. Builds `prd status --json`'s trace from the checkout and the trace `GET /plan` returns, and finds them equal in spec sections and summaries, tasks and their statuses, models, commits, events and judgments.
+  3. Runs a Scene on each trace that opens the landed task's code view, and finds the same `api/commits/<sha>` routes requested in the same order.
+  4. Answers those routes with the same patch on both sides, and finds the same diff mount key.
+
+  (proves prd.launch.whole-plan#v1)
+
+- In `whole-plan.scene.test.ts`:
+  - A `trace` message with a new hash refetches, and the pinned section and the open detail panel stay.
+  - A signed-out reader of a public PRD sees the stacks and statuses and no "Open in code view".
+  - A document with `hasPlan: false` shows the "Connect implementation" card and no spec pane.
 
 ## Refactors {#spec.refactors}
 
