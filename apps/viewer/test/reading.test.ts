@@ -74,8 +74,8 @@ it("an item that is current puts its own section's entry at the location", () =>
 });
 
 it("a query lists the sections whose title, ID or tasks hold it, at any depth", () => {
-  const byTitle = outlineOf(demoTrace, Option.none(), "Workspaces and");
-  assert(Array.map(byTitle, (entry) => entry.id)).toEqual(["prd.launch.workspaces"]);
+  const byTitle = outlineOf(demoTrace, Option.none(), "Revisions and history");
+  assert(Array.map(byTitle, (entry) => entry.id)).toEqual(["prd.launch.history"]);
   // t306 builds Cloudflare sign-in, under Hosted launch: both list it.
   const byTask = Array.map(outlineOf(demoTrace, Option.none(), "T306"), (entry) => entry.id);
   assert(Array.contains(byTask, prd("prd.launch"))).toBe(true);

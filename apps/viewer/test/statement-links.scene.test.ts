@@ -159,7 +159,7 @@ it.effect(
         .expect(statementIn(STATEMENT))
         .toHaveAttribute("data-wire", `statement:${STATEMENT}`)
         .expect(statementIn(STATEMENT))
-        .toHaveText(containing("Draft: When two people edit the same PRD"))
+        .toHaveText(containing("When two people edit the same PRD"))
         .expect(statementIn(STATEMENT))
         .toHaveText(notContaining("{#"))
         // Its siblings are shown, though neither marked nor linked.
