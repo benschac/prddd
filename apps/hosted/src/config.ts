@@ -295,5 +295,5 @@ export const resourceNameFor = (
 ) =>
   Option.match(previous, {
     onSome: (name) => name,
-    onNone: () => Option.getOrUndefined(Option.map(stage, (prefix) => `${prefix}-cairn-${suffix}`)),
+    onNone: () => Option.getOrUndefined(Option.map(stage, (prefix) => `${prefix}-prddd-${suffix}`)),
   });
