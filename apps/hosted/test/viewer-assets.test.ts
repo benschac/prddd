@@ -1,6 +1,6 @@
 import { NotFound } from "@prddd/contract/hosted";
 import { expect, it } from "@effect/vitest";
-import { Array, Effect, Schema } from "effect";
+import { Array, Effect, Schema, String } from "effect";
 
 import worker from "../src/worker.ts";
 import { viewerAssets } from "../src/viewer-assets.ts";
@@ -113,6 +113,35 @@ it.effect("only a GET gets the page", () =>
 it("the shared asset settings send API and public discovery routes to the Worker first and fall back to the page", () => {
   expect(viewerAssets).toEqual({
     notFoundHandling: "single-page-application",
-    runWorkerFirst: ["/api/*", "/w/*", "/explore", "/sitemap.xml", "/robots.txt"],
+    runWorkerFirst: [
+      "/api/*",
+      "/w/*",
+      "/explore",
+      "/sitemap.xml",
+      "/robots.txt",
+      "/device",
+      "/device/*",
+    ],
   });
 });
+
+/** Whether the asset layer hands `path` to the Worker: a `/*` pattern takes its prefix, any other only itself. */
+const runsWorkerFirst = (path: string) =>
+  Array.some(viewerAssets.runWorkerFirst, (pattern) =>
+    String.endsWith("/*")(pattern)
+      ? String.startsWith(String.slice(0, -1)(pattern))(path)
+      : pattern === path,
+  );
+
+// A page the Worker serves outside `/api/` is reached only when the asset layer hands it on; on a
+// deploy the fallback would answer with the viewer's page instead, which has no such route.
+it.effect(
+  "each page the Worker serves itself is its own here and is sent to the Worker first",
+  () =>
+    Effect.gen(function* () {
+      const paths = ["/device", "/device/consent.js", "/explore", "/sitemap.xml", "/robots.txt"];
+      const bodies = yield* Effect.forEach(paths, (path) => Effect.flatMap(get(path), text));
+      expect(Array.filter(bodies, String.includes(page))).toEqual([]);
+      expect(Array.filter(paths, (path) => !runsWorkerFirst(path))).toEqual([]);
+    }),
+);

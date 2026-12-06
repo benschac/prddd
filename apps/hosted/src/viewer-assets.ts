@@ -6,11 +6,21 @@
  *   `/shared`, `/explore`, ...) live in the browser.
  * - A path under `/api/` runs the Worker first, ahead of the files and the fallback, so the hosted API
  *   answers it and an unknown one is a `NotFound` and never the viewer's page.
+ * - So does every page the Worker serves itself, such as `/device`, where `prd connect` is
+ *   approved: without it the fallback answers with the viewer's page, which has no such route.
  */
 export const viewerAssets: {
   readonly notFoundHandling: "single-page-application";
   readonly runWorkerFirst: string[];
 } = {
   notFoundHandling: "single-page-application",
-  runWorkerFirst: ["/api/*", "/w/*", "/explore", "/sitemap.xml", "/robots.txt"],
+  runWorkerFirst: [
+    "/api/*",
+    "/w/*",
+    "/explore",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/device",
+    "/device/*",
+  ],
 };
