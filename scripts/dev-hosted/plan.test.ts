@@ -33,7 +33,7 @@ const portsOf = (plan: ReturnType<typeof planOf>) => [plan.ports.web, plan.ports
 
 await test("the data directory is always inside the root", () => {
   Array.forEach(ROOTS, (root) => {
-    assert.equal(planOf(root).dataDir, `${root}/.cairn-dev/hosted`);
+    assert.equal(planOf(root).dataDir, `${root}/.prddd-dev/hosted`);
   });
 });
 

@@ -304,7 +304,7 @@ export const TraceFields = Variants.Struct({
   baseBranch: Schema.NonEmptyString,
   feature: Slug,
   judgments: Schema.Array(TraceJudgment),
-  /** The notes in `cairn.db`, oldest first; empty in a trace written before notes existed. */
+  /** The notes in `prddd.db`, oldest first; empty in a trace written before notes existed. */
   notes: Schema.Array(Note)
     .annotate({ default: [] })
     .pipe(Schema.withDecodingDefaultKey(emptyArray)),

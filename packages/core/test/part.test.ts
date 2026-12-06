@@ -299,7 +299,7 @@ it("unknown IDs are all refused, each once, in the order given, with the line pr
       onSuccess: () => [],
     }),
   ).toEqual([
-    "Unknown PRD ID prd.deep-link: no heading or list item in .cairn/prd.md has it.",
+    "Unknown PRD ID prd.deep-link: no heading or list item in .prddd/prd.md has it.",
     "spec.viewer.reader is a spec section. prd plan <id> takes PRD headings and list items.",
     "prd.cli.lint#v1 is a done-when statement. Name its section, prd.cli.lint.",
   ]);
@@ -363,8 +363,8 @@ const decodeIndex = Schema.decodeUnknownSync(SpecIndex);
 
 const planIndexOf = (plan: Plan): SpecIndex =>
   decodeIndex({
-    manifest: ".cairn/manifest.json",
-    prd: ".cairn/prd.md",
+    manifest: ".prddd/manifest.json",
+    prd: ".prddd/prd.md",
     sections: Array.map(plan.spec, (part, index) => ({
       artifacts: [],
       children: [],
@@ -386,7 +386,7 @@ const planIndexOf = (plan: Plan): SpecIndex =>
       title: `Part ${index}`,
       writtenFrom: { body: null, prd: {} },
     })),
-    source: ".cairn/spec.md",
+    source: ".prddd/spec.md",
     version: 1,
   });
 
@@ -542,8 +542,8 @@ it("a part run of a changed PRD rewrites only its own sections and reports the o
     SpecSectionId.make(id),
   );
   const index = decodeIndex({
-    manifest: ".cairn/manifest.json",
-    prd: ".cairn/prd.md",
+    manifest: ".prddd/manifest.json",
+    prd: ".prddd/prd.md",
     sections: Array.map(
       derivedOf({
         manifest: { tasks: [] },
@@ -561,7 +561,7 @@ it("a part run of a changed PRD rewrites only its own sections and reports the o
         tests: [],
       }),
     ),
-    source: ".cairn/spec.md",
+    source: ".prddd/spec.md",
     version: 1,
   });
   const whole = replanOf(after, spec, index, Option.none());

@@ -106,17 +106,17 @@ interface Run {
   readonly yes?: boolean;
 }
 
-/** A repository root whose `.cairn/` holds `prd.md`, and a way to run `prd plan --spec` in it. */
+/** A repository root whose `.prddd/` holds `prd.md`, and a way to run `prd plan --spec` in it. */
 const setup = (prd: string) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
-    yield* fs.writeFileString(path.join(root, ".cairn", "prd.md"), prd);
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
+    yield* fs.writeFileString(path.join(root, ".prddd", "prd.md"), prd);
     const text = (name: string) =>
       fs
-        .readFileString(path.join(root, ".cairn", name))
+        .readFileString(path.join(root, ".prddd", name))
         .pipe(Effect.catchTag("PlatformError", () => Effect.succeed("")));
     const run = ({
       again = {},
@@ -226,7 +226,7 @@ it.effect(
         expect(prd).toContain("- Draft: Reloading keeps the note. {#prd.capture#v2}");
         expect(Array.last(lines)).toEqual(Option.some(draftWarning(1)));
         expect(draftWarning(1)).toBe(
-          "Warning: planned against 1 draft statement(s). Confirm them in .cairn/prd.md, or run prd plan again to be asked.",
+          "Warning: planned against 1 draft statement(s). Confirm them in .prddd/prd.md, or run prd plan again to be asked.",
         );
       }),
     ),

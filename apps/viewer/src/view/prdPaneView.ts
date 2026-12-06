@@ -632,7 +632,7 @@ const headerView = (
     .children(
       Option.match(maybeTitle, {
         onNone: () => [
-          h.div.class("prd-crumb").children(".cairn/prd.md"),
+          h.div.class("prd-crumb").children(".prddd/prd.md"),
           h.div
             .class("prd-doc-title")
             .children(
@@ -642,7 +642,7 @@ const headerView = (
           progressView(h, trace, folded),
         ],
         onSome: (section) => [
-          h.div.class("prd-crumb").children(".cairn/prd.md"),
+          h.div.class("prd-crumb").children(".prddd/prd.md"),
           withSearched(
             h.header
               .class("prd-doc-title")

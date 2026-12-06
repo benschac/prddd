@@ -7,7 +7,7 @@ import { replaceFile } from "../atomic-write.ts";
 import { MainCheckout } from "../main-checkout.ts";
 export {
   AlreadyInitialized,
-  CAIRN_DIRECTORY,
+  PRDDD_DIRECTORY,
   IGNORED_LINE,
   DEFAULT_CONFIG,
   withIgnoredLine,
@@ -16,7 +16,7 @@ export {
 const confirmation = Effect.gen(function* () {
   const path = yield* Path.Path;
   const root = yield* (yield* MainCheckout).root;
-  const directory = path.join(root, ".cairn");
+  const directory = path.join(root, ".prddd");
   yield* Console.log(`Created ${directory}. Write your PRD in ${path.join(directory, "prd.md")}.`);
 });
 
@@ -47,6 +47,6 @@ export const initCommand = Command.make(
     ),
 ).pipe(
   Command.withDescription(
-    "Create .cairn/ with a PRD template, an events log and a config, and the agent files; run again to refresh the agent files",
+    "Create .prddd/ with a PRD template, an events log and a config, and the agent files; run again to refresh the agent files",
   ),
 );

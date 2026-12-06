@@ -76,7 +76,7 @@ const sameAsHosted = Effect.fn("connect.sameAsHosted")(function* (
         ),
       () =>
         new ConnectError({
-          message: `.cairn/${path.basename(file)} differs from the hosted ${label}. Move it out of .cairn/ or replace it with the hosted text, then run prd connect again.`,
+          message: `.prddd/${path.basename(file)} differs from the hosted ${label}. Move it out of .prddd/ or replace it with the hosted text, then run prd connect again.`,
         }),
     ),
   );
@@ -175,7 +175,7 @@ const syncCommand = Command.make(
   "sync",
   {
     watch: Flag.Boolean("watch").pipe(
-      Flag.withDescription("Sync again whenever .cairn/ changes, one second after the last change"),
+      Flag.withDescription("Sync again whenever .prddd/ changes, one second after the last change"),
     ),
   },
   ({ watch }) => hostedTransport(withGit(watch ? syncWatch : Effect.asVoid(syncOnce()))),

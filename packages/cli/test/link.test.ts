@@ -75,14 +75,14 @@ const inCheckout = <A, E>(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+      yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
       yield* Effect.forEach(
         Record.toEntries({
           "manifest.json": encodeJson(MANIFEST),
           "prd.md": PRD,
           "spec.md": SPEC,
         }),
-        ([name, content]) => fs.writeFileString(path.join(root, ".cairn", name), content),
+        ([name, content]) => fs.writeFileString(path.join(root, ".prddd", name), content),
       );
       const git = yield* Layer.build(Git.memory());
       const shas = yield* Effect.gen(function* () {
@@ -126,7 +126,7 @@ it.effect(
         });
         const root = yield* MainCheckout.use((checkout) => checkout.root);
         yield* fs.writeFileString(
-          path.join(root, ".cairn", "backfill.json"),
+          path.join(root, ".prddd", "backfill.json"),
           encodeJson({ commits: { [recorded]: "t76" }, version: 1 }),
         );
         const line = yield* printed(["t76", "--file", "src/store.ts"], "");
@@ -315,7 +315,7 @@ it("a step the schema refuses is an error, not an invalid path or a throw", () =
   expect(decodeManifest(MANIFEST).tasks).toHaveLength(3);
 });
 
-it.effect("prd link and prd note add in a repository without .cairn ask for init first", () =>
+it.effect("prd link and prd note add in a repository without .prddd ask for init first", () =>
   Effect.gen(function* () {
     const repo = yield* sandbox;
     const stdio = yield* Stdio.Stdio;

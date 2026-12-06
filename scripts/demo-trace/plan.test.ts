@@ -202,7 +202,7 @@ await test("firstDifference names the first line that differs, or none for equal
 });
 
 const manifest = Schema.decodeSync(Schema.fromJsonString(Manifest))(
-  readFileSync(new URL("../../.cairn/manifest.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../.prddd/manifest.json", import.meta.url), "utf8"),
 );
 const decodeEvents = Schema.decodeUnknownSync(Schema.Array(Event));
 const statuses: ReadonlyArray<TaskStatus> = [

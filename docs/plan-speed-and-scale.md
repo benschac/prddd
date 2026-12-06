@@ -161,7 +161,7 @@ average against 7):
   Larger drafts are what the judge splits, so part of a low-effort saving may come back as splits.
   Not measured.
 
-`planner.effort.spec` and `planner.effort.tasks` in `.cairn/config.json` set the level per call.
+`planner.effort.spec` and `planner.effort.tasks` in `.prddd/config.json` set the level per call.
 This repository uses medium for the spec call and sets nothing for tasks.
 
 "Nothing" is not a fixed level. prddd passes no `--effort` for the tasks call and no `--model` for
@@ -477,7 +477,7 @@ either, so its own miss rate is unknown.
 
 ## Found in the plan files
 
-Faults in `.cairn/` that exist today whatever is decided about size. Checked, except the figures
+Faults in `.prddd/` that exist today whatever is decided about size. Checked, except the figures
 marked as one reviewer's.
 
 - **24 done-when statements cannot be cited.** 34 of the PRD's 62 statements have no ID, and 24 of
@@ -579,7 +579,7 @@ State on 2026-11-27:
   after it lands, which is none of the 188 today, and nothing reads it.
 - **An older checkout can strip the new hashes.** A schema without `indexedFrom` and
   `writtenFrom.spec` decodes an index that has them and writes it back without them, and every
-  worktree's CLI writes the main checkout's `.cairn`. After the stack lands, one plan or `--accept`
+  worktree's CLI writes the main checkout's `.prddd`. After the stack lands, one plan or `--accept`
   from a worktree that has not been rebased removes the hashes and repeats the one-time read.
 
 ## Found in the code, not fixed
@@ -608,7 +608,7 @@ State on 2026-11-27:
 - **Every task split sends the whole spec.** On `main` since #231 the spec opens a chat that each
   split continues, and with the `claude` CLI each split still carries it.
 - **The formatter changes prddd's sections after their hashes are recorded.** `oxfmt` runs on
-  `.cairn/spec.md` at commit time. A new hash is not the fix: hashing the parsed markdown misses
+  `.prddd/spec.md` at commit time. A new hash is not the fix: hashing the parsed markdown misses
   reformatted code fences and makes every recorded hash incomparable.
 - **The tool's own `spec.json` cannot be committed.** It is written on one line where the
   repository's copy is formatted, and `--accept` rewrites the whole file the same way. Every real
@@ -642,7 +642,7 @@ against 0.20. The copies are no deeper than today's plan, so depth is untested.
   against it.
 - **Should tasks be drafted while the spec is being reviewed?** It changes what an edit during the
   review does.
-- **Should the plan's model and tasks effort be pinned** in `.cairn/config.json` (`planner.model`,
+- **Should the plan's model and tasks effort be pinned** in `.prddd/config.json` (`planner.model`,
   `planner.effort.tasks`)? Without it the next plan follows the settings of whoever runs it. The
   results the owner read came from `claude-opus-5-5` with the tasks call behaving like high; the
   model's own default is medium, where the replay wrote 9 tasks instead of 17. The final critic
@@ -746,7 +746,7 @@ things the code no longer does, and the planner is shown neither the code nor wh
 - **Speculative encoding** (`b10-tv/speculative-encoding`). It needs the source model's hidden
   states and cache injection in the target, and lists only open-weight 8 to 14B models. Not usable
   with hosted Claude or OpenAI models.
-- **Agent memory products.** `.cairn` is already the memory, versioned and hashed.
+- **Agent memory products.** `.prddd` is already the memory, versioned and hashed.
 - **Embeddings first.** A safety net for finding a similar section with no link to the change; worth
   adding once the judged cases can measure it.
 - **A Merkle tree over headings.** It tells you what changed, not what the change affects. A graph
@@ -839,6 +839,6 @@ Checked that each loads and is the right page, except where noted.
   arguments and then runs the real binary. Have it save the reply too, so a later run can be
   replayed with no model call. Replay the saved prompts with changed flags.
 - **How to run a plan safely here.** In a scratch `git clone --local`, not a worktree: the CLI
-  reads the main checkout's `.cairn`. Run `prd ids --check` first, and merge `prd.md` back
+  reads the main checkout's `.prddd`. Run `prd ids --check` first, and merge `prd.md` back
   instead of copying it, because `main` moves. Do not run `pnpm check` while a dry run's index
   calls are going; a viewer test timed out under that load.

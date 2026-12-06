@@ -124,7 +124,7 @@ export const Judgment = Schema.Struct({
 export type Judgment = typeof Judgment.Type;
 
 /**
- * `.cairn/judgments.json` (`spec.contract.judgments`): the decision model that answered, and
+ * `.prddd/judgments.json` (`spec.contract.judgments`): the decision model that answered, and
  * every judgment it gave, one per target and question and round.
  */
 export const Judgments = Schema.Struct({

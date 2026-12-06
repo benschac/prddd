@@ -140,7 +140,7 @@ const repository = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* fs.makeTempDirectoryScoped();
-  const dir = path.join(root, ".cairn");
+  const dir = path.join(root, ".prddd");
   yield* fs.makeDirectory(dir);
   yield* fs.writeFileString(path.join(dir, "prd.md"), "# PRD {#prd.product}");
   yield* fs.writeFileString(path.join(dir, "spec.md"), "# Spec {#spec.spec}");
@@ -276,7 +276,7 @@ it.live(
       // A line appended to events.jsonl changes the tree without a key press.
       expect(shows("running")()).toBe(false);
       yield* fs.writeFileString(
-        path.join(root, ".cairn", "events.jsonl"),
+        path.join(root, ".prddd", "events.jsonl"),
         '{"ts":"2026-11-29T12:00:00.000Z","taskId":"t1","status":"running"}\n',
         { flag: "a" },
       );

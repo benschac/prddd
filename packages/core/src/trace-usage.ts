@@ -41,7 +41,7 @@ export interface TimedSession extends UsageSession {
 }
 
 /**
- * What the trace's usage is built from, all read from `cairn.db` and the config: every session,
+ * What the trace's usage is built from, all read from `prddd.db` and the config: every session,
  * call, allocation and allowance snapshot, the catalog that prices calls, the subscriptions and the
  * time that decides whether a billing period is still open.
  */
@@ -55,7 +55,7 @@ export interface UsageInput {
   readonly subscriptions: ReadonlyArray<Subscription>;
 }
 
-/** No stored usage: a trace built without `cairn.db` still has each task's billed cost. */
+/** No stored usage: a trace built without `prddd.db` still has each task's billed cost. */
 const noInput: UsageInput = {
   allocations: [],
   calls: [],

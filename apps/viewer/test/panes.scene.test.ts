@@ -31,7 +31,7 @@ const trace = Schema.decodeSync(Trace)({
   judgments: [],
   prd: {
     markdown: "# Goal {#prd.goal}",
-    path: ".cairn/prd.md",
+    path: ".prddd/prd.md",
     sections: [
       {
         human: false,
@@ -45,7 +45,7 @@ const trace = Schema.decodeSync(Trace)({
     ],
   },
   sections: [{ id: "prd.goal", status: "unmapped" }],
-  spec: { markdown: "", path: ".cairn/spec.md", sections: [] },
+  spec: { markdown: "", path: ".prddd/spec.md", sections: [] },
   tasks: [
     {
       branch: "panes/01-size-chart",

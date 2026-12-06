@@ -87,7 +87,7 @@ const closedBy = (
   });
 
 /**
- * The judge's config from the text of .cairn/config.json. A missing file is the defaults; any other read error, or a
+ * The judge's config from the text of .prddd/config.json. A missing file is the defaults; any other read error, or a
  * file that does not decode, fails, so no judge is built from settings the file did not give (a judge built from the
  * defaults would send board text to TypeSafe directly, past the gateway the file names).
  */

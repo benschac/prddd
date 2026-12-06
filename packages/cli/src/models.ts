@@ -139,7 +139,7 @@ const unavailable = (reason: string) =>
 
 const missingKey = (variable: string) =>
   new ModelKeyError({
-    reason: `${variable} is not set, or could not be read. The planner needs it to call its model: set it in your environment, or set planner.source to cli in .cairn/config.json.`,
+    reason: `${variable} is not set, or could not be read. The planner needs it to call its model: set it in your environment, or set planner.source to cli in .prddd/config.json.`,
     variable,
   });
 
@@ -152,7 +152,7 @@ const keyVariable = (config: PrdddConfig) =>
 
 const missingGatewayToken = (variable: string) =>
   new ModelKeyError({
-    reason: `${variable} is not set, or could not be read. planner.gatewayTokenEnv names it as the AI Gateway token: set it in your environment, or remove planner.gatewayTokenEnv from .cairn/config.json.`,
+    reason: `${variable} is not set, or could not be read. planner.gatewayTokenEnv names it as the AI Gateway token: set it in your environment, or remove planner.gatewayTokenEnv from .prddd/config.json.`,
     variable,
   });
 
@@ -341,13 +341,13 @@ export const livePlannerModels = (config: PrdddConfig) =>
 export const TYPESAFE_API_KEY = "TYPESAFE_API_KEY";
 
 const missingJudgeKey = new ModelKeyError({
-  reason: `${TYPESAFE_API_KEY} is not set, or could not be read. The judge needs it to call its model: set it in your environment, or set judge.gatewayTokenEnv and judge.baseUrl in .cairn/config.json to call TypeSafe through Cloudflare AI Gateway with a key stored there.`,
+  reason: `${TYPESAFE_API_KEY} is not set, or could not be read. The judge needs it to call its model: set it in your environment, or set judge.gatewayTokenEnv and judge.baseUrl in .prddd/config.json to call TypeSafe through Cloudflare AI Gateway with a key stored there.`,
   variable: TYPESAFE_API_KEY,
 });
 
 const missingJudgeGatewayToken = (variable: string) =>
   new ModelKeyError({
-    reason: `${variable} is not set, or could not be read. judge.gatewayTokenEnv names it as the AI Gateway token: set it in your environment, or remove judge.gatewayTokenEnv from .cairn/config.json.`,
+    reason: `${variable} is not set, or could not be read. judge.gatewayTokenEnv names it as the AI Gateway token: set it in your environment, or remove judge.gatewayTokenEnv from .prddd/config.json.`,
     variable,
   });
 

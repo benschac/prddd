@@ -60,7 +60,7 @@ const MANIFEST = {
   version: 1,
 };
 
-/** A fresh main checkout whose `.cairn/` holds the plan and `manifest`, run on an in-memory Git. */
+/** A fresh main checkout whose `.prddd/` holds the plan and `manifest`, run on an in-memory Git. */
 const inCheckout = <A, E>(
   manifest: string,
   extra: Record<string, string>,
@@ -73,10 +73,10 @@ const inCheckout = <A, E>(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+      yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
       yield* Effect.forEach(
         Record.toEntries({ ...extra, "manifest.json": manifest, "prd.md": PRD, "spec.md": SPEC }),
-        ([name, content]) => fs.writeFileString(path.join(root, ".cairn", name), content),
+        ([name, content]) => fs.writeFileString(path.join(root, ".prddd", name), content),
       );
       return yield* body(root).pipe(
         Effect.provide(Layer.mergeAll(MainCheckout.fixed(root), Git.memory())),
@@ -88,7 +88,7 @@ const manifestFile = (root: string) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    return yield* fs.readFileString(path.join(root, ".cairn", "manifest.json"));
+    return yield* fs.readFileString(path.join(root, ".prddd", "manifest.json"));
   });
 
 const traceNow = Effect.map(loadTraceInput, traceOf);
@@ -279,7 +279,7 @@ it.effect(
         });
         const gone = String.repeat(40)("f");
         yield* fs.writeFileString(
-          path.join(root, ".cairn", "backfill.json"),
+          path.join(root, ".prddd", "backfill.json"),
           encodeJson({ commits: { [gone]: "t3", [sha]: "t3" }, version: 1 }),
         );
         const trace = yield* status({ json: false });
@@ -318,7 +318,7 @@ it.effect("rejects conflicting status flags before reading the manifest or openi
       const path = yield* Path.Path;
       const error = yield* Effect.flip(status({ json: true, task: "t99" }));
       expect(error.message).toContain("Choose --task");
-      const created = yield* fs.exists(path.join(root, ".cairn", "cairn.db"));
+      const created = yield* fs.exists(path.join(root, ".prddd", "prddd.db"));
       expect(created).toBe(false);
     }),
   ),
@@ -334,7 +334,7 @@ it.effect("--json returns the Trace loadTrace builds", () =>
   ),
 );
 
-it.effect("--json carries the notes in cairn.db, as the server's Trace does", () =>
+it.effect("--json carries the notes in prddd.db, as the server's Trace does", () =>
   inCheckout(encodeJson(MANIFEST), {}, () =>
     Effect.gen(function* () {
       const note = yield* Effect.flatMap(TraceStore, (store) =>
@@ -356,8 +356,8 @@ it.effect("--json carries the notes in cairn.db, as the server's Trace does", ()
   ),
 );
 
-it.effect("the tree does not open cairn.db, so one that cannot be read does not stop it", () =>
-  inCheckout(encodeJson(MANIFEST), { "cairn.db": "not a database" }, () =>
+it.effect("the tree does not open prddd.db, so one that cannot be read does not stop it", () =>
+  inCheckout(encodeJson(MANIFEST), { "prddd.db": "not a database" }, () =>
     Effect.gen(function* () {
       const trace = yield* status({ json: false });
       const json = yield* Effect.flip(status({ json: true }));
@@ -367,7 +367,7 @@ it.effect("the tree does not open cairn.db, so one that cannot be read does not 
   ),
 );
 
-/** Stores a note row in the checkout's `cairn.db` whose id is not a `NoteId`, so it does not decode. */
+/** Stores a note row in the checkout's `prddd.db` whose id is not a `NoteId`, so it does not decode. */
 const storeBadNote = (root: string) =>
   Effect.gen(function* () {
     const path = yield* Path.Path;
@@ -376,7 +376,7 @@ const storeBadNote = (root: string) =>
         values ('bogus', 'note', 'agent:test', 'A note', 'open', '/task/t1', '2026-11-29T00:00:00Z')`,
     ).pipe(
       Effect.provide(
-        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".cairn", "cairn.db")))),
+        migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".prddd", "prddd.db")))),
       ),
     );
   });
@@ -445,7 +445,7 @@ it.effect("prints just the chosen task and its done-when statements", () =>
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       yield* fs.writeFileString(
-        path.join(root, ".cairn", "prd.md"),
+        path.join(root, ".prddd", "prd.md"),
         PRD + "\nDone when:\n\n- The store persists. {#prd.store#v1}\n",
       );
       const printed = vi.fn<(...args: ReadonlyArray<unknown>) => void>();

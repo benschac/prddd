@@ -98,7 +98,7 @@ export class CliNotFound extends Schema.TaggedError<
   cli: CliName,
 }) {
   override get message() {
-    return `${this.cli} was not found. Install ${productOf(this.cli)}, or set planner.cli or planner.source in .cairn/config.json.`;
+    return `${this.cli} was not found. Install ${productOf(this.cli)}, or set planner.cli or planner.source in .prddd/config.json.`;
   }
 }
 
@@ -535,7 +535,7 @@ export const layer = (options: CliModelOptions) =>
             new AiError.InternalProviderError({
               description: withStderr(
                 Option.isSome(String.match(USAGE_ERROR)(stderr))
-                  ? `${cli} ${version} does not accept a flag prddd passes. Update it, or set planner.cli or planner.source in .cairn/config.json.`
+                  ? `${cli} ${version} does not accept a flag prddd passes. Update it, or set planner.cli or planner.source in .prddd/config.json.`
                   : `${cli} exited with code ${exitCode}`,
                 stderr,
               ),

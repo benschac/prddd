@@ -159,8 +159,8 @@ it.prop(
 );
 
 it("this repository's plan has no unclosed-fence finding, and an opener at the end of either file is one", () => {
-  const prd = repo(".cairn/prd.md");
-  const spec = repo(".cairn/spec.md");
+  const prd = repo(".prddd/prd.md");
+  const spec = repo(".prddd/spec.md");
   expect(unclosedOf(lint(prd, spec, Option.none(), NO_GATES))).toEqual([]);
   expect(
     Array.map(unclosedOf(lint(`${prd}\n~~~`, `${spec}\n\`\`\``, Option.none(), NO_GATES)), placeOf),

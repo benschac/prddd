@@ -88,10 +88,10 @@ const inCheckout = <A, E>(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"), { recursive: true });
+      yield* fs.makeDirectory(path.join(root, ".prddd"), { recursive: true });
       yield* Effect.forEach(
         Record.toEntries({ "manifest.json": MANIFEST, "prd.md": PRD, "spec.md": SPEC, ...files }),
-        ([name, content]) => fs.writeFileString(path.join(root, ".cairn", name), content),
+        ([name, content]) => fs.writeFileString(path.join(root, ".prddd", name), content),
       );
       return yield* body(root).pipe(
         Effect.provide(Layer.mergeAll(MainCheckout.fixed(root), Git.memory("main", userName))),
@@ -103,7 +103,7 @@ const eventsFile = (root: string) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const file = path.join(root, ".cairn", "events.jsonl");
+    const file = path.join(root, ".prddd", "events.jsonl");
     return (yield* fs.exists(file)) ? yield* fs.readFileString(file) : "";
   });
 
@@ -244,7 +244,7 @@ it.live("prints the reviewer checklist before reporting approval", () =>
       Effect.gen(function* () {
         const before = yield* eventsFile(root);
         const path = yield* Path.Path;
-        const file = path.join(root, ".cairn", "events.jsonl");
+        const file = path.join(root, ".prddd", "events.jsonl");
         const printed = vi.fn<(...args: ReadonlyArray<unknown>) => void>((...args) => {
           if (args[0] !== "t1 done") expect(readFileSync(file, "utf8")).toBe(before);
         });

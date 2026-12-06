@@ -141,7 +141,7 @@ import type { RefineInput, Refined } from "../refine.ts";
 import { editedOf, specIndexOf, specIndexText } from "../spec-index.ts";
 import { mergeSections } from "../spec-merge.ts";
 import {
-  CAIRN_DIRECTORY,
+  PRDDD_DIRECTORY,
   loadConfig,
   loadJudgments,
   loadEvents,
@@ -224,13 +224,13 @@ export const NOT_PLANNED_YET = "Not planned yet:";
 export const RESPEC_TAKES_NO_IDS = "--respec plans the whole spec from nothing and takes no IDs.";
 export const DRAFT_QUESTION = "Draft tasks from this spec? [y/N]";
 export const WRITE_QUESTION = "Write manifest.json? [y/N, set <task> <model> [reasoning]]";
-export const EDIT_SPEC = "Edit .cairn/spec.md, then run prd plan again.";
+export const EDIT_SPEC = "Edit .prddd/spec.md, then run prd plan again.";
 export const SPEC_CHANGED =
   "The spec changed while tasks were being drafted. Run prd plan again to use the edited spec.";
 /** How long an interrupted run waits for a fresh spec's index before it exits without one. */
 export const INDEX_GRACE = Duration.seconds(30);
 export const INDEX_NOT_SAVED =
-  "Interrupted before .cairn/spec.json was saved, so nothing records which sections of .cairn/spec.md prddd generated. Run prd plan --respec to regenerate the spec.";
+  "Interrupted before .prddd/spec.json was saved, so nothing records which sections of .prddd/spec.md prddd generated. Run prd plan --respec to regenerate the spec.";
 
 /** The branch tasks start from, until the PRD can name another. */
 const BASE_BRANCH = "main";
@@ -477,7 +477,7 @@ const optionally = <A, E, R>(load: Effect.Effect<A, E | { readonly _tag: "Missin
     Effect.catchTag("MissingFile", () => Effect.succeedNone),
   );
 
-/** Text that ends in one newline, as the files of `.cairn/` do. */
+/** Text that ends in one newline, as the files of `.prddd/` do. */
 const withNewline = (text: string) => (String.endsWith("\n")(text) ? text : `${text}\n`);
 
 /** What a step reads: the options, the PRD with its IDs, and the config. */
@@ -580,10 +580,10 @@ const specStartOf = (prd: string): string =>
 
 /** `spec.json` of a spec that has no sections yet, which a part run narrows against when there is no spec. */
 const NO_INDEX: SpecIndex = {
-  manifest: `${CAIRN_DIRECTORY}/manifest.json`,
-  prd: `${CAIRN_DIRECTORY}/prd.md`,
+  manifest: `${PRDDD_DIRECTORY}/manifest.json`,
+  prd: `${PRDDD_DIRECTORY}/prd.md`,
   sections: [],
-  source: `${CAIRN_DIRECTORY}/spec.md`,
+  source: `${PRDDD_DIRECTORY}/spec.md`,
   tasks: [],
   version: 1,
 };
@@ -678,11 +678,11 @@ const notPlannedYet = (part: HashSet.HashSet<string>, finding: Finding) =>
   (finding.rule === "unmapped-section" || finding.rule === "unmapped-item") &&
   !HashSet.has(part, Array.headNonEmpty(String.split(finding.message, " ")));
 
-/** Replaces one file in `.cairn/` atomically, so `prd serve` and an interrupted plan never see it half written. */
-const writeCairn = Effect.fn("plan.write")(function* (name: string, content: string) {
+/** Replaces one file in `.prddd/` atomically, so `prd serve` and an interrupted plan never see it half written. */
+const writePrddd = Effect.fn("plan.write")(function* (name: string, content: string) {
   const path = yield* Path.Path;
   const root = yield* (yield* MainCheckout).root;
-  const target = path.join(root, CAIRN_DIRECTORY, name);
+  const target = path.join(root, PRDDD_DIRECTORY, name);
   const log = yield* Effect.serviceOption(WriteLog);
   const simulating = yield* simulated;
   if (!simulating && Option.isSome(log))
@@ -918,14 +918,14 @@ const judgmentsText = Effect.fn("plan.judgmentsText")(function* ({ config, judge
 
 const writeJudgments = Effect.fn("plan.writeJudgments")(function* (inputs: Inputs) {
   const text = yield* judgmentsText(inputs);
-  if (text !== undefined) yield* writeCairn("judgments.json", text);
+  if (text !== undefined) yield* writePrddd("judgments.json", text);
 });
 
 /** Each section of the spec as it was written: its ID, its line and the PRD sections it implements. */
 const sectionLine = (section: Section) =>
   Array.join(
     Array.appendAll(
-      [`${section.id}`, `${CAIRN_DIRECTORY}/spec.md:${section.line}`],
+      [`${section.id}`, `${PRDDD_DIRECTORY}/spec.md:${section.line}`],
       Array.match(section.keys.implements, {
         onEmpty: () => [],
         onNonEmpty: (implemented) => [`implements ${Array.join(implemented, ", ")}`],
@@ -989,7 +989,7 @@ const writeIndex = Effect.fn("plan.writeIndex")(function* (
     written,
   });
   const text = yield* specIndexText(index);
-  yield* writeCairn("spec.json", text);
+  yield* writePrddd("spec.json", text);
 });
 
 /** `spec.json` as it is on disk, or the one `writeIndex` makes when there is none. */
@@ -1031,7 +1031,7 @@ const indexFor = (part: Option.Option<Part>, prd: string, manifest: Option.Optio
 /** How many revisions of `prd.md` are searched for the body a spec section was written from. */
 const PRD_REVISIONS = 50;
 
-const PRD_PATH = `${CAIRN_DIRECTORY}/prd.md`;
+const PRD_PATH = `${PRDDD_DIRECTORY}/prd.md`;
 
 /** `section` is the one `id` names. */
 const isSection = (section: Pick<Section, "id">, id: string) => section.id === id;
@@ -1404,8 +1404,8 @@ const mapItems = Effect.fn("plan.mapItems")(function* (
     written: [],
   });
   const indexText = yield* specIndexText(nextIndex);
-  yield* writeCairn("spec.md", next);
-  yield* writeCairn("spec.json", indexText);
+  yield* writePrddd("spec.md", next);
+  yield* writePrddd("spec.json", indexText);
   yield* Effect.forEach(mappings, (mapping) => Console.log(mappedLine(mapping)), { discard: true });
   return { mapped: true, planned };
 });
@@ -1459,7 +1459,7 @@ const specStep = Effect.fn("plan.specStep")(function* (
     });
     yield* storeExamples(checked.judgments, checked.asked);
     const spec = withNewline(checked.spec);
-    yield* writeCairn("spec.md", spec);
+    yield* writePrddd("spec.md", spec);
     const shown = Array.filter(sectionsOf(spec), (section) => Predicate.isNotUndefined(section.id));
     yield* Effect.forEach(
       Array.appendAll(
@@ -1575,7 +1575,7 @@ const specStep = Effect.fn("plan.specStep")(function* (
   });
   yield* storeExamples(checked.judgments, checked.asked);
   const next = withNewline(checked.spec);
-  yield* writeCairn("spec.md", next);
+  yield* writePrddd("spec.md", next);
   const written = writtenIn(next);
   const added = HashSet.fromIterable<string>(written);
   const printed = Array.filter(
@@ -1611,8 +1611,8 @@ const drawDiagram = Effect.fn("plan.drawDiagram")(function* (spec: string, drawn
   if (drawn === spec) {
     return false;
   }
-  yield* writeCairn("spec.md", drawn);
-  yield* Console.log(`Drew the stack diagram in ${CAIRN_DIRECTORY}/spec.md`);
+  yield* writePrddd("spec.md", drawn);
+  yield* Console.log(`Drew the stack diagram in ${PRDDD_DIRECTORY}/spec.md`);
   return true;
 });
 
@@ -2308,12 +2308,12 @@ export const accept = Effect.fn("plan.accept")(function* (section: string) {
     ),
   };
   const text = yield* specIndexText(accepted);
-  yield* writeCairn("spec.json", text);
+  yield* writePrddd("spec.json", text);
   yield* Console.log(`Accepted ${section}`);
 });
 
 /** Writes `prd.md`. */
-const savePrd = (text: string) => writeCairn("prd.md", text);
+const savePrd = (text: string) => writePrddd("prd.md", text);
 
 /**
  * Settles the PRD's done-when statements before the spec is written (`spec.planning.done-when.asking-the-person`):
@@ -2485,7 +2485,7 @@ const steps = Effect.fn("plan.steps")(function* (options: PlanOptions, documents
   const assigned = yield* identified(options, prdText, documents);
   const { part } = assigned;
   if (Array.isReadonlyArrayNonEmpty(assigned.added)) {
-    yield* writeCairn("prd.md", assigned.markdown);
+    yield* writePrddd("prd.md", assigned.markdown);
     yield* Effect.forEach(assigned.added, (id) => Console.log(`Added ${id}`), { discard: true });
   }
   const judged = yield* Ref.make<ReadonlyArray<Judgment>>([]);
@@ -2559,12 +2559,12 @@ export const resumeCheckpoint = Effect.fn("plan.resumeCheckpoint")(function* (
     yield* Effect.forEach(
       state.writes,
       ({ file, text }) =>
-        writeCairn(file, text).pipe(
+        writePrddd(file, text).pipe(
           Effect.andThen(
             file === "manifest.json"
-              ? Console.log(`Wrote ${CAIRN_DIRECTORY}/manifest.json`)
+              ? Console.log(`Wrote ${PRDDD_DIRECTORY}/manifest.json`)
               : file === "spec.md"
-                ? Console.log(`Drew the stack diagram in ${CAIRN_DIRECTORY}/spec.md`)
+                ? Console.log(`Drew the stack diagram in ${PRDDD_DIRECTORY}/spec.md`)
                 : Effect.void,
           ),
         ),
@@ -2635,7 +2635,7 @@ export const resumeCheckpoint = Effect.fn("plan.resumeCheckpoint")(function* (
   );
 });
 
-/** A dry run: both steps over an in-memory copy of `.cairn/`, then one line of totals. */
+/** A dry run: both steps over an in-memory copy of `.prddd/`, then one line of totals. */
 export const dryRunReport = Effect.fn("plan.dryRun")(function* (
   options: PlanOptions,
   documents: PlanDocuments,

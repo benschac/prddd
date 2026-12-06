@@ -50,7 +50,7 @@ export type AgentFileChange = typeof AgentFileChange.Type;
 export const Severity = Schema.Literals(["error", "warning"]);
 export type Severity = typeof Severity.Type;
 
-/** The file a finding is in, relative to `.cairn/`. */
+/** The file a finding is in, relative to `.prddd/`. */
 export const LintFile = Schema.Literals(["prd.md", "spec.md", "manifest.json", "spec.json"]);
 export type LintFile = typeof LintFile.Type;
 

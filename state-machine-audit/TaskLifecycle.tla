@@ -1,5 +1,5 @@
 ---------------------------- MODULE TaskLifecycle ----------------------------
-(* One task's derived status: the fold of .cairn/events.jsonl through the     *)
+(* One task's derived status: the fold of .prddd/events.jsonl through the     *)
 (* task machine, plus `prd approve` and git landing. Models what the code   *)
 (* does, for one task.                                                        *)
 (*                                                                            *)

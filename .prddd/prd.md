@@ -197,7 +197,7 @@ Done when:
 This is the local representation for one plan, used by the CLI and the hosted bridge. Hosted workspace/document identities and revision storage are separate; supporting multiple hosted PRDs does not require changing this local layout at launch.
 
 ```text
-.cairn/
+.prddd/
   prd.md            # source PRD, human-authored
   spec.md           # generated spec, editable
   manifest.json     # what belongs to the whole plan: version, feature, base branch
@@ -207,7 +207,7 @@ This is the local representation for one plan, used by the CLI and the hosted br
   events.jsonl      # append-only status events from orchestrator
   config.json       # settings: gate paths, planner, judge, task categories
   stacks.md         # the stack diagram, drawn from tasks/; not committed
-  cairn.db          # SQLite: sessions keyed by ID, notes, annotations; not committed
+  prddd.db          # SQLite: sessions keyed by ID, notes, annotations; not committed
   runs/             # one folder per planning run, with each call's prompt and reply; not committed
 ```
 
@@ -293,26 +293,26 @@ Four things cause the conflicts today, and each has its own fix below. All recor
 
 ### One file per record {#prd.plan-files.records}
 
-- A task is one file, `.cairn/tasks/<id>.json`. `manifest.json` keeps only what belongs to the whole plan: its version, its feature and its base branch. {#prd.plan-files.records.tasks}
+- A task is one file, `.prddd/tasks/<id>.json`. `manifest.json` keeps only what belongs to the whole plan: its version, its feature and its base branch. {#prd.plan-files.records.tasks}
 
   Done when:
 
-  - Draft: Two branches that each add a task with `prd plan`, to different parts of the PRD, rebase onto each other in either order with no conflict in `.cairn/`. {#prd.plan-files.records.tasks#v1}
+  - Draft: Two branches that each add a task with `prd plan`, to different parts of the PRD, rebase onto each other in either order with no conflict in `.prddd/`. {#prd.plan-files.records.tasks#v1}
   - Draft: Changing one task's model shows in `git diff --stat` as one changed file, that task's. {#prd.plan-files.records.tasks#v2}
 
-- A spec section's index entry is one file, `.cairn/sections/<id>.json`, and `spec.json` is gone. An entry stores what the planner read from the section's prose and the hashes of the text it was read from, and nothing code can work out. {#prd.plan-files.records.sections}
+- A spec section's index entry is one file, `.prddd/sections/<id>.json`, and `spec.json` is gone. An entry stores what the planner read from the section's prose and the hashes of the text it was read from, and nothing code can work out. {#prd.plan-files.records.sections}
 
   Done when:
 
-  - Draft: Editing one spec section by hand and running `prd plan` changes that section's entry and no other file under `.cairn/sections/`. {#prd.plan-files.records.sections#v1}
-  - Draft: Two branches that each edit a different spec section and plan again rebase onto each other with no conflict in `.cairn/`. {#prd.plan-files.records.sections#v2}
+  - Draft: Editing one spec section by hand and running `prd plan` changes that section's entry and no other file under `.prddd/sections/`. {#prd.plan-files.records.sections#v1}
+  - Draft: Two branches that each edit a different spec section and plan again rebase onto each other with no conflict in `.prddd/`. {#prd.plan-files.records.sections#v2}
 
-- A judgment is one file per target judged, under `.cairn/judgments/`, and `judgments.json` is gone. A target's file holds everything judged about it: its verdicts and, for a task, its routing recommendation with the candidates ranked (see choosing models for tasks and routing from history). Each verdict and recommendation records what it came from in the same file: the provider, the model version, the routing policy and the candidate catalog version. No file holds a value shared by every judgment, so judging one target again changes one file. {#prd.plan-files.records.judgments}
+- A judgment is one file per target judged, under `.prddd/judgments/`, and `judgments.json` is gone. A target's file holds everything judged about it: its verdicts and, for a task, its routing recommendation with the candidates ranked (see choosing models for tasks and routing from history). Each verdict and recommendation records what it came from in the same file: the provider, the model version, the routing policy and the candidate catalog version. No file holds a value shared by every judgment, so judging one target again changes one file. {#prd.plan-files.records.judgments}
 
   Done when:
 
-  - Draft: Running `prd judge` after one task's files change rewrites that task's file under `.cairn/judgments/` and no other. {#prd.plan-files.records.judgments#v1}
-  - Draft: Two branches that each plan a different part, with judging on, rebase onto each other with no conflict under `.cairn/judgments/`. {#prd.plan-files.records.judgments#v2}
+  - Draft: Running `prd judge` after one task's files change rewrites that task's file under `.prddd/judgments/` and no other. {#prd.plan-files.records.judgments#v1}
+  - Draft: Two branches that each plan a different part, with judging on, rebase onto each other with no conflict under `.prddd/judgments/`. {#prd.plan-files.records.judgments#v2}
 
 - A record is written the same way byte for byte whoever writes it: the same key order, the same layout, a newline at the end. Writing a record that has not changed leaves its file as it was, so a plan run that changes nothing leaves `git status` clean. {#prd.plan-files.records.stable}
 
@@ -327,10 +327,10 @@ Four things cause the conflicts today, and each has its own fix below. All recor
 
   Done when:
 
-  - Draft: Deleting a spec section that no task builds and running `prd plan` removes that section's file under `.cairn/sections/`, and the run names it. {#prd.plan-files.records.removed#v1}
+  - Draft: Deleting a spec section that no task builds and running `prd plan` removes that section's file under `.prddd/sections/`, and the run names it. {#prd.plan-files.records.removed#v1}
   - Draft: Deleting the same section without running `prd plan` makes `prd lint` name the entry left behind. {#prd.plan-files.records.removed#v2}
 
-- A file under `.cairn/tasks/`, `.cairn/sections/` or `.cairn/judgments/` that does not decode, or whose name is not the ID inside it, is a `prd lint` error that names the file.
+- A file under `.prddd/tasks/`, `.prddd/sections/` or `.prddd/judgments/` that does not decode, or whose name is not the ID inside it, is a `prd lint` error that names the file.
 - Each write still replaces a whole file (see atomic writes). A plan run publishes many small files and not four large ones, and a reader that catches it halfway is told by `prd lint` what is missing, as it is today.
 - The JSON Schema files the contract generates describe a task record, a section entry and a judgment, one each.
 
@@ -342,7 +342,7 @@ A value that code can work out from git, the events or the documents is worked o
 
   Done when:
 
-  - Draft: After a task's stack lands on `main`, `prd status` shows the task as landed with its commits, and `git status` shows no change under `.cairn/`. {#prd.plan-files.derived.status#v1}
+  - Draft: After a task's stack lands on `main`, `prd status` shows the task as landed with its commits, and `git status` shows no change under `.prddd/`. {#prd.plan-files.derived.status#v1}
   - Draft: A branch that edits a task's title rebases onto a `main` where that task has since landed with no conflict, and then shows the task as landed with the new title. {#prd.plan-files.derived.status#v2}
 
 - A task that landed before commits carried trailers keeps the commits it landed in, in its record. They are written once, when this repo's plan is moved to the new layout, and never change. Such a task reads as landed. {#prd.plan-files.derived.before-trailers}
@@ -350,26 +350,26 @@ A value that code can work out from git, the events or the documents is worked o
 
   Done when:
 
-  - Draft: Adding a paragraph to the first section of `spec.md` and running `prd plan` changes one file under `.cairn/sections/`, and every link into a later section still opens at the right line. {#prd.plan-files.derived.position#v1}
+  - Draft: Adding a paragraph to the first section of `spec.md` and running `prd plan` changes one file under `.prddd/sections/`, and every link into a later section still opens at the right line. {#prd.plan-files.derived.position#v1}
 
 - The statements a task carries are read from the PRD sections and items it names, and are not stored per task.
 - No stored value is a hash of a whole document. What the hash of the whole PRD answered, whether the plan was made from this PRD, is answered from the hashes each spec section already keeps of what it was written from (see planning again). {#prd.plan-files.derived.whole-document}
 
   Done when:
 
-  - Draft: Two branches that each edit a different PRD section and plan again rebase onto each other with no conflict in `.cairn/` outside `prd.md` and `spec.md`. {#prd.plan-files.derived.whole-document#v1}
+  - Draft: Two branches that each edit a different PRD section and plan again rebase onto each other with no conflict in `.prddd/` outside `prd.md` and `spec.md`. {#prd.plan-files.derived.whole-document#v1}
 
 ### Files drawn from the plan {#prd.plan-files.generated}
 
 A file that code builds from the plan is built where it is needed and is not committed.
 
-- The stack diagram leaves `spec.md`. It is drawn to `.cairn/stacks.md` whenever a task record is written, and that file is not committed. `prd init` adds it to `.gitignore`. A spec section's hash no longer has a diagram to leave out. {#prd.plan-files.generated.diagram}
+- The stack diagram leaves `spec.md`. It is drawn to `.prddd/stacks.md` whenever a task record is written, and that file is not committed. `prd init` adds it to `.gitignore`. A spec section's hash no longer has a diagram to leave out. {#prd.plan-files.generated.diagram}
 
   Done when:
 
-  - Draft: Adding a task with `prd plan` changes no line of `spec.md` outside the spec sections the run wrote, and `.cairn/stacks.md` shows the new task on its stack. {#prd.plan-files.generated.diagram#v1}
+  - Draft: Adding a task with `prd plan` changes no line of `spec.md` outside the spec sections the run wrote, and `.prddd/stacks.md` shows the new task on its stack. {#prd.plan-files.generated.diagram#v1}
 
-- The demo trace the viewer bundles is built from `.cairn/` before the viewer is built or tested, and is not committed. A PRD edit needs no second edit to a copy of the PRD. {#prd.plan-files.generated.demo-trace}
+- The demo trace the viewer bundles is built from `.prddd/` before the viewer is built or tested, and is not committed. A PRD edit needs no second edit to a copy of the PRD. {#prd.plan-files.generated.demo-trace}
 
   Done when:
 
@@ -383,7 +383,7 @@ Two branches that plan at the same time both take the next free task ID. With a 
 
   Done when:
 
-  - Draft: Two branches each add a task and both get t900. After the first lands, running `prd ids --onto main` on the second renames its task to t901, and the branch then rebases with no conflict in `.cairn/`. {#prd.plan-files.ids.renumber#v1}
+  - Draft: Two branches each add a task and both get t900. After the first lands, running `prd ids --onto main` on the second renames its task to t901, and the branch then rebases with no conflict in `.prddd/`. {#prd.plan-files.ids.renumber#v1}
   - Draft: A second new task on that branch that depended on the old t900 depends on t901 afterwards, and `prd lint` passes. {#prd.plan-files.ids.renumber#v2}
 
 - A task that already has a commit is never renumbered, because its commits name it in their trailers. `prd ids --onto` names such a task, changes nothing and exits non-zero, and a person settles it.
@@ -391,14 +391,14 @@ Two branches that plan at the same time both take the next free task ID. With a 
 
 ### Moving this repo's plan {#prd.plan-files.moving}
 
-- This repo's plan is moved once, by a script: each task and each index entry is written to its own file, the stored values listed above are dropped, and the tasks that landed without trailers keep their commits. It takes the stack diagram out of `spec.md`, adds `.cairn/stacks.md` and the demo trace to this repo's `.gitignore` and removes the committed demo trace. Nothing reads the old layout afterwards, since no other plan exists yet. {#prd.plan-files.moving.once}
+- This repo's plan is moved once, by a script: each task and each index entry is written to its own file, the stored values listed above are dropped, and the tasks that landed without trailers keep their commits. It takes the stack diagram out of `spec.md`, adds `.prddd/stacks.md` and the demo trace to this repo's `.gitignore` and removes the committed demo trace. Nothing reads the old layout afterwards, since no other plan exists yet. {#prd.plan-files.moving.once}
 
   Done when:
 
   - Draft: After the move, `prd status`, `pnpm tasks` and the viewer show the same tasks, statuses, stacks and spec cards as before it, and `prd lint` reports nothing it did not report before. {#prd.plan-files.moving.once#v1}
 
 - The move lands as one change with nothing else in it, so every open branch rebases over it once. Before rebasing, a branch that changed the old files runs the same script on its own copy.
-- The agent guide, the CLI skill and the docs' page on the files in `.cairn/` describe the new layout, and no instruction tells an agent to query `manifest.json` or `spec.json` for tasks or sections.
+- The agent guide, the CLI skill and the docs' page on the files in `.prddd/` describe the new layout, and no instruction tells an agent to query `manifest.json` or `spec.json` for tasks or sections.
 
 ### Not covered {#prd.plan-files.not-covered}
 
@@ -408,14 +408,14 @@ Two branches that plan at the same time both take the next free task ID. With a 
 
 ## CLI {#prd.cli}
 
-- `prd init` creates `.cairn/` and a PRD template. {#prd.cli.init}
+- `prd init` creates `.prddd/` and a PRD template. {#prd.cli.init}
   - It also writes the files that teach the repo's agents to use prddd: the skill at `.claude/skills/cairn/SKILL.md`, and a block in `AGENTS.md`, between marker comments, that names the skill and the agent guide. It creates `AGENTS.md` when there is none and changes nothing outside the block. `--no-agent-files` skips both. Run again in a repo that is already initialized, it refreshes only these files, and `prd doctor` says when they differ from the ones the installed prddd ships. {#prd.cli.init.agent-files}
 
     Done when:
 
     - In a new repo, `prd init` writes `.claude/skills/cairn/SKILL.md` and an `AGENTS.md` that names it, and a new Claude Code session there lists the `cairn` skill. {#prd.cli.init.agent-files#v1}
     - In a repo whose `AGENTS.md` already has text, `prd init` adds the block and leaves the rest of the file byte for byte as it was, and running it a second time changes nothing. {#prd.cli.init.agent-files#v2}
-    - After an upgrade of prddd changes the skill, `prd doctor` reports the repo's copy as out of date, and `prd init` brings it up to date without touching `.cairn/`. {#prd.cli.init.agent-files#v3}
+    - After an upgrade of prddd changes the skill, `prd doctor` reports the repo's copy as out of date, and `prd init` brings it up to date without touching `.prddd/`. {#prd.cli.init.agent-files#v3}
 
 - `prd ids` assigns missing section IDs in `prd.md` and `spec.md`, and fills in a list item's empty `{#}`. {#prd.cli.ids}
 - `prd plan` turns `prd.md` into `spec.md` and `spec.json`, then into `manifest.json`: tasks, stack order, parent links, model and reasoning level per task, human gates. It first drafts the done-when statements the PRD lacks and asks about each (see done when), then stops for a review after the spec and again after the tasks (see planning from a PRD). A decision model checks the breakdown at each step (see judging the plan). {#prd.cli.plan}
@@ -428,19 +428,19 @@ Two branches that plan at the same time both take the next free task ID. With a 
   - Running `prd label spec.saved-views.persist faithful no` records that answer, and running `prd labels export` afterwards writes a file with that labelled example in it. {#prd.cli.label#v1}
 
 - `prd status` prints the manifest as a tree with status. {#prd.cli.status}
-- `prd brief` prints the prompt an agent starts from. Given task IDs, or one task that starts a stack, it lists those tasks, or the whole stack, in build order, leaving out tasks that have landed. For each it gives the branch and its parent, the model and reasoning level, the done-when statements with drafts marked, the spec sections with their line ranges in `spec.md`, the files the plan expects it to touch, the trailer lines its commits end with, and its link into the viewer. A repo's own steps, such as how work is claimed and reviewed, come from `.cairn/brief.md` and follow the plan's part; prddd adds no steps of its own. The same brief is an MCP tool, so an agent can ask for it without a terminal. {#prd.cli.brief}
+- `prd brief` prints the prompt an agent starts from. Given task IDs, or one task that starts a stack, it lists those tasks, or the whole stack, in build order, leaving out tasks that have landed. For each it gives the branch and its parent, the model and reasoning level, the done-when statements with drafts marked, the spec sections with their line ranges in `spec.md`, the files the plan expects it to touch, the trailer lines its commits end with, and its link into the viewer. A repo's own steps, such as how work is claimed and reviewed, come from `.prddd/brief.md` and follow the plan's part; prddd adds no steps of its own. The same brief is an MCP tool, so an agent can ask for it without a terminal. {#prd.cli.brief}
 
   Done when:
 
-  - Running `prd brief t283` on this repo, before any of the three has landed, prints t283, t284 and t285 in build order, each with its branch, its done-when statements, its spec line ranges and the trailer lines for its commits, followed by the steps in `.cairn/brief.md`. {#prd.cli.brief#v1}
+  - Running `prd brief t283` on this repo, before any of the three has landed, prints t283, t284 and t285 in build order, each with its branch, its done-when statements, its spec line ranges and the trailer lines for its commits, followed by the steps in `.prddd/brief.md`. {#prd.cli.brief#v1}
   - An agent started with the output of `prd brief` for a pending task, and nothing else, creates that task's branch under the name the manifest gives and ends its first commit with the trailers the commit-msg hook asks for. <!-- human --> {#prd.cli.brief#v2}
-  - In a repo with no `.cairn/brief.md`, `prd brief` prints the plan's part alone, and naming a task the manifest lacks prints that ID and exits non-zero. {#prd.cli.brief#v3}
+  - In a repo with no `.prddd/brief.md`, `prd brief` prints the plan's part alone, and naming a task the manifest lacks prints that ID and exits non-zero. {#prd.cli.brief#v3}
 
 - `prd approve` records a person's approval of a task waiting at a human gate (see human gates).
 - `prd stats` prints cost per verified task and the other outcome metrics per category and model (see cost per verified task). {#prd.cli.stats}
 - `prd serve` starts the local viewer. {#prd.cli.serve}
 - `prd link` prints a link into the viewer (see deep links). {#prd.cli.link}
-- `prd note` adds a note or a review to `cairn.db`, anchored by a link (see notes). {#prd.cli.note}
+- `prd note` adds a note or a review to `prddd.db`, anchored by a link (see notes). {#prd.cli.note}
 - `prd watch` shows the run live in the terminal (see terminal view). {#prd.cli.watch}
 - `prd mcp` starts a local MCP server for the current repo over stdio (see agent access). {#prd.cli.mcp}
 
@@ -448,14 +448,14 @@ Two branches that plan at the same time both take the next free task ID. With a 
 
 `prd doctor` checks that this machine can run prddd and says what to fix, before a person runs `prd plan` and waits minutes to find out.
 
-- It checks for git, a `.cairn` directory with a `config.json` that decodes, and the planner the config names: the `claude` CLI on the `PATH`, or the API key the provider needs.
+- It checks for git, a `.prddd` directory with a `config.json` that decodes, and the planner the config names: the `claude` CLI on the `PATH`, or the API key the provider needs.
 - Each check prints one line that passes or fails, and a failed line says what to run or set.
 - It exits non-zero when any check fails, so a script can run it first.
 
 Done when:
 
-- Running `prd doctor` in a git repo whose `.cairn` config decodes and names the Claude Code planner, with `claude` on the PATH, prints one passing line each for git, the config and the planner, then exits with status zero. {#prd.cli.doctor#v1}
-- Running `prd doctor` in a folder with no `.cairn` directory prints a failing line for it that says to run `prd init`, and the command exits non-zero. {#prd.cli.doctor#v2}
+- Running `prd doctor` in a git repo whose `.prddd` config decodes and names the Claude Code planner, with `claude` on the PATH, prints one passing line each for git, the config and the planner, then exits with status zero. {#prd.cli.doctor#v1}
+- Running `prd doctor` in a folder with no `.prddd` directory prints a failing line for it that says to run `prd init`, and the command exits non-zero. {#prd.cli.doctor#v2}
 - When the config names an API provider and its key is not set in the environment, `prd doctor` prints a failing planner line that names the variable to set, and exits non-zero while the other checks still print their own lines. {#prd.cli.doctor#v3}
 
 ## Agent access {#prd.agent-access}
@@ -513,7 +513,7 @@ A PRD changes while its stack is being built. Running `prd plan` on a plan that 
 
 A spec explains some things better with a picture, and the plan keeps its pictures true.
 
-- The stack diagram is drawn by code from the task records, never by a model or by hand. It is its own file, `.cairn/stacks.md`, drawn again on each write of a task and not committed (see plan files that merge), so it cannot disagree with the plan.
+- The stack diagram is drawn by code from the task records, never by a model or by hand. It is its own file, `.prddd/stacks.md`, drawn again on each write of a task and not committed (see plan files that merge), so it cannot disagree with the plan.
 - The planner draws a Mermaid diagram in a spec section where one says more than prose: the states of a machine, the messages between two processes, the path data takes. The planner prompt says when a diagram earns its place.
 - Every Mermaid block in the PRD and the spec has to draw. `prd plan` sends a block that does not draw back to the planner once and then leaves it out with a warning; `prd lint` reports one a person wrote.
 - A block that does not draw goes back to the planner as a follow-up turn in the same conversation, so the planner sees what it drew and the parser's error, not the whole prompt again.
@@ -531,7 +531,7 @@ Planning should cost a person nothing beyond what they already pay for.
 
 - `prd plan --dry-run` plans in memory and writes nothing. It prints the spec sections and the stack it would write, then one line of totals: sections, tasks, lint errors, flagged judgments and seconds taken.
 - `--source`, `--provider` and `--model` replace the config's planner for one run, so the same PRD can be planned by two models and the totals compared.
-- Planners compared in one run start side by side from one shared reading: the PRD is read and the done-when statements settled once. Each plans on its own in-memory copy of `.cairn/`, so neither sees the other's writes and the totals compare like with like.
+- Planners compared in one run start side by side from one shared reading: the PRD is read and the done-when statements settled once. Each plans on its own in-memory copy of `.prddd/`, so neither sees the other's writes and the totals compare like with like.
 
 ### Planning a part {#prd.planning.part}
 
@@ -561,13 +561,13 @@ A person tuning `prd plan` needs to know where a run's time and money went, read
 - Each index call also says why the section was read: it is new, it was edited since it was last read, or prddd wrote it in this run.
 - Judge calls are recorded the same way, with the target they judged.
 - Time spent waiting for the person at a question is recorded apart from model time, so a run's length can be read without the person's reading time in it.
-- A run writes its record to `.cairn/runs/`, one folder per run with one line per event, and saves each call's prompt and reply beside it. The folder is not committed: it holds the PRD and spec text and stays on the machine. A saved prompt can be sent again with other settings to compare them without planning again.
+- A run writes its record to `.prddd/runs/`, one folder per run with one line per event, and saves each call's prompt and reply beside it. The folder is not committed: it holds the PRD and spec text and stays on the machine. A saved prompt can be sent again with other settings to compare them without planning again.
 - When a run ends, whether it succeeded, failed or was a dry run, it prints a breakdown: for each step the number of calls, its wall time, the time spent in model calls, the local time, the tokens and the cost; then the time spent waiting for the person and the total.
 - When an OpenTelemetry endpoint is configured, the run's spans are exported to it as well, so a run can be read as a timeline. No span holds prompt or reply text.
 
 Done when:
 
-- Draft: After `prd plan --dry-run`, `.cairn/runs/` holds a new run with one line for each model call, each naming its step, model, effort, seconds, time to first token, tokens and cost, with the call's prompt and reply saved beside it. {#prd.planning.telemetry#v1}
+- Draft: After `prd plan --dry-run`, `.prddd/runs/` holds a new run with one line for each model call, each naming its step, model, effort, seconds, time to first token, tokens and cost, with the call's prompt and reply saved beside it. {#prd.planning.telemetry#v1}
 - Draft: A run's breakdown shows the time spent waiting at each question apart from the model time of each step. {#prd.planning.telemetry#v2}
 - Draft: A call whose provider reports no cost records its cost as unknown, and the breakdown marks its cost total as partial. {#prd.planning.telemetry#v3}
 - Draft: With an OpenTelemetry endpoint set, each model call of a run is exported as a span under the span of its step, and no span holds prompt text. {#prd.planning.telemetry#v4}
@@ -637,8 +637,8 @@ The existing orchestrator reads `manifest.json` and runs tasks. It must:
    Cairn-Session: s_8f2k1q
    ```
 
-4. Redact the session log, then store it in `.cairn/cairn.db` under its `Cairn-Session` ID.
-5. Attach later notes, reviews, and annotations to the session ID in `cairn.db`, never to the commit, each with the link to what it is about (see notes). The trailer is an immutable pointer; the database holds everything that can change.
+4. Redact the session log, then store it in `.prddd/prddd.db` under its `Cairn-Session` ID.
+5. Attach later notes, reviews, and annotations to the session ID in `prddd.db`, never to the commit, each with the link to what it is about (see notes). The trailer is an immutable pointer; the database holds everything that can change.
 6. Stop and emit `blocked_on_human` for any task with `humanGate.required`, and do not start its children.
 
 prddd derives manifest status from `events.jsonl` and git, so the orchestrator never edits `manifest.json` directly.
@@ -650,7 +650,7 @@ A task is gated if either is true:
 - Tagged: a linked PRD or spec section, or a linked list item, carries `<!-- human -->`. A tag in a list item, or in a statement nested under one, gates that item and the items nested in it, not the rest of its section. A tag anywhere else in a section gates the whole section.
 - Detected: the task's planned or actual diff touches configured high-trust paths.
 
-Default high-trust patterns, named for what is risky rather than for one ORM or language. `prd init` writes them into `.cairn/config.json`, where a project edits them for its own stack:
+Default high-trust patterns, named for what is risky rather than for one ORM or language. `prd init` writes them into `.prddd/config.json`, where a project edits them for its own stack:
 
 ```json
 {
@@ -673,7 +673,7 @@ Planner rule: nothing sits below a gated task except what it depends on, so the 
 
 A plan can pass lint and still be wrong: a task too big for one agent session, a task given a stronger model than it needs, a spec section that drifts from the PRD, a stack that bundles two features. Lint checks structure. Judging uses a decision model at each step of breaking the PRD down, so the plan a human approves is already sized right and routed to the right models.
 
-The language model writes; a configurable decision model judges. TypeSafe's Jev is the initial provider; evaluate the [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) as another provider behind the same `Judge` service. OpenAI Decisions supports bounded choices, condition probabilities and rubric scores. Provider adapters preserve the meaning of each answer type; a choice score is not assumed to be a calibrated probability of task success. Code applies provider-specific thresholds in `.cairn/config.json`, and unsupported or insufficient confidence leaves the draft unchanged.
+The language model writes; a configurable decision model judges. TypeSafe's Jev is the initial provider; evaluate the [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) as another provider behind the same `Judge` service. OpenAI Decisions supports bounded choices, condition probabilities and rubric scores. Provider adapters preserve the meaning of each answer type; a choice score is not assumed to be a calibrated probability of task success. Code applies provider-specific thresholds in `.prddd/config.json`, and unsupported or insufficient confidence leaves the draft unchanged.
 
 Checkpoints in `prd plan`:
 
@@ -751,7 +751,7 @@ A verdict says what the judge thought. Nothing yet says whether it was right, so
 
 - A label from a person replaces a derived label for the same question and input. Two people who disagree are both kept, and the example is left out of any score until one of them changes theirs.
 - Labels are data. A label never changes a verdict, a model, a gate or the plan.
-- Labels stay in the repo's `cairn.db` beside the attempts, subject to redaction. `prd labels export` writes them as JSON Lines, one example per line, for a tool outside prddd to read. {#prd.judging-the-plan.labels.export}
+- Labels stay in the repo's `prddd.db` beside the attempts, subject to redaction. `prd labels export` writes them as JSON Lines, one example per line, for a tool outside prddd to read. {#prd.judging-the-plan.labels.export}
 
   Done when:
 
@@ -796,7 +796,7 @@ A decision model answers each question in one pass. A question that needs severa
   - `prd judge --strict` exits zero when every main answer passes and only a side answer is no. {#prd.judging-the-plan.side-questions.advisory#v2}
   - Turning side questions on leaves every verdict, action and routing choice in the plan the same. {#prd.judging-the-plan.side-questions.advisory#v3}
 
-- Side questions are off unless `judge.sideQuestions` is on in `.cairn/config.json`, because they add to the cost of each call. The run log records what each call cost, as it does now.
+- Side questions are off unless `judge.sideQuestions` is on in `.prddd/config.json`, because they add to the cost of each call. The run log records what each call cost, as it does now.
 - Rewording a side question starts its record again: answers to the old wording are kept and never mixed with the new.
 - Once a question has labels, `prd stats --judge` shows for each of its side questions how the labelled answers split between its yes and its no. A side question whose split is the same on both sides is telling nothing and can be deleted. {#prd.judging-the-plan.side-questions.stats}
 
@@ -810,7 +810,7 @@ Not in this version: combining side answers into a verdict, fitting thresholds p
 
 Done when:
 
-- When `judge.sideQuestions` is off in `.cairn/config.json`, judging records no side answers. When it is on, judgments include side answers, and the run log shows what each call cost. {#prd.judging-the-plan.side-questions#v1}
+- When `judge.sideQuestions` is off in `.prddd/config.json`, judging records no side answers. When it is on, judgments include side answers, and the run log shows what each call cost. {#prd.judging-the-plan.side-questions#v1}
 - After a side question is reworded, the answers given to the old wording are kept and are reported apart from the answers to the new wording. {#prd.judging-the-plan.side-questions#v2}
 
 ### Cloudflare AI Gateway {#prd.judging-the-plan.gateway}
@@ -836,7 +836,7 @@ For example, on 100 feature tasks each:
 
 Model B costs half as much again as A per attempt and is the cheapest per verified task, so prddd routes feature tasks to B. The figures are made up; they show the arithmetic, not any provider.
 
-History stays in the repo's `cairn.db`. Nothing is sent to a prddd service, and nothing is pooled across repos.
+History stays in the repo's `prddd.db`. Nothing is sent to a prddd service, and nothing is pooled across repos.
 
 ### Attempts {#prd.outcomes.attempts}
 
@@ -848,7 +848,7 @@ History stays in the repo's `cairn.db`. Nothing is sent to a prddd service, and 
 - When the facts leave a failure's reason between two, the judge chooses: failed checks are `checks` or `upstream`, from the check output and the task's dependencies; an agent that stopped without verifying is `agent` or `infra`, from the session's last turns and the runner's errors. The attempt records that the reason was judged. An unsure answer, or no judge, keeps the reason the orchestrator gave, and the judge never changes whether an attempt verified.
 - Cost comes from the provider's or the gateway's usage report, priced from the catalog's dated prices, and the report is kept as it came beside the normalised numbers. A missing number is unknown, never zero. An attempt run on a subscription records its tokens with cost `null` and route `subscription`; prddd does not invent a price for it.
 - Each task can set a limit on attempts and on cost in config, with defaults for the repo. A task that reaches its limit without verifying is `failed` for good and is counted as a terminal failure.
-- Attempts are stored in `cairn.db` under their session IDs, beside the session log.
+- Attempts are stored in `prddd.db` under their session IDs, beside the session log.
 
 ### Session cost estimates {#prd.outcomes.session-cost}
 
@@ -860,7 +860,7 @@ A person can see what a session would have cost at API prices and how much subsc
 - Store subscription allowance snapshots with their observation time, usage percentage, window, reset time and allowance identity. Show the provider-reported account allowance used and remaining. Do not assume a fixed weekly token cap or derive one from API prices. Keep separate allowance windows separate.
 - Estimate a session's allowance consumption only when snapshots cover the same allowance and reset window and the change can be attributed to that session. Concurrent sessions, other devices and other products may share the account allowance. When they cannot be separated, show the account change as context and the session share as unknown. Explain rounding and missing snapshots; a reset must not produce negative consumption.
 - Optionally show `Allocated subscription cost` when the person supplies their fee, currency, billing period and the share to allocate to prddd. Distribute that budget among included sessions in proportion to their API-equivalent estimates for the period. State the method and coverage; an open period is provisional. Missing estimates or a zero denominator leave allocation unknown. This accounting allocation is neither a provider charge nor a measurement of allowance consumed, and does not enforce a spending cap.
-- Keep usage and estimate provenance beside the session in `cairn.db`, subject to redaction. Account allowance and subscription fee details stay local and are excluded from public demos and shared exports by default.
+- Keep usage and estimate provenance beside the session in `prddd.db`, subject to redaction. Account allowance and subscription fee details stay local and are excluded from public demos and shared exports by default.
 
 Done when:
 
@@ -887,14 +887,14 @@ A metric whose tasks include attempts with unknown cost says how many it left ou
 
 ### Task categories {#prd.outcomes.categories}
 
-- Each task has a `category` in the manifest, chosen by the planner from a list in `.cairn/config.json`. The default list is `mechanical` (renames, moves, config), `feature`, `ui`, `test`, `schema`, `refactor`, `bugfix` and `docs`. A repo can add its own; the router reads the list and has none built in.
+- Each task has a `category` in the manifest, chosen by the planner from a list in `.prddd/config.json`. The default list is `mechanical` (renames, moves, config), `feature`, `ui`, `test`, `schema`, `refactor`, `bugfix` and `docs`. A repo can add its own; the router reads the list and has none built in.
 - `prd lint` fails a task whose category is not in the list.
 - Judging asks which category each task's work fits and reports a disagreement with the planner's choice. It never changes the category.
 - History is kept per category, so a model that is cheap for mechanical edits and expensive for schema changes is routed to each on its own record.
 
 ### Routing from history {#prd.outcomes.routing}
 
-- At the third checkpoint of judging the plan, prddd ranks the eligible models, reasoning levels and harnesses in each task's category by cost per verified task, among those whose first-pass rate and time to completion meet the thresholds in `.cairn/config.json`. A more expensive model is not assumed to be better, nor a cheaper one to be cheaper.
+- At the third checkpoint of judging the plan, prddd ranks the eligible models, reasoning levels and harnesses in each task's category by cost per verified task, among those whose first-pass rate and time to completion meet the thresholds in `.prddd/config.json`. A more expensive model is not assumed to be better, nor a cheaper one to be cheaper.
 - History counts only when a choice has at least five finished tasks in the category, a number set in config. Below that, the catalog and the judge choose as in choosing models for tasks, and the plan says the choice has no history.
 - Recent tasks count, not all of them: by default the last 30 per model, reasoning level, harness and category. A new model ID starts with no history, so a new model version starts over.
 - History ranks only eligible models and keeps the person's preferences, such as subscriptions first or a spending ceiling. The top-ranked choice is the recommendation; when the judge would choose differently, the plan shows both. The person approves the plan as before and can override any task's choice.
@@ -917,7 +917,7 @@ Every pair of tasks that can run at the same time gets a conflict score.
 
 - The base is the files both tasks plan to change. Once a task is running, its actual diff and the file its agent is in (from presence) replace the plan's guess.
 - A file that changes often in the repo's history weighs more. Files that usually change in the same commit count as shared, so a task in `model.ts` and another in `update.ts` still score.
-- Files differ in how they conflict. A generated file, such as a lockfile or the demo trace, is rebuilt after a restack and scores nothing. A file tasks only add lines to, such as an index of exports, scores low. Both are path patterns in `.cairn/config.json`, like `humanPaths`.
+- Files differ in how they conflict. A generated file, such as a lockfile or the demo trace, is rebuilt after a restack and scores nothing. A file tasks only add lines to, such as an index of exports, scores low. Both are path patterns in `.prddd/config.json`, like `humanPaths`.
 - A score says why: the files and the reason each one counts, so a person can check it.
 
 ### At plan time {#prd.conflicts.planning}
@@ -973,7 +973,7 @@ A relation has a kind and two ends. An end is a task, a spec section, a PRD sect
 | proves        | test         | statement           | the spec section's tests (see done when)                       |
 
 - The kinds are declared once, in the contract. More will come, between tasks first. Adding one changes that declaration and the file that records it, not each place that reads relations.
-- The records in `.cairn/` stay flat: one file each, naming each other by ID (see plan files that merge). No file stores the graph.
+- The records in `.prddd/` stay flat: one file each, naming each other by ID (see plan files that merge). No file stores the graph.
 
 ### Between sections {#prd.relations.sections}
 
@@ -1004,7 +1004,7 @@ Before writing session JSONL, strip values matching env var names from `.env*`, 
 
 ## Viewer {#prd.viewer}
 
-The same per-PRD reader runs in the hosted workspace and locally through `prd serve`. The local trace view polls or watches `.cairn/` and git. The hosted workspace adds document creation, basic markdown editing, discussion, history and sharing, as defined in Hosted launch. Reading a PRD does not require a spec or stack; their panes become available when those artifacts exist.
+The same per-PRD reader runs in the hosted workspace and locally through `prd serve`. The local trace view polls or watches `.prddd/` and git. The hosted workspace adds document creation, basic markdown editing, discussion, history and sharing, as defined in Hosted launch. Reading a PRD does not require a spec or stack; their panes become available when those artifacts exist.
 
 Open directly to the PRD in one column. For a feature with a plan, show a short progress summary above the prose. Lead with decisions waiting on the reader, then work that can start. Each entry names the requirement, explains the decision or next step in a sentence, and opens the relevant task or evidence. For example, “Review the migration to unblock importing saved views” opens the review. If all remaining work is underway or blocked, say what is running or what it waits for. When everything has landed, show that outcome. A PRD without a plan opens as a document.
 
@@ -1024,7 +1024,7 @@ Layout of “View stacks”:
 
 - Left pane: rendered `prd.md`, read as a document. Each section shows its status rolled up from its tasks (see Reading the plan).
 - Middle pane: the spec sections that implement the section being read, as cards with their tasks inside (see Spec cards).
-- Right pane: the stacks, drawn over the base branch the way the stack diagram in `.cairn/stacks.md` draws them (see Stacks).
+- Right pane: the stacks, drawn over the base branch the way the stack diagram in `.prddd/stacks.md` draws them (see Stacks).
 - Curves: SVG bezier curves linking the PRD section to its spec cards, and each task in a card to the same task in the stacks. Hovering any node highlights its full chain.
 - Task detail panel: the task's code, its commits (each opens the code view), its agent session, events timeline, gate reasons, and judgments (see Task detail).
 - Judgment markers: a spec card or task with a `flag` or `unsure` judgment shows a marker. Stale judgments are shown as stale.
@@ -1034,7 +1034,7 @@ The look is paper and ink: ink borders, hard offset shadows and solid colour fil
 
 The reader replaces the canvas that could be panned, zoomed and rearranged. There is no pan or zoom, no dragging a document or a task card, no Fit and no Reset layout. Each pane scrolls on its own, and the panes can be made wider or narrower (see Panes).
 
-Suggested stack: an Effect UI SPA for the viewer (see Effect UI) and a markdown renderer that preserves heading IDs. The local Node server exposes `.cairn/` files, `git log --format` with trailers and reads from `cairn.db`; the hosted Worker provides authenticated workspace and document operations. Demo, local and hosted data sources are selected explicitly, not inferred from whether the bundle is a production build.
+Suggested stack: an Effect UI SPA for the viewer (see Effect UI) and a markdown renderer that preserves heading IDs. The local Node server exposes `.prddd/` files, `git log --format` with trailers and reads from `prddd.db`; the hosted Worker provides authenticated workspace and document operations. Demo, local and hosted data sources are selected explicitly, not inferred from whether the bundle is a production build.
 
 [ProseKit](https://prosekit.dev/) and [Tiptap](https://tiptap.dev/) are candidates for browser editing. Evaluate both against this PRD: renaming a heading should produce a one-line markdown diff, preserve its explicit ID and leave existing passage comments attached to unchanged text. Duplicating a list item with an ID should give the copy its own ID. For later simultaneous editing, ProseKit offers a [Loro extension](https://prosekit.dev/extensions/loro/).
 
@@ -1086,7 +1086,7 @@ The stacks pane is the plan's stack diagram, live and whole. Every stack is alwa
 - The tasks of the current section stand out, and their stacks with them. A folded segment holding one of them, or the selected task, stands out too. Every other task is dimmed but can still be read and clicked.
 - Above the diagram: how many stacks hold the current section's tasks, how many of the plan's tasks are done, and a legend.
 
-Done when choosing “View stacks” on this repo shows the same stacks with the same tasks and the same parent arrows as the stack diagram in `.cairn/stacks.md`, and a test fails when the two disagree. Stack 24's finished trunk, t45 to t52, shows as one segment of eight, centred under arrows to the stacks fork (t69 → t70), the fuzzy search fork (t71 → t72 → t73) and the code view fork (t75 → t53 → t54), each labelled, with t54's own fork to t67 and t81 drawn the same way; it unfolds into the same chips as the diagram. Polling, t68, is its own stack: hovering t52 draws a dashed arrow from it to t68, and hovering t68 with the trunk folded draws the same arrow from the segment. In Stack 13, t19 → t20 splits into the lint chain t25 → t26 → t27 → t66 and t111.
+Done when choosing “View stacks” on this repo shows the same stacks with the same tasks and the same parent arrows as the stack diagram in `.prddd/stacks.md`, and a test fails when the two disagree. Stack 24's finished trunk, t45 to t52, shows as one segment of eight, centred under arrows to the stacks fork (t69 → t70), the fuzzy search fork (t71 → t72 → t73) and the code view fork (t75 → t53 → t54), each labelled, with t54's own fork to t67 and t81 drawn the same way; it unfolds into the same chips as the diagram. Polling, t68, is its own stack: hovering t52 draws a dashed arrow from it to t68, and hovering t68 with the trunk folded draws the same arrow from the segment. In Stack 13, t19 → t20 splits into the lint chain t25 → t26 → t27 → t66 and t111.
 
 #### Focusing a task's chain {#prd.viewer.stacks.focus}
 
@@ -1216,7 +1216,7 @@ Done when, on this repo, ⌘K then `fuzy matchng` and Enter brings the Fuzzy mat
 People and agents leave notes on the document, plan and code: a question about a PRD or spec section, a review finding on a line, a remark on a task. The viewer shows them where they are about. Hosted v1 includes creating threads, replies and resolving discussions; a note does not need an agent session or an implementation task (see Comments and links and Notes in the room).
 
 - A note has a kind (`note` or `review`), an author, a body in markdown, whether it is open or resolved, and an anchor: the deep link to what it is about, such as a PRD passage, a spec section, a task, a commit or a line of a diff.
-- Agents and the orchestrator write notes with `prd note`, which stores them in `cairn.db` (see the orchestrator contract). The second-model review of each pull request writes its findings as review notes on the lines they are about.
+- Agents and the orchestrator write notes with `prd note`, which stores them in `prddd.db` (see the orchestrator contract). The second-model review of each pull request writes its findings as review notes on the lines they are about.
 - A note shows as a marker where it is anchored: beside the passage or the spec section, on the line in the diff, on the task's row and chip with a count of open notes. The task detail lists the task's notes, and each note opens its link.
 - A note whose anchor no longer resolves shows in the task detail, or under its section, with the step that is missing (see deep links).
 - A resolved note is hidden until a person asks to see resolved notes.
@@ -1320,7 +1320,7 @@ A key that does not apply to the selection is not shown and does nothing.
 
 - The terminal view is built the way the viewer is: a Schema-defined Model, fact-named Messages, one `update` and one `view`. Only `view` knows about the terminal.
 - Counts, rollups, tree order and status derivation come from `core`, the same functions the viewer and `prd status` use. Neither interface computes its own.
-- It follows `.cairn/` and git the way the viewer's server does, as a Stream of Traces. A change redraws only what changed, and a burst of events is drawn once, not once per event.
+- It follows `.prddd/` and git the way the viewer's server does, as a Stream of Traces. A change redraws only what changed, and a burst of events is drawn once, not once per event.
 - Memory does not grow with the length of the run: it holds the current Trace and the selected task's events, not a log of everything seen.
 - After an interruption, such as a sleeping laptop or a rewritten `events.jsonl`, it reads the Trace again from the files. There is nothing to reconcile, because it kept nothing.
 
@@ -1436,7 +1436,7 @@ Hosted links include the workspace and PRD identity; links to stored revisions a
   - Clicking a PRD section, list item or statement ID anywhere the viewer shows one, such as `prd.launch.workspaces#v3` in a task's done-when list or in a spec section's text, scrolls the PRD to it and marks it. {#prd.deep-links.targets.statements#v2}
 
 - A passage: text selected in the PRD or the spec. Its link is the section ID and the quoted text, so it survives edits elsewhere in the document.
-- A note or review in `cairn.db` (see the orchestrator contract), which opens where it is attached.
+- A note or review in `prddd.db` (see the orchestrator contract), which opens where it is attached.
 - A task, a stack, and a folded segment of finished tasks.
 - A task's stacked diff, a commit's diff, a file in either, and a line or range of lines in that file, in the unified or the split view.
 - A turn of an agent session.
@@ -1469,7 +1469,7 @@ prddd has a docs site for the person setting it up in a repo and for the agents 
 
 This section is written ahead of its spec on purpose. It is the first section `prd plan` plans on this repo (see planning again): nobody writes its spec sections or tasks by hand.
 
-- It covers getting started (from `prd init` to a landed stack), every CLI command, the files in `.cairn/`, and how planning, judging and gates work.
+- It covers getting started (from `prd init` to a landed stack), every CLI command, the files in `.prddd/`, and how planning, judging and gates work.
 - The CLI reference is built from the command definitions in `packages/cli`, and the file formats from the schemas in `packages/contract`. A command or a field added there shows up in the docs without editing a page, and a page that names a command that no longer exists fails the build.
 - A picture of the viewer is the viewer: a page shows a sample plan in the real reader and stacks, not a screenshot, so it never goes out of date.
 - Pages are markdown. The site is an Effect UI app, prerendered to static pages, with search across every page, and is deployed by `apps/site` like the demo.
@@ -1478,8 +1478,8 @@ This section is written ahead of its spec on purpose. It is the first section `p
 
 The CLI and local server are written in Effect, so every side effect is a typed service that tests can swap out.
 
-- Schemas: manifest, events, config, and commit trailers are Effect Schema definitions. Every file read from `.cairn/` is decoded through them, and failures are typed errors naming the bad field.
-- Services as Layers: `Git` (branches, log, trailers), `TraceStore` (`cairn.db`), `Planner` (model calls that write the spec and tasks), `Judge` (decision-model calls that judge them), `Orchestrator` (adapter to the user's runner), `Redactor`, and `Clock`.
+- Schemas: manifest, events, config, and commit trailers are Effect Schema definitions. Every file read from `.prddd/` is decoded through them, and failures are typed errors naming the bad field.
+- Services as Layers: `Git` (branches, log, trailers), `TraceStore` (`prddd.db`), `Planner` (model calls that write the spec and tasks), `Judge` (decision-model calls that judge them), `Orchestrator` (adapter to the user's runner), `Redactor`, and `Clock`.
 - Models: two kinds, each behind an `effect/ai` service. A language model writes (`LanguageModel`, for `Planner`); a decision model judges (`DecisionModel`, for `Judge`). Swapping a provider changes one Layer. API-backed Layers accept gateway endpoints and authentication, with Cloudflare AI Gateway as the preferred route and direct provider access as an explicitly configured fallback (see Cloudflare AI Gateway requirements in `prd.judging-the-plan.gateway`).
 - Configuration: each entrypoint reads the environment through one typed service, built from a shared base that each package extends. Secrets are redacted values in it. An Alchemy deploy reads the same definition its Worker runs with, so the deploy and the service cannot disagree about what is required. The pattern is Harry Solovay's, from [Advanced Effect Design Patterns at Effect Miami 3](https://youtu.be/_tSGby_q890?t=1772), from 29:32, in its chapter "Shared configuration".
 - Composition: one composition root per entrypoint (CLI, server). Live Layers in production; test Layers (fake git, in-memory SQLite, scripted planner, scripted judge) in tests.
@@ -1507,7 +1507,7 @@ What is tested against a model, in this order:
 `@prddd/contract` is the single source of truth for everything an orchestrator reads or writes, and it must work from plain JavaScript.
 
 - Effect Schema definitions for manifest, events, config, trailers, and judgments.
-- Generated JSON Schema files, so any language can validate `.cairn/` files.
+- Generated JSON Schema files, so any language can validate `.prddd/` files.
 - Plain JS entry points: `parseManifest(json)`, `parseEvent(line)`, `formatTrailers(task)`. Each returns a result or throws an error naming the bad field. Callers need no Effect knowledge.
 - Shipped `.d.ts` types, so JS users get editor autocomplete and checked JSDoc.
 - A `version` field on every file, with migrations in the package, so old manifests keep loading.
@@ -1519,7 +1519,7 @@ Adapters for Claude subagents, Pi, and plain shell scripts import only this pack
 Use [Product priorities, in order](#prd.goal.priorities) to decide what to build next. The criteria below describe local planning and tracing across milestones. [Launch acceptance](#prd.launch.acceptance) defines the gates for the later hosted release.
 
 - Running `prd init`, `prd plan`, and the orchestrator on a real RinkSide feature produces a manifest with at least three stacked tasks.
-- Every commit on those branches has prddd trailers, including a `Cairn-Session` ID that resolves to a redacted session in `cairn.db`.
+- Every commit on those branches has prddd trailers, including a `Cairn-Session` ID that resolves to a redacted session in `prddd.db`.
 - A task touching a migrations path is gated and its children do not start until it is approved.
 - Breaking the presence server's broadcast, or Escape in the task detail panel, fails a model-based test that prints the shortest event sequence that shows the break.
 - Opening a task in the code view shows its whole stacked diff with syntax-highlighted code, and each of its commits can be shown alone.
@@ -1534,7 +1534,7 @@ Use [Product priorities, in order](#prd.goal.priorities) to decide what to build
 - Each command in the CLI section of this repo's PRD shows its own status and task count in the viewer, and `prd lint` reports a list item with an ID that no spec section names.
 - With no API key set and Claude Code signed in, `prd plan` on a new PRD writes a spec, stops for review, and after a yes writes a manifest that passes `prd lint`.
 - Adding a section to this repo's PRD and running `prd plan` adds spec sections and tasks for it and changes no task that was already in the manifest.
-- After `prd plan`, the stack diagram in `.cairn/stacks.md` shows every task in the plan, and `spec.md` holds no diagram of the stacks.
+- After `prd plan`, the stack diagram in `.prddd/stacks.md` shows every task in the plan, and `spec.md` holds no diagram of the stacks.
 - A drafted task judged too large is broken down before the plan is printed, and the plan output says so.
 - A task's model is changed only when the configured judge is validated for automatic routing, meets its provider-specific threshold and selects an eligible model and reasoning setting; otherwise the planner's choice stands and the recommendation is advisory or reported as `unsure`.
 - A judgment on a task that has since changed shows as stale.
@@ -1565,7 +1565,7 @@ This is the historical local MVP sequence, not a duration estimate or release ch
 1. Section ID parser and `prd ids` (1h).
 2. Manifest schema, `prd plan` prompt, and `prd lint` (2h).
 3. Judging: questions, verdicts, `prd judge` (1h).
-4. Orchestrator contract: events, trailers, session IDs in `cairn.db`, redaction (2h).
+4. Orchestrator contract: events, trailers, session IDs in `prddd.db`, redaction (2h).
 5. Status derivation from events and git (1h).
 6. Viewer: three columns, badges, curves, detail panel, judgment markers (3h).
 7. Fuzzy search follow-up: title/ID/branch matching, search navigation and chain highlighting, then prose search and inline marks (roughly 2–3 engineering days including verification; separate from the original one-day baseline).
@@ -1618,11 +1618,11 @@ A PRD and its associated spec and stack live in a shared room within a workspace
 - One [Durable Object](https://developers.cloudflare.com/durable-objects/) per PRD room accepts revision-checked edits and ordered events, and sends authorized updates over [hibernatable WebSockets](https://developers.cloudflare.com/durable-objects/best-practices/websockets/). Later collaborative text editing can add [Loro](https://loro.dev/) without changing document ownership or access boundaries.
 - Storage: each room's Durable Object SQLite owns document revisions, comments/replies, anchors and its event log. [R2](https://developers.cloudflare.com/r2/) holds large snapshots and files attached to notes, referenced by the room. Shared [D1](https://developers.cloudflare.com/d1/) holds accounts, workspace membership/invitations, the PRD directory, access grants and hosted billing metadata. These are distinct stores with explicit authority; none holds code or a session log (see Code and sessions in the room).
 - Schema: the hosted tables are declared once, in TypeScript, with [Drizzle](https://orm.drizzle.team/): one schema for D1, including the tables Better Auth needs, and one for a room's SQLite. Those two files are the only description of the tables, so a person reads every model in one place. The hand-written SQL migrations they replace are deleted; nothing has launched, so the existing databases are dropped and created again from the schema.
-- Tables and the contract: the two do different jobs, and neither repeats the other. The contract's schemas describe what crosses a boundary, an API request or reply, a room message, a `.cairn` file, and they run in the viewer and the CLI, where there is no database; they stay. The schemas the hosted code wrote only to give a query's rows a type are deleted, since Drizzle infers a row from its table. A column that holds a contract type, such as a workspace ID, takes that type from the contract, so no type is written a second time. Where a row has to be checked at run time, its schema is generated from the table with Drizzle's [`effect-schema`](https://orm.drizzle.team/docs/effect-schema), with the contract's schema given for such a column.
+- Tables and the contract: the two do different jobs, and neither repeats the other. The contract's schemas describe what crosses a boundary, an API request or reply, a room message, a `.prddd` file, and they run in the viewer and the CLI, where there is no database; they stay. The schemas the hosted code wrote only to give a query's rows a type are deleted, since Drizzle infers a row from its table. A column that holds a contract type, such as a workspace ID, takes that type from the contract, so no type is written a second time. Where a row has to be checked at run time, its schema is generated from the table with Drizzle's [`effect-schema`](https://orm.drizzle.team/docs/effect-schema), with the contract's schema given for such a column.
 - Migrations: a migration is generated from a change to a schema with `drizzle-kit generate`, read and committed. No migration is written by hand. Alchemy applies the committed D1 migrations on deploy, and a room applies its own before it handles its first call.
 - Queries: D1 and a room's SQLite are queried through Alchemy's Drizzle clients for [D1](https://alchemy.run/sql/drizzle/d1/) and Durable Objects, which run on the Effect SQL clients the Worker and the room already use. A query is an Effect with a typed error, and its row type comes from the schema; no row is given a type by hand. A query that names a table or a column the schema does not have fails the type check, so a rename breaks `pnpm check` and not production. SQL the builder cannot express is written with Drizzle's `sql` tag, in the same client. A query on a workspace-owned D1 table that does not filter by workspace is refused before it runs, so a forgotten filter cannot show one workspace's rows to another; the hosted data layer enforces that rule itself. Drizzle and `drizzle-kit` are release candidates, so their versions are pinned exactly.
 - Statuses and leases are events written through the room's Durable Object, and its sequence orders them (see the event log).
-- Local bridge: `prd connect` maps a repo's `.cairn/` to a specific workspace and PRD room. It sends authorized events, commit SHAs and session IDs and synchronizes document revisions with markdown. A conflicting local/hosted revision is reported with the local draft preserved; reconnecting does not silently replace either side.
+- Local bridge: `prd connect` maps a repo's `.prddd/` to a specific workspace and PRD room. It sends authorized events, commit SHAs and session IDs and synchronizes document revisions with markdown. A conflicting local/hosted revision is reported with the local draft preserved; reconnecting does not silently replace either side.
 - Offline: the local viewer still works on local files. Automatic offline text merging is a later extension; launch reconnects by fetching authoritative state and submitting changes against their expected revision.
 - Deploy: Worker, Durable Object namespace, R2 bucket, D1 database, email delivery and the Effect UI site are defined in [Alchemy](https://alchemy.run/). Authentication secrets survive deployments; OAuth, billing and other service credentials remain server-side. Users' local model keys never reach the hosted server.
 
@@ -1634,7 +1634,7 @@ A room durably orders its accepted events behind a prddd Effect service. Effect'
 - Each room is one store. Each human and each agent is its own identity, and the server checks every write against it: a gate approval from an agent is refused, and only the orchestrator writes notices to agents.
 - The room runs the unencrypted server, so it can run handlers, enforce those rules and score conflicts. Its entries live in the Durable Object's SQLite.
 - Launch clients resynchronize committed state on reconnect and use stable event IDs so retrying does not duplicate an accepted operation. The server's sequence orders a room's events; no client's clock decides. Writable offline journals and automatic reconciliation are later extensions, and replayed writes must still pass current permissions.
-- `.cairn/events.jsonl` stays the orchestrator's interface (see orchestrator contract). `prd connect` writes each new line into the room's log, and `prd serve` reads the same events without a room.
+- `.prddd/events.jsonl` stays the orchestrator's interface (see orchestrator contract). `prd connect` writes each new line into the room's log, and `prd serve` reads the same events without a room.
 - `EventLog` is marked unstable. prddd reaches it through one service of its own, so an Effect upgrade that changes it touches one module.
 - Document bodies live in revision storage; events may reference their revision IDs. Presence is ephemeral rather than durable document history. Later Loro updates remain separate from task-status events.
 
@@ -1648,7 +1648,7 @@ Launch rooms support the threads, replies and resolution described in Comments a
 - A passage anchor holds its section, quoted text and source revision; other anchors use deep links. Missing or changed text leaves the discussion accessible with an explanation. Following text through concurrent Loro edits is later work.
 - A note's author is its writer's identity. An agent may resolve its own notes; only a human resolves a human's note.
 - Files attached to a note, such as a screenshot, are stored in R2.
-- `prd connect` sends the notes in `cairn.db` to the room, and pulls the room's notes back.
+- `prd connect` sends the notes in `prddd.db` to the room, and pulls the room's notes back.
 
 ### Presence {#prd.v2-multiplayer-on-cloudflare.presence}
 
@@ -1703,15 +1703,15 @@ A team wants to see what each person's agents did: the diff of a task and the se
 Where they live:
 
 - A diff is never stored. It is computed from the task's commits, as in v1.
-- Once a repo is connected to a room, `prd session put` also pushes the redacted session to the git remote, under a ref of its own: `refs/cairn/sessions/<session ID>`. A clone or a fetch does not bring these refs down unless asked, so no checkout grows. `cairn.db` stays each machine's own store.
-- A session that fails redaction is neither stored nor pushed, as in v1. `sessions.share: false` in `.cairn/config.json` keeps every log on the machine that made it; the room then shows that the session exists and that it was not shared.
+- Once a repo is connected to a room, `prd session put` also pushes the redacted session to the git remote, under a ref of its own: `refs/cairn/sessions/<session ID>`. A clone or a fetch does not bring these refs down unless asked, so no checkout grows. `prddd.db` stays each machine's own store.
+- A session that fails redaction is neither stored nor pushed, as in v1. `sessions.share: false` in `.prddd/config.json` keeps every log on the machine that made it; the room then shows that the session exists and that it was not shared.
 - Redaction is best effort, and a pushed session can be read by everyone who can read the repo. A secret it missed is then shared with all of them. `prd session put` prints the redaction counts before it pushes, as it does before it stores.
 - `prd session unshare <session ID>` deletes the session's ref from the remote, and the room then shows the session as not shared. It cannot take the log back from a clone that already fetched it, so it says that the secret still has to be rotated.
 - `prd connect` records the repo's remote in the room. The room holds each session's ID, task, commit and redaction counts, and never its log.
 
 How the viewer gets them depends on where it runs:
 
-- The local viewer, from `prd serve`, reads the checkout and `cairn.db` as in v1. It fetches a teammate's session from the remote with the machine's own git credentials.
+- The local viewer, from `prd serve`, reads the checkout and `prddd.db` as in v1. It fetches a teammate's session from the remote with the machine's own git credentials.
 - The hosted viewer has no checkout to read. For a public GitHub repository, the room's Worker reads code as `prd.code-view.github` describes, without requiring an App installation, a GitHub sign-in or a personal access token from the reader. prddd's document and code/session permissions still apply; anonymous PRD reading alone does not grant transcript access. Publicly available shared sessions use the same fetching path only when authorized for that audience.
 - Public API requests are authenticated server-side by default. When a person has signed in with GitHub and prddd has a valid OAuth access token, the Worker uses that token: the normal REST allowance is 5,000 requests per hour per user, shared with other requests made on that user's behalf. Signing in alone does not raise the limit; the API request must carry the token.
 - For people signed in through Google or email, anonymous readers authorized for the public material, or anyone without a usable GitHub user token, the Worker uses prddd's OAuth app credentials, as `prd.code-view.github` describes. This grants no private repository access. User access tokens, like the OAuth app secret, stay server-side and never appear in browser responses or logs.
@@ -1899,7 +1899,7 @@ When several services share one shape and differ only in a type and an ID, a cur
 
 ### Configuring with a layer {#prd.refactors.layer-config}
 
-prddd chooses its models from strings. `.cairn/config.json` names a `planner.source`, a `planner.provider` and a model, and `models.ts` matches those strings to one of six implementations, then builds the client from `planner.keyEnv`, `planner.baseUrl` and `planner.gatewayTokenEnv`. The judge reads `judge.model`, `judge.baseUrl` and `judge.gatewayTokenEnv` the same way. Each new provider, and each new way to reach one, adds a branch to that match and fields to the config, and the config can only reach what prddd already wrote; the OpenAI Decisions judge would be the next branch. Instead, a project can hand prddd a layer. `.cairn/config.ts` is ordinary TypeScript whose default export holds the layer of each model, built with the provider package's own `layer` and its key read with `Config.Redacted`. prddd imports the file, decodes the export with a schema that accepts only a layer, and provides it to the planner and the judge, which only ever see `LanguageModel` and `DecisionModel`. The layer is the extension point: any implementation of the service works, with whatever it depends on, and the schema keeps the boundary validated and typed like any other input. The pattern comes from the same talk, [from 3:56](https://youtu.be/_tSGby_q890?t=236).
+prddd chooses its models from strings. `.prddd/config.json` names a `planner.source`, a `planner.provider` and a model, and `models.ts` matches those strings to one of six implementations, then builds the client from `planner.keyEnv`, `planner.baseUrl` and `planner.gatewayTokenEnv`. The judge reads `judge.model`, `judge.baseUrl` and `judge.gatewayTokenEnv` the same way. Each new provider, and each new way to reach one, adds a branch to that match and fields to the config, and the config can only reach what prddd already wrote; the OpenAI Decisions judge would be the next branch. Instead, a project can hand prddd a layer. `.prddd/config.ts` is ordinary TypeScript whose default export holds the layer of each model, built with the provider package's own `layer` and its key read with `Config.Redacted`. prddd imports the file, decodes the export with a schema that accepts only a layer, and provides it to the planner and the judge, which only ever see `LanguageModel` and `DecisionModel`. The layer is the extension point: any implementation of the service works, with whatever it depends on, and the schema keeps the boundary validated and typed like any other input. The pattern comes from the same talk, [from 3:56](https://youtu.be/_tSGby_q890?t=236).
 
 - `config.ts` may export `planner`, the planner's `LanguageModel`; `plannerSmall`, the model of the small calls, which defaults to `planner`; and `judge`, the judge's `DecisionModel`. A model it leaves out is built from `config.json` as it is now.
 - `config.json` keeps every field it has, so a project that writes no TypeScript changes nothing. Its strings become the default layers instead of the only way in.
@@ -1927,7 +1927,7 @@ Every planner call is one-shot. A retry fills `retry.md` and sends it around the
 - The Effect checklist in `.agent_sources` carries the pattern, so a reviewer asks for it where a diff re-sends a prompt that a conversation already holds, or shares one history between calls that run at once.
 - Where the pattern does not fit, or does not fit yet, is written down here so it is not looked for again:
   - Indexing a section sends only that section. Its calls share no opening, so each has a chat of its own and there is nothing to branch from.
-  - The in-memory repository of the git tests and the in-memory `.cairn/` of a dry run keep their state in a `Ref` as a chat does. Each gets a `branch` of its own when a feature forks it: checking a landing order on a copy of the repository (see landing order) and comparing planners in one run (see comparing planners). Until then nothing would call it.
+  - The in-memory repository of the git tests and the in-memory `.prddd/` of a dry run keep their state in a `Ref` as a chat does. Each gets a `branch` of its own when a feature forks it: checking a landing order on a copy of the repository (see landing order) and comparing planners in one run (see comparing planners). Until then nothing would call it.
   - Asking about done-when statements is not a fit. A statement the person settles is written into `prd.md`, and the spec step reads it from there, so the spec needs the file, not the conversation that drafted it.
 
 ### Carrying context {#prd.refactors.carrying-context}
@@ -1967,20 +1967,20 @@ A server that picks each status in its handlers, catching one error for a `404` 
 A file written in place is seen half written by anyone who reads it while the write runs, and is left half written when the write stops: a Ctrl-C, a crash, a full disk. A file prddd writes appears all at once or not at all instead. The write goes somewhere private first and is then published with one atomic file-system call: a rename to replace a file, a link to create one only if it is absent. The private place is a directory beside the file, removed whether the write succeeds, fails or is interrupted. The pattern comes from Harry Solovay's talk [Advanced Effect Design Patterns](https://youtu.be/_tSGby_q890?t=1366) at Effect Miami 3, from 22:46, in its chapter "Atomic writes".
 
 - The CLI replaces every file it writes through one function. A second function creates a file only if it is absent, ready for the work still to come; nothing calls it yet.
-  - `prd ids`'s `prd.md` and `spec.md`, `prd plan`'s `manifest.json`, `spec.md` and each task record, section entry and judgment it writes, the `prd.md` it saves after each answer about a statement, the stack diagram in `.cairn/stacks.md` and each judgment `prd judge` writes. `prd status` writes no file (see plan files that merge). A Ctrl-C while one of them is written leaves the old file or the new one, never a truncated PRD.
-  - `prd init` builds `.cairn/` in a private directory and renames it into place, so a failed or interrupted init leaves no partial `.cairn/` that the next init refuses. Of two inits racing, one makes `.cairn/` and the other says it is already there, and only the one that made it adds its line to `.gitignore`.
+  - `prd ids`'s `prd.md` and `spec.md`, `prd plan`'s `manifest.json`, `spec.md` and each task record, section entry and judgment it writes, the `prd.md` it saves after each answer about a statement, the stack diagram in `.prddd/stacks.md` and each judgment `prd judge` writes. `prd status` writes no file (see plan files that merge). A Ctrl-C while one of them is written leaves the old file or the new one, never a truncated PRD.
+  - `prd init` builds `.prddd/` in a private directory and renames it into place, so a failed or interrupted init leaves no partial `.prddd/` that the next init refuses. Of two inits racing, one makes `.prddd/` and the other says it is already there, and only the one that made it adds its line to `.gitignore`.
   - A dry run of `prd plan` still writes nothing.
   - Each file `prd plan` writes is whole, but they are not published together. Until the last rename a reader can see a new task record beside a spec section whose entry is not written yet, and `prd lint` reports what is missing. Staging every file before the first rename would narrow that window, not close it.
 - The scripts' record of checked commits, the demo trace, the generated agent-source indexes and the record of cached Ratstack sources are written the same way. The check lock already took its lock by link.
 - The work still to come takes the pattern:
   - The agent operations write every file through one function that records what it wrote (see agent access). It is built on the same replace, with a private directory rather than a bare temporary file, so an interrupted operation leaves nothing behind by construction.
-  - `prd watch` and `prd serve` watch the `.cairn/` directory, not each file, because a rename replaces the file a watcher held.
+  - `prd watch` and `prd serve` watch the `.prddd/` directory, not each file, because a rename replaces the file a watcher held.
   - `prd connect sync` writes a document that changed remotely with the same replace, and `connect.json` too. The conflict copy, `prd.hosted.md` or `spec.hosted.md`, is the latest hosted text, so it is replaced the same way rather than created only if absent.
   - The demo's patches and the docs' reference pages, written at build time.
   - A form of the replace that takes bytes, for the cached Ratstack documents, which are still written in place because their record holds the hash of their bytes.
 - Where it does not fit, written down here so it is not looked for again:
   - `events.jsonl` is appended to by several writers. Replacing it would drop a line appended between the copy and the rename.
-  - `cairn.db` holds the sessions, the notes and the operation log, and has SQLite's transactions.
+  - `prddd.db` holds the sessions, the notes and the operation log, and has SQLite's transactions.
   - The hosted stores, the room's SQLite, D1 and R2, publish through their own transactions and puts.
   - The planner's temporary directory, where `codex` reads the schema of its reply, is private already: only the process the planner starts reads it, and only after the write ends.
 - The Effect checklist in `.agent_sources` carries the pattern, with a note on the API, so a reviewer asks for it where a diff writes a file in place that something else reads.
@@ -1991,13 +1991,13 @@ One record often goes to several places, and each place sees a different part of
 
 - A `spec.json` entry declares which fields code derives and which the planner extracts from prose. The entry, the derived fields that lint compares and the prose the model is asked for are each taken from that declaration, and no list of field names is kept beside it.
 - A task declares which fields the model proposes and which prddd fills: the ID, branch, parent, worktree, gate and order. Its status, commits and sessions are in neither shape: they are worked out when the plan is read and are not stored (see plan files that merge). A draft cannot carry a field prddd fills, and it names the tasks it depends on by title where the manifest names them by ID. What the model is told about each field is unchanged.
-- The sessions table in `cairn.db` is declared once. The redaction counts are JSON text in the row and an object in memory, and the store sets the time a session was stored, so a session handed to it has none.
+- The sessions table in `prddd.db` is declared once. The redaction counts are JSON text in the row and an object in memory, and the store sets the time a session was stored, so a session handed to it has none.
 - Nothing changes in the files and rows prddd writes or in what the model is sent.
 - The work still to come takes the pattern:
   - The trace goes to three audiences: all of it to the viewer on the person's own machine, no private usage fields to `prd status --json`, the demo and a shared export, and less again to an anonymous reader of a public PRD. Each field says which audiences have it, and each audience gets the trace encoded with its own schema, so no code deletes fields one by one and a field added later states its audience where it is declared (see session cost estimates and public and private PRDs).
   - The hosted contract declares a revision, a document and a comment once each: what a client sends, what the room keeps and what a reader gets. The author, the time and the ID are set by the server and are in no shape a request decodes, so a client cannot claim them.
   - An agent's credential is stored as the hash of its secret, which is in no shape the hosted API returns.
-  - The other tables in `cairn.db` are declared as the sessions table is: the notes, whose ID and time the store gives, the usage reports and calls, the operation log and the plan's decisions.
+  - The other tables in `prddd.db` are declared as the sessions table is: the notes, whose ID and time the store gives, the usage reports and calls, the operation log and the plan's decisions.
 - Where it does not fit, written down here so it is not looked for again:
   - A function that reads a few fields of a record narrows its input to them, as the stacks and the reader of `git log` do. That is not a place the record goes.
   - A shape that only adds fields to another stays an extension: the trace's task, judgment and commit add what is derived to what is stored. For the same reason the trace's task is not a third shape of a task.

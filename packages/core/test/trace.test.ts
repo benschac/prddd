@@ -138,8 +138,8 @@ it.prop(
 
 it("shows both documents with their sections, ids only", () => {
   const trace = traceOf(inputOf([]));
-  expect(trace.prd.path).toBe(".cairn/prd.md");
-  expect(trace.spec.path).toBe(".cairn/spec.md");
+  expect(trace.prd.path).toBe(".prddd/prd.md");
+  expect(trace.spec.path).toBe(".prddd/spec.md");
   expect(trace.prd.markdown).toBe(PRD);
   expect(trace.spec.markdown).toBe(SPEC);
   expect(Array.map(trace.prd.sections, ({ id }) => id)).toEqual(["prd.product", "prd.viewer"]);

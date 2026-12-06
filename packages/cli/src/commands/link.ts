@@ -13,7 +13,7 @@ import { reportOperationError } from "../operations/cli.ts";
 import { Git } from "../git.ts";
 import { pathOfArgs } from "../link-args.ts";
 import type { LinkPlan } from "../link-args.ts";
-import { CAIRN_DIRECTORY, loadBackfill, loadManifest, loadPrd, loadSpec } from "../workspace.ts";
+import { PRDDD_DIRECTORY, loadBackfill, loadManifest, loadPrd, loadSpec } from "../workspace.ts";
 
 /** The port `prd serve` uses. */
 export const DEFAULT_BASE = "http://localhost:4310";
@@ -51,14 +51,14 @@ export const planOf = Effect.serviceOption(LinkSnapshot).pipe(
   Effect.flatMap(Option.match({ onNone: () => readPlan, onSome: Effect.succeed })),
 );
 /**
- * Fails as the operation would in a checkout without `.cairn/`, before the plan's files are read.
+ * Fails as the operation would in a checkout without `.prddd/`, before the plan's files are read.
  * Any other problem with the entry is left for the read or the operation to report.
  */
 const initialized = Effect.gen(function* () {
   const root = yield* (yield* MainCheckout).root.pipe(
     Effect.mapError((error) => errorOf(error, [])),
   );
-  yield* checkedEntry(root, CAIRN_DIRECTORY, "Directory").pipe(
+  yield* checkedEntry(root, PRDDD_DIRECTORY, "Directory").pipe(
     Effect.catchDefect(() => Effect.succeed(true)),
     Effect.orElseSucceed(() => true),
     Effect.filterOrFail((present) => present, notInitialized),

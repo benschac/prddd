@@ -127,27 +127,27 @@ interface Plan {
 
 const NAMES = ["prd.md", "spec.md", "manifest.json", "judgments.json"] as const;
 
-/** A repository root whose `.cairn/` holds the given files, and a way to run `prd plan` in it. */
+/** A repository root whose `.prddd/` holds the given files, and a way to run `prd plan` in it. */
 const setup = (files: Readonly<Record<string, string>>) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
     yield* Effect.forEach(
       Record.toEntries(files),
-      ([name, content]) => fs.writeFileString(path.join(root, ".cairn", name), content),
+      ([name, content]) => fs.writeFileString(path.join(root, ".prddd", name), content),
       { discard: true },
     );
-    /** A file of `.cairn/`: none when it is not there. */
+    /** A file of `.prddd/`: none when it is not there. */
     const read = (name: string) =>
-      fs.readFileString(path.join(root, ".cairn", name)).pipe(
+      fs.readFileString(path.join(root, ".prddd", name)).pipe(
         Effect.asSome,
         Effect.catchTag("PlatformError", () => Effect.succeedNone),
       );
     const text = (name: string) => read(name).pipe(Effect.map(Option.getOrElse(() => "")));
     const write = (name: string, content: string) =>
-      fs.writeFileString(path.join(root, ".cairn", name), content);
+      fs.writeFileString(path.join(root, ".prddd", name), content);
     const snapshot = Effect.forEach(NAMES, read);
     // One in-memory repository for every run, so a commit a test makes is what the next run reads.
     const built = yield* Layer.build(Git.memory());
@@ -242,8 +242,8 @@ it.effect("answering no after the spec leaves spec.md written and no manifest", 
         "Added prd.notes",
         "Added prd.capture",
         JUDGING_SKIPPED,
-        "spec.spec  .cairn/spec.md:1",
-        "spec.capture  .cairn/spec.md:3  implements prd.capture",
+        "spec.spec  .prddd/spec.md:1",
+        "spec.capture  .prddd/spec.md:3  implements prd.capture",
         EDIT_SPEC,
       ]);
     }),
@@ -584,9 +584,9 @@ it.effect("a second run does not call Planner.spec and plans from the edited fil
         "no history in feature",
         "Stack 1",
         "  t1  pending  Add capture  sonnet/high  new",
-        ".cairn/manifest.json task-without-statement t1 carries no done-when statement: none of prd.capture has one.",
-        "Wrote .cairn/manifest.json",
-        "Drew the stack diagram in .cairn/spec.md",
+        ".prddd/manifest.json task-without-statement t1 carries no done-when statement: none of prd.capture has one.",
+        "Wrote .prddd/manifest.json",
+        "Drew the stack diagram in .prddd/spec.md",
       ]);
       const after = yield* text("spec.md");
       expect(String.startsWith(edited)(after)).toBe(true);
@@ -826,7 +826,7 @@ it.effect("redrawing a diagram after a heading rename needs a planner to refresh
 
 const decodeJudgments = Schema.decodeUnknownEffect(JudgmentsJson);
 
-/** `judgments.json` as decoded, from a way to read a file of `.cairn/` as text. */
+/** `judgments.json` as decoded, from a way to read a file of `.prddd/` as text. */
 const judgmentsIn = (text: (name: string) => Effect.Effect<string, unknown>) =>
   text("judgments.json").pipe(Effect.flatMap(decodeJudgments));
 

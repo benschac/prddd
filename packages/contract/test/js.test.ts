@@ -17,7 +17,7 @@ import {
 } from "../src/index.ts";
 import {
   PrdddContractError,
-  cairnDir,
+  prdddDir,
   formatStatements,
   formatTrailers,
   migrateManifest,
@@ -85,7 +85,7 @@ it.prop("formatTrailers is the contract's trailer block", [Trailers], ([trailers
 const git = (cwd: string, ...args: ReadonlyArray<string>) =>
   execFileSync("git", Array.fromIterable(args), { cwd, stdio: "ignore" });
 
-it("cairnDir from a linked worktree finds the main checkout's .cairn", () => {
+it("prdddDir from a linked worktree finds the main checkout's .prddd", () => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "prddd-dir-")));
   const main = join(root, "main");
   const linked = join(root, "linked");
@@ -96,14 +96,14 @@ it("cairnDir from a linked worktree finds the main checkout's .cairn", () => {
   git(main, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "a");
   git(main, "worktree", "add", "-q", linked, "-b", "other");
   mkdirSync(join(linked, "sub"));
-  expect(cairnDir(main)).toBe(join(main, ".cairn"));
-  expect(cairnDir(linked)).toBe(join(main, ".cairn"));
-  expect(cairnDir(join(linked, "sub"))).toBe(join(main, ".cairn"));
+  expect(prdddDir(main)).toBe(join(main, ".prddd"));
+  expect(prdddDir(linked)).toBe(join(main, ".prddd"));
+  expect(prdddDir(join(linked, "sub"))).toBe(join(main, ".prddd"));
 });
 
-it("cairnDir outside a repository throws", () => {
+it("prdddDir outside a repository throws", () => {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), "prddd-nogit-")));
-  expect(() => cairnDir(dir)).toThrow(/git|not a git/iu);
+  expect(() => prdddDir(dir)).toThrow(/git|not a git/iu);
 });
 
 it("renders a task brief in PRD order and a human-first approval checklist", () => {

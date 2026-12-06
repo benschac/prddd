@@ -8,7 +8,7 @@
 import { Clock, Data, Effect, FileSystem, Option, Predicate, Ref, Schedule, Schema } from "effect";
 
 /** The lock file in git's common directory, beside the record of checked commits. */
-export const LOCK_FILE = "cairn-check.lock";
+export const LOCK_FILE = "prddd-check.lock";
 
 /** Who holds the lock: the gate's process, the worktree it checks, and when it took the lock. */
 export const Holder = Schema.Struct({

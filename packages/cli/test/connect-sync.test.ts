@@ -210,7 +210,7 @@ const makeHosted = () => {
   return { hosted, add, fetch };
 };
 
-/** A repository connected to the hosted PRD at its first revision, with `files` in `.cairn/`. */
+/** A repository connected to the hosted PRD at its first revision, with `files` in `.prddd/`. */
 const connected = <A, E>(
   options: {
     readonly files?: Record<string, string>;
@@ -235,7 +235,7 @@ const connected = <A, E>(
     const root = yield* fs.makeTempDirectoryScoped();
     const fake = makeHosted();
     const first = fake.add("prd", "# Launch plan\n");
-    const cairn = path.join(root, ".cairn");
+    const cairn = path.join(root, ".prddd");
     yield* fs.makeDirectory(cairn);
     const connection = encodeJson({
       version: 1,
@@ -325,7 +325,7 @@ it.live("each direction of the document step works, and a conflict leaves prd.md
       const refused = yield* Effect.exit(sync);
       expect(failureOf(refused)).toMatchObject({
         message:
-          "Both .cairn/prd.md and the hosted PRD changed since the last sync. Merge them, then run prd connect sync.",
+          "Both .prddd/prd.md and the hosted PRD changed since the last sync. Merge them, then run prd connect sync.",
       });
       const keptText = yield* read("prd.md");
       const copy = yield* read("prd.hosted.md");
@@ -634,7 +634,7 @@ it.live(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const file = path.join(root, ".cairn", "prd.md");
+        const file = path.join(root, ".prddd", "prd.md");
         yield* write("prd.md", "# Launch plan\n\nLocal edit.\n");
         // The Worker stored the text as sent, so the file is read again to see whether it was edited.
         fake.hosted.beforeSave = () => Effect.runPromise(fs.chmod(file, 0o000));
@@ -700,7 +700,7 @@ it.live("a save refused for a hosted spec with no current revision holds the pla
   );
 });
 
-it.live("an events.jsonl or cairn.db that is a link is refused before anything is sent", () =>
+it.live("an events.jsonl or prddd.db that is a link is refused before anything is sent", () =>
   connected(
     {
       files: {
@@ -719,26 +719,26 @@ it.live("an events.jsonl or cairn.db that is a link is refused before anything i
         const path = yield* Path.Path;
         const elsewhere = path.join(root, "other-events.jsonl");
         yield* fs.writeFileString(elsewhere, statusLine(1) + "\n");
-        yield* fs.symlink(elsewhere, path.join(root, ".cairn", "events.jsonl"));
+        yield* fs.symlink(elsewhere, path.join(root, ".prddd", "events.jsonl"));
         const linkedEvents = yield* Effect.exit(sync);
         const refusedEvents = {
-          message: ".cairn/events.jsonl must be a file of its own, not a link.",
+          message: ".prddd/events.jsonl must be a file of its own, not a link.",
         };
         expect(failureOf(linkedEvents)).toMatchObject(refusedEvents);
         expect(fake.hosted.events).toHaveLength(0);
-        yield* fs.remove(path.join(root, ".cairn", "events.jsonl"));
-        yield* fs.link(elsewhere, path.join(root, ".cairn", "events.jsonl"));
+        yield* fs.remove(path.join(root, ".prddd", "events.jsonl"));
+        yield* fs.link(elsewhere, path.join(root, ".prddd", "events.jsonl"));
         const hardLinked = yield* Effect.exit(sync);
         expect(failureOf(hardLinked)).toMatchObject(refusedEvents);
         expect(fake.hosted.events).toHaveLength(0);
-        yield* fs.remove(path.join(root, ".cairn", "events.jsonl"));
+        yield* fs.remove(path.join(root, ".prddd", "events.jsonl"));
         yield* write("events.jsonl", "");
         const otherDb = path.join(root, "other.db");
         yield* fs.writeFileString(otherDb, "");
-        yield* fs.symlink(otherDb, path.join(root, ".cairn", "cairn.db"));
+        yield* fs.symlink(otherDb, path.join(root, ".prddd", "prddd.db"));
         const linkedDb = yield* Effect.exit(sync);
         expect(failureOf(linkedDb)).toMatchObject({
-          message: "The notes database in .cairn/ must be files of their own, not links.",
+          message: "The notes database in .prddd/ must be files of their own, not links.",
         });
         expect(fake.hosted.uploads).toBe(0);
       }),

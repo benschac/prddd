@@ -60,7 +60,7 @@ export class JudgeFlagged extends Schema.TaggedError<
   operationError() {
     return {
       code: "judge-flagged",
-      hint: "Review the flagged judgments in .cairn/judgments.json.",
+      hint: "Review the flagged judgments in .prddd/judgments.json.",
       field: null,
     };
   }

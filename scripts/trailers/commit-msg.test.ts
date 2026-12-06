@@ -103,8 +103,8 @@ git("init", "-q", "-b", "demo/07-first");
 git("config", "user.name", "trailers test");
 git("config", "user.email", "trailers@example.invalid");
 git("config", "commit.gpgsign", "false");
-mkdirSync(join(repo, ".cairn"));
-writeFileSync(join(repo, ".cairn/manifest.json"), JSON.stringify(rawManifest));
+mkdirSync(join(repo, ".prddd"));
+writeFileSync(join(repo, ".prddd/manifest.json"), JSON.stringify(rawManifest));
 git("add", "-A");
 git("commit", "-q", "-m", "first");
 

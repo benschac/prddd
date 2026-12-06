@@ -12,7 +12,7 @@ const run = (files: Record<string, string>, log: string, env: Record<string, str
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
       yield* Effect.forEach(Record.toEntries(files), ([name, body]) =>
         Effect.andThen(
           fs.makeDirectory(path.dirname(path.join(root, name)), { recursive: true }),
@@ -34,7 +34,7 @@ it.effect(
         {
           ".env": 'export API_KEY="firstFileValue"\nAPI_KEY=secondFileValue # newer\nPORT=3000\n',
           ".env.local": "LOCAL='multi\nline value'\n",
-          ".cairn/config.json": '{"redact":{"deny":["denyValue"]}}',
+          ".prddd/config.json": '{"redact":{"deny":["denyValue"]}}',
         },
         '{"text":"firstFileValue secondFileValue currentEnvValue multi\\nline value denyValue 3000"}',
       );
@@ -58,7 +58,7 @@ it.effect("accepts dotenv colon assignments and protects configured shell-only c
     const result = yield* run(
       {
         ".env": "COLON: colonValue",
-        ".cairn/config.json": '{"planner":{"gatewayTokenEnv":"CUSTOM_GATEWAY"}}',
+        ".prddd/config.json": '{"planner":{"gatewayTokenEnv":"CUSTOM_GATEWAY"}}',
       },
       '{"text":"colonValue shellOnlyCredential"}',
     );
@@ -97,7 +97,7 @@ it.effect("redacts a short configured credential that a short .env value would n
     const result = yield* run(
       {
         ".env": "PORT=3000\n",
-        ".cairn/config.json": '{"planner":{"gatewayTokenEnv":"CUSTOM_GATEWAY"}}',
+        ".prddd/config.json": '{"planner":{"gatewayTokenEnv":"CUSTOM_GATEWAY"}}',
       },
       '{"text":"tok3n6 3000"}',
       { CUSTOM_GATEWAY: "tok3n6" },

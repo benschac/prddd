@@ -33,7 +33,7 @@ const fixture = Effect.fn(function* () {
   const init = yield* spawner.spawn(ChildProcess.make("git", ["init", "--quiet"], { cwd }));
   const initCode = yield* init.exitCode;
   expect(initCode).toBe(0);
-  const directory = path.join(cwd, ".cairn");
+  const directory = path.join(cwd, ".prddd");
   const file = path.join(directory, "config.json");
   const run = (env: Record<string, string> = { PATH: `${stub}:/usr/bin:/bin` }) =>
     Effect.gen(function* () {
@@ -101,7 +101,7 @@ it.effect(
         const { run, fs, directory, file } = yield* fixture();
         const missing = yield* run();
         expect(missing.code).toBe(1);
-        expect(missing.out).toMatch(/fail +config +No .cairn directory.*Run prd init/);
+        expect(missing.out).toMatch(/fail +config +No .prddd directory.*Run prd init/);
         yield* fs.makeDirectory(directory);
         expect((yield* run()).out).toContain("no config.json; using the defaults");
         yield* fs.writeFileString(file, '{"planner":{"cli":"synthetic-private-value"}}');
@@ -109,7 +109,7 @@ it.effect(
         expect(invalid.code).toBe(1);
         expect(invalid.out).not.toContain("synthetic-private-value");
         expect(invalid.out).toMatch(
-          /fail +config +.*planner.cli.*Fix .cairn\/config.json.*\nfail +planner +Cannot check/,
+          /fail +config +.*planner.cli.*Fix .prddd\/config.json.*\nfail +planner +Cannot check/,
         );
         yield* fs.writeFileString(file, '{"planner":{"cli":"codex"}}');
         expect((yield* run()).out).toMatch(/fail +planner +codex was not found/);
@@ -187,7 +187,7 @@ it.live(
       const path = yield* Path.Path;
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const cwd = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(cwd, ".cairn"));
+      yield* fs.makeDirectory(path.join(cwd, ".prddd"));
       const git = path.join(cwd, "git");
       yield* fs.writeFileString(
         git,
@@ -289,12 +289,12 @@ it.effect(
   20000,
 );
 
-/** What a snapshot holds under `.cairn/`, apart from `cairn.db`, which every `prd` command opens. */
+/** What a snapshot holds under `.prddd/`, apart from `prddd.db`, which every `prd` command opens. */
 const cairnOf = (entries: ReadonlyArray<ReadonlyArray<unknown>>) =>
   Array.filter(
     entries,
     ([name]) =>
-      Predicate.isString(name) && String.startsWith(".cairn")(name) && name !== ".cairn/cairn.db",
+      Predicate.isString(name) && String.startsWith(".prddd")(name) && name !== ".prddd/prddd.db",
   );
 
 const agentLine = (out: string) =>
@@ -335,7 +335,7 @@ it.effect(
         const unchanged = yield* snapshot;
         expect(unchanged).toEqual(before);
 
-        // The refresh doctor recommends: prd init, which brings the skill up to date and leaves .cairn/ alone.
+        // The refresh doctor recommends: prd init, which brings the skill up to date and leaves .prddd/ alone.
         const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
         const init = yield* spawner.spawn(
           ChildProcess.make(

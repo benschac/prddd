@@ -80,11 +80,11 @@ export default defineConfig(({ mode }) => {
     server: {
       allowedHosts: [".trycloudflare.com"],
       proxy: proxied,
-      // `pnpm dev:hosted` keeps the Worker's databases and bucket in `.cairn-dev` inside the checkout,
+      // `pnpm dev:hosted` keeps the Worker's databases and bucket in `.prddd-dev` inside the checkout,
       // which Vite may serve, and they stay there after it stops. They are the Worker's to hand out, so
       // no mode serves them. Setting `deny` replaces Vite's own list, so its entries (the
       // `server.fs.deny` default) are repeated.
-      fs: { deny: Array.append(VITE_DENIED, "**/.cairn-dev/**") },
+      fs: { deny: Array.append(VITE_DENIED, "**/.prddd-dev/**") },
     },
     test: sharedTest,
   };

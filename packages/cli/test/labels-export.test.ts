@@ -72,9 +72,9 @@ const repository = (body = "Keep every saved view in one file on disk.") =>
         .pipe(Effect.andThen(fs.writeFileString(path.join(root, name), content)));
     yield* Effect.forEach(
       Record.toEntries({
-        ".cairn/manifest.json": manifest,
-        ".cairn/prd.md": PRD,
-        ".cairn/spec.md": specWith(body),
+        ".prddd/manifest.json": manifest,
+        ".prddd/prd.md": PRD,
+        ".prddd/spec.md": specWith(body),
       }),
       ([name, content]) => put(name, content),
     );
@@ -92,13 +92,13 @@ const repository = (body = "Keep every saved view in one file on disk.") =>
     const query = <A>(run: (sql: SqlClient.SqlClient) => Effect.Effect<A, unknown>) =>
       SqlClient.SqlClient.use(run).pipe(
         Effect.provide(
-          migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".cairn", "cairn.db")))),
+          migrations.pipe(Layer.provideMerge(sqliteClient(path.join(root, ".prddd", "prddd.db")))),
         ),
         Effect.orDie,
       );
-    /** The lines `.cairn/labels.jsonl` holds, each decoded. */
+    /** The lines `.prddd/labels.jsonl` holds, each decoded. */
     const exported = Effect.gen(function* () {
-      const text = yield* fs.readFileString(path.join(root, ".cairn", "labels.jsonl"));
+      const text = yield* fs.readFileString(path.join(root, ".prddd", "labels.jsonl"));
       return {
         examples: Array.map(Array.filter(String.split("\n")(text), String.isNonEmpty), (line) =>
           decodeLine(line),
@@ -140,7 +140,7 @@ it.effect(
         expect(examples[0]?.question.answerType).toBe("yesNo");
         expect(examples[0]?.input).toBeDefined();
         const printed = yield* TestConsole.logLines;
-        expect(printed).toContain(`wrote ${root}/.cairn/labels.jsonl (1 examples)`);
+        expect(printed).toContain(`wrote ${root}/.prddd/labels.jsonl (1 examples)`);
       }),
     ),
 );
@@ -191,7 +191,7 @@ it.effect("a checkout with no database exports no example and creates no databas
       expect((yield* exported).text).toBe("");
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const created = yield* fs.exists(path.join(root, ".cairn", "cairn.db"));
+      const created = yield* fs.exists(path.join(root, ".prddd", "prddd.db"));
       expect(created).toBe(false);
     }),
   ),
@@ -264,7 +264,7 @@ it.effect("a redaction error fails the command and writes no file", () =>
       expect(Schema.is(RedactionSourceError)(failed)).toBe(true);
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const written = yield* fs.exists(path.join(root, ".cairn", "labels.jsonl"));
+      const written = yield* fs.exists(path.join(root, ".prddd", "labels.jsonl"));
       expect(written).toBe(false);
     }),
   ),
@@ -325,7 +325,7 @@ it.effect(
         yield* judge();
         // The task ran after it was judged, and verified on its first attempt.
         yield* put(
-          ".cairn/events.jsonl",
+          ".prddd/events.jsonl",
           `${Array.join(
             Array.map(
               [
@@ -415,7 +415,7 @@ it.effect("--out naming the database is refused, and the database is left as it 
       yield* labelAs("t3", "size", "right");
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const database = path.join(root, ".cairn", "cairn.db");
+      const database = path.join(root, ".prddd", "prddd.db");
       const before = yield* fs.readFile(database);
       const refused = yield* Effect.flip(exportTo(Option.some(database)));
       expect(refused.message).toContain("is the database");
@@ -434,12 +434,12 @@ it.effect(
         yield* judge();
         yield* labelAs("t3", "size", "right");
         // The question's name is now a denied word, so redaction would replace it in every line.
-        yield* put(".cairn/config.json", encodeJson({ redact: { deny: ["size"] } }));
+        yield* put(".prddd/config.json", encodeJson({ redact: { deny: ["size"] } }));
         const refused = yield* Effect.flip(exportTo());
         expect(refused.message).toContain("no longer a labelled example");
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const written = yield* fs.exists(path.join(root, ".cairn", "labels.jsonl"));
+        const written = yield* fs.exists(path.join(root, ".prddd", "labels.jsonl"));
         expect(written).toBe(false);
       }),
     ),

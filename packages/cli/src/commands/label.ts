@@ -25,7 +25,7 @@ import { MainCheckout } from "../main-checkout.ts";
 import { targetName } from "../print-judgments.ts";
 import { checkDatabasePaths, checkedEntry } from "../operations/paths.ts";
 import { sqliteClient } from "../trace-store.ts";
-import { CAIRN_DIRECTORY, loadJudgments, loadManifest, loadPrd, loadSpec } from "../workspace.ts";
+import { PRDDD_DIRECTORY, loadJudgments, loadManifest, loadPrd, loadSpec } from "../workspace.ts";
 
 /** `prd label` will not record the label: `reason` says why. Nothing is written then. */
 export class LabelRefused extends Schema.TaggedError<
@@ -108,7 +108,7 @@ const questionsOf = (target: JudgmentTarget) =>
  *
  * It refuses an unknown target or question, an answer the question does not take, a judgment with
  * no stored example for its input and an unset `user.name`, and writes nothing then. It writes only
- * the `labels` table: no file of `.cairn/` is touched.
+ * the `labels` table: no file of `.prddd/` is touched.
  */
 export const label = Effect.fn("label")(function* (
   targetText: string,
@@ -178,10 +178,10 @@ export const label = Effect.fn("label")(function* (
     `${targetText} has no stored example of its ${question.named} judgment. Run prd judge --fresh.`,
   );
   const root = yield* (yield* MainCheckout).root;
-  const database = path.join(root, CAIRN_DIRECTORY, "cairn.db");
+  const database = path.join(root, PRDDD_DIRECTORY, "prddd.db");
   // A checkout with no database has stored no example, and refusing must not create one.
   yield* checkDatabasePaths(root);
-  const present = yield* checkedEntry(root, path.join(CAIRN_DIRECTORY, "cairn.db"), "File", true);
+  const present = yield* checkedEntry(root, path.join(PRDDD_DIRECTORY, "prddd.db"), "File", true);
   yield* Effect.filterOrFail(Effect.succeed(present), Function.identity, () => refusedNoExample);
   const judged = yield* Effect.fromOption(current).pipe(Effect.mapError(() => refusedNoExample));
   const encodedTarget = yield* Effect.orDie(encodeTarget(target));

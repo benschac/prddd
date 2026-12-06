@@ -3,8 +3,8 @@
   "futureFlags": { "watchUsingTaskInputs": true },
   "globalDependencies": [
     "tsconfig.base.json",
-    ".cairn/manifest.json",
-    ".cairn/spec.json",
+    ".prddd/manifest.json",
+    ".prddd/spec.json",
     "packages/cli/src/git.ts",
     "packages/cli/src/atomic-write.ts"
   ],
@@ -31,8 +31,8 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/vitest.shared.ts",
-        "$TURBO_ROOT$/.cairn/prd.md",
-        "$TURBO_ROOT$/.cairn/spec.md"
+        "$TURBO_ROOT$/.prddd/prd.md",
+        "$TURBO_ROOT$/.prddd/spec.md"
       ],
       "outputs": []
     },

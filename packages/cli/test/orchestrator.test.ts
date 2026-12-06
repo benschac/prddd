@@ -4,7 +4,7 @@ import { SessionId, TraceJson } from "@prddd/contract";
 import type { ManifestTask, TaskId, Trace } from "@prddd/contract";
 import {
   appendEvent,
-  cairnDir,
+  prdddDir,
   formatTrailers,
   parseEvent,
   parseManifest,
@@ -160,7 +160,7 @@ const harness = (plans: ReadonlyArray<Plan>) =>
     yield* git(root, ["config", "commit.gpgsign", "false"]);
     yield* fs.writeFileString(path.join(root, ".env"), `TOKEN=${SECRET}\n`);
     yield* git(root, ["commit", "--allow-empty", "-qm", "Initial commit"]);
-    const cairn = path.join(root, ".cairn");
+    const cairn = path.join(root, ".prddd");
     yield* fs.makeDirectory(cairn);
     yield* fs.writeFileString(path.join(cairn, "prd.md"), PRD);
     yield* fs.writeFileString(path.join(cairn, "spec.md"), SPEC);
@@ -223,7 +223,7 @@ const harness = (plans: ReadonlyArray<Plan>) =>
     });
 
     const checkoutOf = (task: ManifestTask) => path.join(base, `repo-${task.worktree}`);
-    const eventsOf = (cwd: string) => path.join(cairnDir(cwd), "events.jsonl");
+    const eventsOf = (cwd: string) => path.join(prdddDir(cwd), "events.jsonl");
     const report = (task: ManifestTask, cwd: string, status: string) =>
       Effect.flatMap(stamp, (ts) =>
         Effect.sync(() =>

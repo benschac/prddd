@@ -172,7 +172,7 @@ await test("classify: a trailer on main or a backfill entry finishes a task, one
   );
   assert.deepEqual(
     Array.map(rows, (row) => row.evidence),
-    [["Cairn-Task trailer on main"], ["in .cairn/backfill.json"], [], [], []],
+    [["Cairn-Task trailer on main"], ["in .prddd/backfill.json"], [], [], []],
   );
 });
 
@@ -310,9 +310,9 @@ const section = (id: string, level: number, line: number) => ({
 });
 
 const index = decodeIndex({
-  manifest: ".cairn/manifest.json",
-  prd: ".cairn/prd.md",
-  source: ".cairn/spec.md",
+  manifest: ".prddd/manifest.json",
+  prd: ".prddd/prd.md",
+  source: ".prddd/spec.md",
   version: 1,
   sections: [
     section("spec.a", 1, 1),
@@ -362,6 +362,6 @@ await test("renderTask shows what a task waits on, what waits on it, its files a
   assert.match(out, /\n {2}plan {6}sonnet\/low, no gate\n/u);
   assert.doesNotMatch(out, /manifest {2}|commits/u);
   assert.match(out, /files\n {4}src\/t3\.ts/u);
-  assert.match(out, /\.cairn\/spec\.md:10-29 {2}spec\.demo {2}About spec\.demo\./u);
-  assert.match(out, /spec\.gone \(not in \.cairn\/spec\.md\)/u);
+  assert.match(out, /\.prddd\/spec\.md:10-29 {2}spec\.demo {2}About spec\.demo\./u);
+  assert.match(out, /spec\.gone \(not in \.prddd\/spec\.md\)/u);
 });

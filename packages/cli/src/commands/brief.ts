@@ -18,7 +18,7 @@ const render = (error: OperationError) =>
 /**
  * `prd brief <task>...` (see `spec.cli.prd-brief`): prints the prompt an agent starts from. The
  * markdown goes to standard output as `brief` returns it, so it ends with the bytes of
- * `.cairn/brief.md`; with no steps the plan's part ends in a trailer line, and one newline is
+ * `.prddd/brief.md`; with no steps the plan's part ends in a trailer line, and one newline is
  * added, as every command's output ends in one. With `--json` it prints what the `brief`
  * operation returns. An unknown task prints its line on standard error,
  * once per ID, and exits 1. A brief of tasks that have all landed says so and exits 0.

@@ -36,7 +36,7 @@ const send = Effect.fn("admin.send")(function* (
     );
     const temporary = yield* fs.makeTempFileScoped({
       directory: path.dirname(file),
-      prefix: ".cairn-backup-",
+      prefix: ".prddd-backup-",
     });
     yield* fs.chmod(temporary, 0o600);
     yield* Stream.run(response.stream, fs.sink(temporary));

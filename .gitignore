@@ -10,7 +10,7 @@ dist-hosted/
 .turbo/
 .alchemy/
 # The hosted stack's local data, one directory per worktree (pnpm dev:hosted).
-.cairn-dev/
+.prddd-dev/
 .env
 .env.*
 !.env.example
@@ -20,16 +20,16 @@ dist-hosted/
 # Other sessions' git worktrees, each a checkout of its own.
 .claude/worktrees/
 # Session logs stay on the machine that made them, even redacted.
-.cairn/cairn.db
-.cairn/cairn.db-*
+.prddd/prddd.db
+.prddd/prddd.db-*
 # The labelled examples `prd labels export` writes: they hold PRD and spec text.
-.cairn/labels.jsonl
+.prddd/labels.jsonl
 # Full upstream clones for agents to read; they carry their own lint configs. The
 # generated indexes beside them in .agent_sources/ are tracked.
 .agent_sources/github.com/
 
 # What each prd plan run recorded: its entries and every call's prompt and reply.
-.cairn/runs/
+.prddd/runs/
 
 # pnpm content-addressable store, when pnpm puts it inside the checkout
 .pnpm-store/

@@ -164,14 +164,14 @@ it.effect.prop(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const target = path.join(directory, "cairn-check.lock");
+        const target = path.join(directory, "prddd-check.lock");
         yield* createFile(target, first);
         const error = yield* Effect.flip(createFile(target, second));
         const text = yield* fs.readFileString(target);
         const names = yield* listing(directory);
         expect(error).toEqual(new FileAlreadyExists({ path: target }));
         expect(text).toBe(first);
-        expect(names).toEqual(["cairn-check.lock"]);
+        expect(names).toEqual(["prddd-check.lock"]);
       }),
     ),
   { arbitrary: { runs: 25 } },

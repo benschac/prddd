@@ -26,9 +26,9 @@ import {
 import { checkedEntry } from "./operations/paths.ts";
 import { MainCheckout, type NotARepository } from "./main-checkout.ts";
 
-export const CAIRN_DIRECTORY = ".cairn";
+export const PRDDD_DIRECTORY = ".prddd";
 
-/** A file prddd needs is not in `.cairn/`, as opposed to being there and malformed. */
+/** A file prddd needs is not in `.prddd/`, as opposed to being there and malformed. */
 export class MissingFile extends Schema.TaggedError<
   MissingFile,
   { readonly brand: unique symbol }
@@ -128,13 +128,13 @@ const malformed = (file: string, line: Option.Option<number>, error: Schema.Sche
   });
 };
 
-/** Reads `.cairn/<name>`: none when the file is absent. */
+/** Reads `.prddd/<name>`: none when the file is absent. */
 const readText = Effect.fn("workspace.readText")(function* (name: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* (yield* MainCheckout).root;
-  const file = path.join(root, CAIRN_DIRECTORY, name);
-  return yield* checkedEntry(root, path.join(CAIRN_DIRECTORY, name), "File").pipe(
+  const file = path.join(root, PRDDD_DIRECTORY, name);
+  return yield* checkedEntry(root, path.join(PRDDD_DIRECTORY, name), "File").pipe(
     Effect.catchDefect(() =>
       Effect.fail(new UnreadableFile({ file, reason: "expected a regular workspace file" })),
     ),
@@ -183,25 +183,25 @@ const optional = <A>(
     ),
   );
 
-/** `.cairn/prd.md` as text. Absent is `MissingFile`. */
+/** `.prddd/prd.md` as text. Absent is `MissingFile`. */
 export const loadPrd: Loaded<string> = required("prd.md", (_file, text) => Effect.succeed(text));
 
-/** `.cairn/spec.md` as text. Absent is `MissingFile`. */
+/** `.prddd/spec.md` as text. Absent is `MissingFile`. */
 export const loadSpec: Loaded<string> = required("spec.md", (_file, text) => Effect.succeed(text));
 
-/** `.cairn/manifest.json`. Absent is `MissingFile`; a wrong field is `MalformedFile` with its path. */
+/** `.prddd/manifest.json`. Absent is `MissingFile`; a wrong field is `MalformedFile` with its path. */
 export const loadManifest: Loaded<Manifest> = required(
   "manifest.json",
   decodeDocument(ManifestJson),
 );
 
-/** `.cairn/config.json`. Absent is the defaults; a wrong field is `MalformedFile` with its path. */
+/** `.prddd/config.json`. Absent is the defaults; a wrong field is `MalformedFile` with its path. */
 export const loadConfig: Loaded<Config> = optional("config.json", decodeDocument(ConfigJson)).pipe(
   Effect.map(Option.getOrElse(() => defaultConfig)),
 );
 
 /**
- * `.cairn/backfill.json`, the task of each base-branch commit from before the trailers. Absent is
+ * `.prddd/backfill.json`, the task of each base-branch commit from before the trailers. Absent is
  * an empty backfill; a wrong field is `MalformedFile` with its path.
  */
 export const loadBackfill: Loaded<Backfill> = optional(
@@ -209,25 +209,25 @@ export const loadBackfill: Loaded<Backfill> = optional(
   decodeDocument(BackfillJson),
 ).pipe(Effect.map(Option.getOrElse(() => emptyBackfill)));
 
-/** `.cairn/spec.json`, the spec index. Absent is none: it is derived and `prd plan` writes it. */
+/** `.prddd/spec.json`, the spec index. Absent is none: it is derived and `prd plan` writes it. */
 export const loadSpecIndex: Loaded<Option.Option<SpecIndex>> = optional(
   "spec.json",
   decodeDocument(SpecIndexJson),
 );
 
-/** `.cairn/brief.md` as text, the repo's own steps for `prd brief`. Absent is none. */
+/** `.prddd/brief.md` as text, the repo's own steps for `prd brief`. Absent is none. */
 export const loadBrief: Loaded<Option.Option<string>> = optional("brief.md", (_file, text) =>
   Effect.succeed(text),
 );
 
-/** `.cairn/judgments.json`. Absent is none: it is derived and `prd plan` writes it. */
+/** `.prddd/judgments.json`. Absent is none: it is derived and `prd plan` writes it. */
 export const loadJudgments: Loaded<Option.Option<Judgments>> = optional(
   "judgments.json",
   decodeDocument(JudgmentsJson),
 );
 
 /**
- * `.cairn/events.jsonl`, one event per line, oldest first. Absent, empty and blank
+ * `.prddd/events.jsonl`, one event per line, oldest first. Absent, empty and blank
  * lines (a trailing newline) are no events. A bad line fails with its 1-based number.
  */
 export const loadEvents: Loaded<ReadonlyArray<Event>> = readText("events.jsonl").pipe(

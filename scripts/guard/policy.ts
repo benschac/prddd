@@ -7,7 +7,7 @@ const SHELLS = new Set(["bash", "dash", "eval", "ksh", "sh", "zsh"]);
 const WRAPPERS = new Set(["command", "env", "exec", "nohup", "sudo", "time"]);
 const HOOK_READERS = new Set(["cat", "file", "grep", "head", "ls", "rg", "stat", "tail", "wc"]);
 // The hook scripts, and the record of checked commits that scripts/gate/gate.ts keeps in git's common directory.
-const PROTECTED_PATHS = [".git/hooks", "cairn-checked"];
+const PROTECTED_PATHS = [".git/hooks", "prddd-checked"];
 const VERIFY_OFF = new Set(["0", "false", "no", "off"]);
 const GIT_GLOBALS_WITH_VALUE = new Set([
   "--exec-path",

@@ -170,7 +170,7 @@ export declare const shapeOf: (path: string, source: string) => FileShape;
 
 ## Spec change
 
-Applied to `.cairn/spec.md` on the branch `cairn/separable-in-code` on 2026-11-29, with `spec.json` and the demo trace rebuilt. In `spec.planning.conflict-ordering` the `Judging.` paragraph became:
+Applied to `.prddd/spec.md` on the branch `cairn/separable-in-code` on 2026-11-29, with `spec.json` and the demo trace rebuilt. In `spec.planning.conflict-ordering` the `Judging.` paragraph became:
 
 > Hotspots. When `conflicts.hotspot` or more tasks that can run together share one source file, code says whether the file can be split; no model is asked. The CLI reads the file from the main checkout, and `shapeOf(path, source)` gives core each top-level declaration's name with the other top-level names its statement references, as a type or a value. `separableOf(shape, tasks)` is pure. One declaration depends on another when it references it, directly or through other declarations of the file; two that only share a helper do not depend on each other. A task names a declaration when a code span in one of its spec sections' bodies holds the name as a word that is not part of a file path. The first rule that holds decides:
 >

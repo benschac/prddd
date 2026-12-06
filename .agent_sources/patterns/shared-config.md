@@ -101,7 +101,7 @@ Code today:
 | `packages/cli/src/models.ts` | The planner key (`planner.keyEnv` or the provider's own), `planner.gatewayTokenEnv`, `TYPESAFE_API_KEY` and `judge.gatewayTokenEnv`, each read where its layer is built, in `requiredKey`, `optionalKey`, `withGatewayToken`, `judgingAvailable` and `typeSafeClient` | A planner env and a judge env, each a function of `CairnConfig` (the variable names come from config) that extends the base; the `ModelKeyError` messages stay with them |
 | `packages/cli/src/environment.ts` | The `.env` fallback `ConfigProvider` | Unchanged: it is where the env services resolve from |
 | `packages/cli/test/*.test.ts` (about a dozen files) | `ConfigProvider.layer(ConfigProvider.fromEnvRecord(...))` to blank or fake the environment | `Layer.succeed` of the env service in tests that are not about reading it |
-| `apps/site/alchemy.run.ts` | Nothing yet. It creates the `Planner` AI Gateway and returns its `gatewayId` and `accountId` | The deploy and the CLI share the gateway's env definition instead of a person copying IDs into `.cairn/config.json` |
+| `apps/site/alchemy.run.ts` | Nothing yet. It creates the `Planner` AI Gateway and returns its `gatewayId` and `accountId` | The deploy and the CLI share the gateway's env definition instead of a person copying IDs into `.prddd/config.json` |
 | `.github/workflows/ci.yml` (`deploy`) | `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, set in GitHub by hand | A bootstrap stack with `GitHub.Secrets` writes them from the owner's `.env`. AGENTS.md says the owner manages these secrets, so ask the owner first |
 
 Planned in the PRD and spec:

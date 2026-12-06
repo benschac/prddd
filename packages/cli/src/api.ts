@@ -182,7 +182,7 @@ export const traceInputsHash = (input: TraceInput): string =>
     )
     .digest("hex");
 
-/** What `cairn.db` holds that the trace's usage is built from. */
+/** What `prddd.db` holds that the trace's usage is built from. */
 export interface StoredUsage {
   readonly allocations: UsageInput["allocations"];
   readonly calls: UsageInput["calls"];
@@ -190,7 +190,7 @@ export interface StoredUsage {
   readonly snapshots: UsageInput["snapshots"];
 }
 
-/** The sessions, calls, allocations and allowance snapshots in the main checkout's `cairn.db`. */
+/** The sessions, calls, allocations and allowance snapshots in the main checkout's `prddd.db`. */
 export const storedUsage: Effect.Effect<StoredUsage, SqlError, TraceStore> = Effect.gen(
   function* () {
     const store = yield* TraceStore;
@@ -209,13 +209,13 @@ export const storedUsage: Effect.Effect<StoredUsage, SqlError, TraceStore> = Eff
 export const noStoredUsage: Effect.Effect<Option.Option<StoredUsage>> = Effect.succeedNone;
 
 /**
- * Reads the Trace's inputs once, from the main checkout's `.cairn/` files, git and the notes
+ * Reads the Trace's inputs once, from the main checkout's `.prddd/` files, git and the notes
  * `notes` reads, and gives back their hash and the Trace built from them. The route, the trace
  * stream and `prd status` all build through it. Both are computed only when a caller asks:
  * `hash` serializes the inputs the first time it runs and remembers the result, so `prd status`,
  * which never reads it, hashes nothing; `trace` runs only when a caller wants the Trace, so a
  * request the `ETag` answers, or a hash the stream has already emitted, builds none.
- * The caller chooses where notes come from: the server reads `cairn.db`, the stream a private copy
+ * The caller chooses where notes come from: the server reads `prddd.db`, the stream a private copy
  * of it. `usage` is the stored usage the trace's cost and allowance are built from, none by
  * default; the catalog and subscriptions that price and place it come from the config. A note row that does not decode fails as `NoteUnreadable` when `notes` is
  * `storedNotes` or passed through `readableNotes`.
@@ -250,7 +250,7 @@ const encodeTrace = HttpServerResponse.schemaJson(Trace);
 /**
  * `GET /api/trace` (see `spec.server`): the Trace as JSON with an `ETag` from `traceInputsHash`.
  * A request whose `If-None-Match` names that tag gets `304` without the Trace being built. A
- * `.cairn/` file or git that fails is a `500` the server reports, and so is a note row that does
+ * `.prddd/` file or git that fails is a `500` the server reports, and so is a note row that does
  * not decode, whose `NoteUnreadable` is the body.
  */
 export const TraceRoute = HttpRouter.add("GET", "/api/trace", (request) =>

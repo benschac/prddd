@@ -57,7 +57,7 @@ line. The first happens today in one small case; the second does not:
   generated scaffolding), those copies are prddd code under the FSL, and its
   terms travel with them. `prd init` does this with one file: it writes
   `packages/cli/src/templates/prd.md`, a 13-line starter PRD, to the user's
-  `.cairn/prd.md`. No exception has been applied to it, so that text is under
+  `.prddd/prd.md`. No exception has been applied to it, so that text is under
   the FSL until the user replaces it with their own. Whether to license the
   template permissively is the maintainer's to decide (see
   [Open legal questions](#open-legal-questions)); do so before adding more

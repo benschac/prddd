@@ -20,7 +20,7 @@ import { Git } from "../git.ts";
 import { layer as gitLayer } from "../git-live.ts";
 import { loadTraceInput } from "../load-trace.ts";
 import { MainCheckout } from "../main-checkout.ts";
-import { CAIRN_DIRECTORY } from "../workspace.ts";
+import { PRDDD_DIRECTORY } from "../workspace.ts";
 
 const EVENTS_FILE = "events.jsonl";
 
@@ -38,7 +38,7 @@ const encodeEvent = Schema.encodeSync(EventJson);
 
 /**
  * `prd approve <taskId>`: appends `{ status: "done", actor: "human:<git user.name>" }` to the main
- * checkout's `.cairn/events.jsonl`, creating it when missing, and returns the task's new derived
+ * checkout's `.prddd/events.jsonl`, creating it when missing, and returns the task's new derived
  * status. The event is stamped now, or just after the task's latest event when that is later, so
  * it always sorts last. It refuses an unknown task, a task that is not `blocked_on_human` and a repository with
  * no `user.name`, and writes nothing then.
@@ -75,7 +75,7 @@ export const approve = Effect.fn("approve")(function* (taskId: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* (yield* MainCheckout).root;
-  const file = path.join(root, CAIRN_DIRECTORY, EVENTS_FILE);
+  const file = path.join(root, PRDDD_DIRECTORY, EVENTS_FILE);
   const existing = yield* fs
     .exists(file)
     .pipe(Effect.flatMap((present) => (present ? fs.readFileString(file) : Effect.succeed(""))));

@@ -39,8 +39,8 @@ export const checkDatabasePaths = Effect.fn("operation.checkDatabasePaths")(func
 ) {
   const path = yield* Path.Path;
   yield* Effect.forEach(
-    ["cairn.db", "cairn.db-wal", "cairn.db-shm", "cairn.db-journal"],
-    (file) => checkedEntry(root, path.join(".cairn", file), "File", true),
+    ["prddd.db", "prddd.db-wal", "prddd.db-shm", "prddd.db-journal"],
+    (file) => checkedEntry(root, path.join(".prddd", file), "File", true),
     { discard: true },
   );
 });

@@ -20,7 +20,7 @@ it.effect("session put stores only the redacted JSONL with the requested task an
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
       yield* fs.writeFileString(path.join(root, ".env"), "TOKEN=long-local-secret");
       const log = new TextEncoder().encode('{"tool":"long-local-secret"}\n');
       const saved = yield* Effect.gen(function* () {
@@ -44,13 +44,13 @@ it.effect("malformed JSONL and invalid UTF-8 both fail before opening the databa
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
       const bom = new TextEncoder().encode('\uFEFF{"valid":true}\n');
       const okay = new TextEncoder().encode('{"valid":true}\n{');
       yield* Effect.forEach([bom, okay, new Uint8Array([123, 34, 255, 34, 58, 49, 125])], (bytes) =>
         Effect.flip(put(bytes)).pipe(Effect.provide(MainCheckout.fixed(root))),
       );
-      const exists = yield* fs.exists(path.join(root, ".cairn", "cairn.db"));
+      const exists = yield* fs.exists(path.join(root, ".prddd", "prddd.db"));
       expect(exists).toBe(false);
     }),
   ).pipe(Effect.provide(NodeServices.layer)),
@@ -62,7 +62,7 @@ it.effect("redacts a multiline raw usage report and stores its original JSON for
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
       yield* fs.writeFileString(path.join(root, ".env"), "PRIVATE=long-secret-value");
       const file = path.join(root, "usage.json");
       yield* fs.writeFileString(file, '{\n  "usage": "long-secret-value",\n  "tokens": 7\n}');
@@ -71,7 +71,7 @@ it.effect("redacts a multiline raw usage report and stores its original JSON for
       );
       const reports = yield* SqlClient.SqlClient.use(
         (sql) => sql`select session_id as id, report from usage_reports`,
-      ).pipe(Effect.provide(sqliteClient(path.join(root, ".cairn", "cairn.db"))));
+      ).pipe(Effect.provide(sqliteClient(path.join(root, ".prddd", "prddd.db"))));
       expect(reports).toEqual([
         { id: "s_abc123", report: '{\n  "usage": "[REDACTED:env]",\n  "tokens": 7\n}' },
       ]);
@@ -85,7 +85,7 @@ it.effect("names the usage report, not stdin, when the report is not UTF-8", () 
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
       const file = path.join(root, "report.bin");
       yield* fs.writeFile(file, new Uint8Array([123, 34, 255, 34, 58, 49, 125]));
       const failure = yield* Effect.flip(
@@ -139,7 +139,7 @@ it.effect(
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* fs.makeTempDirectoryScoped();
-        yield* fs.makeDirectory(path.join(root, ".cairn"));
+        yield* fs.makeDirectory(path.join(root, ".prddd"));
         const log = yield* rollout;
         yield* Effect.gen(function* () {
           yield* run(["put", "--task", "t7", "--id", "s_parent1", "--format", "codex"], log);
@@ -218,7 +218,7 @@ it.effect(
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* fs.makeTempDirectoryScoped();
-        yield* fs.makeDirectory(path.join(root, ".cairn"));
+        yield* fs.makeDirectory(path.join(root, ".prddd"));
         const log = new TextEncoder().encode(
           Array.join(
             [limits("2026-11-10T00:58:30.000Z", 14), limits("2026-11-10T01:30:00.000Z", 17)],
@@ -228,7 +228,7 @@ it.effect(
         const stored = yield* Effect.gen(function* () {
           yield* run(["put", "--task", "t7", "--id", "s_noconf1", "--format", "codex"], log);
           yield* fs.writeFileString(
-            path.join(root, ".cairn", "config.json"),
+            path.join(root, ".prddd", "config.json"),
             encodeJson({ subscriptions: [{ harness: "codex", id: "codex-pro" }] }),
           );
           yield* run(["put", "--task", "t7", "--id", "s_conf001", "--format", "codex"], log);

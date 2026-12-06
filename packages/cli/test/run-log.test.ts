@@ -89,7 +89,7 @@ it.effect(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
       const written = yield* Effect.gen(function* () {
         const log = yield* RunLog;
         const seq = yield* RunLog.next;
@@ -123,7 +123,7 @@ it.effect(
 );
 
 it.effect(
-  "RunLog.folder makes no .cairn in a project that has none, and keeps the run in memory",
+  "RunLog.folder makes no .prddd in a project that has none, and keeps the run in memory",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -144,8 +144,8 @@ it.effect("RunLog.folder keeps the run in memory when the folder cannot be made"
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
     // `runs` is a file, so no folder can be made under it.
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
-    yield* fs.writeFileString(path.join(root, ".cairn", "runs"), "in the way");
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
+    yield* fs.writeFileString(path.join(root, ".prddd", "runs"), "in the way");
     const entries = yield* Effect.gen(function* () {
       yield* RunLog.record(call(1, "spec"));
       return yield* RunLog.entries;
@@ -154,14 +154,14 @@ it.effect("RunLog.folder keeps the run in memory when the folder cannot be made"
   }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
 
-it.effect("RunLog.folder writes nothing through a .cairn/runs that is a symbolic link", () =>
+it.effect("RunLog.folder writes nothing through a .prddd/runs that is a symbolic link", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
     const outside = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(root, ".cairn"));
-    yield* fs.symlink(outside, path.join(root, ".cairn", "runs"));
+    yield* fs.makeDirectory(path.join(root, ".prddd"));
+    yield* fs.symlink(outside, path.join(root, ".prddd", "runs"));
     const log = yield* Effect.gen(function* () {
       yield* RunLog.record(call(1, "spec"));
       yield* RunLog.saved(1, "spec", "the prompt", "the reply");
@@ -173,7 +173,7 @@ it.effect("RunLog.folder writes nothing through a .cairn/runs that is a symbolic
 );
 
 it.effect(
-  "RunLog.folder does not write through a .cairn/runs/.gitignore that is a symbolic link",
+  "RunLog.folder does not write through a .prddd/runs/.gitignore that is a symbolic link",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -182,8 +182,8 @@ it.effect(
       const outside = yield* fs.makeTempDirectoryScoped();
       const target = path.join(outside, ".gitignore");
       yield* fs.writeFileString(target, "kept\n");
-      yield* fs.makeDirectory(path.join(root, ".cairn", "runs"), { recursive: true });
-      yield* fs.symlink(target, path.join(root, ".cairn", "runs", ".gitignore"));
+      yield* fs.makeDirectory(path.join(root, ".prddd", "runs"), { recursive: true });
+      yield* fs.symlink(target, path.join(root, ".prddd", "runs", ".gitignore"));
       const log = yield* RunLog.pipe(Effect.provide(RunLog.folder(root)));
       const kept = yield* fs.readFileString(target);
       expect([log.directory, kept]).toEqual(["", "kept\n"]);

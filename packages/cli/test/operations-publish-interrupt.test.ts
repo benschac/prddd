@@ -14,7 +14,7 @@ it.live("a cancellation that arrives while a file is being renamed still reports
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(root, ".cairn");
+    const directory = path.join(root, ".prddd");
     yield* fs.makeDirectory(directory);
     const renamed = yield* Deferred.make<void>();
     const gate = yield* Deferred.make<void>();
@@ -35,7 +35,7 @@ it.live("a cancellation that arrives while a file is being renamed still reports
       {
         ...operations.ids,
         run: () =>
-          writeFileAtomic(".cairn/prd.md", "saved").pipe(
+          writeFileAtomic(".prddd/prd.md", "saved").pipe(
             Effect.orDie,
             Effect.andThen(Effect.never),
           ),
@@ -55,13 +55,13 @@ it.live("a cancellation that arrives while a file is being renamed still reports
     yield* Effect.sleep("100 millis");
     yield* Deferred.succeed(gate, undefined);
     const error = yield* Fiber.join(worker);
-    expect(error).toMatchObject({ code: "cancelled", changed: [".cairn/prd.md"] });
+    expect(error).toMatchObject({ code: "cancelled", changed: [".prddd/prd.md"] });
     const bytes = yield* fs.readFileString(path.join(directory, "prd.md"));
     expect(bytes).toBe("saved");
     const rows = yield* Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
       return yield* sql`SELECT outcome,changed FROM operations WHERE name='ids'`;
-    }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
-    expect(rows).toEqual([{ outcome: "interrupted", changed: '[".cairn/prd.md"]' }]);
+    }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
+    expect(rows).toEqual([{ outcome: "interrupted", changed: '[".prddd/prd.md"]' }]);
   }).pipe(Effect.provide(NodeServices.layer)),
 );

@@ -20,7 +20,7 @@ export interface BriefOptions {
   readonly base: string;
   /** The number of lines in `spec.md`. */
   readonly specLines: number;
-  /** The text of `.cairn/brief.md`, or `null` when there is none. */
+  /** The text of `.prddd/brief.md`, or `null` when there is none. */
   readonly steps: string | null;
 }
 

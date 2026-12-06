@@ -6,8 +6,8 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/vitest.shared.ts",
-        "$TURBO_ROOT$/.cairn/*.md",
-        "$TURBO_ROOT$/.cairn/*.json"
+        "$TURBO_ROOT$/.prddd/*.md",
+        "$TURBO_ROOT$/.prddd/*.json"
       ]
     }
   }

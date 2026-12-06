@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "source": ".cairn/spec.md",
-  "prd": ".cairn/prd.md",
-  "manifest": ".cairn/manifest.json",
+  "source": ".prddd/spec.md",
+  "prd": ".prddd/prd.md",
+  "manifest": ".prddd/manifest.json",
   "sections": [
     {
       "id": "spec.cairn-mvp-spec",
@@ -372,7 +372,7 @@
         {
           "id": "spec.package-layout#r4",
           "level": "must",
-          "text": "The TraceStore service is live over SqliteClient on .cairn/cairn.db and in tests uses SqliteClient on :memory:."
+          "text": "The TraceStore service is live over SqliteClient on .prddd/prddd.db and in tests uses SqliteClient on :memory:."
         },
         {
           "id": "spec.package-layout#r5",
@@ -461,7 +461,7 @@
           "name": "Git"
         },
         {
-          "description": "Trace storage; live uses SqliteClient on .cairn/cairn.db, test uses SqliteClient on :memory:.",
+          "description": "Trace storage; live uses SqliteClient on .prddd/prddd.db, test uses SqliteClient on :memory:.",
           "id": "spec.package-layout#service:trace-store",
           "kind": "service",
           "location": null,
@@ -513,7 +513,7 @@
           "prd.implementation-in-effect": "1f3ab37662470bcddc111cd7c02492137ad5c6bb0f14856e46a91c01d22ff125"
         }
       },
-      "indexedFrom": "c60d4ede579496c86cf6660a327ec8d4286a7f105c97d24aaf77fc4fff54e0fa"
+      "indexedFrom": "3d3a274175677bca94755d6c2618284d72e369f31b40457e32692dd2e367ba6a"
     },
     {
       "id": "spec.libraries",
@@ -559,7 +559,7 @@
         {
           "id": "spec.libraries#r6",
           "level": "must",
-          "text": "`cairn.db` uses `@effect/sql-sqlite-node` (`SqliteClient` and `SqliteMigrator`) running on `node:sqlite`, with no native SQLite driver and no ORM."
+          "text": "`prddd.db` uses `@effect/sql-sqlite-node` (`SqliteClient` and `SqliteMigrator`) running on `node:sqlite`, with no native SQLite driver and no ORM."
         },
         {
           "id": "spec.libraries#r7",
@@ -678,7 +678,7 @@
           "name": "@effect/ai-typesafe"
         },
         {
-          "description": "4.1.5, MIT: `SqliteClient` and `SqliteMigrator` for `cairn.db` on `node:sqlite`.",
+          "description": "4.1.5, MIT: `SqliteClient` and `SqliteMigrator` for `prddd.db` on `node:sqlite`.",
           "id": "spec.libraries#library:effect-sql-sqlite-node",
           "kind": "library",
           "location": null,
@@ -817,7 +817,7 @@
           "prd.viewer": "910dbae3ae8801a39ee7f58b44b44f5edfa183d64c28b048d2737478888cf06b"
         }
       },
-      "indexedFrom": "de5a6842dce15d4e8a7b32242d8c88200b8c387c961996916f472e1ff9afc137"
+      "indexedFrom": "4f98a3eee8b8ce08a767d7f0666806885896e8096f9faf50dae882b5d34e9f98"
     },
     {
       "id": "spec.contract",
@@ -849,12 +849,12 @@
       "defers": [],
       "context": [],
       "tasks": ["t7", "t16", "t23"],
-      "summary": "Defines the contract package: schemas that decode every file in `.cairn/`, with decode failures surfaced as typed errors naming the file, line and field path.",
+      "summary": "Defines the contract package: schemas that decode every file in `.prddd/`, with decode failures surfaced as typed errors naming the file, line and field path.",
       "requirements": [
         {
           "id": "spec.contract#r1",
           "level": "must",
-          "text": "Every file held in `.cairn/` must be decoded through a schema in the contract package."
+          "text": "Every file held in `.prddd/` must be decoded through a schema in the contract package."
         },
         {
           "id": "spec.contract#r2",
@@ -898,10 +898,10 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.contract-package": "c8c184d3242d6b202cbf626ae2e02a1b853f7ccbbf6d2112eb1c14770f76592a"
+          "prd.contract-package": "1741c0fb831c7ea2b842a280e4c8314360418349463ae7a5bd781c65ef928a34"
         }
       },
-      "indexedFrom": "f5d0dce7e5a2ccb9794ad06057e785c75a529700ca2d8c8c150a617746570b27"
+      "indexedFrom": "6a9d4fddd92f4d8d06afff3eebc373658489ad9f41d61e560811a19816b9f5bc"
     },
     {
       "id": "spec.contract.section-ids",
@@ -1434,7 +1434,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "bdf8815e556fc9262694c9c27ef602d4916749550e48491b26b840478ce1cd19"
+          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
         }
       },
       "indexedFrom": "d65349d471669fffebfea72617591edebce4041569a1d64fc6c1caa7b0d69007"
@@ -1518,7 +1518,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "bdf8815e556fc9262694c9c27ef602d4916749550e48491b26b840478ce1cd19"
+          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
         }
       },
       "indexedFrom": "c06b923ff18605814431586136d86654b76dd07c5aa21f6765c0588931600517"
@@ -1557,7 +1557,7 @@
         {
           "id": "spec.contract.trace#r4",
           "level": "must",
-          "text": "TraceDocument must hold the file path (.cairn/prd.md or .cairn/spec.md), the whole file's markdown for the viewer to render, and its sections."
+          "text": "TraceDocument must hold the file path (.prddd/prd.md or .prddd/spec.md), the whole file's markdown for the viewer to render, and its sections."
         },
         {
           "id": "spec.contract.trace#r5",
@@ -1683,7 +1683,7 @@
           "description": "A PRD or spec file with its sections.",
           "fields": [
             {
-              "description": ".cairn/prd.md or .cairn/spec.md.",
+              "description": ".prddd/prd.md or .prddd/spec.md.",
               "name": "path",
               "optional": false,
               "type": "string"
@@ -1930,7 +1930,7 @@
         "body": null,
         "prd": {
           "prd.viewer": "910dbae3ae8801a39ee7f58b44b44f5edfa183d64c28b048d2737478888cf06b",
-          "prd.contract-package": "c8c184d3242d6b202cbf626ae2e02a1b853f7ccbbf6d2112eb1c14770f76592a"
+          "prd.contract-package": "1741c0fb831c7ea2b842a280e4c8314360418349463ae7a5bd781c65ef928a34"
         }
       },
       "indexedFrom": "d9a67b286d988ad5a653473ed3938ad539ddac6a2cd0b053b1d68a3d28f176c2"
@@ -1949,7 +1949,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t76"],
-      "summary": "Defines the Session schema (with Turn, ToolTurn, FileEdit and SessionNote types) that GET /api/sessions/:id returns and the session pane renders. It is prddd's own reading of the stored redacted log, kept separate from cairn.db.",
+      "summary": "Defines the Session schema (with Turn, ToolTurn, FileEdit and SessionNote types) that GET /api/sessions/:id returns and the session pane renders. It is prddd's own reading of the stored redacted log, kept separate from prddd.db.",
       "requirements": [
         {
           "id": "spec.contract.session#r1",
@@ -1994,7 +1994,7 @@
         {
           "id": "spec.contract.session#r9",
           "level": "must",
-          "text": "Session must be the shape GET /api/sessions/:id sends, and cairn.db must keep the redacted log as the agent wrote it, so that a better reader later needs no migration."
+          "text": "Session must be the shape GET /api/sessions/:id sends, and prddd.db must keep the redacted log as the agent wrote it, so that a better reader later needs no migration."
         }
       ],
       "artifacts": [
@@ -2271,7 +2271,7 @@
       "decisions": [
         {
           "id": "spec.contract.session#d1",
-          "text": "cairn.db keeps the redacted log as the agent wrote it, and Session is a separate reading of it by prddd.",
+          "text": "prddd.db keeps the redacted log as the agent wrote it, and Session is a separate reading of it by prddd.",
           "why": "A better reader later needs no migration."
         }
       ],
@@ -2281,7 +2281,7 @@
           "prd.code-view": "c684c9e4bdc527daf0d529aa8f075d878e91f7cc423ef0aa5d1f70e88ce1daa9"
         }
       },
-      "indexedFrom": "8b1a5c174f88c84c3eb38e52ad0e35b912ccbb10a110468a1c38dfbc84446b28"
+      "indexedFrom": "d504c0d5033ff49b756137694b691ddf31790d8026067a7135d6acaea12fc0d5"
     },
     {
       "id": "spec.contract.config",
@@ -2297,12 +2297,12 @@
       "defers": [],
       "context": [],
       "tasks": ["t11", "t55", "t115", "t252"],
-      "summary": "Defines the Config schema for `.cairn/config.json`, covering human paths, redaction, planner and judge settings, with defaults and decode-time validation rules.",
+      "summary": "Defines the Config schema for `.prddd/config.json`, covering human paths, redaction, planner and judge settings, with defaults and decode-time validation rules.",
       "requirements": [
         {
           "id": "spec.contract.config#r1",
           "level": "must",
-          "text": "A missing `.cairn/config.json` decodes to the defaults."
+          "text": "A missing `.prddd/config.json` decodes to the defaults."
         },
         {
           "id": "spec.contract.config#r2",
@@ -2352,7 +2352,7 @@
       ],
       "artifacts": [
         {
-          "description": "The schema of `.cairn/config.json`, version 1, with human paths, redaction, planner and judge settings.",
+          "description": "The schema of `.prddd/config.json`, version 1, with human paths, redaction, planner and judge settings.",
           "fields": [
             {
               "description": "Config schema version.",
@@ -2394,8 +2394,8 @@
           "description": "The config file; when missing it decodes to the defaults.",
           "id": "spec.contract.config#file:cairn-config-json",
           "kind": "file",
-          "location": ".cairn/config.json",
-          "name": ".cairn/config.json"
+          "location": ".prddd/config.json",
+          "name": ".prddd/config.json"
         },
         {
           "description": "Whether the planner uses a CLI or an API; defaults to cli.",
@@ -2540,7 +2540,7 @@
           "prd.human-gates": "147731265c908adf1b2c738051b3dee003d3badad232d47bd40cd037f8d4b39d"
         }
       },
-      "indexedFrom": "fbb2458e716bf85501b21dbb02ae84cffe0288bdbb041128b1a589be5823c5de"
+      "indexedFrom": "0fadf6516c86fdf375032324e6ad12ee06fc1759e127a44f8942e0b10810b548"
     },
     {
       "id": "spec.contract.judgments",
@@ -2815,7 +2815,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.judging-the-plan": "78cf476ff30caf16d153d444876d0b3b02b8f3ba415c84939cb94ff701c7812f"
+          "prd.judging-the-plan": "a3d737cd3772256b94c63ba295ea9001a156146c0155a967de78376847f76882"
         }
       },
       "indexedFrom": "ed033d5ecb583d4d97599a1a71b82dcd07ca4797c22786db75bb50d18cf6afec"
@@ -2930,7 +2930,7 @@
               "type": "1"
             },
             {
-              "description": "Path of the spec source, \".cairn/spec.md\".",
+              "description": "Path of the spec source, \".prddd/spec.md\".",
               "name": "source",
               "optional": false,
               "type": "string"
@@ -3153,7 +3153,7 @@
           "prd.repo-layout": "1fb9e25263a6cbb20939f24cdb2ca7b090cf3fd19c2ac60dc13daea54fbb47b8"
         }
       },
-      "indexedFrom": "5925c0edf51db137d8ff63d498285d15bf740bdf292a9745e82c6d6830fe068e"
+      "indexedFrom": "ce4e6701d8bff434593d08450e9be71e79c74fee827c5cb0e03dba964ae581ad"
     },
     {
       "id": "spec.contract.javascript-entry",
@@ -3169,7 +3169,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t14", "t15", "t16"],
-      "summary": "Builds the Effect-free JavaScript entry point `@prddd/contract/js`, with parse, trailer, event-append, cairn-dir and migration functions. The package also ships `.d.ts` files and generated JSON schemas that a test guards against drift.",
+      "summary": "Builds the Effect-free JavaScript entry point `@prddd/contract/js`, with parse, trailer, event-append, prddd-dir and migration functions. The package also ships `.d.ts` files and generated JSON schemas that a test guards against drift.",
       "requirements": [
         {
           "id": "spec.contract.javascript-entry#r1",
@@ -3209,7 +3209,7 @@
         {
           "id": "spec.contract.javascript-entry#r8",
           "level": "must",
-          "text": "`cairnDir(cwd)` must return the main checkout's `.cairn/` the same way the CLI finds it, so an orchestrator in a worktree appends to the shared `events.jsonl`."
+          "text": "`prdddDir(cwd)` must return the main checkout's `.prddd/` the same way the CLI finds it, so an orchestrator in a worktree appends to the shared `events.jsonl`."
         },
         {
           "id": "spec.contract.javascript-entry#r9",
@@ -3310,12 +3310,12 @@
           "signature": "appendEvent(path, event)"
         },
         {
-          "description": "Returns the main checkout's `.cairn/` directory the same way the CLI finds it.",
-          "id": "spec.contract.javascript-entry#function:cairn-dir",
+          "description": "Returns the main checkout's `.prddd/` directory the same way the CLI finds it.",
+          "id": "spec.contract.javascript-entry#function:prddd-dir",
           "kind": "function",
           "location": "packages/contract/src/js.ts",
-          "name": "cairnDir",
-          "signature": "cairnDir(cwd)"
+          "name": "prdddDir",
+          "signature": "prdddDir(cwd)"
         },
         {
           "description": "Upgrades older manifest versions; for now checks the version and returns the input.",
@@ -3368,7 +3368,7 @@
         },
         {
           "id": "spec.contract.javascript-entry#d3",
-          "text": "`cairnDir` resolves the main checkout's `.cairn/` the same way the CLI does.",
+          "text": "`prdddDir` resolves the main checkout's `.prddd/` the same way the CLI does.",
           "why": "An orchestrator working in a worktree appends to the shared `events.jsonl`."
         },
         {
@@ -3385,7 +3385,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.contract-package": "c8c184d3242d6b202cbf626ae2e02a1b853f7ccbbf6d2112eb1c14770f76592a"
+          "prd.contract-package": "1741c0fb831c7ea2b842a280e4c8314360418349463ae7a5bd781c65ef928a34"
         }
       },
       "indexedFrom": "64def9453d9389194f59ff2a58d032640eebbd21c60f296ad19c7d8d753912fa"
@@ -5085,7 +5085,7 @@
       "writtenFrom": {
         "body": "9dd75c75464901179efe10b8d4957c3261cb995832cdfe423652c10a51f09c9f",
         "prd": {
-          "prd.outcomes.attempts": "550990a569ad8e2f40f23144edb548c823c31ec6d177ee2c104a92ee1468969e"
+          "prd.outcomes.attempts": "1a34f946ba2ab623a4f873fd75d83e997b774c118df5db019776a0c4392ec072"
         }
       }
     },
@@ -5492,7 +5492,7 @@
       "writtenFrom": {
         "body": "32a32abf217f19c06a5b5ca7c02ab6e508e3815f81e335bcd925009fc40fc4f1",
         "prd": {
-          "prd.outcomes.session-cost": "d7b583652714b911ae3ca472bfdf537d033bcacde349bde1d2ea88fe8fec843d",
+          "prd.outcomes.session-cost": "eec2faedde160486042e4726864b87e02771b1a8c06574c6696c55423e12c4eb",
           "prd.outcomes.reporting": "0be880b5ea410fc53e6c1a671e4842ee67590f0538c1cedf4c613f05bf6ef4e8"
         }
       }
@@ -6543,7 +6543,7 @@
         {
           "id": "spec.models#r13",
           "level": "must",
-          "text": "A CLI binary that is not on `PATH` must fail before any file changes with the message: `claude was not found. Install Claude Code, or set planner.cli or planner.source in .cairn/config.json.`"
+          "text": "A CLI binary that is not on `PATH` must fail before any file changes with the message: `claude was not found. Install Claude Code, or set planner.cli or planner.source in .prddd/config.json.`"
         },
         {
           "id": "spec.models#r14",
@@ -6917,11 +6917,11 @@
         "body": null,
         "prd": {
           "prd.implementation-in-effect": "1f3ab37662470bcddc111cd7c02492137ad5c6bb0f14856e46a91c01d22ff125",
-          "prd.judging-the-plan": "78cf476ff30caf16d153d444876d0b3b02b8f3ba415c84939cb94ff701c7812f",
+          "prd.judging-the-plan": "a3d737cd3772256b94c63ba295ea9001a156146c0155a967de78376847f76882",
           "prd.planning.writers": "66e00fb75effce1d4052789f699a5bb34387ca5f6fe5295a0bc3500f21adc12a"
         }
       },
-      "indexedFrom": "53dde8a9abd94630240b46da00fa0aabaf1896ded41b3fee498a5eec49c249cd"
+      "indexedFrom": "9370425c6421a9a186d610ab5656e6b3e16565d27a741aefc466d6c3f19de912"
     },
     {
       "id": "spec.planning",
@@ -7437,7 +7437,7 @@
         {
           "id": "spec.planning.cairn-plan#r11",
           "level": "must",
-          "text": "If the index is not saved within 30 seconds of an interruption, the command must cancel indexing and print `Interrupted before .cairn/spec.json was saved, so nothing records which sections of .cairn/spec.md prddd generated. Run prd plan --respec to regenerate the spec.` on stderr."
+          "text": "If the index is not saved within 30 seconds of an interruption, the command must cancel indexing and print `Interrupted before .prddd/spec.json was saved, so nothing records which sections of .prddd/spec.md prddd generated. Run prd plan --respec to regenerate the spec.` on stderr."
         },
         {
           "id": "spec.planning.cairn-plan#r12",
@@ -7447,7 +7447,7 @@
         {
           "id": "spec.planning.cairn-plan#r13",
           "level": "must",
-          "text": "Answering No to the spec question must print `Edit .cairn/spec.md, then run prd plan again.`"
+          "text": "Answering No to the spec question must print `Edit .prddd/spec.md, then run prd plan again.`"
         },
         {
           "id": "spec.planning.cairn-plan#r14",
@@ -7574,14 +7574,14 @@
           "description": "The generated spec, rewritten with the stack diagram and split sections.",
           "id": "spec.planning.cairn-plan#file:spec-md",
           "kind": "file",
-          "location": ".cairn/spec.md",
+          "location": ".prddd/spec.md",
           "name": "spec.md"
         },
         {
           "description": "Structured index of the spec.",
           "id": "spec.planning.cairn-plan#file:spec-json",
           "kind": "file",
-          "location": ".cairn/spec.json",
+          "location": ".prddd/spec.json",
           "name": "spec.json"
         },
         {
@@ -7915,12 +7915,12 @@
         {
           "id": "spec.planning.again.cosmetic-edits#r2",
           "level": "must",
-          "text": "The old body of a PRD section must be its body at the newest commit of `.cairn/prd.md`, among the last 50 commits, whose section body hashes to the spec section's `writtenFrom.prd` entry."
+          "text": "The old body of a PRD section must be its body at the newest commit of `.prddd/prd.md`, among the last 50 commits, whose section body hashes to the spec section's `writtenFrom.prd` entry."
         },
         {
           "id": "spec.planning.again.cosmetic-edits#r3",
           "level": "must",
-          "text": "When no revision of `.cairn/prd.md` matches the `writtenFrom.prd` hash, the change must count as material."
+          "text": "When no revision of `.prddd/prd.md` matches the `writtenFrom.prd` hash, the change must count as material."
         },
         {
           "id": "spec.planning.again.cosmetic-edits#r4",
@@ -8051,7 +8051,7 @@
           "prd.planning.again": "848b1517e67454cd523ac4d012c08ac53834e66f9725ae463145bc8e76a436f3"
         }
       },
-      "indexedFrom": "e8e59412838c7486cd9abef430dcbd815935f27fb55dd56f3ebf6aaecdbfaf8b"
+      "indexedFrom": "c0a6e0e03c5a9496b0af49dcf71c003d40741eddfdde6861e4c5b1549f8cd503"
     },
     {
       "id": "spec.planning.again.mapping-items",
@@ -8468,7 +8468,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t114"],
-      "summary": "Defines `prd plan --dry-run`, which runs planning in memory without prompts and without writing anything except the operation journal in `.cairn/cairn.db`. It prints the step 4 and step 9 output plus a totals line, and it lets flags override the planner config.",
+      "summary": "Defines `prd plan --dry-run`, which runs planning in memory without prompts and without writing anything except the operation journal in `.prddd/prddd.db`. It prints the step 4 and step 9 output plus a totals line, and it lets flags override the planner config.",
       "requirements": [
         {
           "id": "spec.planning.dry-run#r1",
@@ -8483,12 +8483,12 @@
         {
           "id": "spec.planning.dry-run#r3",
           "level": "must-not",
-          "text": "A dry run must not write anything except the operation journal; every file in `.cairn/` other than `cairn.db` stays unchanged."
+          "text": "A dry run must not write anything except the operation journal; every file in `.prddd/` other than `prddd.db` stays unchanged."
         },
         {
           "id": "spec.planning.dry-run#r4",
           "level": "must",
-          "text": "Every `prd plan`, a dry run included, must create or update `.cairn/cairn.db`."
+          "text": "Every `prd plan`, a dry run included, must create or update `.prddd/prddd.db`."
         },
         {
           "id": "spec.planning.dry-run#r5",
@@ -8565,8 +8565,8 @@
           "description": "Database holding the operation journal; created or updated by every `prd plan`, dry runs included.",
           "id": "spec.planning.dry-run#file:cairn-db",
           "kind": "file",
-          "location": ".cairn/cairn.db",
-          "name": ".cairn/cairn.db"
+          "location": ".prddd/prddd.db",
+          "name": ".prddd/prddd.db"
         },
         {
           "description": "File listed for this section, which prints plan output.",
@@ -8581,7 +8581,7 @@
           "id": "spec.planning.dry-run#t1",
           "kind": "integration",
           "proves": [],
-          "text": "With the scripted layers, a dry run leaves every file in `.cairn/` except `cairn.db` byte for byte as it was."
+          "text": "With the scripted layers, a dry run leaves every file in `.prddd/` except `prddd.db` byte for byte as it was."
         },
         {
           "id": "spec.planning.dry-run#t2",
@@ -8599,7 +8599,7 @@
       "decisions": [
         {
           "id": "spec.planning.dry-run#d1",
-          "text": "A dry run still writes the operation journal in `.cairn/cairn.db`, so every `prd plan` creates or updates it; nothing else is written.",
+          "text": "A dry run still writes the operation journal in `.prddd/prddd.db`, so every `prd plan` creates or updates it; nothing else is written.",
           "why": null
         },
         {
@@ -8619,7 +8619,7 @@
           "prd.planning.comparing": "31e6511e6104275ab10f84d51b3ba68635017b1594566f2a872d152d04834b0e"
         }
       },
-      "indexedFrom": "b40d0d5397bc2eb7d00d4293ba640380d7be9183e03f4d35a6f1661df99341f5"
+      "indexedFrom": "1a9bb37eadd9ccebe7cdf0fa916b7a4d24e1e6cbcfc34aec28dfd84e598cc2b6"
     },
     {
       "id": "spec.planning.done-when",
@@ -8676,7 +8676,7 @@
         {
           "id": "spec.planning.done-when#r7",
           "level": "must-not",
-          "text": "Nothing in `.cairn/` may store a done-when statement's draft status separately from the PRD."
+          "text": "Nothing in `.prddd/` may store a done-when statement's draft status separately from the PRD."
         }
       ],
       "artifacts": [
@@ -8699,12 +8699,12 @@
       "decisions": [
         {
           "id": "spec.planning.done-when#d1",
-          "text": "Only the PRD records whether a done-when statement is a draft. Nothing in `.cairn/` stores that status separately.",
+          "text": "Only the PRD records whether a done-when statement is a draft. Nothing in `.prddd/` stores that status separately.",
           "why": null
         }
       ],
       "writtenFrom": {
-        "body": "80578ba0a8e93b5e1a58e8dda02b7db2f997f5a57c0a6aea8ba296466e6b1d53",
+        "body": "bcee320ecd47bb4d66bb5d2e882464276f2feac2cd51bd3303d2ad907bfd7de5",
         "prd": {
           "prd.done-when": "388ddd4cbb1643f490a1506d580915ec7573ed03c716026a26ac6a4e3d238d08"
         }
@@ -9055,7 +9055,7 @@
         {
           "id": "spec.planning.done-when.asking-the-person#r16",
           "level": "must",
-          "text": "At the end of the run, when any draft is left in the PRD, prd plan must print `Warning: planned against <n> draft statement(s). Confirm them in .cairn/prd.md, or run prd plan again to be asked.`"
+          "text": "At the end of the run, when any draft is left in the PRD, prd plan must print `Warning: planned against <n> draft statement(s). Confirm them in .prddd/prd.md, or run prd plan again to be asked.`"
         },
         {
           "id": "spec.planning.done-when.asking-the-person#r17",
@@ -9178,7 +9178,7 @@
           "prd.done-when.asking": "27948376425b7c9c9a80bf5747e6b5fc929ff4aa07e64563fbaf3fb9119af9cc"
         }
       },
-      "indexedFrom": "3a45729eb10c5c4b0ba112ea347c6ead8d74648adba20940524a777306eeaec3"
+      "indexedFrom": "c9e5d48b4dbac6a6cb7dd0239eb036636ef6cbfd45d969840d155bb03fb3c429"
     },
     {
       "id": "spec.planning.done-when.judging-drafts",
@@ -9988,7 +9988,7 @@
       "writtenFrom": {
         "body": "e813d65a5c47d4a553090864c6ffc08586a566efda71eec3961e2f5b18f8e7f4",
         "prd": {
-          "prd.outcomes.categories": "0f0d93e8320d1bdcaf3549e42b826b30991987b23e1e724eb38c1c00e910a4d3"
+          "prd.outcomes.categories": "7425e0a0b17d388e707fade76c47f27d6c44f082937b2aede46d2ced80a2bdd3"
         }
       },
       "indexedFrom": "033f398f939ceaca2edaf556bd4ab66ef83391f42fc321e0279acac90d0f7ffd"
@@ -10253,7 +10253,7 @@
         "body": "96566135bd8f5889402d3b9fdbd64ae79e57b1af5d9589e5aa91c0cb814f91fe",
         "prd": {
           "prd.conflicts": "1564f9967a9bafe51b60b428fa4827d1f99c339318275d988b4976bdaf550f4b",
-          "prd.conflicts.predicting": "7778c6a49116b30be64603a03a71e75fe6eef40112fc4ec82cb35f116934cc88"
+          "prd.conflicts.predicting": "86f92f2f6a6bcbe26d82e72752712b5c2f124a93db1bd9bae9e881ec4ddb1d20"
         }
       },
       "indexedFrom": "e56017044ed1e2c5c3c13e5bd93a673260a99ea1e307fd78ce4ac1b8b2613440"
@@ -10806,7 +10806,7 @@
         {
           "id": "spec.planning.planning-a-part#r7",
           "level": "must",
-          "text": "The ID check runs before `assignSectionIds`, `assignItemIds` and the done-when drafts touch `prd.md`, leaving every file in `.cairn/` byte for byte unchanged on refusal."
+          "text": "The ID check runs before `assignSectionIds`, `assignItemIds` and the done-when drafts touch `prd.md`, leaving every file in `.prddd/` byte for byte unchanged on refusal."
         },
         {
           "id": "spec.planning.planning-a-part#r8",
@@ -11093,7 +11093,7 @@
           "id": "spec.planning.planning-a-part#t10",
           "kind": "integration",
           "proves": [],
-          "text": "`prd plan prd.nope` exits 1 naming `prd.nope` and leaves `.cairn/` byte for byte unchanged; so does `prd plan spec.x`."
+          "text": "`prd plan prd.nope` exits 1 naming `prd.nope` and leaves `.prddd/` byte for byte unchanged; so does `prd plan spec.x`."
         },
         {
           "id": "spec.planning.planning-a-part#t11",
@@ -11156,7 +11156,7 @@
           "prd.planning.part": "7ea4e27db1995a02832cfae23d82867cdf992750398d8d7ad4682851595364f4"
         }
       },
-      "indexedFrom": "61725a50333981c16cb4ba5566a879994f6ade9223958c3abb497fa807bb4d3c"
+      "indexedFrom": "4bf89e0fa6f3f597d37b49475e54776de0261bcd54230282f7a696d279315823"
     },
     {
       "id": "spec.planning.planning-a-part.index",
@@ -11319,7 +11319,7 @@
         "prd": {},
         "spec": {
           "spec.planning.planning-a-part": "3555f045c2ab33c677dd3c0fffffef287a1a26c0e4f160382ede6a8ad148c7e8",
-          "spec.contract.spec-index": "5925c0edf51db137d8ff63d498285d15bf740bdf292a9745e82c6d6830fe068e",
+          "spec.contract.spec-index": "ce4e6701d8bff434593d08450e9be71e79c74fee827c5cb0e03dba964ae581ad",
           "spec.lint": "b7180420d88783037b257f79e7285b358ae81863c7e8618020304e2cffb6573d"
         }
       },
@@ -11344,7 +11344,7 @@
       "defers": [],
       "context": [],
       "tasks": [],
-      "summary": "Every prd plan run records each model call's time, tokens and cost and the person's waits, writes them to .cairn/runs/, prints a breakdown and can export its spans over OpenTelemetry.",
+      "summary": "Every prd plan run records each model call's time, tokens and cost and the person's waits, writes them to .prddd/runs/, prints a breakdown and can export its spans over OpenTelemetry.",
       "requirements": [
         {
           "id": "spec.planning.telemetry#r1",
@@ -11363,7 +11363,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.planning.telemetry": "2bf61462eb5053b1ce757e327609eedade89761525ae1e3e0ca8ca103f47fbca"
+          "prd.planning.telemetry": "6ea24aa84f47a732cd6efc973b8060c31d178bb8ddf0e4af4a9f6c5cc2712ffa"
         },
         "spec": {
           "spec.planning.planner-service": "41d2a7bd049862116d1ec8bff4e3edb873febfef5bc06335557f31e91ec17bae",
@@ -11627,7 +11627,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.planning.telemetry": "2bf61462eb5053b1ce757e327609eedade89761525ae1e3e0ca8ca103f47fbca"
+          "prd.planning.telemetry": "6ea24aa84f47a732cd6efc973b8060c31d178bb8ddf0e4af4a9f6c5cc2712ffa"
         },
         "spec": {}
       },
@@ -11656,12 +11656,12 @@
       "defers": [],
       "context": [],
       "tasks": ["t264"],
-      "summary": "Adds a RunLog service that records a planning run's start, steps, model calls, waits and end as typed RunEntry lines in a per-run folder under .cairn/runs/, with in-memory and no-op variants, and wires it into Planner, plan.ts and planCommand.",
+      "summary": "Adds a RunLog service that records a planning run's start, steps, model calls, waits and end as typed RunEntry lines in a per-run folder under .prddd/runs/, with in-memory and no-op variants, and wires it into Planner, plan.ts and planCommand.",
       "requirements": [
         {
           "id": "spec.planning.telemetry.run-folder#r1",
           "level": "must",
-          "text": "RunLog.folder(root) must, when built, create .cairn/runs/<run>/ under root, where <run> is the UTC start time as YYYYMMDD-HHmmss plus four random hex digits."
+          "text": "RunLog.folder(root) must, when built, create .prddd/runs/<run>/ under root, where <run> is the UTC start time as YYYYMMDD-HHmmss plus four random hex digits."
         },
         {
           "id": "spec.planning.telemetry.run-folder#r2",
@@ -11691,17 +11691,17 @@
         {
           "id": "spec.planning.telemetry.run-folder#r7",
           "level": "must",
-          "text": "A dry run's run folder must still be written to the real disk, because the layer took the real FileSystem when built, even though plan gets an in-memory .cairn/."
+          "text": "A dry run's run folder must still be written to the real disk, because the layer took the real FileSystem when built, even though plan gets an in-memory .prddd/."
         },
         {
           "id": "spec.planning.telemetry.run-folder#r8",
           "level": "must",
-          "text": ".gitignore must list .cairn/runs/."
+          "text": ".gitignore must list .prddd/runs/."
         },
         {
           "id": "spec.planning.telemetry.run-folder#r9",
           "level": "must",
-          "text": "When .cairn/runs or its .gitignore is a symbolic link, the run log must stay in memory and write nothing there."
+          "text": "When .prddd/runs or its .gitignore is a symbolic link, the run log must stay in memory and write nothing there."
         },
         {
           "id": "spec.planning.telemetry.run-folder#r10",
@@ -11799,7 +11799,7 @@
           "signature": "RunLog.step(name)"
         },
         {
-          "description": "Live layer that writes run.jsonl and call files under .cairn/runs/<run>/.",
+          "description": "Live layer that writes run.jsonl and call files under .prddd/runs/<run>/.",
           "id": "spec.planning.telemetry.run-folder#function:run-log-folder",
           "kind": "function",
           "location": "packages/cli/src/run-log.ts",
@@ -11885,25 +11885,25 @@
           "description": "One JSON line per recorded entry.",
           "id": "spec.planning.telemetry.run-folder#file:run-jsonl",
           "kind": "file",
-          "location": ".cairn/runs/<run>/run.jsonl",
+          "location": ".prddd/runs/<run>/run.jsonl",
           "name": "run.jsonl"
         },
         {
           "description": "A call's saved prompt.",
           "id": "spec.planning.telemetry.run-folder#file:calls-prompt",
           "kind": "file",
-          "location": ".cairn/runs/<run>/calls/",
+          "location": ".prddd/runs/<run>/calls/",
           "name": "calls/<seq>-<call>.prompt.txt"
         },
         {
           "description": "A call's saved reply.",
           "id": "spec.planning.telemetry.run-folder#file:calls-reply",
           "kind": "file",
-          "location": ".cairn/runs/<run>/calls/",
+          "location": ".prddd/runs/<run>/calls/",
           "name": "calls/<seq>-<call>.reply.txt"
         },
         {
-          "description": "Lists .cairn/runs/.",
+          "description": "Lists .prddd/runs/.",
           "id": "spec.planning.telemetry.run-folder#file:gitignore",
           "kind": "file",
           "location": ".gitignore",
@@ -11960,7 +11960,7 @@
         },
         {
           "id": "spec.planning.telemetry.run-folder#d4",
-          "text": "When .cairn/runs or its .gitignore is a symbolic link, the log stays in memory and writes nothing there.",
+          "text": "When .prddd/runs or its .gitignore is a symbolic link, the log stays in memory and writes nothing there.",
           "why": null
         },
         {
@@ -11977,13 +11977,13 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.planning.telemetry": "2bf61462eb5053b1ce757e327609eedade89761525ae1e3e0ca8ca103f47fbca"
+          "prd.planning.telemetry": "6ea24aa84f47a732cd6efc973b8060c31d178bb8ddf0e4af4a9f6c5cc2712ffa"
         },
         "spec": {
           "spec.planning.telemetry.cli-usage": "8166ded8f26250cf10e9bfa8974b10b25481a32563b3b9c94974419c4aa57f6d"
         }
       },
-      "indexedFrom": "0e0ffdcbc65b9de16fe6cdd8cdce7ed8ed4674f96956a9db309d9ee2cecb0f56"
+      "indexedFrom": "570e3cbd15821ebc32270f2189b3cdbbddca3b525e6201161321dc884b0cd5fd"
     },
     {
       "id": "spec.planning.telemetry.breakdown",
@@ -12073,7 +12073,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.planning.telemetry": "2bf61462eb5053b1ce757e327609eedade89761525ae1e3e0ca8ca103f47fbca"
+          "prd.planning.telemetry": "6ea24aa84f47a732cd6efc973b8060c31d178bb8ddf0e4af4a9f6c5cc2712ffa"
         },
         "spec": {
           "spec.planning.telemetry.run-folder": "ddffe76e9407d992e49ca664a0f16f938752cd7cefe13c9e071114e63dc226e1"
@@ -12227,7 +12227,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.planning.telemetry": "2bf61462eb5053b1ce757e327609eedade89761525ae1e3e0ca8ca103f47fbca"
+          "prd.planning.telemetry": "6ea24aa84f47a732cd6efc973b8060c31d178bb8ddf0e4af4a9f6c5cc2712ffa"
         },
         "spec": {
           "spec.planning.telemetry.run-folder": "ddffe76e9407d992e49ca664a0f16f938752cd7cefe13c9e071114e63dc226e1"
@@ -12708,7 +12708,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.judging-the-plan": "78cf476ff30caf16d153d444876d0b3b02b8f3ba415c84939cb94ff701c7812f"
+          "prd.judging-the-plan": "a3d737cd3772256b94c63ba295ea9001a156146c0155a967de78376847f76882"
         }
       },
       "indexedFrom": "7e06fd4fa9b4b9c6183a52815fb6e80f403480f62e73f6a153ede94edce5d6ed"
@@ -13556,7 +13556,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t65", "t253"],
-      "summary": "Implements the `prd judge` CLI command, which judges the current spec and manifest, writes `.cairn/judgments.json`, and prints a line for each flag or unsure verdict. It also covers the `--fresh` and `--strict` flags, how existing judgments are kept, and the files the command never writes.",
+      "summary": "Implements the `prd judge` CLI command, which judges the current spec and manifest, writes `.prddd/judgments.json`, and prints a line for each flag or unsure verdict. It also covers the `--fresh` and `--strict` flags, how existing judgments are kept, and the files the command never writes.",
       "requirements": [
         {
           "id": "spec.judging.cairn-judge#r1",
@@ -13566,7 +13566,7 @@
         {
           "id": "spec.judging.cairn-judge#r2",
           "level": "must",
-          "text": "`prd judge` must write its judgments to `.cairn/judgments.json`."
+          "text": "`prd judge` must write its judgments to `.prddd/judgments.json`."
         },
         {
           "id": "spec.judging.cairn-judge#r3",
@@ -13616,7 +13616,7 @@
       ],
       "artifacts": [
         {
-          "description": "CLI command that judges the current spec and manifest, writes `.cairn/judgments.json` and prints flagged or unsure verdicts.",
+          "description": "CLI command that judges the current spec and manifest, writes `.prddd/judgments.json` and prints flagged or unsure verdicts.",
           "id": "spec.judging.cairn-judge#command:prd-judge",
           "kind": "command",
           "location": "packages/cli/src/commands/judge.ts",
@@ -13640,8 +13640,8 @@
           "description": "File where the judgments are written; it must be a regular file.",
           "id": "spec.judging.cairn-judge#file:cairn-judgments-json",
           "kind": "file",
-          "location": ".cairn/judgments.json",
-          "name": ".cairn/judgments.json"
+          "location": ".prddd/judgments.json",
+          "name": ".prddd/judgments.json"
         }
       ],
       "tests": [],
@@ -13666,7 +13666,7 @@
         "body": null,
         "prd": {}
       },
-      "indexedFrom": "85ba3724c66181a4300c969f3fe775664bbe105543b211e8f1cd0df90780ee09"
+      "indexedFrom": "6f9a0c9f214db0525569523748a9a358ec8467627c03e11a5a22673ce43ee9c1"
     },
     {
       "id": "spec.judging.asking-during-planning",
@@ -13845,7 +13845,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.judging-the-plan": "78cf476ff30caf16d153d444876d0b3b02b8f3ba415c84939cb94ff701c7812f"
+          "prd.judging-the-plan": "a3d737cd3772256b94c63ba295ea9001a156146c0155a967de78376847f76882"
         }
       },
       "indexedFrom": "dff95bf6133ad0bc0f56d83d0de0395825ce0c37906cbca49d9fae48511862dd"
@@ -14718,7 +14718,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t147"],
-      "summary": "Adds `prd judge --compare --tasks <ids>`, which asks both decision providers the task questions for person-chosen tasks, records each request in a new `evaluations` table in `cairn.db`, and prints per-task answers beside the manifest's assignments plus agreement, latency, token and cost totals. A dollar and request budget limits the run.",
+      "summary": "Adds `prd judge --compare --tasks <ids>`, which asks both decision providers the task questions for person-chosen tasks, records each request in a new `evaluations` table in `prddd.db`, and prints per-task answers beside the manifest's assignments plus agreement, latency, token and cost totals. A dollar and request budget limits the run.",
       "requirements": [
         {
           "id": "spec.judging.comparing-decision-providers#r1",
@@ -14733,7 +14733,7 @@
         {
           "id": "spec.judging.comparing-decision-providers#r3",
           "level": "must-not",
-          "text": "The compare command writes nothing in `.cairn/` except rows in `cairn.db`. The manifest and `judgments.json` are left as they are."
+          "text": "The compare command writes nothing in `.prddd/` except rows in `prddd.db`. The manifest and `judgments.json` are left as they are."
         },
         {
           "id": "spec.judging.comparing-decision-providers#r4",
@@ -14805,7 +14805,7 @@
           "name": "--tasks"
         },
         {
-          "description": "Table in `cairn.db`, added by a new migration, with one row per comparison request.",
+          "description": "Table in `prddd.db`, added by a new migration, with one row per comparison request.",
           "fields": [
             {
               "description": "The comparison run the request belongs to.",
@@ -14948,7 +14948,7 @@
         },
         {
           "id": "spec.judging.comparing-decision-providers#d2",
-          "text": "The comparison records its results only as rows in `cairn.db` and leaves the manifest and `judgments.json` untouched.",
+          "text": "The comparison records its results only as rows in `prddd.db` and leaves the manifest and `judgments.json` untouched.",
           "why": null
         },
         {
@@ -14968,7 +14968,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "330de0aa2162cdcfd3639ad6e8aecf33c9131d705b1b4489279807c6f21a8817",
+        "body": "91feeb221d86f3349bcea69970e4543b663ec7266cc3b069df4b5d913a4d9efe",
         "prd": {
           "prd.judging-the-plan.comparing": "30c915d261a349e5887905bc2dc4e340056f1c4312416483f21242b4a5ddff40"
         }
@@ -15079,7 +15079,7 @@
         {
           "id": "spec.judging.cloudflare-ai-gateway#r17",
           "level": "must",
-          "text": "The gateway token and provider keys are read with Config.Redacted, added to the Redactor's secret set, and never written to config, logs or cairn.db."
+          "text": "The gateway token and provider keys are read with Config.Redacted, added to the Redactor's secret set, and never written to config, logs or prddd.db."
         },
         {
           "id": "spec.judging.cloudflare-ai-gateway#r18",
@@ -15275,7 +15275,7 @@
           "prd.judging-the-plan.gateway": "899477f150f1186a390ddeecf58a90e9732493f6f07ea7549af0a66a83c696bc"
         }
       },
-      "indexedFrom": "9bf84e07b7da12fd601b077c06e52d3c170bdb681697f08d7f0f3e883ff6db85"
+      "indexedFrom": "51b465cdbdfdaf78d61bb932e9c06360f5a621a6ba57c3e0662b4e107b3f3df6"
     },
     {
       "id": "spec.judging.routing-from-history",
@@ -15540,7 +15540,7 @@
       "writtenFrom": {
         "body": "b77e7c72878f906be9bc92d5280045f3a7b01fd89063356a9b7ee16f4c9ca3f3",
         "prd": {
-          "prd.outcomes.routing": "5e94803a7d3f292da11d601fde59a0c8aca4cfe7086d91ade9f3a3e5bc97ab63"
+          "prd.outcomes.routing": "a4a9f85b3bb40482521acb5a8528f4f0a826c78e5d757b40b35a8b18aaf3e904"
         }
       },
       "indexedFrom": "e5aecd35103a3129edf06fb44e7db9de11b622a9b574ad99a1a1ff896400ef23"
@@ -15566,12 +15566,12 @@
       "defers": [],
       "context": [],
       "tasks": [],
-      "summary": "Defines labels as ground-truth answers attached to stored judge examples in cairn.db. They come from people (stored via `prd label`) or from task outcomes (derived on read). They are exported with `prd labels export` and used for scoring by `prd stats --judge`, and they never affect planning or judging.",
+      "summary": "Defines labels as ground-truth answers attached to stored judge examples in prddd.db. They come from people (stored via `prd label`) or from task outcomes (derived on read). They are exported with `prd labels export` and used for scoring by `prd stats --judge`, and they never affect planning or judging.",
       "requirements": [
         {
           "id": "spec.judging.labels#r1",
           "level": "must",
-          "text": "prddd must keep every judged input as an example in cairn.db."
+          "text": "prddd must keep every judged input as an example in prddd.db."
         },
         {
           "id": "spec.judging.labels#r2",
@@ -15636,20 +15636,20 @@
           "id": "spec.judging.labels#file:cairn-db",
           "kind": "file",
           "location": null,
-          "name": "cairn.db"
+          "name": "prddd.db"
         },
         {
           "description": "Table of judged inputs kept as examples, redacted.",
           "id": "spec.judging.labels#table:judge-examples",
           "kind": "table",
-          "location": "cairn.db",
+          "location": "prddd.db",
           "name": "judge_examples"
         },
         {
           "description": "Table of labels given by people, each attached to one example.",
           "id": "spec.judging.labels#table:labels",
           "kind": "table",
-          "location": "cairn.db",
+          "location": "prddd.db",
           "name": "labels"
         },
         {
@@ -15693,13 +15693,13 @@
         }
       ],
       "writtenFrom": {
-        "body": "057a0e8f7abe87f49af2f953a780bd6046c8c26920b83470d3a170d2fbcf1b4e",
+        "body": "7c5781fd9456aa864a29f8cb90f6488e1c143c09042120a36a609b398fd727c2",
         "prd": {
-          "prd.judging-the-plan.labels": "1d4c9957637347c5a5a88dd8fc2d953feca95b0d27379839d18e5c6083e537c1"
+          "prd.judging-the-plan.labels": "cf77911d001f0115c7f6cce4f9af28a50669a2370ae2cc098507e8fdf146d480"
         },
         "spec": {}
       },
-      "indexedFrom": "057a0e8f7abe87f49af2f953a780bd6046c8c26920b83470d3a170d2fbcf1b4e"
+      "indexedFrom": "7c5781fd9456aa864a29f8cb90f6488e1c143c09042120a36a609b398fd727c2"
     },
     {
       "id": "spec.judging.labels.example-store",
@@ -16143,9 +16143,9 @@
         "spec": {
           "spec.judging.judge-service": "c0ed13fb291b4b97d3c1da6ea889168dcf057e6a44007284487598c943066a6b",
           "spec.contract.judgments": "ed033d5ecb583d4d97599a1a71b82dcd07ca4797c22786db75bb50d18cf6afec",
-          "spec.sessions.trace-store": "4f2272aa1621b0ecaddb48dd05c39eec8ed6ed5966fca14f69158bbbac36e3de",
+          "spec.sessions.trace-store": "f0db995e36d7ba954c0277b6a82449d960e478fb3823f37d7bcfb451d8f924b7",
           "spec.sessions.redaction": "9e6bcfd260098142204c9a3116d6f924c321774ff3d9461006bc543dcb4ebb9a",
-          "spec.judging.cairn-judge": "85ba3724c66181a4300c969f3fe775664bbe105543b211e8f1cd0df90780ee09",
+          "spec.judging.cairn-judge": "6f9a0c9f214db0525569523748a9a358ec8467627c03e11a5a22673ce43ee9c1",
           "spec.planning.cairn-plan": "d347c5a14736ea352da98c97e4380d17934468450ff6448e8de6a71ddf07f89c"
         }
       },
@@ -16245,7 +16245,7 @@
         {
           "id": "spec.judging.labels.prd-label#r13",
           "level": "must",
-          "text": "The command writes only the `labels` table in `cairn.db`."
+          "text": "The command writes only the `labels` table in `prddd.db`."
         },
         {
           "id": "spec.judging.labels.prd-label#r14",
@@ -16294,14 +16294,14 @@
           "description": "The only store the label command writes, upserted on (example_id, question, actor).",
           "id": "spec.judging.labels.prd-label#table:labels",
           "kind": "table",
-          "location": "cairn.db",
+          "location": "prddd.db",
           "name": "labels"
         },
         {
           "description": "Stored judge examples; the label goes on the newest row for the target and question with the current input_hash.",
           "id": "spec.judging.labels.prd-label#table:judge-examples",
           "kind": "table",
-          "location": "cairn.db",
+          "location": "prddd.db",
           "name": "judge_examples"
         },
         {
@@ -16386,16 +16386,16 @@
         }
       ],
       "writtenFrom": {
-        "body": "28f682c690512e9709a753782469ad8d46799b12920a5c57cb28a9a33fda5361",
+        "body": "13947ee3e71bac603879d80d047d8a605a73c2f1717d91927e7db6f9253ecc8c",
         "prd": {
-          "prd.judging-the-plan.labels": "1d4c9957637347c5a5a88dd8fc2d953feca95b0d27379839d18e5c6083e537c1"
+          "prd.judging-the-plan.labels": "cf77911d001f0115c7f6cce4f9af28a50669a2370ae2cc098507e8fdf146d480"
         },
         "spec": {
           "spec.judging.labels.example-store": "3287877911f542b7ff7433e0b0f47a2d7c41a3e2fded658aa81db3f05d51bbf4",
           "spec.status.cairn-status-and-cairn-approve": "a4462ba67c40d6d5440da9fd727560fde8fcc72bf1a4b6566cd64163d76fb82d"
         }
       },
-      "indexedFrom": "28f682c690512e9709a753782469ad8d46799b12920a5c57cb28a9a33fda5361"
+      "indexedFrom": "13947ee3e71bac603879d80d047d8a605a73c2f1717d91927e7db6f9253ecc8c"
     },
     {
       "id": "spec.judging.labels.outcome-labels",
@@ -16621,7 +16621,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t300"],
-      "summary": "Builds the `prd labels export` command, which writes every example that has an effective label to a JSON Lines file (default `.cairn/labels.jsonl`). Each line is a `LabelledExample` and is redacted before writing.",
+      "summary": "Builds the `prd labels export` command, which writes every example that has an effective label to a JSON Lines file (default `.prddd/labels.jsonl`). Each line is a `LabelledExample` and is redacted before writing.",
       "requirements": [
         {
           "id": "spec.judging.labels.export#r1",
@@ -16631,12 +16631,12 @@
         {
           "id": "spec.judging.labels.export#r2",
           "level": "must",
-          "text": "The export file defaults to `.cairn/labels.jsonl`, and `--out <file>` overrides it."
+          "text": "The export file defaults to `.prddd/labels.jsonl`, and `--out <file>` overrides it."
         },
         {
           "id": "spec.judging.labels.export#r3",
           "level": "must",
-          "text": "`.gitignore` lists `.cairn/labels.jsonl`, because the file holds PRD and spec text."
+          "text": "`.gitignore` lists `.prddd/labels.jsonl`, because the file holds PRD and spec text."
         },
         {
           "id": "spec.judging.labels.export#r4",
@@ -16684,7 +16684,7 @@
           "signature": "prd labels export [--out <file>]"
         },
         {
-          "description": "Sets the export file path. The default is `.cairn/labels.jsonl`.",
+          "description": "Sets the export file path. The default is `.prddd/labels.jsonl`.",
           "id": "spec.judging.labels.export#option:out",
           "kind": "option",
           "location": "packages/cli/src/commands/labels.ts",
@@ -16695,7 +16695,7 @@
           "id": "spec.judging.labels.export#file:cairn-labels-jsonl",
           "kind": "file",
           "location": ".gitignore",
-          "name": ".cairn/labels.jsonl"
+          "name": ".prddd/labels.jsonl"
         },
         {
           "description": "One exported line: a labelled judged example with its question, input, answers, side answers, verdict and effective labels.",
@@ -16840,7 +16840,7 @@
       "decisions": [
         {
           "id": "spec.judging.labels.export#d1",
-          "text": "The default export file is `.cairn/labels.jsonl`, and `.gitignore` lists it.",
+          "text": "The default export file is `.prddd/labels.jsonl`, and `.gitignore` lists it.",
           "why": "It holds PRD and spec text."
         },
         {
@@ -16865,14 +16865,14 @@
         }
       ],
       "writtenFrom": {
-        "body": "c1d1ed4ab4d68f0a386b5f217f7a9de3a4f2924894934883cd4112945f972ea7",
+        "body": "1d1d82d628ade866382e0b1505c1c24968e0c30108b7fe78ab67735e50be102e",
         "prd": {},
         "spec": {
           "spec.judging.labels.outcome-labels": "a26ae1f15bc9e93c98ac026ca104af9dbe412aeee95cd297880b106b913a026b",
           "spec.refactors.atomic-writes": "10249fb8f5b23ceafbd7c21ac66da047953c3a964548bdd9c6126c666e6a0c43"
         }
       },
-      "indexedFrom": "c1d1ed4ab4d68f0a386b5f217f7a9de3a4f2924894934883cd4112945f972ea7"
+      "indexedFrom": "1d1d82d628ade866382e0b1505c1c24968e0c30108b7fe78ab67735e50be102e"
     },
     {
       "id": "spec.judging.labels.review-hints",
@@ -16993,11 +16993,11 @@
       "writtenFrom": {
         "body": "d5de043db7c1de4456b0d1681ab643aaec8e194c2c3e131975079d42bc258c98",
         "prd": {
-          "prd.judging-the-plan.labels": "1d4c9957637347c5a5a88dd8fc2d953feca95b0d27379839d18e5c6083e537c1"
+          "prd.judging-the-plan.labels": "cf77911d001f0115c7f6cce4f9af28a50669a2370ae2cc098507e8fdf146d480"
         },
         "spec": {
           "spec.judging.labels.prd-label": "e5031a87070f9086c69ca3068659bdd04865de9d8863ffba79d99de7b7eedea1",
-          "spec.cli.agent-access.review-checkpoints": "9851a270a86d7b678a965a1c985ab6373b9db5a8aa013eedf3ac4f4748236239"
+          "spec.cli.agent-access.review-checkpoints": "a2b2e182b3190a14872448fef5e838b15f0c09e835b8708ae3debaeae3142470"
         }
       },
       "indexedFrom": "d5de043db7c1de4456b0d1681ab643aaec8e194c2c3e131975079d42bc258c98"
@@ -17228,12 +17228,12 @@
       "writtenFrom": {
         "body": "330a67b7752d31c8dfc268bc97a9362bc02c8b1583136ba874e9548d9f5969a2",
         "prd": {
-          "prd.judging-the-plan.labels": "1d4c9957637347c5a5a88dd8fc2d953feca95b0d27379839d18e5c6083e537c1",
-          "prd.judging-the-plan.side-questions": "b1764a015cf90e5106789420264512f119c9c0a61af33ebe7a53a0de98d78bc0"
+          "prd.judging-the-plan.labels": "cf77911d001f0115c7f6cce4f9af28a50669a2370ae2cc098507e8fdf146d480",
+          "prd.judging-the-plan.side-questions": "a599526c8f722106de713954f38a9db9c7acfe93c06e13f3962bd0e337df9847"
         },
         "spec": {
           "spec.judging.labels.outcome-labels": "a26ae1f15bc9e93c98ac026ca104af9dbe412aeee95cd297880b106b913a026b",
-          "spec.status.cairn-stats": "d2e4cb113b1d1a269040ebd91bbf53f070659bb7e468c35db73b01f1f304dbf1",
+          "spec.status.cairn-stats": "4ce4dae3baa398346c6f82c9a30c4758a585bc5056a461e852e1df60b1539532",
           "spec.judging.side-questions.recording": "48371200622fd5406bc0ca421a738954c1211eaea8f56d49656b88ef0abe299e"
         }
       },
@@ -17315,7 +17315,7 @@
       "writtenFrom": {
         "body": "b6f2eea1b7006b38e1676173f7754acd25a383e8409bbc00da0b7280f9293f21",
         "prd": {
-          "prd.judging-the-plan.side-questions": "b1764a015cf90e5106789420264512f119c9c0a61af33ebe7a53a0de98d78bc0"
+          "prd.judging-the-plan.side-questions": "a599526c8f722106de713954f38a9db9c7acfe93c06e13f3962bd0e337df9847"
         },
         "spec": {}
       },
@@ -17775,12 +17775,12 @@
       "writtenFrom": {
         "body": "48371200622fd5406bc0ca421a738954c1211eaea8f56d49656b88ef0abe299e",
         "prd": {
-          "prd.judging-the-plan.side-questions": "b1764a015cf90e5106789420264512f119c9c0a61af33ebe7a53a0de98d78bc0"
+          "prd.judging-the-plan.side-questions": "a599526c8f722106de713954f38a9db9c7acfe93c06e13f3962bd0e337df9847"
         },
         "spec": {
           "spec.judging.side-questions.declaring": "5da58da8f6b5426f46aa09ee30f09985e92e2f1ea1f9a9b42d5638bccfddfacc",
           "spec.judging.labels.example-store": "a2153420232702dcc45ffb524f402143e11787687fa90d1240f790959fb46053",
-          "spec.judging.cairn-judge": "85ba3724c66181a4300c969f3fe775664bbe105543b211e8f1cd0df90780ee09",
+          "spec.judging.cairn-judge": "6f9a0c9f214db0525569523748a9a358ec8467627c03e11a5a22673ce43ee9c1",
           "spec.judging.checkpoints": "feeda0fb6559c0852f420ad162abf8a91e522c347a639db549b2aae51d19ce89"
         }
       },
@@ -17926,7 +17926,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "bdf8815e556fc9262694c9c27ef602d4916749550e48491b26b840478ce1cd19"
+          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
         }
       },
       "indexedFrom": "a15d8468c1ee486974292aa5c86f1a6fe793c5fd9cde45546f60371140f48f96"
@@ -17943,8 +17943,8 @@
       "files": [
         "packages/core/src/derive.ts",
         "packages/contract/src/backfill.ts",
-        ".cairn/backfill.json",
-        ".cairn/events.jsonl"
+        ".prddd/backfill.json",
+        ".prddd/events.jsonl"
       ],
       "dependsOn": [
         "spec.status.task-machine",
@@ -18015,7 +18015,7 @@
         {
           "id": "spec.status.derivation#r12",
           "level": "must",
-          "text": "The file .cairn/events.jsonl must start with one landed line for each task the manifest records as finished, dated by the commit that brought it to main, with a detail naming that commit."
+          "text": "The file .prddd/events.jsonl must start with one landed line for each task the manifest records as finished, dated by the commit that brought it to main, with a detail naming that commit."
         }
       ],
       "artifacts": [
@@ -18031,8 +18031,8 @@
           "description": "The event log of task status events. It starts with bootstrap landed lines for tasks the manifest records as finished.",
           "id": "spec.status.derivation#file:cairn-events-jsonl",
           "kind": "file",
-          "location": ".cairn/events.jsonl",
-          "name": ".cairn/events.jsonl"
+          "location": ".prddd/events.jsonl",
+          "name": ".prddd/events.jsonl"
         },
         {
           "description": "Warning raised when a gated task lands without human approval; it names the commit.",
@@ -18080,7 +18080,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "bdf8815e556fc9262694c9c27ef602d4916749550e48491b26b840478ce1cd19",
+          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63",
           "prd.human-gates": "147731265c908adf1b2c738051b3dee003d3badad232d47bd40cd037f8d4b39d"
         }
       },
@@ -18387,12 +18387,12 @@
         {
           "id": "spec.status.trailer-check#r2",
           "level": "must",
-          "text": "On a branch that is a task's branch in .cairn/manifest.json, the hook must refuse a message that does not have exactly one Cairn-Task trailer naming that task."
+          "text": "On a branch that is a task's branch in .prddd/manifest.json, the hook must refuse a message that does not have exactly one Cairn-Task trailer naming that task."
         },
         {
           "id": "spec.status.trailer-check#r3",
           "level": "must",
-          "text": "On a branch that is a task's branch in .cairn/manifest.json, the hook must refuse a message that does not have at least one Cairn-Section trailer naming a spec section the task lists."
+          "text": "On a branch that is a task's branch in .prddd/manifest.json, the hook must refuse a message that does not have at least one Cairn-Section trailer naming a spec section the task lists."
         },
         {
           "id": "spec.status.trailer-check#r4",
@@ -18480,7 +18480,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "bdf8815e556fc9262694c9c27ef602d4916749550e48491b26b840478ce1cd19"
+          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
         }
       },
       "indexedFrom": "ebc7e509aca4e9c482424e7a4fe038aff2def612294157e79aec436f5499f752"
@@ -18781,7 +18781,7 @@
       "writtenFrom": {
         "body": "bdf5d5be2d07b26a46d007c5f44d8bfa5520abbbe567116e32bca9639c36c951",
         "prd": {
-          "prd.outcomes.attempts": "550990a569ad8e2f40f23144edb548c823c31ec6d177ee2c104a92ee1468969e"
+          "prd.outcomes.attempts": "1a34f946ba2ab623a4f873fd75d83e997b774c118df5db019776a0c4392ec072"
         }
       },
       "indexedFrom": "21ba316d958519ebd86987d7dea0bd2fe96651b3215f7cddff703f58a6eaef52"
@@ -19051,7 +19051,7 @@
       "writtenFrom": {
         "body": "d670e82327dc2d70dde62cea2449b770fc6b9b3e3ef13426f9cd40a73c9cde6f",
         "prd": {
-          "prd.outcomes": "ca98a9168d6faa3096d2a34732bd4c85902e6925ed0aa81d525f0d808acbefb1",
+          "prd.outcomes": "63ec66f2783a605ec5e38c60e30df46ce20e1235010a257898770e27fbd6809d",
           "prd.outcomes.metrics": "4e56e75e81023ae2939231c3492b712c2b551cd07a07bea5a7b39c97a4f9d703"
         }
       }
@@ -19222,7 +19222,7 @@
           "id": "spec.status.cairn-stats#t1",
           "kind": "integration",
           "proves": [],
-          "text": "A temporary `.cairn/` with scripted events prints the rows with task counts."
+          "text": "A temporary `.prddd/` with scripted events prints the rows with task counts."
         },
         {
           "id": "spec.status.cairn-stats#t2",
@@ -19244,7 +19244,7 @@
           "prd.outcomes.reporting": "0be880b5ea410fc53e6c1a671e4842ee67590f0538c1cedf4c613f05bf6ef4e8"
         }
       },
-      "indexedFrom": "d2e4cb113b1d1a269040ebd91bbf53f070659bb7e468c35db73b01f1f304dbf1"
+      "indexedFrom": "4ce4dae3baa398346c6f82c9a30c4758a585bc5056a461e852e1df60b1539532"
     },
     {
       "id": "spec.status.relation-index",
@@ -20055,7 +20055,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t2"],
-      "summary": "Builds TraceStore, an Effect SQL service over node:sqlite that stores redacted session logs in .cairn/cairn.db, with Effect-module migrations and an initial sessions table. Notes storage is deferred.",
+      "summary": "Builds TraceStore, an Effect SQL service over node:sqlite that stores redacted session logs in .prddd/prddd.db, with Effect-module migrations and an initial sessions table. Notes storage is deferred.",
       "requirements": [
         {
           "id": "spec.sessions.trace-store#r1",
@@ -20075,7 +20075,7 @@
         {
           "id": "spec.sessions.trace-store#r4",
           "level": "must",
-          "text": "The live layer must be SqliteClient.layer on .cairn/cairn.db."
+          "text": "The live layer must be SqliteClient.layer on .prddd/prddd.db."
         },
         {
           "id": "spec.sessions.trace-store#r5",
@@ -20115,7 +20115,7 @@
         {
           "id": "spec.sessions.trace-store#r12",
           "level": "must",
-          "text": "cairn.db must be gitignored so session logs stay on the machine that made them."
+          "text": "prddd.db must be gitignored so session logs stay on the machine that made them."
         }
       ],
       "artifacts": [
@@ -20137,8 +20137,8 @@
           "description": "SQLite database used by the live layer; gitignored.",
           "id": "spec.sessions.trace-store#file:cairn-db",
           "kind": "file",
-          "location": ".cairn/cairn.db",
-          "name": ".cairn/cairn.db"
+          "location": ".prddd/prddd.db",
+          "name": ".prddd/prddd.db"
         },
         {
           "description": "Directory of migration Effect modules named NNNN_<name>.ts.",
@@ -20242,7 +20242,7 @@
         },
         {
           "id": "spec.sessions.trace-store#d5",
-          "text": "Gitignore cairn.db.",
+          "text": "Gitignore prddd.db.",
           "why": "Even redacted, session logs stay on the machine that made them."
         },
         {
@@ -20254,11 +20254,11 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "bdf8815e556fc9262694c9c27ef602d4916749550e48491b26b840478ce1cd19",
+          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63",
           "prd.repo-layout": "1fb9e25263a6cbb20939f24cdb2ca7b090cf3fd19c2ac60dc13daea54fbb47b8"
         }
       },
-      "indexedFrom": "4f2272aa1621b0ecaddb48dd05c39eec8ed6ed5966fca14f69158bbbac36e3de"
+      "indexedFrom": "f0db995e36d7ba954c0277b6a82449d960e478fb3823f37d7bcfb451d8f924b7"
     },
     {
       "id": "spec.sessions.redaction",
@@ -20549,7 +20549,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "bdf8815e556fc9262694c9c27ef602d4916749550e48491b26b840478ce1cd19"
+          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
         }
       },
       "indexedFrom": "18326ce3adca285a2f0a83975be31c0b8cc4de5e2d5a76c247cf92332cca0995"
@@ -20739,7 +20739,7 @@
         {
           "id": "spec.sessions.usage-records#r2",
           "level": "must-not",
-          "text": "A Codex session must not enter `cairn.db` by any path other than explicit linking with `prd session put`."
+          "text": "A Codex session must not enter `prddd.db` by any path other than explicit linking with `prd session put`."
         },
         {
           "id": "spec.sessions.usage-records#r3",
@@ -21138,7 +21138,7 @@
         },
         {
           "id": "spec.sessions.usage-records#d2",
-          "text": "Explicit linking with `prd session put` is the only way a Codex session enters `cairn.db`.",
+          "text": "Explicit linking with `prd session put` is the only way a Codex session enters `prddd.db`.",
           "why": null
         },
         {
@@ -21173,9 +21173,9 @@
         }
       ],
       "writtenFrom": {
-        "body": "d3c8a785f1ddf1f07427fc391f52fd59b457446fb22ff5f48f0620cd95ad69ee",
+        "body": "e2845bff246c551ef9c006d3f681a739fc88974e755f67fc5c442134434bd4b7",
         "prd": {
-          "prd.outcomes.session-cost": "d7b583652714b911ae3ca472bfdf537d033bcacde349bde1d2ea88fe8fec843d"
+          "prd.outcomes.session-cost": "eec2faedde160486042e4726864b87e02771b1a8c06574c6696c55423e12c4eb"
         }
       }
     },
@@ -21417,7 +21417,7 @@
       "writtenFrom": {
         "body": "54f80c553aa539e8294671550c77157aa447d9790e4025ee700a51605f4f37eb",
         "prd": {
-          "prd.outcomes.session-cost": "d7b583652714b911ae3ca472bfdf537d033bcacde349bde1d2ea88fe8fec843d"
+          "prd.outcomes.session-cost": "eec2faedde160486042e4726864b87e02771b1a8c06574c6696c55423e12c4eb"
         }
       }
     },
@@ -21496,7 +21496,7 @@
         {
           "id": "spec.sessions.subscription-allowance#r11",
           "level": "must",
-          "text": "Consumption is attributable only when the subscription is `exclusive` and no other session in `cairn.db` using the same allowance overlaps it in time; otherwise the session's share is `null` and the account change is shown as context."
+          "text": "Consumption is attributable only when the subscription is `exclusive` and no other session in `prddd.db` using the same allowance overlaps it in time; otherwise the session's share is `null` and the account change is shown as context."
         },
         {
           "id": "spec.sessions.subscription-allowance#r12",
@@ -21541,7 +21541,7 @@
         {
           "id": "spec.sessions.subscription-allowance#r20",
           "level": "must",
-          "text": "All of this stays in `cairn.db` and in the private trace fields."
+          "text": "All of this stays in `prddd.db` and in the private trace fields."
         }
       ],
       "artifacts": [
@@ -21704,10 +21704,10 @@
       "writtenFrom": {
         "body": "43d87588a3ef19463984315139f3f0c924bf1fbce07cbeab3e450222f3ad5135",
         "prd": {
-          "prd.outcomes.session-cost": "d7b583652714b911ae3ca472bfdf537d033bcacde349bde1d2ea88fe8fec843d"
+          "prd.outcomes.session-cost": "eec2faedde160486042e4726864b87e02771b1a8c06574c6696c55423e12c4eb"
         }
       },
-      "indexedFrom": "8883bdaf8ed62d772697c189f4eb7a6a032326217d94cf0163a5f076f6245b76"
+      "indexedFrom": "bee8435c23d8773f93c9c117ad47fc6b09b95f2952ad3f13c86af9bfa66267da"
     },
     {
       "id": "spec.sessions.notes",
@@ -21974,7 +21974,7 @@
       "writtenFrom": {
         "body": "b6059c2914f06d586dca53d20846f4778d653b15c9e2a780ba702e3812340044",
         "prd": {
-          "prd.viewer.notes": "6d6dfd3f85c063c84be09aad00084e77ab830e895b5e6fe24a95faa71b0a1d05"
+          "prd.viewer.notes": "8ebfbeb28157a998e03005558770bf95f5b412aea180cd8e98e977b76f9c90d8"
         }
       },
       "indexedFrom": "535e7a49f8cebe2b221bc1676e66e8d448df8c4c2901aa5f884711e0d6e4b4a8"
@@ -22168,7 +22168,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.viewer.notes": "6d6dfd3f85c063c84be09aad00084e77ab830e895b5e6fe24a95faa71b0a1d05"
+          "prd.viewer.notes": "8ebfbeb28157a998e03005558770bf95f5b412aea180cd8e98e977b76f9c90d8"
         }
       },
       "indexedFrom": "b1a3d79a65a33784da63fffb2ecd6bf55c86dcb5efaeab24aefe06afe67ea9e3"
@@ -22392,7 +22392,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "bdf8815e556fc9262694c9c27ef602d4916749550e48491b26b840478ce1cd19"
+          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63"
         }
       },
       "indexedFrom": "84e67442780c570f667e522757b983a854fb0f0f75febdac9f94643b1c03b3e8"
@@ -22732,7 +22732,7 @@
       "writtenFrom": {
         "body": "d3e45689b7769627f7d5ef51b4e94af50abdf14c86338b6966d1f6a44a89b571",
         "prd": {
-          "prd.outcomes.attempts": "550990a569ad8e2f40f23144edb548c823c31ec6d177ee2c104a92ee1468969e"
+          "prd.outcomes.attempts": "1a34f946ba2ab623a4f873fd75d83e997b774c118df5db019776a0c4392ec072"
         }
       }
     },
@@ -23129,7 +23129,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t22", "t23"],
-      "summary": "Builds the single `prd` CLI binary with effect/cli, which locates `.cairn/` in the main checkout so worktrees share state, and implements `prd init` to scaffold `.cairn/`.",
+      "summary": "Builds the single `prd` CLI binary with effect/cli, which locates `.prddd/` in the main checkout so worktrees share state, and implements `prd init` to scaffold `.prddd/`.",
       "requirements": [
         {
           "id": "spec.cli#r1",
@@ -23139,17 +23139,17 @@
         {
           "id": "spec.cli#r2",
           "level": "must",
-          "text": "Each command must find `.cairn/` in the repo's main checkout, using `git rev-parse --path-format=absolute --git-common-dir`, not the current worktree."
+          "text": "Each command must find `.prddd/` in the repo's main checkout, using `git rev-parse --path-format=absolute --git-common-dir`, not the current worktree."
         },
         {
           "id": "spec.cli#r3",
           "level": "must",
-          "text": "Commands run inside a worktree must read and write the same `events.jsonl` and `cairn.db` as every other checkout."
+          "text": "Commands run inside a worktree must read and write the same `events.jsonl` and `prddd.db` as every other checkout."
         },
         {
           "id": "spec.cli#r4",
           "level": "must",
-          "text": "`prd init` must create `.cairn/` containing a PRD template, an empty `events.jsonl` and a `config.json`."
+          "text": "`prd init` must create `.prddd/` containing a PRD template, an empty `events.jsonl` and a `config.json`."
         },
         {
           "id": "spec.cli#r5",
@@ -23159,67 +23159,67 @@
         {
           "id": "spec.cli#r6",
           "level": "must",
-          "text": "`prd init` must add `.cairn/cairn.db` to `.gitignore`."
+          "text": "`prd init` must add `.prddd/prddd.db` to `.gitignore`."
         },
         {
           "id": "spec.cli#r7",
           "level": "must-not",
-          "text": "`prd init` must refuse to overwrite an existing `.cairn/`."
+          "text": "`prd init` must refuse to overwrite an existing `.prddd/`."
         },
         {
           "id": "spec.cli#r8",
           "level": "must",
-          "text": "If `.gitignore` is a symbolic link, `prd init` must fail with `file-error` and must not create `.cairn/`."
+          "text": "If `.gitignore` is a symbolic link, `prd init` must fail with `file-error` and must not create `.prddd/`."
         }
       ],
       "artifacts": [
         {
-          "description": "The single CLI binary built with effect/cli, whose commands locate `.cairn/` in the main checkout.",
+          "description": "The single CLI binary built with effect/cli, whose commands locate `.prddd/` in the main checkout.",
           "id": "spec.cli#command:prd",
           "kind": "command",
           "location": "packages/cli/src/main.ts",
           "name": "prd"
         },
         {
-          "description": "Creates `.cairn/` with a PRD template, empty `events.jsonl` and `config.json`, and gitignores `.cairn/cairn.db`.",
+          "description": "Creates `.prddd/` with a PRD template, empty `events.jsonl` and `config.json`, and gitignores `.prddd/prddd.db`.",
           "id": "spec.cli#command:prd-init",
           "kind": "command",
           "location": "packages/cli/src/commands/init.ts",
           "name": "prd init"
         },
         {
-          "description": "Directory in the main checkout holding the PRD template, events.jsonl, config.json and cairn.db.",
+          "description": "Directory in the main checkout holding the PRD template, events.jsonl, config.json and prddd.db.",
           "id": "spec.cli#file:cairn",
           "kind": "file",
           "location": null,
-          "name": ".cairn/"
+          "name": ".prddd/"
         },
         {
           "description": "Event log, created empty by `prd init` and shared by all worktrees.",
           "id": "spec.cli#file:events-jsonl",
           "kind": "file",
-          "location": ".cairn/events.jsonl",
+          "location": ".prddd/events.jsonl",
           "name": "events.jsonl"
         },
         {
           "description": "Database shared by all worktrees and added to `.gitignore` by `prd init`.",
           "id": "spec.cli#file:cairn-db",
           "kind": "file",
-          "location": ".cairn/cairn.db",
-          "name": "cairn.db"
+          "location": ".prddd/prddd.db",
+          "name": "prddd.db"
         },
         {
           "description": "Project config listing the default `humanPaths` for the project to edit.",
           "id": "spec.cli#file:config-json",
           "kind": "file",
-          "location": ".cairn/config.json",
+          "location": ".prddd/config.json",
           "name": "config.json"
         },
         {
           "description": "Config key listing default human paths, which the project edits.",
           "id": "spec.cli#config-key:human-paths",
           "kind": "config-key",
-          "location": ".cairn/config.json",
+          "location": ".prddd/config.json",
           "name": "humanPaths"
         },
         {
@@ -23235,8 +23235,8 @@
       "decisions": [
         {
           "id": "spec.cli#d1",
-          "text": "Locate `.cairn/` via the git common dir of the main checkout rather than the current worktree.",
-          "why": "Commands run inside a worktree must read and write the same events.jsonl and cairn.db as everyone else."
+          "text": "Locate `.prddd/` via the git common dir of the main checkout rather than the current worktree.",
+          "why": "Commands run inside a worktree must read and write the same events.jsonl and prddd.db as everyone else."
         }
       ],
       "writtenFrom": {
@@ -23246,7 +23246,7 @@
           "prd.cli": "b2e8689bc863745d998817d4ce776ba834a1103fbaae43dece28651b8af1c4e1"
         }
       },
-      "indexedFrom": "540253cdb55fba60bd38a76c5bb0477162ce304ac7b074a00aca99ebe7695b04"
+      "indexedFrom": "ad18cd7b9862ccccc37092563c4dff472e73366bb1fde948ac6dfbfc07a322d2"
     },
     {
       "id": "spec.cli.cairn-link",
@@ -23515,7 +23515,7 @@
           "prd.deep-links.agents": "9f7c209055d67692db8b22571d22c99f2d2ad6fbe2a5e548848734c83d3b1598"
         }
       },
-      "indexedFrom": "d46b94e96f224aee0c54ea01df283ae5fd1074bc0aa61b65e040bee136eaf04d"
+      "indexedFrom": "9e2af21d77623d345e71174445946199cd3992b8374b518daf7fa11b7e03ff24"
     },
     {
       "id": "spec.cli.documentation",
@@ -23614,7 +23614,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t161"],
-      "summary": "Builds a build-time generator that writes the CLI reference pages from the `effect/cli` command definitions and the `.cairn/` file pages from the contract's generated JSON Schema. It also adds a check that fails the build when a docs page names a `prd` command that no longer exists.",
+      "summary": "Builds a build-time generator that writes the CLI reference pages from the `effect/cli` command definitions and the `.prddd/` file pages from the contract's generated JSON Schema. It also adds a check that fails the build when a docs page names a `prd` command that no longer exists.",
       "requirements": [
         {
           "id": "spec.cli.documentation.reference-from-code#r1",
@@ -23634,7 +23634,7 @@
         {
           "id": "spec.cli.documentation.reference-from-code#r4",
           "level": "must",
-          "text": "`reference.ts` writes one page per file in `.cairn/`. Pages for the JSON files come from the contract's generated JSON Schema and list each field's name, type, whether it is required, its default and its description annotation."
+          "text": "`reference.ts` writes one page per file in `.prddd/`. Pages for the JSON files come from the contract's generated JSON Schema and list each field's name, type, whether it is required, its default and its description annotation."
         },
         {
           "id": "spec.cli.documentation.reference-from-code#r5",
@@ -23654,7 +23654,7 @@
         {
           "id": "spec.cli.documentation.reference-from-code#r8",
           "level": "must",
-          "text": "The pages for `prd.md`, `spec.md` and `cairn.db` are written by hand, not generated."
+          "text": "The pages for `prd.md`, `spec.md` and `prddd.db` are written by hand, not generated."
         },
         {
           "id": "spec.cli.documentation.reference-from-code#r9",
@@ -23671,7 +23671,7 @@
           "name": "packages/cli/src/commands/index.ts"
         },
         {
-          "description": "Build-time script that writes uncommitted reference pages for each CLI command and for each JSON file in `.cairn/`.",
+          "description": "Build-time script that writes uncommitted reference pages for each CLI command and for each JSON file in `.prddd/`.",
           "id": "spec.cli.documentation.reference-from-code#file:apps-docs-scripts-reference-ts",
           "kind": "file",
           "location": "apps/docs/scripts/reference.ts",
@@ -23692,21 +23692,21 @@
           "name": "effect/cli"
         },
         {
-          "description": "Generated JSON Schema for the `judgments` file in `.cairn/`, added by `spec.contract.javascript-entry`, from which its reference page is built.",
+          "description": "Generated JSON Schema for the `judgments` file in `.prddd/`, added by `spec.contract.javascript-entry`, from which its reference page is built.",
           "id": "spec.cli.documentation.reference-from-code#schema:judgments",
           "kind": "schema",
           "location": null,
           "name": "judgments"
         },
         {
-          "description": "Generated JSON Schema for the `spec-index` file in `.cairn/`, added by `spec.contract.javascript-entry`, from which its reference page is built.",
+          "description": "Generated JSON Schema for the `spec-index` file in `.prddd/`, added by `spec.contract.javascript-entry`, from which its reference page is built.",
           "id": "spec.cli.documentation.reference-from-code#schema:spec-index",
           "kind": "schema",
           "location": null,
           "name": "spec-index"
         },
         {
-          "description": "Generated JSON Schema for the `trace` file in `.cairn/`, added by `spec.contract.javascript-entry`, from which its reference page is built.",
+          "description": "Generated JSON Schema for the `trace` file in `.prddd/`, added by `spec.contract.javascript-entry`, from which its reference page is built.",
           "id": "spec.cli.documentation.reference-from-code#schema:trace",
           "kind": "schema",
           "location": null,
@@ -23748,7 +23748,7 @@
         },
         {
           "id": "spec.cli.documentation.reference-from-code#d2",
-          "text": "The pages for `prd.md`, `spec.md` and `cairn.db` are written by hand instead of being generated.",
+          "text": "The pages for `prd.md`, `spec.md` and `prddd.db` are written by hand instead of being generated.",
           "why": null
         },
         {
@@ -23758,7 +23758,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "ab57230fc338b426af4000b4b724c4c4f36d206fd37d47bee454d41885814cae",
+        "body": "f5a988605fc5a438f968547911339e1165921a4247c833998c5986ed07b1e228",
         "prd": {
           "prd.docs": "2c86a0da8dc7a9a91ee2afbbd6133896b3b21e1835a80471a28f8566eec5903e"
         }
@@ -24406,7 +24406,7 @@
         {
           "id": "spec.cli.agent-access.operations#r2",
           "level": "must",
-          "text": "Unless the operation is init, runOperation must check that .cairn/ exists and otherwise fail with not-initialized and the hint 'Call init first.'."
+          "text": "Unless the operation is init, runOperation must check that .prddd/ exists and otherwise fail with not-initialized and the hint 'Call init first.'."
         },
         {
           "id": "spec.cli.agent-access.operations#r3",
@@ -24511,7 +24511,7 @@
         {
           "id": "spec.cli.agent-access.operations#r23",
           "level": "must",
-          "text": "init must write its operations row once cairn.db exists and renew its lease from the moment .cairn/ is renamed into place."
+          "text": "init must write its operations row once prddd.db exists and renew its lease from the moment .prddd/ is renamed into place."
         },
         {
           "id": "spec.cli.agent-access.operations#r24",
@@ -24617,7 +24617,7 @@
               "type": "string | null"
             },
             {
-              "description": "Files already written, relative to repo root; note-add also records .cairn/cairn.db#notes/<id>.",
+              "description": "Files already written, relative to repo root; note-add also records .prddd/prddd.db#notes/<id>.",
               "name": "changed",
               "optional": false,
               "type": "Array<string>"
@@ -24819,7 +24819,7 @@
           "id": "spec.cli.agent-access.operations#t1",
           "kind": "integration",
           "proves": [],
-          "text": "equivalence.ts runs each fixture case (init on empty repo, init when .cairn/ exists, ids with missing IDs, ids with check: true, lint on clean plan, lint with unmapped section, status, status with unknown task) via the in-process CLI and a JSON leg, each in its own fixture copy; the .cairn/ trees apart from cairn.db must be byte-equal and error code and field equal."
+          "text": "equivalence.ts runs each fixture case (init on empty repo, init when .prddd/ exists, ids with missing IDs, ids with check: true, lint on clean plan, lint with unmapped section, status, status with unknown task) via the in-process CLI and a JSON leg, each in its own fixture copy; the .prddd/ trees apart from prddd.db must be byte-equal and error code and field equal."
         },
         {
           "id": "spec.cli.agent-access.operations#t2",
@@ -25287,7 +25287,7 @@
           "id": "spec.cli.agent-access.review-checkpoints#t2",
           "kind": "integration",
           "proves": [],
-          "text": "Editing `spec.md` after the spec decision makes `plan-continue` fail with `stale-decision` naming `.cairn/spec.md`, and nothing is written; an explicit `--continue` at a terminal fails the same way."
+          "text": "Editing `spec.md` after the spec decision makes `plan-continue` fail with `stale-decision` naming `.prddd/spec.md`, and nothing is written; an explicit `--continue` at a terminal fails the same way."
         },
         {
           "id": "spec.cli.agent-access.review-checkpoints#t3",
@@ -25305,7 +25305,7 @@
           "id": "spec.cli.agent-access.review-checkpoints#t5",
           "kind": "integration",
           "proves": [],
-          "text": "The equivalence harness runs the flow through the CLI (`--json` and `--continue`) and the JSON leg on the same fixture and gets the same `.cairn/` files and the same `stale-decision` failure."
+          "text": "The equivalence harness runs the flow through the CLI (`--json` and `--continue`) and the JSON leg on the same fixture and gets the same `.prddd/` files and the same `stale-decision` failure."
         },
         {
           "id": "spec.cli.agent-access.review-checkpoints#t6",
@@ -25365,7 +25365,7 @@
         "body": "4cfdd58a5c3a1fa3c45581c4f124f8a31e36d19380e13da958bb52fae526798a",
         "prd": {}
       },
-      "indexedFrom": "9851a270a86d7b678a965a1c985ab6373b9db5a8aa013eedf3ac4f4748236239"
+      "indexedFrom": "a2b2e182b3190a14872448fef5e838b15f0c09e835b8708ae3debaeae3142470"
     },
     {
       "id": "spec.cli.agent-access.mcp-server",
@@ -25424,7 +25424,7 @@
         {
           "id": "spec.cli.agent-access.mcp-server#r6",
           "level": "must",
-          "text": "The server must start when `.cairn/` does not exist yet; tools other than `init` return `not-initialized` until it does."
+          "text": "The server must start when `.prddd/` does not exist yet; tools other than `init` return `not-initialized` until it does."
         },
         {
           "id": "spec.cli.agent-access.mcp-server#r7",
@@ -25459,7 +25459,7 @@
         {
           "id": "spec.cli.agent-access.mcp-server#r13",
           "level": "must",
-          "text": "Each tool description must end with one sentence for each effect: \"Reads only.\", \"Writes files in .cairn/.\", \"Calls a model, which can cost money or subscription allowance.\" or \"Writes outside this machine.\""
+          "text": "Each tool description must end with one sentence for each effect: \"Reads only.\", \"Writes files in .prddd/.\", \"Calls a model, which can cost money or subscription allowance.\" or \"Writes outside this machine.\""
         },
         {
           "id": "spec.cli.agent-access.mcp-server#r14",
@@ -25627,13 +25627,13 @@
           "id": "spec.cli.agent-access.mcp-server#t1",
           "kind": "integration",
           "proves": [],
-          "text": "The equivalence harness gains a third leg: it starts `prd mcp` as a child process and sends each fixture case as a `tools/call` through the SDK client; the `.cairn/` trees and error codes must equal the CLI leg's."
+          "text": "The equivalence harness gains a third leg: it starts `prd mcp` as a child process and sends each fixture case as a `tools/call` through the SDK client; the `.prddd/` trees and error codes must equal the CLI leg's."
         },
         {
           "id": "spec.cli.agent-access.mcp-server#t2",
           "kind": "integration",
           "proves": [],
-          "text": "End-to-end run in a fresh git repository with a stub `claude` on a temporary PATH answering from `fixtures/stub-claude/`, with the client sending only MCP requests: `tools/list` returns exactly the registry's tools with schemas and effects; `init` creates `.cairn/` and the test writes a PRD; `ids` assigns IDs; `plan` returns a statements decision and `plan_continue` returns the spec then the tasks decision; `plan_continue` with `yes` writes the manifest; `lint` and `status` read the result."
+          "text": "End-to-end run in a fresh git repository with a stub `claude` on a temporary PATH answering from `fixtures/stub-claude/`, with the client sending only MCP requests: `tools/list` returns exactly the registry's tools with schemas and effects; `init` creates `.prddd/` and the test writes a PRD; `ids` assigns IDs; `plan` returns a statements decision and `plan_continue` returns the spec then the tasks decision; `plan_continue` with `yes` writes the manifest; `lint` and `status` read the result."
         },
         {
           "id": "spec.cli.agent-access.mcp-server#t3",
@@ -25673,7 +25673,7 @@
         },
         {
           "id": "spec.cli.agent-access.mcp-server#d3",
-          "text": "`.cairn/` need not exist at startup; `init` creates it and other tools return `not-initialized` until then.",
+          "text": "`.prddd/` need not exist at startup; `init` creates it and other tools return `not-initialized` until then.",
           "why": null
         },
         {
@@ -25701,7 +25701,7 @@
         "body": "43632cf2d8dbc6e3bf8a51761b6b6666e2377c69c4061b634b46a3ae759900e7",
         "prd": {}
       },
-      "indexedFrom": "ce37bde64791f7baa183f926ac6498e1e02c26758099263b49331c8033350423"
+      "indexedFrom": "750f9ffea6083435c9dd3ce1af5d07d0fc753dc58ecf01da55cb2a70264a61ac"
     },
     {
       "id": "spec.cli.agent-access.more-tools",
@@ -25749,12 +25749,12 @@
         {
           "id": "spec.cli.agent-access.more-tools#r3",
           "level": "must",
-          "text": "note-add stores the note and records `.cairn/cairn.db#notes/<id>` in the operation's changes in one uninterruptible step, so an interrupted call reports the note and a retry does not store it twice."
+          "text": "note-add stores the note and records `.prddd/prddd.db#notes/<id>` in the operation's changes in one uninterruptible step, so an interrupted call reports the note and a retry does not store it twice."
         },
         {
           "id": "spec.cli.agent-access.more-tools#r4",
           "level": "must",
-          "text": "`prd link` and `prd note add` check for `.cairn/` before reading the plan, so an uninitialized repository gets `not-initialized` and its hint."
+          "text": "`prd link` and `prd note add` check for `.prddd/` before reading the plan, so an uninitialized repository gets `not-initialized` and its hint."
         },
         {
           "id": "spec.cli.agent-access.more-tools#r5",
@@ -25954,7 +25954,7 @@
           "name": "stepsOfArgs"
         },
         {
-          "description": "Error for a repository without `.cairn/`, with a hint.",
+          "description": "Error for a repository without `.prddd/`, with a hint.",
           "id": "spec.cli.agent-access.more-tools#status:not-initialized",
           "kind": "status",
           "location": null,
@@ -26052,7 +26052,7 @@
         "body": "28f2eb6c4fde3502067dda5f789641b0afddd629f215fc179fc605dc34f0c5ab",
         "prd": {}
       },
-      "indexedFrom": "b2fcce58e0c9981a3f145ef108be2cf99cc120bc7f7de9053c06b421fd7263ee"
+      "indexedFrom": "b348f1cfe1c5d2cb5b04950317a502526fddbfaabeafc222a46a9db4d45c51b6"
     },
     {
       "id": "spec.cli.agent-access.agent-guide",
@@ -26283,12 +26283,12 @@
       "defers": [],
       "context": [],
       "tasks": [],
-      "summary": "Builds `prd watch`, a read-only terminal viewer that follows `.cairn/` and git, rebuilds the trace into a Model and draws it with a pure `view` into a Frame. The section covers the refresh pipeline and the screen layout: a top status line, a task tree pane, a detail pane for the selected task and a key-hint line.",
+      "summary": "Builds `prd watch`, a read-only terminal viewer that follows `.prddd/` and git, rebuilds the trace into a Model and draws it with a pure `view` into a Frame. The section covers the refresh pipeline and the screen layout: a top status line, a task tree pane, a detail pane for the selected task and a key-hint line.",
       "requirements": [
         {
           "id": "spec.cli.terminal-view#r1",
           "level": "must",
-          "text": "`prd watch` follows the `.cairn/` files and git, and keeps the current trace in a Schema-defined Model."
+          "text": "`prd watch` follows the `.prddd/` files and git, and keeps the current trace in a Schema-defined Model."
         },
         {
           "id": "spec.cli.terminal-view#r2",
@@ -26308,7 +26308,7 @@
         {
           "id": "spec.cli.terminal-view#r5",
           "level": "must",
-          "text": "A refresh is triggered both by file watchers on `.cairn/` and git and by a poll every 2 seconds."
+          "text": "A refresh is triggered both by file watchers on `.prddd/` and git and by a poll every 2 seconds."
         },
         {
           "id": "spec.cli.terminal-view#r6",
@@ -26441,7 +26441,7 @@
           "name": "Screen"
         },
         {
-          "description": "Builds the trace from `.cairn/` and git, the same way `prd status --json` does.",
+          "description": "Builds the trace from `.prddd/` and git, the same way `prd status --json` does.",
           "id": "spec.cli.terminal-view#function:build-trace",
           "kind": "function",
           "location": null,
@@ -26464,7 +26464,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "5586816a6acddd890388d6be8394cdc5fac8e72615bbc30d55b99a4cb1f4a4fc",
+        "body": "8d34ba84784c34932d1c29ed1de4a1cdfe245446d003ff2eb2bdfbba4f2cc3a7",
         "prd": {
           "prd.terminal": "b9755b118c9d4a3080e94e56a2cba1c4cdb3b9e152989ff3127938bff55294c4"
         }
@@ -26986,7 +26986,7 @@
       "writtenFrom": {
         "body": "04123031e1bbb2715b23991c57320bb1d5f0eaff509f5f949fe1c88e7bc13e5a",
         "prd": {
-          "prd.terminal.shared": "fea332f8a32bb042cff4a83fdbd5d7a2ac15692c1818f863d115c75d71dd3f5f"
+          "prd.terminal.shared": "087c1de1e4d576bbf7dd06f7b7de021c3f77c9cbdc44a393e2a8e66365a297c9"
         }
       }
     },
@@ -27008,7 +27008,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t185"],
-      "summary": "Builds `traceStream(root)`, a scoped stream of Trace results that rebuilds the trace from files when `.cairn/`, git refs, or a two-second poll signal a change, and emits only when the inputs hash changes. It also adds shared `traceInputsHash` and `buildTrace` helpers in `api.ts`.",
+      "summary": "Builds `traceStream(root)`, a scoped stream of Trace results that rebuilds the trace from files when `.prddd/`, git refs, or a two-second poll signal a change, and emits only when the inputs hash changes. It also adds shared `traceInputsHash` and `buildTrace` helpers in `api.ts`.",
       "requirements": [
         {
           "id": "spec.cli.terminal-view.trace-stream#r1",
@@ -27028,7 +27028,7 @@
         {
           "id": "spec.cli.terminal-view.trace-stream#r4",
           "level": "must",
-          "text": "The route, `traceStream` and `prd status --json` must all build through `buildTrace`, each passing its own notes reader: the route and `prd status --json` read `cairn.db`, and `traceStream` reads its private copy of it."
+          "text": "The route, `traceStream` and `prd status --json` must all build through `buildTrace`, each passing its own notes reader: the route and `prd status --json` read `prddd.db`, and `traceStream` reads its private copy of it."
         },
         {
           "id": "spec.cli.terminal-view.trace-stream#r5",
@@ -27038,7 +27038,7 @@
         {
           "id": "spec.cli.terminal-view.trace-stream#r6",
           "level": "must",
-          "text": "The stream must trigger a build from a `FileSystem.watch` on `.cairn/`."
+          "text": "The stream must trigger a build from a `FileSystem.watch` on `.prddd/`."
         },
         {
           "id": "spec.cli.terminal-view.trace-stream#r7",
@@ -27048,7 +27048,7 @@
         {
           "id": "spec.cli.terminal-view.trace-stream#r8",
           "level": "must",
-          "text": "The stream must ask git for the common directory once the first trace has been built and emitted, as it starts the `.cairn/` watcher."
+          "text": "The stream must ask git for the common directory once the first trace has been built and emitted, as it starts the `.prddd/` watcher."
         },
         {
           "id": "spec.cli.terminal-view.trace-stream#r9",
@@ -27224,7 +27224,7 @@
       "writtenFrom": {
         "body": "bc47bdfc1592151e86d0cb6dd5abf34368cec63266fdd376cae478177ccd6c6c",
         "prd": {
-          "prd.terminal.shared": "fea332f8a32bb042cff4a83fdbd5d7a2ac15692c1818f863d115c75d71dd3f5f"
+          "prd.terminal.shared": "087c1de1e4d576bbf7dd06f7b7de021c3f77c9cbdc44a393e2a8e66365a297c9"
         }
       },
       "indexedFrom": "6fae1fdd881604c4c223329f37dd618a6a84120ee068f5eefbd3aac58cde81b4"
@@ -27587,7 +27587,7 @@
         "body": "b1e30437256d7f00f1a99395ef7e8c99772958c4331363c4a80357065b871312",
         "prd": {
           "prd.terminal": "03213905ecb94deb8e0aea94f304bf1ec0960ef1bd59d1188d8d4b55916e01a1",
-          "prd.terminal.shared": "fea332f8a32bb042cff4a83fdbd5d7a2ac15692c1818f863d115c75d71dd3f5f"
+          "prd.terminal.shared": "087c1de1e4d576bbf7dd06f7b7de021c3f77c9cbdc44a393e2a8e66365a297c9"
         }
       }
     },
@@ -27884,7 +27884,7 @@
         {
           "id": "spec.cli.terminal-view.cairn-watch#r9",
           "level": "must",
-          "text": "The trace stream must watch the `.cairn/` directory, never a single file, and the `.write-` staging directories there must fall inside the stream's debounce."
+          "text": "The trace stream must watch the `.prddd/` directory, never a single file, and the `.write-` staging directories there must fall inside the stream's debounce."
         },
         {
           "id": "spec.cli.terminal-view.cairn-watch#r10",
@@ -28009,7 +28009,7 @@
         },
         {
           "id": "spec.cli.terminal-view.cairn-watch#d2",
-          "text": "The trace stream watches the `.cairn/` directory, never a single file.",
+          "text": "The trace stream watches the `.prddd/` directory, never a single file.",
           "why": "prddd replaces a file by renaming a new one over it, so a watcher on the old file would see nothing after the first write."
         },
         {
@@ -28025,7 +28025,7 @@
           "prd.terminal.library": "a1595059b2e352aaad0502d13cfc60afe65ed95d09644f201c1e8020f25a289f"
         }
       },
-      "indexedFrom": "24f8d8de17f90ae0d7d8268e7ebe21ff7863666e47d53491b4623ab527549a28"
+      "indexedFrom": "87eb6f5d9d934aa4262d7491d405efa05e91001d17529ca9f87dff22c338a91b"
     },
     {
       "id": "spec.cli.cairn-doctor",
@@ -28113,17 +28113,17 @@
         {
           "id": "spec.cli.cairn-doctor#r13",
           "level": "must",
-          "text": "The config check must look for `.cairn/` in the main checkout, or in the current directory when outside a repository."
+          "text": "The config check must look for `.prddd/` in the main checkout, or in the current directory when outside a repository."
         },
         {
           "id": "spec.cli.cairn-doctor#r14",
           "level": "must",
-          "text": "With no `.cairn/`, the config line must fail with `No .cairn directory in <dir>. Run prd init.`"
+          "text": "With no `.prddd/`, the config line must fail with `No .prddd directory in <dir>. Run prd init.`"
         },
         {
           "id": "spec.cli.cairn-doctor#r15",
           "level": "must",
-          "text": "The config check must decode `.cairn/config.json` through the contract's `Config`; a decode failure prints the typed error naming the file and field path, then `Fix .cairn/config.json.`"
+          "text": "The config check must decode `.prddd/config.json` through the contract's `Config`; a decode failure prints the typed error naming the file and field path, then `Fix .prddd/config.json.`"
         },
         {
           "id": "spec.cli.cairn-doctor#r16",
@@ -28133,12 +28133,12 @@
         {
           "id": "spec.cli.cairn-doctor#r17",
           "level": "must",
-          "text": "The planner check must use the decoded config, or the defaults when there is no `.cairn/`."
+          "text": "The planner check must use the decoded config, or the defaults when there is no `.prddd/`."
         },
         {
           "id": "spec.cli.cairn-doctor#r18",
           "level": "must",
-          "text": "When `config.json` does not decode, the planner line must fail with `Cannot check the planner until .cairn/config.json decodes.`"
+          "text": "When `config.json` does not decode, the planner line must fail with `Cannot check the planner until .prddd/config.json decodes.`"
         },
         {
           "id": "spec.cli.cairn-doctor#r19",
@@ -28188,7 +28188,7 @@
         {
           "id": "spec.cli.cairn-doctor#r28",
           "level": "must",
-          "text": "`main.ts` must run the doctor command without first requiring `.cairn/`."
+          "text": "`main.ts` must run the doctor command without first requiring `.prddd/`."
         },
         {
           "id": "spec.cli.cairn-doctor#r29",
@@ -28296,7 +28296,7 @@
           "id": "spec.cli.cairn-doctor#t2",
           "kind": "integration",
           "proves": ["prd.cli.doctor#v2"],
-          "text": "In a folder with no `.cairn/`, the config line fails and contains `Run prd init`, and the exit code is non-zero."
+          "text": "In a folder with no `.prddd/`, the config line fails and contains `Run prd init`, and the exit code is non-zero."
         },
         {
           "id": "spec.cli.cairn-doctor#t3",
@@ -28359,7 +28359,7 @@
         },
         {
           "id": "spec.cli.cairn-doctor#d4",
-          "text": "With no `.cairn/`, the planner check uses the defaults.",
+          "text": "With no `.prddd/`, the planner check uses the defaults.",
           "why": "A fresh folder still learns whether its planner would work."
         },
         {
@@ -28374,17 +28374,17 @@
         },
         {
           "id": "spec.cli.cairn-doctor#d7",
-          "text": "`main.ts` runs doctor without first requiring `.cairn/`, unlike the other commands.",
+          "text": "`main.ts` runs doctor without first requiring `.prddd/`, unlike the other commands.",
           "why": null
         }
       ],
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.cli.doctor": "7221f3d473e626f23482475ef8fff2c1dc49fe4af2b874651ee49488d5442a3b"
+          "prd.cli.doctor": "32b3066e7d1c1fd93606d19216e5c94df7219ccecf212b05a806690c6597fd70"
         }
       },
-      "indexedFrom": "ade930e36839670b233bef72ac1d397e779bafb2bec2aaff5e776c2e048642c5"
+      "indexedFrom": "af4657477591685821a1b7c9f4be5bdfc32bf9ca3364ee06102be797a4caaf50"
     },
     {
       "id": "spec.cli.agent-files",
@@ -28502,12 +28502,12 @@
         {
           "id": "spec.cli.agent-files#r16",
           "level": "must",
-          "text": "In a repo with no `.cairn/`, init builds `.cairn/` and updates `.gitignore`, then with `agentFiles` writes the two files after the rename, so an init that loses a race writes none of them."
+          "text": "In a repo with no `.prddd/`, init builds `.prddd/` and updates `.gitignore`, then with `agentFiles` writes the two files after the rename, so an init that loses a race writes none of them."
         },
         {
           "id": "spec.cli.agent-files#r17",
           "level": "must",
-          "text": "In a repo whose `.cairn/` exists, init with `agentFiles` refreshes only the two agent files, touching neither `.cairn/` nor `.gitignore`, prints one line per file such as `updated  .claude/skills/cairn/SKILL.md`, and exits 0."
+          "text": "In a repo whose `.prddd/` exists, init with `agentFiles` refreshes only the two agent files, touching neither `.prddd/` nor `.gitignore`, prints one line per file such as `updated  .claude/skills/cairn/SKILL.md`, and exits 0."
         },
         {
           "id": "spec.cli.agent-files#r18",
@@ -28708,13 +28708,13 @@
           "id": "spec.cli.agent-files#t8",
           "kind": "integration",
           "proves": ["prd.cli.init.agent-files#v3"],
-          "text": "In an initialized repo with SKILL.md overwritten by an older shipped skill, `prd doctor` prints a `warn` naming the file and exits 0; `prd init` prints `updated  .claude/skills/cairn/SKILL.md`, the file equals the shipped skill, `prd doctor` prints `ok` for `agent-files`, and every file under `.cairn/` is unchanged."
+          "text": "In an initialized repo with SKILL.md overwritten by an older shipped skill, `prd doctor` prints a `warn` naming the file and exits 0; `prd init` prints `updated  .claude/skills/cairn/SKILL.md`, the file equals the shipped skill, `prd doctor` prints `ok` for `agent-files`, and every file under `.prddd/` is unchanged."
         },
         {
           "id": "spec.cli.agent-files#t9",
           "kind": "integration",
           "proves": [],
-          "text": "`prd init --no-agent-files` in a new repo writes `.cairn/` and neither agent file; in an initialized repo it fails with `AlreadyInitialized`."
+          "text": "`prd init --no-agent-files` in a new repo writes `.prddd/` and neither agent file; in an initialized repo it fails with `AlreadyInitialized`."
         },
         {
           "id": "spec.cli.agent-files#t10",
@@ -28752,22 +28752,22 @@
         },
         {
           "id": "spec.cli.agent-files#d5",
-          "text": "Agent files are written after the `.cairn/` rename in a new repo.",
+          "text": "Agent files are written after the `.prddd/` rename in a new repo.",
           "why": "An init that loses a race to another then writes none of them."
         }
       ],
       "writtenFrom": {
-        "body": "778f3fa3b555645416f6ddb4d2880e8b4cf4a9445bc5d50a33853b6a4c8af808",
+        "body": "507017053e191ad86a0aba3f748d54880a9fd7cff3ae30a3f1e068c7af227f1a",
         "prd": {},
         "spec": {
-          "spec.cli": "540253cdb55fba60bd38a76c5bb0477162ce304ac7b074a00aca99ebe7695b04",
+          "spec.cli": "ad18cd7b9862ccccc37092563c4dff472e73366bb1fde948ac6dfbfc07a322d2",
           "spec.cli.agent-access.operations": "8faab2e2c27f8b6b4078ac3ee8da370b382793cb691c049381f9ac2162784e25",
           "spec.cli.agent-access.agent-guide": "da9934dc567981e5ac3e66ab9b0876d99d0396a32998c521d924342b2cb95e50",
-          "spec.cli.cairn-doctor": "ade930e36839670b233bef72ac1d397e779bafb2bec2aaff5e776c2e048642c5",
+          "spec.cli.cairn-doctor": "af4657477591685821a1b7c9f4be5bdfc32bf9ca3364ee06102be797a4caaf50",
           "spec.refactors.atomic-writes": "10249fb8f5b23ceafbd7c21ac66da047953c3a964548bdd9c6126c666e6a0c43"
         }
       },
-      "indexedFrom": "778f3fa3b555645416f6ddb4d2880e8b4cf4a9445bc5d50a33853b6a4c8af808"
+      "indexedFrom": "507017053e191ad86a0aba3f748d54880a9fd7cff3ae30a3f1e068c7af227f1a"
     },
     {
       "id": "spec.cli.prd-brief",
@@ -28805,7 +28805,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t286", "t287", "t288", "t289"],
-      "summary": "Builds `prd brief <task>...`, a read-only command and MCP tool `brief` that prints the agent's starting prompt: per-task plan parts (branch, model, done-when, spec sections, files, commit trailers, viewer link) followed by the repo's `.cairn/brief.md` steps.",
+      "summary": "Builds `prd brief <task>...`, a read-only command and MCP tool `brief` that prints the agent's starting prompt: per-task plan parts (branch, model, done-when, spec sections, files, commit trailers, viewer link) followed by the repo's `.prddd/brief.md` steps.",
       "requirements": [
         {
           "id": "spec.cli.prd-brief#r1",
@@ -28890,17 +28890,17 @@
         {
           "id": "spec.cli.prd-brief#r17",
           "level": "must",
-          "text": "When `.cairn/brief.md` exists, its text must follow the plan's part as it is, after a line reading `---`."
+          "text": "When `.prddd/brief.md` exists, its text must follow the plan's part as it is, after a line reading `---`."
         },
         {
           "id": "spec.cli.prd-brief#r18",
           "level": "must-not",
-          "text": "prddd must not add steps of its own before or after `.cairn/brief.md`, nor read the file's text beyond printing it."
+          "text": "prddd must not add steps of its own before or after `.prddd/brief.md`, nor read the file's text beyond printing it."
         },
         {
           "id": "spec.cli.prd-brief#r19",
           "level": "must",
-          "text": "With no `.cairn/brief.md`, the output must end with the plan's part."
+          "text": "With no `.prddd/brief.md`, the output must end with the plan's part."
         },
         {
           "id": "spec.cli.prd-brief#r20",
@@ -28910,7 +28910,7 @@
         {
           "id": "spec.cli.prd-brief#r21",
           "level": "must",
-          "text": "For each unknown ID, the command must print `Unknown task t999: .cairn/manifest.json has no such task.` on stderr once, print no brief, and exit 1."
+          "text": "For each unknown ID, the command must print `Unknown task t999: .prddd/manifest.json has no such task.` on stderr once, print no brief, and exit 1."
         },
         {
           "id": "spec.cli.prd-brief#r22",
@@ -28974,8 +28974,8 @@
           "description": "Optional repo-owned steps printed verbatim after a `---` line.",
           "id": "spec.cli.prd-brief#file:cairn-brief-md",
           "kind": "file",
-          "location": ".cairn/brief.md",
-          "name": ".cairn/brief.md"
+          "location": ".prddd/brief.md",
+          "name": ".prddd/brief.md"
         },
         {
           "description": "Base URL for the viewer link; default `http://localhost:4310`, empty string prints the path alone.",
@@ -28994,7 +28994,7 @@
               "type": "Array<BriefTask>"
             },
             {
-              "description": "Contents of .cairn/brief.md or null.",
+              "description": "Contents of .prddd/brief.md or null.",
               "name": "steps",
               "optional": false,
               "type": "string | null"
@@ -29063,13 +29063,13 @@
           "id": "spec.cli.prd-brief#t5",
           "kind": "integration",
           "proves": ["prd.cli.brief#v1"],
-          "text": "`prd brief t283` on a fixture copy of `.cairn/` with t283, t284, t285 unlanded and a `.cairn/brief.md` of two steps prints the three tasks in order, each with branch, done-when statements, spec sections with line ranges matching heading lines, and Cairn-Task/Cairn-Section lines; output ends with `---` and the two steps byte for byte."
+          "text": "`prd brief t283` on a fixture copy of `.prddd/` with t283, t284, t285 unlanded and a `.prddd/brief.md` of two steps prints the three tasks in order, each with branch, done-when statements, spec sections with line ranges matching heading lines, and Cairn-Task/Cairn-Section lines; output ends with `---` and the two steps byte for byte."
         },
         {
           "id": "spec.cli.prd-brief#t6",
           "kind": "integration",
           "proves": ["prd.cli.brief#v3"],
-          "text": "With no `.cairn/brief.md`, the command prints the plan's part alone, with no `---` and nothing after the last task; `prd brief t999` prints `t999` on stderr, no brief, and exits 1."
+          "text": "With no `.prddd/brief.md`, the command prints the plan's part alone, with no `---` and nothing after the last task; `prd brief t999` prints `t999` on stderr, no brief, and exits 1."
         },
         {
           "id": "spec.cli.prd-brief#t7",
@@ -29119,7 +29119,7 @@
         },
         {
           "id": "spec.cli.prd-brief#d5",
-          "text": "The repo's `.cairn/brief.md` is printed as-is after `---`; prddd adds no steps of its own and does not interpret the file.",
+          "text": "The repo's `.prddd/brief.md` is printed as-is after `---`; prddd adds no steps of its own and does not interpret the file.",
           "why": null
         },
         {
@@ -29139,7 +29139,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "c76818c386df79bf9e13a25c9000bc483802d179cd12ad3bf696e44b227b7c12",
+        "body": "b1bf86dd6a7d3c53ddc0d676f38d6d2c90f9a1b3ea69dcb17d67461cef86502c",
         "prd": {},
         "spec": {
           "spec.status.relation-index": "571fddc5f0c5d30a649155cfd615a5b6bed4537e24c7d51a1ba5e153d881397d",
@@ -29148,13 +29148,13 @@
           "spec.planning.done-when.statements-in-briefs-and-reviews": "5364dba209b171c6e3d3dcc1d3d2323b689649d1b54ff87d9a8f67685441ff6a",
           "spec.contract.trailers": "c06b923ff18605814431586136d86654b76dd07c5aa21f6765c0588931600517",
           "spec.contract.links": "f534e764dce6bec0d8369e7e9a3be88ad710493e17d65437675ae85249cef89c",
-          "spec.cli.cairn-link": "d46b94e96f224aee0c54ea01df283ae5fd1074bc0aa61b65e040bee136eaf04d",
+          "spec.cli.cairn-link": "9e2af21d77623d345e71174445946199cd3992b8374b518daf7fa11b7e03ff24",
           "spec.cli.agent-access.operations": "8faab2e2c27f8b6b4078ac3ee8da370b382793cb691c049381f9ac2162784e25",
-          "spec.cli.agent-access.mcp-server": "ce37bde64791f7baa183f926ac6498e1e02c26758099263b49331c8033350423",
+          "spec.cli.agent-access.mcp-server": "750f9ffea6083435c9dd3ce1af5d07d0fc753dc58ecf01da55cb2a70264a61ac",
           "spec.status.trailer-check": "ebc7e509aca4e9c482424e7a4fe038aff2def612294157e79aec436f5499f752"
         }
       },
-      "indexedFrom": "c76818c386df79bf9e13a25c9000bc483802d179cd12ad3bf696e44b227b7c12"
+      "indexedFrom": "b1bf86dd6a7d3c53ddc0d676f38d6d2c90f9a1b3ea69dcb17d67461cef86502c"
     },
     {
       "id": "spec.patch-routes",
@@ -32525,7 +32525,7 @@
           "id": "spec.viewer.stacks#t7",
           "kind": "integration",
           "proves": [],
-          "text": "Read the Mermaid block from .cairn/spec.md and check that stacksOf on .cairn/manifest.json gives the same labels with the same tasks in each, so an unredrawn manifest change fails pnpm check."
+          "text": "Read the Mermaid block from .prddd/spec.md and check that stacksOf on .prddd/manifest.json gives the same labels with the same tasks in each, so an unredrawn manifest change fails pnpm check."
         },
         {
           "id": "spec.viewer.stacks#t8",
@@ -32562,7 +32562,7 @@
           "prd.viewer.stacks": "b0051f670e2931b9f330fe1c37f71d27cc017f097db617749bef4ce9ee0dee79"
         }
       },
-      "indexedFrom": "028f4805d8458f1107cb23ebd8d76b043cb2cd3ac2bfd60ed0374299aaf774cd"
+      "indexedFrom": "27e2070b286e1e10b6d01e0cedb7051db42d89a87b897dbf4e70df53bf559bbd"
     },
     {
       "id": "spec.viewer.stacks.boxes",
@@ -35403,7 +35403,7 @@
         {
           "id": "spec.viewer.diff-view#r20",
           "level": "may",
-          "text": "Review notes from cairn.db can later use the same line annotations as the turn marks."
+          "text": "Review notes from prddd.db can later use the same line annotations as the turn marks."
         }
       ],
       "artifacts": [
@@ -36439,12 +36439,12 @@
       "defers": [],
       "context": [],
       "tasks": ["t44", "t81", "t82"],
-      "summary": "The demo and deployed site load a Trace built from this repo's own .cairn/ (a hand-written fixture until the CLI exists), and a build-time Effect script writes git patches as static files so the viewer shows diffs in the serverless demo.",
+      "summary": "The demo and deployed site load a Trace built from this repo's own .prddd/ (a hand-written fixture until the CLI exists), and a build-time Effect script writes git patches as static files so the viewer shows diffs in the serverless demo.",
       "requirements": [
         {
           "id": "spec.viewer.demo-data#r1",
           "level": "must",
-          "text": "The demo and the deployed site must load a Trace built from this repo's own .cairn/ by `prd status --json`, replacing the three hand-written rows in demo.ts; until the CLI exists the fixture is written by hand."
+          "text": "The demo and the deployed site must load a Trace built from this repo's own .prddd/ by `prd status --json`, replacing the three hand-written rows in demo.ts; until the CLI exists the fixture is written by hand."
         },
         {
           "id": "spec.viewer.demo-data#r2",
@@ -36506,7 +36506,7 @@
           "name": "apps/viewer/src/demo.ts"
         },
         {
-          "description": "Trace fixture built from this repo's .cairn/ by `prd status --json` (hand-written until the CLI exists).",
+          "description": "Trace fixture built from this repo's .prddd/ by `prd status --json` (hand-written until the CLI exists).",
           "id": "spec.viewer.demo-data#file:demo-trace-json",
           "kind": "file",
           "location": "apps/viewer/src/demo-trace.json",
@@ -39714,7 +39714,7 @@
       "writtenFrom": {
         "body": "2903fe3be66cef1126c19982d063c197fe6a465bad386b6f7ee1b7d25905b4e2",
         "prd": {
-          "prd.viewer.notes": "6d6dfd3f85c063c84be09aad00084e77ab830e895b5e6fe24a95faa71b0a1d05"
+          "prd.viewer.notes": "8ebfbeb28157a998e03005558770bf95f5b412aea180cd8e98e977b76f9c90d8"
         }
       },
       "indexedFrom": "a534a952187fbe9a94be8047eebd6fbc45b8c227b6f34c37c78a22e1a2ed8940"
@@ -42311,7 +42311,7 @@
       "writtenFrom": {
         "body": null,
         "prd": {
-          "prd.orchestrator-contract": "bdf8815e556fc9262694c9c27ef602d4916749550e48491b26b840478ce1cd19",
+          "prd.orchestrator-contract": "2bf4018ead45eba739db9f465aee97313f5f05c31188e9ea80b350ed410f0b63",
           "prd.human-gates": "147731265c908adf1b2c738051b3dee003d3badad232d47bd40cd037f8d4b39d",
           "prd.implementation-in-effect.model-based-testing": "53718f5ea85201d10054b2c38f18f51384ad0e2f41d7f738c99b4b1ec700f15d"
         }
@@ -42342,7 +42342,7 @@
         {
           "id": "spec.acceptance#r2",
           "level": "must",
-          "text": "`prd status` warns on a commit without trailers or with a session missing from `cairn.db`."
+          "text": "`prd status` warns on a commit without trailers or with a session missing from `prddd.db`."
         },
         {
           "id": "spec.acceptance#r3",
@@ -42534,7 +42534,7 @@
           "id": "spec.acceptance#file:cairn-db",
           "kind": "file",
           "location": null,
-          "name": "cairn.db"
+          "name": "prddd.db"
         }
       ],
       "tests": [
@@ -42548,7 +42548,7 @@
           "id": "spec.acceptance#t2",
           "kind": "check",
           "proves": [],
-          "text": "`prd status` warns on a commit without trailers or with a session missing from `cairn.db`."
+          "text": "`prd status` warns on a commit without trailers or with a session missing from `prddd.db`."
         },
         {
           "id": "spec.acceptance#t3",
@@ -42788,7 +42788,7 @@
         {
           "id": "spec.hosted-launch#r5",
           "level": "must",
-          "text": "The local CLI, `prd serve` and the files in `.cairn/` keep working as before and need no account."
+          "text": "The local CLI, `prd serve` and the files in `.prddd/` keep working as before and need no account."
         },
         {
           "id": "spec.hosted-launch#r6",
@@ -42803,7 +42803,7 @@
         {
           "id": "spec.hosted-launch#r8",
           "level": "must-not",
-          "text": "The launch must not build the parts of `prd.v2-multiplayer-on-cloudflare` that stay deferred: simultaneous text editing and Loro, carets and selections in presence, code and sessions in the room, syncing notes from `cairn.db`, attachments on comments, and remote MCP."
+          "text": "The launch must not build the parts of `prd.v2-multiplayer-on-cloudflare` that stay deferred: simultaneous text editing and Loro, carets and selections in presence, code and sessions in the room, syncing notes from `prddd.db`, attachments on comments, and remote MCP."
         },
         {
           "id": "spec.hosted-launch#r9",
@@ -42896,7 +42896,7 @@
           "id": "spec.hosted-launch#file:cairn",
           "kind": "file",
           "location": null,
-          "name": ".cairn/"
+          "name": ".prddd/"
         },
         {
           "description": "The auth library whose users, accounts, sessions and organizations are stored in D1.",
@@ -42932,7 +42932,7 @@
         },
         {
           "id": "spec.hosted-launch#d4",
-          "text": "The deferral of v2 multiplayer still covers simultaneous text editing and Loro, carets and selections in presence, code and sessions in the room, syncing notes from `cairn.db`, attachments on comments, and remote MCP.",
+          "text": "The deferral of v2 multiplayer still covers simultaneous text editing and Loro, carets and selections in presence, code and sessions in the room, syncing notes from `prddd.db`, attachments on comments, and remote MCP.",
           "why": null
         },
         {
@@ -42952,7 +42952,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "0e254c1efbfae8d506601556ad9c10ad4663acec0a1a1208283784776f79e594",
+        "body": "8dbad0a6805967a7615ee1b6a58bba72a53a73329c7f2e15c36b7e42fcdb08c2",
         "prd": {
           "prd.launch": "13b3536538d9ac7143995e150131fb8c63a4706f31a2d377927fc6c64c226702"
         },
@@ -50489,7 +50489,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t227", "t228"],
-      "summary": "Builds the `prd connect` CLI commands that link one repo's `.cairn/` directory to one hosted PRD: signing in, storing credentials and agent tokens, and a four-step sync (documents, events, plan, approvals) that never overwrites unsynced local text.",
+      "summary": "Builds the `prd connect` CLI commands that link one repo's `.prddd/` directory to one hosted PRD: signing in, storing credentials and agent tokens, and a four-step sync (documents, events, plan, approvals) that never overwrites unsynced local text.",
       "requirements": [
         {
           "id": "spec.hosted-launch.cairn-connect#r1",
@@ -50504,12 +50504,12 @@
         {
           "id": "spec.hosted-launch.cairn-connect#r3",
           "level": "must",
-          "text": "`prd connect <address>` writes `.cairn/connect.json` as `{ version: 1, origin, workspaceId, documentId, prd: { revision, hash }, spec: { revision, hash } | null, approvalsSeen: Array<string> }`, through the PRD's current revision."
+          "text": "`prd connect <address>` writes `.prddd/connect.json` as `{ version: 1, origin, workspaceId, documentId, prd: { revision, hash }, spec: { revision, hash } | null, approvalsSeen: Array<string> }`, through the PRD's current revision."
         },
         {
           "id": "spec.hosted-launch.cairn-connect#r4",
           "level": "must",
-          "text": "After writing `.cairn/connect.json`, `prd connect <address>` runs a first sync."
+          "text": "After writing `.prddd/connect.json`, `prd connect <address>` runs a first sync."
         },
         {
           "id": "spec.hosted-launch.cairn-connect#r5",
@@ -50549,7 +50549,7 @@
         {
           "id": "spec.hosted-launch.cairn-connect#r12",
           "level": "must",
-          "text": "`prd connect sync --watch` runs the four steps again whenever `.cairn/` changes, debounced by one second."
+          "text": "`prd connect sync --watch` runs the four steps again whenever `.prddd/` changes, debounced by one second."
         },
         {
           "id": "spec.hosted-launch.cairn-connect#r13",
@@ -50574,7 +50574,7 @@
         {
           "id": "spec.hosted-launch.cairn-connect#r17",
           "level": "must",
-          "text": "When both the local file and the remote document changed, or a save comes back stale, the document step leaves the local file as it is, writes the hosted version to `.cairn/prd.hosted.md` (or `spec.hosted.md`), prints `Both .cairn/prd.md and the hosted PRD changed since the last sync. Merge them, then run prd connect sync.`, and exits 1."
+          "text": "When both the local file and the remote document changed, or a save comes back stale, the document step leaves the local file as it is, writes the hosted version to `.prddd/prd.hosted.md` (or `spec.hosted.md`), prints `Both .prddd/prd.md and the hosted PRD changed since the last sync. Merge them, then run prd connect sync.`, and exits 1."
         },
         {
           "id": "spec.hosted-launch.cairn-connect#r18",
@@ -50649,7 +50649,7 @@
       ],
       "artifacts": [
         {
-          "description": "Connects the repo's `.cairn/` to the hosted PRD at the given browser address, signing in if needed, writing `connect.json` and running a first sync.",
+          "description": "Connects the repo's `.prddd/` to the hosted PRD at the given browser address, signing in if needed, writing `connect.json` and running a first sync.",
           "id": "spec.hosted-launch.cairn-connect#command:cairn-connect",
           "kind": "command",
           "location": "packages/cli/src/commands/connect.ts",
@@ -50663,7 +50663,7 @@
           "name": "prd connect agent <name>"
         },
         {
-          "description": "Runs the four sync steps (documents, events, plan, approvals) between `.cairn/` and the hosted PRD.",
+          "description": "Runs the four sync steps (documents, events, plan, approvals) between `.prddd/` and the hosted PRD.",
           "id": "spec.hosted-launch.cairn-connect#command:cairn-connect-sync",
           "kind": "command",
           "location": "packages/cli/src/commands/connect.ts",
@@ -50678,7 +50678,7 @@
           "values": ["progress", "comment"]
         },
         {
-          "description": "Option of `prd connect sync` that reruns the sync whenever `.cairn/` changes, debounced by one second.",
+          "description": "Option of `prd connect sync` that reruns the sync whenever `.prddd/` changes, debounced by one second.",
           "id": "spec.hosted-launch.cairn-connect#flag:watch",
           "kind": "flag",
           "location": null,
@@ -50733,7 +50733,7 @@
           "id": "spec.hosted-launch.cairn-connect#schema:cairn-connect-json",
           "kind": "schema",
           "location": null,
-          "name": ".cairn/connect.json"
+          "name": ".prddd/connect.json"
         },
         {
           "description": "Per-user credentials file at `~/.config/cairn/credentials.json` (or `%APPDATA%\\cairn\\credentials.json` on Windows), mode 0600, holding each origin's person session and named agent tokens.",
@@ -50754,7 +50754,7 @@
           "id": "spec.hosted-launch.cairn-connect#file:cairn-prd-hosted-md",
           "kind": "file",
           "location": null,
-          "name": ".cairn/prd.hosted.md"
+          "name": ".prddd/prd.hosted.md"
         },
         {
           "description": "The hosted spec's markdown, written when both the local and hosted spec changed.",
@@ -50782,7 +50782,7 @@
           "id": "spec.hosted-launch.cairn-connect#message:both-changed",
           "kind": "message",
           "location": null,
-          "name": "Both .cairn/prd.md and the hosted PRD changed since the last sync. Merge them, then run prd connect sync."
+          "name": "Both .prddd/prd.md and the hosted PRD changed since the last sync. Merge them, then run prd connect sync."
         },
         {
           "description": "Printed on a 401 for an agent token.",
@@ -50880,7 +50880,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "82a37cbc39703eacf6f26d3a618e4035bd8d136d7bcf057f8eef85ddb19e805e",
+        "body": "2a1cd1801b8c2d595b5d573a3fd2c6af95d15f263a58e2400676bec1242132e9",
         "prd": {
           "prd.launch.membership": "826c1138e907c3f2c09f065fd0ab00faf526a89d3a5f98cf707ebcbfee53b9df",
           "prd.launch.history": "c970380f4bcb39a76b60b5ee01492469486e88b85904b963e6a7c11175b85c7e",
@@ -52491,7 +52491,7 @@
         {
           "id": "spec.hosted-launch.local-development.pnpm-dev-hosted#r4",
           "level": "must",
-          "text": "The command must work out the data directory and ports with `localPlanOf`; the data directory is `<root>/.cairn-dev/hosted/` and `.gitignore` lists `.cairn-dev/`."
+          "text": "The command must work out the data directory and ports with `localPlanOf`; the data directory is `<root>/.prddd-dev/hosted/` and `.gitignore` lists `.prddd-dev/`."
         },
         {
           "id": "spec.hosted-launch.local-development.pnpm-dev-hosted#r5",
@@ -52658,7 +52658,7 @@
           "description": "Written in the data directory with the process ID and address, using replaceFile; removed on exit.",
           "id": "spec.hosted-launch.local-development.pnpm-dev-hosted#file:running-json",
           "kind": "file",
-          "location": ".cairn-dev/hosted/running.json",
+          "location": ".prddd-dev/hosted/running.json",
           "name": "running.json"
         },
         {
@@ -52690,7 +52690,7 @@
           "name": "scripts/dev-hosted/local-stack.test.ts"
         },
         {
-          "description": "Lists `.cairn-dev/`.",
+          "description": "Lists `.prddd-dev/`.",
           "id": "spec.hosted-launch.local-development.pnpm-dev-hosted#file:gitignore",
           "kind": "file",
           "location": ".gitignore",
@@ -52776,7 +52776,7 @@
           "spec.refactors.atomic-writes": "10249fb8f5b23ceafbd7c21ac66da047953c3a964548bdd9c6126c666e6a0c43"
         }
       },
-      "indexedFrom": "784d68098a8fb58391681cec12bfd9df0fbc3b4db82bd0239e5eaab376f149e3"
+      "indexedFrom": "d12b212eb556accc8c81defb64b6d6c9d1ddf4d0ca0d60cd8e8640e4b358a133"
     },
     {
       "id": "spec.hosted-launch.local-development.sign-in-and-seed-data",
@@ -53126,7 +53126,7 @@
           "id": "spec.hosted-launch.local-development.sign-in-and-seed-data#t11",
           "kind": "integration",
           "proves": [],
-          "text": "In a temporary repo with a .cairn/ and three event lines, `prd connect <local address of \"Launch plan\">` signs in with the device code approved using the owner's session; then `prd connect agent ci` and `prd connect sync` run, and the room of \"Launch plan\" holds the three events with an `agent:` actor."
+          "text": "In a temporary repo with a .prddd/ and three event lines, `prd connect <local address of \"Launch plan\">` signs in with the device code approved using the owner's session; then `prd connect agent ci` and `prd connect sync` run, and the room of \"Launch plan\" holds the three events with an `agent:` actor."
         },
         {
           "id": "spec.hosted-launch.local-development.sign-in-and-seed-data#t12",
@@ -53188,7 +53188,7 @@
           "spec.hosted-launch.cairn-connect": "abd7d6205b70579eef0dd03f014dadf1865b4b9a85dab1b875b499be0b2bb4d9"
         }
       },
-      "indexedFrom": "ae6614f4ee3f4d81a458cb1aab7e97930ebcbbeb0c70a735f6136fb0b60327d4"
+      "indexedFrom": "91cc10dd2a57c80586291ca37fe6b43baf7446a2417d3ca4a8f0dd03b00a5bf5"
     },
     {
       "id": "spec.hosted-launch.local-development.worktrees-and-agents",
@@ -53220,7 +53220,7 @@
         {
           "id": "spec.hosted-launch.local-development.worktrees-and-agents#r1",
           "level": "must",
-          "text": "The data directory for a worktree's stack must be <root>/.cairn-dev/hosted/, inside the worktree, so two worktrees never share a database, a room or a bucket."
+          "text": "The data directory for a worktree's stack must be <root>/.prddd-dev/hosted/, inside the worktree, so two worktrees never share a database, a room or a bucket."
         },
         {
           "id": "spec.hosted-launch.local-development.worktrees-and-agents#r2",
@@ -53388,7 +53388,7 @@
       "decisions": [
         {
           "id": "spec.hosted-launch.local-development.worktrees-and-agents#d1",
-          "text": "The data directory lives inside each worktree at .cairn-dev/hosted/ rather than in a shared location.",
+          "text": "The data directory lives inside each worktree at .prddd-dev/hosted/ rather than in a shared location.",
           "why": "It is inside the worktree, so two worktrees never share a database, a room or a bucket."
         },
         {
@@ -53422,7 +53422,7 @@
           "spec.hosted-launch.local-development.sign-in-and-seed-data": "061ab445648c5ad3b826a267e7153a2d10888725d397ff684442495384884cfb"
         }
       },
-      "indexedFrom": "c9581b6ab9ac2ecb3ac518b51ca589d199902b2bd73b8133362e54c707ca6f3a"
+      "indexedFrom": "d724d5e1122fc7db6c8f4dee6eecc23c4f1c451959175061f4fd8ad5e09d30cd"
     },
     {
       "id": "spec.refactors",
@@ -54282,7 +54282,7 @@
         {
           "id": "spec.refactors.errors-that-render-themselves#r7",
           "level": "must",
-          "text": "Every other failure must get the server's empty 500 and be reported, including a missing .cairn/ file under /api/trace and a failing store."
+          "text": "Every other failure must get the server's empty 500 and be reported, including a missing .prddd/ file under /api/trace and a failing store."
         },
         {
           "id": "spec.refactors.errors-that-render-themselves#r8",
@@ -54460,7 +54460,7 @@
           "prd.refactors.errors-that-render-themselves": "01a056067196993388db269cb83ecd60fc9d8d76e099fe9dc915371d05bed62d"
         }
       },
-      "indexedFrom": "04a3c72720d8e07a033ae35da1a85260d2c6d07f7c3ce3590d4148cdaf1ff0a7"
+      "indexedFrom": "c57b7c54250db20fb88d2f73b7c3aecd997fc0c839d39b1a25517354d255cb4d"
     },
     {
       "id": "spec.refactors.atomic-writes",
@@ -54527,12 +54527,12 @@
         {
           "id": "spec.refactors.atomic-writes#r6",
           "level": "must",
-          "text": "`prd init` builds `.cairn/` in a scoped `.init-` directory in the repository root and renames it into place, so an init that fails, is interrupted or cannot read `.gitignore` leaves no `.cairn/` and nothing staged."
+          "text": "`prd init` builds `.prddd/` in a scoped `.init-` directory in the repository root and renames it into place, so an init that fails, is interrupted or cannot read `.gitignore` leaves no `.prddd/` and nothing staged."
         },
         {
           "id": "spec.refactors.atomic-writes#r7",
           "level": "must",
-          "text": "An init that loses a race to another fails with `AlreadyInitialized` and leaves the winner's `.cairn/` and `.gitignore` as they were."
+          "text": "An init that loses a race to another fails with `AlreadyInitialized` and leaves the winner's `.prddd/` and `.gitignore` as they were."
         },
         {
           "id": "spec.refactors.atomic-writes#r8",
@@ -54570,13 +54570,13 @@
         },
         {
           "id": "spec.refactors.atomic-writes#d4",
-          "text": "`prd init` stages the whole `.cairn/` directory, not each file.",
-          "why": "Whether `.cairn/` exists is what the next init checks, so a partial directory would refuse it."
+          "text": "`prd init` stages the whole `.prddd/` directory, not each file.",
+          "why": "Whether `.prddd/` exists is what the next init checks, so a partial directory would refuse it."
         },
         {
           "id": "spec.refactors.atomic-writes#d5",
-          "text": "`prd init` keeps its check that `.cairn/` is absent before it stages.",
-          "why": "A rename onto an empty `.cairn/` replaces it without an error; a rename onto a directory that is not empty fails with `ENOTEMPTY`, reported as `Unknown`, which init maps to `AlreadyInitialized` when `.cairn/` exists."
+          "text": "`prd init` keeps its check that `.prddd/` is absent before it stages.",
+          "why": "A rename onto an empty `.prddd/` replaces it without an error; a rename onto a directory that is not empty fails with `ENOTEMPTY`, reported as `Unknown`, which init maps to `AlreadyInitialized` when `.prddd/` exists."
         },
         {
           "id": "spec.refactors.atomic-writes#d6",
@@ -54605,7 +54605,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "8f7e4bb44beb0e2f65b352c8d527adb7af16ac61ef0e2d8c47a1fcdae61acc6d",
+        "body": "899a881728e206666879c3ff580e89ce9f02f5316bafff635146929d847c8684",
         "prd": {
           "prd.refactors.atomic-writes": "74e023e699b9b604f1a12fd7e97d484890b89eb14407fdbf52ed5e332b9eeefe"
         }

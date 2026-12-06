@@ -95,16 +95,16 @@ const traceInputOf = Effect.fn("traceInputOf")(function* (manifest: Manifest) {
 });
 
 /**
- * Everything `traceOf` reads, from the main checkout's `.cairn/` files and from git: the PRD and
+ * Everything `traceOf` reads, from the main checkout's `.prddd/` files and from git: the PRD and
  * spec, the manifest, the spec index, events, config and backfill when present, and the commits
  * `Git.log` reads for the backfill. The judgments are `judgments.json`'s, each marked stale when its
- * `inputHash` is no longer the one `inputHashesOf` gives its target. Notes are in `cairn.db`,
+ * `inputHash` is no longer the one `inputHashesOf` gives its target. Notes are in `prddd.db`,
  * which `loadInputWithNotes` adds, so these have none.
  */
 export const loadTraceInput = Effect.flatMap(loadManifest, (manifest) => traceInputOf(manifest));
 
 /**
- * A note row in `cairn.db` that does not decode. The Trace is not built, and the caller reports it
+ * A note row in `prddd.db` that does not decode. The Trace is not built, and the caller reports it
  * and carries on: the server answers `500` with this error as JSON and goes on serving, the trace
  * stream emits it, and `prd status --json` fails with it.
  */
@@ -116,13 +116,13 @@ export class NoteUnreadable
   implements HttpServerRespondable.Respondable
 {
   override get message() {
-    return `A note in cairn.db does not decode: ${this.issue}`;
+    return `A note in prddd.db does not decode: ${this.issue}`;
   }
 
   operationError() {
     return {
       code: "note-unreadable",
-      hint: "Correct or remove the note row in .cairn/cairn.db and retry.",
+      hint: "Correct or remove the note row in .prddd/prddd.db and retry.",
       field: null,
     };
   }
@@ -140,7 +140,7 @@ export const readableNotes = <E, R>(
     Effect.fail(new NoteUnreadable({ issue: error.message })),
   );
 
-/** The notes in the main checkout's `cairn.db`, as the server and `prd status --json` read them. */
+/** The notes in the main checkout's `prddd.db`, as the server and `prd status --json` read them. */
 export const storedNotes = readableNotes(TraceStore.use((store) => store.notes));
 
 /** `loadTraceInput` with the notes `notes` reads. */

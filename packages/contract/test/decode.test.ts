@@ -10,7 +10,7 @@ const Doc = Schema.Struct({
 
 const failure = (input: unknown, line?: number) =>
   Result.match(
-    decodeFile(Doc, { file: ".cairn/x.json", ...(line === undefined ? {} : { line }) })(input),
+    decodeFile(Doc, { file: ".prddd/x.json", ...(line === undefined ? {} : { line }) })(input),
     {
       onFailure: (error) => error,
       onSuccess: () => undefined,
@@ -27,7 +27,7 @@ it.prop(
   ([line]) => {
     const error = failure({ name: "a", inner: { count: "x" } }, line);
     expect(error).toBeInstanceOf(DecodeError);
-    expect(error?.file).toBe(".cairn/x.json");
+    expect(error?.file).toBe(".prddd/x.json");
     expect(error?.line).toEqual(Option.some(line));
   },
 );

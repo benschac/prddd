@@ -41,7 +41,7 @@ it.effect(
           ),
         );
       yield* repo.seed("# Store {#prd.store}\n", "# Store {#spec.store}\n", true);
-      yield* fs.writeFileString(path.join(repo.root, ".cairn", "events.jsonl"), "");
+      yield* fs.writeFileString(path.join(repo.root, ".prddd", "events.jsonl"), "");
       expect(
         Array.findFirst(tools, (t) => t.descriptor.name === "note_add").pipe(Option.getOrThrow)
           .effects,
@@ -175,7 +175,7 @@ it.effect(
       expect(records[0]?.anchor).toEqual(records[1]?.anchor);
       const privateText = "sensitive-fixture-value";
       yield* fs.writeFileString(
-        path.join(repo.root, ".cairn", "config.json"),
+        path.join(repo.root, ".prddd", "config.json"),
         '{"planner":{"source":"' + privateText + '"}}',
       );
       const refused = yield* call("stats", { category: null, since: null });
@@ -201,7 +201,7 @@ it.effect(
       const stdio = yield* Stdio.Stdio;
       yield* repo.seed("# Store {#prd.store}\n", "# Store {#spec.store}\n", true);
       yield* fs.writeFileString(
-        path.join(repo.root, ".cairn", "config.json"),
+        path.join(repo.root, ".prddd", "config.json"),
         '{"judge":{"gatewayTokenEnv":"PRDDD_TEST_GATEWAY_TOKEN","baseUrl":"https://gateway.example.test"}}',
       );
       const failure = yield* Effect.flip(

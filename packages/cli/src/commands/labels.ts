@@ -27,10 +27,10 @@ import { MainCheckout } from "../main-checkout.ts";
 import { checkDatabasePaths, checkedEntry } from "../operations/paths.ts";
 import { Redactor } from "../redactor.ts";
 import { migrations, sqliteClient } from "../trace-store.ts";
-import { CAIRN_DIRECTORY, loadConfig, loadEvents, loadManifest } from "../workspace.ts";
+import { PRDDD_DIRECTORY, loadConfig, loadEvents, loadManifest } from "../workspace.ts";
 
 /** The file `prd labels export` writes without `--out`: it holds PRD and spec text, so git ignores it. */
-export const DEFAULT_LABELS_FILE = `${CAIRN_DIRECTORY}/labels.jsonl`;
+export const DEFAULT_LABELS_FILE = `${PRDDD_DIRECTORY}/labels.jsonl`;
 
 const Json = Schema.fromJsonString(Schema.Unknown);
 const encodeJson = Schema.encodeEffect(Json);
@@ -89,13 +89,13 @@ export class LabelsExportRefused extends Schema.TaggedError<
 const decodeTarget = Schema.decodeUnknownOption(Schema.fromJsonString(JudgmentTarget));
 const decodeLine = Schema.decodeUnknownEffect(Schema.fromJsonString(LabelledExample));
 /** The files of a SQLite database: the export never replaces one. */
-const DATABASE_FILES = ["cairn.db", "cairn.db-wal", "cairn.db-shm", "cairn.db-journal"];
+const DATABASE_FILES = ["prddd.db", "prddd.db-wal", "prddd.db-shm", "prddd.db-journal"];
 
 const byAt = Order.mapInput(DateTime.Order, ({ at }: { readonly at: DateTime.Utc }) => at);
 
 /**
  * `prd labels export [--out <file>]` (`spec.judging.labels.export`): writes JSON Lines, one example
- * that has an effective label on each line. The file is `.cairn/labels.jsonl` unless `--out` names
+ * that has an effective label on each line. The file is `.prddd/labels.jsonl` unless `--out` names
  * another, and it is replaced whole.
  *
  * A label is effective as `effectiveLabelsOf` says: every person's label from the `labels` table,
@@ -108,7 +108,7 @@ export const exportLabels = Effect.fn("labels.export")(function* (out: Option.Op
   const path = yield* Path.Path;
   const redactor = yield* Redactor;
   const root = yield* (yield* MainCheckout).root;
-  const database = path.join(root, CAIRN_DIRECTORY, "cairn.db");
+  const database = path.join(root, PRDDD_DIRECTORY, "prddd.db");
   const destination = path.resolve(
     Option.getOrElse(out, () => path.join(root, DEFAULT_LABELS_FILE)),
   );
@@ -116,7 +116,7 @@ export const exportLabels = Effect.fn("labels.export")(function* (out: Option.Op
   yield* Effect.filterOrFail(
     Effect.succeed(destination),
     (file) =>
-      !Array.some(DATABASE_FILES, (name) => file === path.join(root, CAIRN_DIRECTORY, name)),
+      !Array.some(DATABASE_FILES, (name) => file === path.join(root, PRDDD_DIRECTORY, name)),
     () =>
       new LabelsExportRefused({
         reason: `${destination} is the database: choose another file with --out`,
@@ -124,7 +124,7 @@ export const exportLabels = Effect.fn("labels.export")(function* (out: Option.Op
   );
   // A checkout with no database has stored no example, and exporting must not create one.
   yield* checkDatabasePaths(root);
-  const present = yield* checkedEntry(root, path.join(CAIRN_DIRECTORY, "cairn.db"), "File", true);
+  const present = yield* checkedEntry(root, path.join(PRDDD_DIRECTORY, "prddd.db"), "File", true);
   const manifest = yield* loadManifest.pipe(
     Effect.catchTag("MissingFile", () => Effect.succeed({ tasks: [] })),
   );
@@ -263,7 +263,7 @@ const exportCommand = Command.make(
   "export",
   {
     out: Flag.String("out").pipe(
-      Flag.withDescription("The file to write; default .cairn/labels.jsonl"),
+      Flag.withDescription("The file to write; default .prddd/labels.jsonl"),
       Flag.optional,
     ),
   },

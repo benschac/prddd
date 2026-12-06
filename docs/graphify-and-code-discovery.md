@@ -57,7 +57,7 @@ section and, through the relation index, its PRD section, with nothing inferred.
 | Of those, tasks whose commits touched a code file not in `files` | 68           |
 | (task, file) pairs touched but not declared                      | 492 of 1,028 |
 
-The last two rows count `.ts`, `.yml` and `.json` files and leave out `.cairn/`, the lockfile and
+The last two rows count `.ts`, `.yml` and `.json` files and leave out `.prddd/`, the lockfile and
 the demo trace. They include incidental edits, so they overstate how many files a task owns. They
 do show that the trailer case is the norm: a task's `files` is what the plan expected, not what the
 commits did.
@@ -207,4 +207,4 @@ If it passes, compare fresh agents on the same questions and checkout:
 - Whether the predicted hops match what Graphify produces on this checkout.
 - Build and refresh time for a repository this size, and what a query costs in tokens.
 - Whether `graph.json` carries a schema version an adapter could pin to.
-- How the model-assisted pass handles `.cairn/spec.md` and `.cairn/prd.md`, and what it costs.
+- How the model-assisted pass handles `.prddd/spec.md` and `.prddd/prd.md`, and what it costs.

@@ -22,7 +22,7 @@ Line numbers are for the installed `effect`. If one has moved, find the export a
 | Create a file only if nothing is there: a lock, a record two writers race for | `createFile(target, contents)` | Stages `contents` the same way and `link`s it to `target`; fails with `FileAlreadyExists` (with the path) and leaves an existing file untouched |
 
 Both are `Effect.fn`s needing `FileSystem | Path` and close their own scope. `prd init` builds a whole
-directory the same way: it stages `.cairn/` in the repository root and renames the directory into place
+directory the same way: it stages `.prddd/` in the repository root and renames the directory into place
 (`packages/cli/src/commands/init.ts`). `scripts/gate/lock.ts` (`tryTake`) is the create half written by hand.
 
 The scripts under `scripts/` replace their generated files with it too: the record of checked commits
@@ -65,7 +65,7 @@ the downloaded bytes unchanged, so that their `sha256` stays the one `sources.js
   empty directory it succeeds and replaces it. So `prd init` keeps its `exists` check up front, and reads a
   failed rename with the directory now there as `AlreadyInitialized`.
 - When one operation claims the work with one call and writes a shared file too, write the shared file after
-  the claim succeeds. `prd init` writes `.gitignore` after the rename of `.cairn/`: written before it, an
+  the claim succeeds. `prd init` writes `.gitignore` after the rename of `.prddd/`: written before it, an
   init that lost a race would replace the `.gitignore` the winner, or the person since, left.
 - A file system service that keeps writes in memory has to cover the staging calls too, or it writes to disk.
   `prd plan --dry-run`'s `inMemory` layer (`packages/cli/src/commands/plan.ts`) names a staging directory
@@ -87,5 +87,5 @@ the directory after each write, so a staging directory left behind fails it:
 
 Build the failing file system from the real one with `Struct.assign(disk, { writeFileString })` inside
 `Layer.effect(FileSystem.FileSystem, ...)`. `packages/cli/test/init.test.ts` does the same for `init` failing,
-interrupted, or racing another `.cairn/`, and `packages/cli/test/plan-dry-run.test.ts` checks that a dry run
+interrupted, or racing another `.prddd/`, and `packages/cli/test/plan-dry-run.test.ts` checks that a dry run
 leaves the listing under the root and every file's bytes as they were.

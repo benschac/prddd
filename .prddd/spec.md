@@ -44,7 +44,7 @@ Core takes plain values and does no IO. Only the CLI touches disk, git, the data
 | Service      | Live                                 | Test                           |
 | ------------ | ------------------------------------ | ------------------------------ |
 | `Git`        | `git` subprocesses                   | An in-memory commit graph      |
-| `TraceStore` | `SqliteClient` on `.cairn/cairn.db`  | `SqliteClient` on `:memory:`   |
+| `TraceStore` | `SqliteClient` on `.prddd/prddd.db`  | `SqliteClient` on `:memory:`   |
 | `Planner`    | `LanguageModel` (see `spec.models`)  | Scripted replies from fixtures |
 | `Judge`      | `DecisionModel` (see `spec.models`)  | Scripted answers               |
 | `Redactor`   | Reads `.env*` and config, calls core | Fixed secret set               |
@@ -74,7 +74,7 @@ Additional libraries, some installed and some planned:
 | `@effect/ai-anthropic`                                                   | 4.1.5               | MIT        | A live `LanguageModel` for the `Planner` when `planner.source` is `api`                                     |
 | `@effect/ai-openai`, `@effect/ai-openai-compat`, `@effect/ai-openrouter` | 4.1.5               | MIT        | The other `api` providers (see `spec.models`)                                                               |
 | `@effect/ai-typesafe`                                                    | 4.1.5               | MIT        | The live `DecisionModel` (Jev), for the `Judge`                                                             |
-| `@effect/sql-sqlite-node`                                                | 4.1.5               | MIT        | `SqliteClient` and `SqliteMigrator` for `cairn.db`, on `node:sqlite` (see `spec.sessions.trace-store`)      |
+| `@effect/sql-sqlite-node`                                                | 4.1.5               | MIT        | `SqliteClient` and `SqliteMigrator` for `prddd.db`, on `node:sqlite` (see `spec.sessions.trace-store`)      |
 | `mdast-util-from-markdown`, `mdast-util-gfm`, `micromark-extension-gfm`  | 2.1.0, 3.1.0, 3.0.0 | MIT        | Markdown to nodes for the viewer                                                                            |
 | `@foldkit/ui`                                                            | 0.171.0             | MIT        | The switch and the disclosure in the viewer's design system; pinned with `foldkit`                          |
 
@@ -100,7 +100,7 @@ Considered and left out:
 - Implements: `prd.contract-package`
 - Files: `packages/contract/src/`, `packages/contract/schema/`
 
-Everything a file in `.cairn/` holds is decoded through a schema here. A decode failure is a typed error that names the file, the line where there is one, and the field path.
+Everything a file in `.prddd/` holds is decoded through a schema here. A decode failure is a typed error that names the file, the line where there is one, and the field path.
 
 ### Section IDs {#spec.contract.section-ids}
 
@@ -212,7 +212,7 @@ Trace = {
 }
 
 TraceDocument = {
-  path: string // ".cairn/prd.md" or ".cairn/spec.md"
+  path: string // ".prddd/prd.md" or ".prddd/spec.md"
   markdown: string // the whole file, rendered by the viewer
   sections: Array<TraceSection>
 }
@@ -272,7 +272,7 @@ The viewer is built against this schema and the demo trace, so it does not wait 
 - Files: `packages/contract/src/session.ts`
 - Depends on: `spec.contract.trailers`
 
-`Session` is what `GET /api/sessions/:id` sends and the session pane draws. `cairn.db` keeps the redacted log as the agent wrote it; `Session` is how prddd reads it (see `spec.sessions.reading`), so a better reader later needs no migration.
+`Session` is what `GET /api/sessions/:id` sends and the session pane draws. `prddd.db` keeps the redacted log as the agent wrote it; `Session` is how prddd reads it (see `spec.sessions.reading`), so a better reader later needs no migration.
 
 ```ts
 Session = {
@@ -348,7 +348,7 @@ Config = {
 }
 ```
 
-A missing `.cairn/config.json` decodes to the defaults. A config whose `planner.source` is `api` with no `planner.model`, or whose provider is `openai-compatible` with no `planner.baseUrl`, fails to decode with a message naming the field. A config whose `planner.source` is `api` and that sets `planner.gatewayTokenEnv` with no `planner.baseUrl` fails to decode the same way: the token is for the gateway, and a request that goes straight to a provider must not carry it. `planner.gatewayTokenEnv` holds the name of a variable, never the token. A config that sets `judge.gatewayTokenEnv` with no `judge.baseUrl` fails to decode, naming both fields, for the same reason; `judge.gatewayTokenEnv` also holds a variable's name. `judge.pass` must be greater than `judge.flag`, and all three thresholds lie in `[0, 1]`. `judge.models` defaults to:
+A missing `.prddd/config.json` decodes to the defaults. A config whose `planner.source` is `api` with no `planner.model`, or whose provider is `openai-compatible` with no `planner.baseUrl`, fails to decode with a message naming the field. A config whose `planner.source` is `api` and that sets `planner.gatewayTokenEnv` with no `planner.baseUrl` fails to decode the same way: the token is for the gateway, and a request that goes straight to a provider must not carry it. `planner.gatewayTokenEnv` holds the name of a variable, never the token. A config that sets `judge.gatewayTokenEnv` with no `judge.baseUrl` fails to decode, naming both fields, for the same reason; `judge.gatewayTokenEnv` also holds a variable's name. `judge.pass` must be greater than `judge.flag`, and all three thresholds lie in `[0, 1]`. `judge.models` defaults to:
 
 | Name     | When to use it                                                                     |
 | -------- | ---------------------------------------------------------------------------------- |
@@ -404,7 +404,7 @@ The answer shapes mirror `effect/ai`'s `RateAnswer`, `ProbabilityAnswer` and `Un
 ```ts
 SpecIndex = {
   version: 1
-  source: string // ".cairn/spec.md"
+  source: string // ".prddd/spec.md"
   prd: string
   manifest: string
   sections: Array<IndexedSection> // in document order
@@ -456,7 +456,7 @@ Until the CLI exists, `spec.json` is written by hand in this format, and the lin
 - `parseManifest(input)`, `parseEvent(line)`, `parseConfig(input)` return the decoded value or throw a `PrdddContractError` with `path` (the field path) and a message.
 - `formatTrailers({ taskId, sections, sessionId? })` returns the trailer block, with no `Cairn-Session` line when there is no `sessionId`. `trailerArgs(...)` returns the same as `--trailer` arguments for `git commit`.
 - `appendEvent(path, event)` validates the event and appends it in a single `O_APPEND` write, so concurrent writers never interleave lines.
-- `cairnDir(cwd)` returns the main checkout's `.cairn/` the same way the CLI finds it, so an orchestrator working in a worktree appends to the shared `events.jsonl`.
+- `prdddDir(cwd)` returns the main checkout's `.prddd/` the same way the CLI finds it, so an orchestrator working in a worktree appends to the shared `events.jsonl`.
 - `migrateManifest(input)` upgrades older versions. Version 1 is the only one, so for now it checks the version and returns the input.
 
 The package ships `.d.ts` files and `schema/{manifest,event,config}.schema.json`, generated with `Schema.toJsonSchemaDocument`. A test regenerates them and fails if the committed files differ, so `pnpm check` catches drift.
@@ -966,7 +966,7 @@ Current support: the Claude CLI source, the Codex CLI source and the four API pr
 - The CLI runs with no tools, in a temporary directory, so it cannot read or change the repository. Everything it needs is in the prompt, so claude runs in safe mode: the person's CLAUDE.md, skills, plugins, hooks and MCP servers are not loaded, and are not sent to the model with every call.
 - The command runs through `ChildProcess` from `effect/unstable/process`. A non-zero exit, or output that is not the expected JSON, is a `PlannerError` carrying the CLI's stderr.
 - Read `claude --help` and `codex exec --help` on the machine before writing the flags; both CLIs change often. A flag the installed CLI does not have fails with a message naming the CLI's version.
-- A binary that is not on `PATH` fails before any file changes: `claude was not found. Install Claude Code, or set planner.cli or planner.source in .cairn/config.json.`
+- A binary that is not on `PATH` fails before any file changes: `claude was not found. Install Claude Code, or set planner.cli or planner.source in .prddd/config.json.`
 
 The `api` source. `planner.provider` picks the layer:
 
@@ -1094,7 +1094,7 @@ flowchart BT
   end
   subgraph s10["Stack 10 · contract"]
     direction BT
-    t14["t14 · 14-js-parse<br/>Add the plain JS entry with parse functions and cairnDir<br/>wt-9"]
+    t14["t14 · 14-js-parse<br/>Add the plain JS entry with parse functions and prdddDir<br/>wt-9"]
     t15["t15 · 15-js-append-event<br/>Add trailerArgs and appendEvent to the JS entry<br/>wt-9"]
     t16["t16 · 16-json-schema<br/>Generate the contract JSON Schema and declaration files<br/>wt-9"]
   end
@@ -1124,7 +1124,7 @@ flowchart BT
   subgraph s15["Stack 15 · cli"]
     direction BT
     t22["t22 · 22-cli-init<br/>Add the prd binary and prd init<br/>wt-12"]
-    t23["t23 · 23-workspace-loader<br/>Load the .cairn files through the contract schemas<br/>wt-12"]
+    t23["t23 · 23-workspace-loader<br/>Load the .prddd files through the contract schemas<br/>wt-12"]
     t183["t183 · 183-choose-the-terminal-library-and-draw-frames-to-an-ansi-screen<br/>Choose the terminal library and draw frames to an ANSI screen<br/>wt-52"]
   end
   subgraph s16["Stack 16 · planning"]
@@ -1225,7 +1225,7 @@ flowchart BT
   end
   subgraph s34["Stack 34 · server"]
     direction BT
-    t78["t78 · 78-session-route<br/>Serve sessions from cairn.db<br/>wt-23"]
+    t78["t78 · 78-session-route<br/>Serve sessions from prddd.db<br/>wt-23"]
   end
   subgraph s35["Stack 35 · viewer"]
     direction BT
@@ -1733,7 +1733,7 @@ flowchart BT
   subgraph s142["Stack 142 · planning"]
     direction BT
     t263["t263 · 263-read-what-each-claude-call-used<br/>Read what each claude call used from its JSON reply<br/>wt-75"]
-    t264["t264 · 264-write-each-runs-calls-to-cairn-runs<br/>Write each run's calls to .cairn/runs<br/>wt-75"]
+    t264["t264 · 264-write-each-runs-calls-to-cairn-runs<br/>Write each run's calls to .prddd/runs<br/>wt-75"]
     t265["t265 · 265-record-waits-and-print-a-runs-breakdown<br/>Record waits and judge calls, and print a run's breakdown<br/>wt-75"]
     t266["t266 · 266-export-a-runs-spans-over-opentelemetry<br/>Export a run's spans over OpenTelemetry<br/>wt-75"]
   end
@@ -1803,7 +1803,7 @@ flowchart BT
   end
   subgraph s156["Stack 156 · judging"]
     direction BT
-    t297["t297 · 297-store-judged-examples-with-their-inputs-and-answers-in-cairn-db · GATE<br/>Store judged examples with their inputs and answers in cairn.db<br/>wt-86"]
+    t297["t297 · 297-store-judged-examples-with-their-inputs-and-answers-in-cairn-db · GATE<br/>Store judged examples with their inputs and answers in prddd.db<br/>wt-86"]
   end
   subgraph s157["Stack 157 · judging"]
     direction BT
@@ -2417,7 +2417,7 @@ Step 1, the spec:
 2. If `spec.md` is missing, or `--respec` is passed, generate it with `Planner.spec`. If it exists, find what planning again adds (see `spec.planning.again`). If there is nothing to write, go to step 2.
 3. If `TYPESAFE_API_KEY` is set or `judge.gatewayTokenEnv` is set, run the sections checkpoint on what was written (see `spec.judging.checkpoints`). Otherwise print `Judging skipped: set TYPESAFE_API_KEY, or judge.gatewayTokenEnv for Cloudflare AI Gateway.` once.
 4. Assign IDs, write `spec.md`, print each section written with its line and the PRD sections it implements, and build `spec.json`.
-5. With `--spec`, stop after saving the index. Otherwise ask `Draft tasks from this spec? [y/N]`. A fresh spec's index and its section judgments are saved before the spec decision is returned, so the question appears only once indexing has finished. Running the two together is a known gap (see `prd.known-gaps.index-before-review`). An interruption while they are saved, with or without `--yes`, waits up to 30 seconds for the index to be saved before the run exits. If the index is not saved by then, cancel indexing and print `Interrupted before .cairn/spec.json was saved, so nothing records which sections of .cairn/spec.md prddd generated. Run prd plan --respec to regenerate the spec.` on stderr. A dry run saves nothing, so an interruption cancels its indexing too. No prints `Edit .cairn/spec.md, then run prd plan again.`
+5. With `--spec`, stop after saving the index. Otherwise ask `Draft tasks from this spec? [y/N]`. A fresh spec's index and its section judgments are saved before the spec decision is returned, so the question appears only once indexing has finished. Running the two together is a known gap (see `prd.known-gaps.index-before-review`). An interruption while they are saved, with or without `--yes`, waits up to 30 seconds for the index to be saved before the run exits. If the index is not saved by then, cancel indexing and print `Interrupted before .prddd/spec.json was saved, so nothing records which sections of .prddd/spec.md prddd generated. Run prd plan --respec to regenerate the spec.` on stderr. A dry run saves nothing, so an interruption cancels its indexing too. No prints `Edit .prddd/spec.md, then run prd plan again.`
 
 Step 2, the tasks:
 
@@ -2465,7 +2465,7 @@ Tests: properties over generated plans with an added PRD section, that every exi
 
 Before `Planner.sections` rewrites the `rewritable` sections, `prd plan` asks `changeQuestions` once for each changed PRD section they implement.
 
-- The old body is the PRD section's body at the newest commit of `.cairn/prd.md`, among the last 50, whose section body hashes to the spec section's `writtenFrom.prd` entry. `Git` gains `fileAt(path, ref)` and `revisionsOf(path, limit)` for it. When no revision matches, the change counts as material.
+- The old body is the PRD section's body at the newest commit of `.prddd/prd.md`, among the last 50, whose section body hashes to the spec section's `writtenFrom.prd` entry. `Git` gains `fileAt(path, ref)` and `revisionsOf(path, limit)` for it. When no revision matches, the change counts as material.
 - `cosmeticOf(replan, cosmetic)` in `replan.ts` is pure. It moves every `rewritable` section whose changed PRD sections are all in `cosmetic` to `staleSections`, and changes nothing else.
 - A PRD section goes in `cosmetic` only when its `materialChange` reads `no`. `unsure`, `yes` or no judge leaves the section rewritable, as today.
 - The plan output marks each moved section: `stale  spec.lint (likely cosmetic: prd.cli.lint, 0.06), run prd plan --accept spec.lint`. Lint does not report it, as it reports no section prddd could rewrite: the plan output's line is the report, and the next `prd plan` with a judge asks again.
@@ -2522,11 +2522,11 @@ Tests: properties that every task is a node in exactly one subgraph, every `pare
 - Files: `packages/cli/src/commands/plan.ts`, `packages/cli/src/print-stack.ts`
 - Depends on: `spec.planning.cairn-plan`, `spec.models`
 
-- `prd plan --dry-run` runs both steps in memory, asks nothing and writes nothing but the operation journal: every `prd plan`, a dry run included, creates or updates `.cairn/cairn.db`. It prints what step 4 and step 9 print, then one line: `planned <n> sections, <n> tasks, <n> lint errors, <n> flags in <n>s with <source> <provider or cli> <model>`.
+- `prd plan --dry-run` runs both steps in memory, asks nothing and writes nothing but the operation journal: every `prd plan`, a dry run included, creates or updates `.prddd/prddd.db`. It prints what step 4 and step 9 print, then one line: `planned <n> sections, <n> tasks, <n> lint errors, <n> flags in <n>s with <source> <provider or cli> <model>`.
 - `--source`, `--provider` and `--model` replace `planner.source`, `planner.provider` and `planner.model` for the run. The merged planner config is decoded again, so `--source api` with no model fails as the config would.
 - A dry run plans from the files on disk, so it also shows what planning again would add.
 
-Tests, with the scripted layers: a dry run leaves every file in `.cairn/` but `cairn.db` byte for byte as it was; the totals line counts what the scripted plan holds; `--source api` without a model fails before any call.
+Tests, with the scripted layers: a dry run leaves every file in `.prddd/` but `prddd.db` byte for byte as it was; the totals line counts what the scripted plan holds; `--source api` without a model fails before any call.
 
 ### Done when {#spec.planning.done-when}
 
@@ -2540,7 +2540,7 @@ A done-when statement is a sentence in the PRD, agreed before the build, that sa
 4. Attach the statements to tasks in `spec.json` and the trace.
 5. Show them in the agent's brief, in `prd status`, at a gate and in the viewer.
 
-The PRD is the only record of whether a statement is a draft. Nothing in `.cairn/` stores that separately.
+The PRD is the only record of whether a statement is a draft. Nothing in `.prddd/` stores that separately.
 
 #### Statements {#spec.planning.done-when.statements}
 
@@ -2614,7 +2614,7 @@ In `prd plan`, after IDs are assigned and before the spec step, `ask-statements.
 
 Some runs ask nothing and leave every draft as it is: `--yes`, `--dry-run` (which also writes the drafts nowhere but memory) and a stdin that is not a terminal. `--spec` still asks.
 
-At the end of the run, when any draft is left in the PRD, `prd plan` prints `Warning: planned against <n> draft statement(s). Confirm them in .cairn/prd.md, or run prd plan again to be asked.` A confirmed statement is never asked about and never rewritten.
+At the end of the run, when any draft is left in the PRD, `prd plan` prints `Warning: planned against <n> draft statement(s). Confirm them in .prddd/prd.md, or run prd plan again to be asked.` A confirmed statement is never asked about and never rewritten.
 
 Tests, with the scripted `Planner` and scripted stdin, in a temporary repository:
 
@@ -2859,11 +2859,11 @@ UnknownPartIds = { unknown: Array<{ id: string; reason: "no-such-id" | "spec-id"
 
 Refusal. The IDs are checked against `prd.md` with missing IDs assigned in memory, so an item whose `{#}` is filled in this run can be named. When any ID is unknown, the command writes nothing, not even IDs, exits 1 and prints one line per ID:
 
-- `Unknown PRD ID prd.deep-link: no heading or list item in .cairn/prd.md has it.`
+- `Unknown PRD ID prd.deep-link: no heading or list item in .prddd/prd.md has it.`
 - `spec.viewer.reader is a spec section. prd plan <id> takes PRD headings and list items.`
 - `prd.cli.lint#v1 is a done-when statement. Name its section, prd.cli.lint.`
 
-The check runs before `assignSectionIds`, `assignItemIds` and the done-when drafts touch `prd.md`. A test checks that every file in `.cairn/` is left byte for byte as it was. `--respec` with an ID is refused the same way, with `--respec plans the whole spec from nothing and takes no IDs.`
+The check runs before `assignSectionIds`, `assignItemIds` and the done-when drafts touch `prd.md`. A test checks that every file in `.prddd/` is left byte for byte as it was. `--respec` with an ID is refused the same way, with `--respec plans the whole spec from nothing and takes no IDs.`
 
 Scope. `replanOf` still computes its fields over the whole plan. `scopeOf(replan, part, index, manifest)` in `replan.ts` is pure and narrows what `prd plan` acts on:
 
@@ -2911,7 +2911,7 @@ Tests, in `plan-part.test.ts`, with the scripted `Planner` and `Judge` in a temp
 - `prd plan prd.b --yes` writes spec sections that implement only `prd.b` and its subsections, and tasks that name only those sections. It writes the manifest. `prd lint` then reports `prd.a` as `unmapped-section`.
 - A later `prd plan prd.a --yes` adds tasks after the existing ones. Those tasks may depend on `prd.b`'s tasks, and every task already in the manifest stays equal, field for field.
 - A scripted section with `Context: prd.a` in a `prd.b` run is sent back once, then fails with a `PlannerError` and writes nothing.
-- `prd plan prd.nope` exits 1 naming `prd.nope`, and leaves `.cairn/` byte for byte unchanged. So does `prd plan spec.x`.
+- `prd plan prd.nope` exits 1 naming `prd.nope`, and leaves `.prddd/` byte for byte unchanged. So does `prd plan spec.x`.
 - A draft statement under `prd.a` is not asked about in a `prd.b` run.
 - A stale section outside the part is still reported.
 
@@ -2971,11 +2971,11 @@ Tests, with the stub CLIs: a claude stub that prints the 2.1.332 envelope gives 
 
 `RunLog` is a `Context.Service` in `run-log.ts` with three operations: `record(entry)` appends a `RunEntry`, `saved(seq, call, prompt, reply)` keeps a call's prompt and reply, and `entries` returns what the run has recorded so far.
 
-- `RunLog.folder(root)` is the live layer. Built, it makes `.cairn/runs/<run>/` under `root`, where `<run>` is the start time in UTC as `YYYYMMDD-HHmmss` and four random hex digits, and appends each entry to `run.jsonl` there as one line of JSON as it is recorded. A call's prompt and reply go in `calls/<seq>-<call>.prompt.txt` and `calls/<seq>-<call>.reply.txt`.
+- `RunLog.folder(root)` is the live layer. Built, it makes `.prddd/runs/<run>/` under `root`, where `<run>` is the start time in UTC as `YYYYMMDD-HHmmss` and four random hex digits, and appends each entry to `run.jsonl` there as one line of JSON as it is recorded. A call's prompt and reply go in `calls/<seq>-<call>.prompt.txt` and `calls/<seq>-<call>.reply.txt`.
 - `RunLog.memory` keeps the entries in a `Ref` and writes nothing. When no layer is provided, `RunLog` is a `Context.Reference` whose default records nothing, so every other command and the existing tests need no change.
-- `planCommand` provides `RunLog.folder` around `plan`, built from the main checkout's root. A dry run gives `plan` an in-memory `.cairn/`, but the layer took the real `FileSystem` when it was built, so a dry run's folder is still written to disk.
-- `.gitignore` lists `.cairn/runs/`.
-- When `.cairn/runs` or its `.gitignore` is a symbolic link, the run log stays in memory and writes nothing there.
+- `planCommand` provides `RunLog.folder` around `plan`, built from the main checkout's root. A dry run gives `plan` an in-memory `.prddd/`, but the layer took the real `FileSystem` when it was built, so a dry run's folder is still written to disk.
+- `.gitignore` lists `.prddd/runs/`.
+- When `.prddd/runs` or its `.gitignore` is a symbolic link, the run log stays in memory and writes nothing there.
 
 `RunEntry` is a `Schema.Union` of structs tagged by `kind`. Every number in an entry is optional: an unknown is left out, never written as 0.
 
@@ -3143,7 +3143,7 @@ Tests use the scripted `Judge` and `Planner` layers: one `too_large` answer caus
 - Files: `packages/cli/src/commands/judge.ts`
 - Depends on: `spec.judging.judge-service`, `spec.contract.judgments`
 
-`prd judge` judges the current `spec.md` and `manifest.json`, writes `.cairn/judgments.json`, and prints one line per `flag` or `unsure`: `file:line judge:<question> <verdict> <message>`, with the probability, or the label and its probability. Task lines point at the task's first spec section, and PRD section lines at the section's heading in `prd.md`.
+`prd judge` judges the current `spec.md` and `manifest.json`, writes `.prddd/judgments.json`, and prints one line per `flag` or `unsure`: `file:line judge:<question> <verdict> <message>`, with the probability, or the label and its probability. Task lines point at the task's first spec section, and PRD section lines at the section's heading in `prd.md`.
 
 - `--fresh` ignores previous judgments and asks again. With it, a `judgments.json` that does not decode is replaced.
 - With or without `--fresh`, the `history` judgments `prd plan` recorded for tasks still in the manifest are kept.
@@ -3319,7 +3319,7 @@ Tests run against recorded response fixtures and a stub `HttpClient`:
 
 `prd judge --compare --tasks <ids>` asks both providers the task questions for the given tasks. It uses the same `inputsOf` evidence, the same catalog and the same policy, and sets the answers beside the manifest's existing assignments. A person picks the 20 to 30 tasks: mechanical edits, ordinary features and sensitive logic. Picking them is judgment, so the command does not choose.
 
-- It writes nothing in `.cairn/` except rows in `cairn.db`. The manifest and `judgments.json` are left as they are.
+- It writes nothing in `.prddd/` except rows in `prddd.db`. The manifest and `judgments.json` are left as they are.
 - Each request is a row in a new migration's table `evaluations`, with: run ID, provider, pinned model version, target, input hash, input, typed answers, the manifest's assignment, latency in ms, reported tokens, cost, and whether the estimate or a report gave the cost.
 - It prints one line per task: `t12  manifest sonnet/medium  typesafe haiku/low (0.91)  openai sonnet/low (score 0.74)  disagree`. Then it prints totals: agreement between each pair, latency p50 and p95, tokens and dollars.
 
@@ -3379,7 +3379,7 @@ judge.openai.route: "gateway" | "direct" // required
 - The route reported on each attempt is `gateway` or `unified` (see `spec.contract.attempts`).
 - The request body names the configured model unchanged, so the gateway serves the model that was selected.
 - TypeSafe's Jev can go through the gateway with `judge.baseUrl` and `judge.gatewayTokenEnv`, with the key stored in the gateway (byok) or sent from `TYPESAFE_API_KEY`. `prd plan` prints `judge: typesafe jev-1.14.0, gateway` when `judge.gatewayTokenEnv` is set and `judge: typesafe jev-1.14.0, direct` otherwise, so the route is never implied.
-- Secrets: the gateway token and provider keys are read with `Config.Redacted`, added to the `Redactor`'s secret set, and never written to config, logs or `cairn.db`.
+- Secrets: the gateway token and provider keys are read with `Config.Redacted`, added to the `Redactor`'s secret set, and never written to config, logs or `prddd.db`.
 
 OpenAI Decisions through the gateway. A `404`, or a response that does not decode as a Decisions answer, is a `JudgeError`: `The gateway did not serve the Decisions endpoint. Set judge.openai.route to "direct" to call OpenAI directly.` The gateway route for this judge is printed as `experimental` until a person has checked a real response through their gateway. The test fixture recorded from that check is then committed. The docs list the route as supported only once that fixture exists.
 
@@ -3454,7 +3454,7 @@ Tests:
 
 - Implements: `prd.judging-the-plan.labels`
 
-A verdict says what the judge thought. A label says what the right answer was. prddd keeps every judged input as an example in `cairn.db`. A label is attached to one example, never to a target in general.
+A verdict says what the judge thought. A label says what the right answer was. prddd keeps every judged input as an example in `prddd.db`. A label is attached to one example, never to a target in general.
 
 Labels come from two places:
 
@@ -3469,8 +3469,8 @@ The diagram shows the path from a judgment to an export or a score:
 
 ```mermaid
 flowchart LR
-  judge["Judge answers a target"] --> examples["judge_examples in cairn.db, redacted"]
-  person["prd label"] --> labels["labels in cairn.db"]
+  judge["Judge answers a target"] --> examples["judge_examples in prddd.db, redacted"]
+  person["prd label"] --> labels["labels in prddd.db"]
   attempts["attempts from events.jsonl"] --> derived["outcomeLabelsOf"]
   examples --> effective["effectiveLabelsOf"]
   labels --> effective
@@ -3588,7 +3588,7 @@ Tests:
 - No current judgment of that question, or no stored example for its input: `t3 has no stored example of its size judgment. Run prd judge --fresh.` A plain `prd judge` would keep the judgment without a call and store nothing, so the message names `--fresh`.
 - An unset `user.name`.
 
-**Writes.** The command writes only the `labels` table in `cairn.db`. It never touches `manifest.json`, `spec.md`, `spec.json`, `judgments.json` or `events.jsonl`.
+**Writes.** The command writes only the `labels` table in `prddd.db`. It never touches `manifest.json`, `spec.md`, `spec.json`, `judgments.json` or `events.jsonl`.
 
 **Not an agent tool.** `label` joins `humanOnly` in `operations.ts`. A label records a `human:` actor, so it is not exposed as an agent tool. That is my choice.
 
@@ -3655,7 +3655,7 @@ Tests:
 - Files: `packages/cli/src/commands/labels.ts`, `packages/cli/src/commands/index.ts`, `packages/cli/src/main.ts`, `packages/contract/src/labels.ts`, `.gitignore`, `packages/cli/test/labels-export.test.ts`
 - Depends on: `spec.judging.labels.outcome-labels`, `spec.refactors.atomic-writes`
 
-`prd labels export [--out <file>]` writes JSON Lines, one labelled example per line. The default file is `.cairn/labels.jsonl`, which `.gitignore` lists because it holds PRD and spec text. The file is written with `replaceFile`, and the command prints its path and the number of examples.
+`prd labels export [--out <file>]` writes JSON Lines, one labelled example per line. The default file is `.prddd/labels.jsonl`, which `.gitignore` lists because it holds PRD and spec text. The file is written with `replaceFile`, and the command prints its path and the number of examples.
 
 ```ts
 LabelledExample = {
@@ -3856,7 +3856,7 @@ Add `failed`: `running` goes there on `fail`, and `start` takes it back to `runn
 ### Derivation {#spec.status.derivation}
 
 - Implements: `prd.orchestrator-contract`, `prd.human-gates`
-- Files: `packages/core/src/derive.ts`, `packages/contract/src/backfill.ts`, `.cairn/backfill.json`, `.cairn/events.jsonl`
+- Files: `packages/core/src/derive.ts`, `packages/contract/src/backfill.ts`, `.prddd/backfill.json`, `.prddd/events.jsonl`
 - Depends on: `spec.status.task-machine`, `spec.contract.events`, `spec.contract.trailers`, `spec.gates.detection`
 
 `derive(manifest, sections, config, events, commits, backfill, items)` recomputes every task from scratch each time:
@@ -3872,7 +3872,7 @@ Anything the machine ignores becomes a warning in the result, not an error: an i
 
 A `pending` task with a `blocked_on_human` task below it is marked `waiting`, so the viewer can show why it has not started.
 
-This repo built its first tasks before their commits carried trailers. `.cairn/backfill.json` maps each of those commits on `main` to its task, once: `{ version: 1, commits: Record<Sha, TaskId> }`, decoded by the contract's `Backfill` in `backfill.ts`. `loadBackfill` reads it; an absent file is an empty backfill, and a key that is not a full sha is a `MalformedFile` error, not dropped. `.cairn/events.jsonl` holds no `landed` line.
+This repo built its first tasks before their commits carried trailers. `.prddd/backfill.json` maps each of those commits on `main` to its task, once: `{ version: 1, commits: Record<Sha, TaskId> }`, decoded by the contract's `Backfill` in `backfill.ts`. `loadBackfill` reads it; an absent file is an empty backfill, and a key that is not a full sha is a `MalformedFile` error, not dropped. `.prddd/events.jsonl` holds no `landed` line.
 
 ### Section rollup {#spec.status.section-rollup}
 
@@ -3908,7 +3908,7 @@ A section's status comes from the tasks linked to it or to any section under it.
 - Files: `scripts/trailers/commit-msg.ts`, `scripts/trailers/commit-msg.test.ts`, `lefthook.yml`, `package.json`, `AGENTS.md`
 - Depends on: `spec.contract.trailers`
 
-Landing is read from trailers, so a task commit without them never lands; only a commit from before the trailers, which `.cairn/backfill.json` names, lands without one. A `commit-msg` hook in `lefthook.yml` runs `scripts/trailers/commit-msg.ts` on the message. On a branch that is a task's `branch` in `.cairn/manifest.json`, it refuses a message without exactly one `Cairn-Task` trailer naming that task and at least one `Cairn-Section` trailer naming a spec section the task lists, and says which trailers to add. `Cairn-Session` is not required, since agents in this repo have no session ID in the form the contract takes. On any other branch, or with no branch checked out, as in a rebase, it passes. `AGENTS.md` says which trailers a task commit carries.
+Landing is read from trailers, so a task commit without them never lands; only a commit from before the trailers, which `.prddd/backfill.json` names, lands without one. A `commit-msg` hook in `lefthook.yml` runs `scripts/trailers/commit-msg.ts` on the message. On a branch that is a task's `branch` in `.prddd/manifest.json`, it refuses a message without exactly one `Cairn-Task` trailer naming that task and at least one `Cairn-Section` trailer naming a spec section the task lists, and says which trailers to add. `Cairn-Session` is not required, since agents in this repo have no session ID in the form the contract takes. On any other branch, or with no branch checked out, as in a rebase, it passes. `AGENTS.md` says which trailers a task commit carries.
 
 ### Attempts {#spec.status.attempts}
 
@@ -4028,7 +4028,7 @@ Nothing is written, and nothing leaves the machine.
 
 Tests:
 
-- A temporary `.cairn/` with scripted events prints the rows with task counts.
+- A temporary `.prddd/` with scripted events prints the rows with task counts.
 - A subscription attempt appears with its tokens, is left out of cost, and the row says how many attempts were left out. This is the acceptance criterion.
 - `--json` decodes through its schema.
 
@@ -4159,7 +4159,7 @@ Tests:
 
 `TraceStore` is a service over Effect SQL's `SqlClient`, from `@effect/sql-sqlite-node`, which runs on `node:sqlite`, so there is no native dependency. Queries are `SqlClient` tagged templates, and rows decode through Effect Schema, so a row that does not match is a typed error, not a cast.
 
-The live layer is `SqliteClient.layer` on `.cairn/cairn.db`; the test layer is the same client on `:memory:`. The client opens with `journal_mode = WAL` and a five-second busy timeout, its defaults, because tasks running in parallel store sessions at the same time.
+The live layer is `SqliteClient.layer` on `.prddd/prddd.db`; the test layer is the same client on `:memory:`. The client opens with `journal_mode = WAL` and a five-second busy timeout, its defaults, because tasks running in parallel store sessions at the same time.
 
 Migrations are Effect modules named `NNNN_<name>.ts` in `packages/cli/src/migrations/`, each exporting an Effect that runs its SQL. `SqliteMigrator.layer` runs them through `Migrator.fromRecord`, so a bundled CLI needs no directory scan, and records what has run in its own table. A migration is never edited once it lands; a change is a new migration.
 
@@ -4181,7 +4181,7 @@ create table sessions (
 
 Notes are not stored yet. A note in the PRD (`prd.viewer.notes`) has a deep-link anchor and an open or resolved state, and can be about a section or a task that has no session, so its table waits for the notes and deep-link work to be planned and comes in its own migration. Until then `Session.notes` is empty.
 
-`cairn.db` is gitignored: even redacted, session logs stay on the machine that made them.
+`prddd.db` is gitignored: even redacted, session logs stay on the machine that made them.
 
 ### Redaction {#spec.sessions.redaction}
 
@@ -4257,7 +4257,7 @@ flowchart LR
   total --> trace["TraceTask.usage"]
 ```
 
-`prd session put --task t1 --id s_x --format codex < rollout.jsonl` stores a Codex rollout the way it stores a Claude Code log: redacted, under the session ID. That explicit linking is the only way a Codex session enters `cairn.db`.
+`prd session put --task t1 --id s_x --format codex < rollout.jsonl` stores a Codex rollout the way it stores a Claude Code log: redacted, under the session ID. That explicit linking is the only way a Codex session enters `prddd.db`.
 
 `codexUsageOf(log)` is pure. Read a real rollout on the machine before writing it, and trim one into the fixture. Field names are checked against that fixture, not assumed.
 
@@ -4357,7 +4357,7 @@ The allowance identity is `<subscription id>:<window>`, for each window the prov
 
 - Account use is each allowance's latest snapshot, giving used and remaining percent and the time it was observed. It is labelled `Account (all use)`.
 - A session's consumption is the change between its first and last snapshots in the same allowance and the same `resets_at`. A reset between them splits the change at the reset, and no part of it can be negative. A fall within one window is treated as a missing snapshot.
-- Consumption is attributable only when the subscription is `exclusive` and no other session in `cairn.db` using the same allowance overlaps it in time. Otherwise the session's share is `null`, and the account change is shown as context. prddd cannot see other devices or products, so without `exclusive` no share is claimed. That rule is my choice.
+- Consumption is attributable only when the subscription is `exclusive` and no other session in `prddd.db` using the same allowance overlaps it in time. Otherwise the session's share is `null`, and the account change is shown as context. prddd cannot see other devices or products, so without `exclusive` no share is claimed. That rule is my choice.
 - The provider reports whole or rounded percents, so each share carries a note: `±1 point: Codex reports whole percents`.
 
 Allocation. `allocationOf(subscription, period, sessions)` is pure. When a fee is configured, the period's budget is `amount × share`. It is spread over the period's sessions on that subscription in proportion to their API-equivalent estimates.
@@ -4367,7 +4367,7 @@ Allocation. `allocationOf(subscription, period, sessions)` is pure. When a fee i
 - The method is stated: `fee × share, in proportion to API-equivalent estimates, <n> sessions`.
 - It is labelled `Allocated subscription cost`. It is neither a provider charge nor allowance consumed, and it sets no cap.
 
-All of this stays in `cairn.db` and in the private trace fields (see `spec.contract.usage-in-the-trace`).
+All of this stays in `prddd.db` and in the private trace fields (see `spec.contract.usage-in-the-trace`).
 
 Tests:
 
@@ -4536,9 +4536,9 @@ Tests:
 - Implements: `prd.cli`, `prd.repo-layout`, `prd.cli.init`
 - Files: `packages/cli/src/main.ts`, `packages/cli/src/commands/init.ts`, `packages/cli/package.json`
 
-One `prd` binary built with `effect/cli`. Each command finds `.cairn/` in the repo's main checkout, from `git rev-parse --path-format=absolute --git-common-dir`, not from the current worktree. Commands run inside a worktree read and write the same `events.jsonl` and `cairn.db` as everyone else.
+One `prd` binary built with `effect/cli`. Each command finds `.prddd/` in the repo's main checkout, from `git rev-parse --path-format=absolute --git-common-dir`, not from the current worktree. Commands run inside a worktree read and write the same `events.jsonl` and `prddd.db` as everyone else.
 
-`prd init` creates `.cairn/` with a PRD template, an empty `events.jsonl` and a `config.json` that lists the default `humanPaths` for the project to edit, and adds `.cairn/cairn.db` to `.gitignore`. It refuses to overwrite an existing `.cairn/`. A `.gitignore` that is a symbolic link fails it with `file-error`, and no `.cairn/` is made.
+`prd init` creates `.prddd/` with a PRD template, an empty `events.jsonl` and a `config.json` that lists the default `humanPaths` for the project to edit, and adds `.prddd/prddd.db` to `.gitignore`. It refuses to overwrite an existing `.prddd/`. A `.gitignore` that is a symbolic link fails it with `file-error`, and no `.prddd/` is made.
 
 ### `prd link` {#spec.cli.cairn-link}
 
@@ -4584,7 +4584,7 @@ Agents. `AGENTS.md` says that a pull request description, a gate notice and a bo
 
 Board posts follow the same rule once there is a message board adapter.
 
-Tests, in `link.test.ts`, with the in-memory `Git` layer and a temporary `.cairn/`:
+Tests, in `link.test.ts`, with the in-memory `Git` layer and a temporary `.prddd/`:
 
 - The PRD's example prints the path above, with the task's newest commit as the head, and that path decodes through `LinkFromPath` to the same steps.
 - `t74 prd.code-view` and `prd.code-view t74` print their steps in the order given.
@@ -4608,7 +4608,7 @@ The docs site serves the person setting prddd up and the agents working in a rep
 `reference.ts` runs at build time and writes pages that are not committed:
 
 - One CLI page per command: its usage line, description, options with their types and defaults, and subcommands.
-- One page per file in `.cairn/`. The JSON files come from the contract's generated JSON Schema: each field's name, type, whether it is required, its default and its description annotation. The generation in `spec.contract.javascript-entry` adds `judgments`, `spec-index` and `trace`. A field with no description shows `—`, and the build prints a warning naming it. `prd.md`, `spec.md` and `cairn.db` have pages written by hand.
+- One page per file in `.prddd/`. The JSON files come from the contract's generated JSON Schema: each field's name, type, whether it is required, its default and its description annotation. The generation in `spec.contract.javascript-entry` adds `judgments`, `spec-index` and `trace`. A field with no description shows `—`, and the build prints a warning naming it. `prd.md`, `spec.md` and `prddd.db` have pages written by hand.
 
 `check-pages.ts` fails the build when a page names a command in backticks (`` `prd <word>` ``) that `commands` does not have: `getting-started.md:12 names prd foo, which no longer exists`.
 
@@ -4717,7 +4717,7 @@ OperationError = {
   message: string
   hint: string // the next thing to do: "Call init first." / "Run prd plan again."
   field: string | null // the input field path, for invalid-input
-  changed: Array<string> // files the operation had already written, relative to the repo root; note-add also records .cairn/cairn.db#notes/<id>, a note in the database, not a file
+  changed: Array<string> // files the operation had already written, relative to the repo root; note-add also records .prddd/prddd.db#notes/<id>, a note in the database, not a file
 }
 
 Finding = { rule: string; severity: "error" | "warning"; file: string; line: number; message: string } // moved here from core's lint.ts, which now imports it
@@ -4742,19 +4742,19 @@ This section adds four operations:
 `runOperation(op, rawInput)` in `packages/cli/src/operations/run.ts` is the only entry point both adapters call:
 
 1. Decode the input with `op.input`. A failure is `invalid-input`, with the field path.
-2. Unless the operation is `init`, check that `.cairn/` exists. If it does not, fail with `not-initialized` and the hint `Call init first.`.
+2. Unless the operation is `init`, check that `.prddd/` exists. If it does not, fail with `not-initialized` and the hint `Call init first.`.
 3. Run the operation with an `OperationContext` service. Its `progress(message, done?, total?)` reports progress, and its `WriteLog` records what was written.
 4. Map every typed error the commands already raise to an `OperationError` in `errorOf`. Each error gets one code, and the existing message becomes `message`. A defect is `internal`. The error declares its own code, not `errorOf`: each error a command can fail with implements `Operational`, a protocol in `operations.ts` whose one method returns the error's `code`, `hint` and `field`, and `errorOf` reads that method. `runOperation` takes the command's effect with `Operational` as its error type, so a command that can fail with an error that declares no code does not compile (see `spec.refactors.errors-that-render-themselves`).
 
 Writes. Every file an operation writes goes through `writeFileAtomic(path, bytes)` in `write-log.ts`. It writes the file with `replaceFile`, which stages it in a scoped directory beside the target and renames it into place, and then records the path in the `WriteLog` (see `spec.refactors.atomic-writes`). The commands in this section stop writing through `FileSystem` directly. A file is therefore never left half written, and an operation that fails or is interrupted reports exactly the files it replaced in `changed`.
 
-Operation log. A new migration adds `operations(id text primary key, name text, started_at text, ended_at text, outcome text, changed text)`. `runOperation` writes a row when it starts and closes the row with `ok`, `failed` or `interrupted`. When the process dies, the row stays open. A later migration adds `renewed_at`, a lease the owner renews every 10 seconds while the operation runs. An open row whose renewal is no more than 30 seconds old, and no more than 30 seconds ahead of the clock, has a live owner, whatever its PID, start time or origin, because PID numbers collide across PID namespaces, such as a container and its host sharing the checkout. A renewal further ahead was stamped before the clock was set back, and counts as lapsed. A renewal is stamped once it holds the database's write lock, and `status` judges every row's lease at the instant it took that lock. Once the lease lapses, or for a row with none, the owner is gone when the row has this process's PID and another origin, when its PID is not visible, or when its PID is visible with another start time. On the next `status` call from either interface, every row that is `interrupted`, or open with its owner gone, and has not been reported yet becomes a warning, `interrupted-operation`, that names its files. The row is then marked as reported. This is how a disconnect that left files written still gets reported. `init` writes its row once `cairn.db` exists, and renews its lease from the moment `.cairn/` is renamed into place.
+Operation log. A new migration adds `operations(id text primary key, name text, started_at text, ended_at text, outcome text, changed text)`. `runOperation` writes a row when it starts and closes the row with `ok`, `failed` or `interrupted`. When the process dies, the row stays open. A later migration adds `renewed_at`, a lease the owner renews every 10 seconds while the operation runs. An open row whose renewal is no more than 30 seconds old, and no more than 30 seconds ahead of the clock, has a live owner, whatever its PID, start time or origin, because PID numbers collide across PID namespaces, such as a container and its host sharing the checkout. A renewal further ahead was stamped before the clock was set back, and counts as lapsed. A renewal is stamped once it holds the database's write lock, and `status` judges every row's lease at the instant it took that lock. Once the lease lapses, or for a row with none, the owner is gone when the row has this process's PID and another origin, when its PID is not visible, or when its PID is visible with another start time. On the next `status` call from either interface, every row that is `interrupted`, or open with its owner gone, and has not been reported yet becomes a warning, `interrupted-operation`, that names its files. The row is then marked as reported. This is how a disconnect that left files written still gets reported. `init` writes its row once `prddd.db` exists, and renews its lease from the moment `.prddd/` is renamed into place.
 
 The commands `prd init`, `prd ids`, `prd lint` and `prd status` become adapters. Each one parses its options, calls `runOperation` and prints the result as it prints today. An `OperationError` prints to stderr as `error <code>: <message>`, followed by the hint, and exits 1.
 
 Tests:
 
-- `equivalence.ts` runs each case in `fixtures/agent-access/` two ways, each in its own copy of the fixture repository. One way is the CLI in process, with stdout and stderr captured. The other is a JSON leg: the input is encoded to JSON, decoded with the schema and run. The resulting `.cairn/` trees must be equal byte for byte, apart from `cairn.db`. Error `code` and `field` must also be equal. The cases are: init on an empty repository, init when `.cairn/` exists, ids with missing IDs, ids with `check: true`, lint on a clean plan, lint with an unmapped section, status, and status with an unknown task. The MCP server section adds a third leg over stdio. Proves prd.agent-access#v2.
+- `equivalence.ts` runs each case in `fixtures/agent-access/` two ways, each in its own copy of the fixture repository. One way is the CLI in process, with stdout and stderr captured. The other is a JSON leg: the input is encoded to JSON, decoded with the schema and run. The resulting `.prddd/` trees must be equal byte for byte, apart from `prddd.db`. Error `code` and `field` must also be equal. The cases are: init on an empty repository, init when `.prddd/` exists, ids with missing IDs, ids with `check: true`, lint on a clean plan, lint with an unmapped section, status, and status with an unknown task. The MCP server section adds a third leg over stdio. Proves prd.agent-access#v2.
 - An interrupted operation leaves no temporary file. Its result lists the files it renamed, and the next `status` reports it once.
 - No operation's `command` is in `humanOnly`.
 
@@ -4842,10 +4842,10 @@ CLI. `prd plan --json` runs `plan`, prints the `PlanResult` as JSON and exits 0,
 Tests, with the scripted `Planner` and `Judge` in a temporary repository:
 
 - `plan` on a PRD with drafts returns a statements decision. Continuing it returns a spec decision, and then a tasks decision. A yes writes a manifest that is field for field the reviewed `review.new`.
-- Editing `spec.md` after the spec decision makes `plan-continue` fail with `stale-decision`, naming `.cairn/spec.md`. Nothing is written. An explicit `--continue` at a terminal fails the same way.
+- Editing `spec.md` after the spec decision makes `plan-continue` fail with `stale-decision`, naming `.prddd/spec.md`. Nothing is written. An explicit `--continue` at a terminal fails the same way.
 - Using a decision twice fails with `decision-used`.
 - After the whole flow, `events.jsonl` is byte for byte unchanged, and a gated task is still `blocked_on_human` or `pending` as before. Proves prd.agent-access#v3.
-- The equivalence harness runs the flow through the CLI (`--json` and `--continue`) and the JSON leg on the same fixture, and gets the same `.cairn/` files and the same `stale-decision` failure. Proves prd.agent-access#v2.
+- The equivalence harness runs the flow through the CLI (`--json` and `--continue`) and the JSON leg on the same fixture, and gets the same `.prddd/` files and the same `stale-decision` failure. Proves prd.agent-access#v2.
 - The interactive `prd plan` tests in `spec.planning.cairn-plan` run through the terminal loop the command runs, over the scripted `Planner`. `plan` has no path without checkpoints; a dry run goes through them without stopping.
 
 #### MCP server {#spec.cli.agent-access.mcp-server}
@@ -4858,7 +4858,7 @@ Tests, with the scripted `Planner` and `Judge` in a temporary repository:
 
 Library. Read the declarations of the installed `effect` for `McpServer` in `effect/unstable/ai` before writing the server. If it has a stdio layer, progress notifications and request cancellation, the server uses it and prddd adds no dependency. If any of the three is missing, the server uses `@modelcontextprotocol/sdk` (MIT) at the version that is current that day, pinned exactly. Either way, the tests use the SDK's `Client` with `StdioClientTransport` as a dev dependency.
 
-Binding. At startup the command resolves the repository from `--repo`, or else from the working directory. It finds the main checkout the way every command does (see `spec.cli`). A directory outside a git repository exits 1 with a message on stderr before any protocol message is sent. `.cairn/` does not have to exist yet: `init` creates it, and other tools return `not-initialized` until it does. No tool input names a repository or a path to open, so a call cannot point the server anywhere else. File paths inside inputs, such as a link's file, are repo-relative strings that are validated and never opened.
+Binding. At startup the command resolves the repository from `--repo`, or else from the working directory. It finds the main checkout the way every command does (see `spec.cli`). A directory outside a git repository exits 1 with a message on stderr before any protocol message is sent. `.prddd/` does not have to exist yet: `init` creates it, and other tools return `not-initialized` until it does. No tool input names a repository or a path to open, so a call cannot point the server anywhere else. File paths inside inputs, such as a link's file, are repo-relative strings that are validated and never opened.
 
 Stdout carries protocol messages only:
 
@@ -4869,7 +4869,7 @@ Stdout carries protocol messages only:
 Tools come from a registry in `tools.ts`, a list of operations. Each tool has:
 
 - the operation's name, with `-` written as `_`;
-- a description that ends with one sentence for each effect: "Reads only.", "Writes files in .cairn/.", "Calls a model, which can cost money or subscription allowance." or "Writes outside this machine.";
+- a description that ends with one sentence for each effect: "Reads only.", "Writes files in .prddd/.", "Calls a model, which can cost money or subscription allowance." or "Writes outside this machine.";
 - `inputSchema` and `outputSchema`, generated from the contract schemas with `Schema.toJsonSchemaDocument`;
 - annotations: `readOnlyHint` when the effects are only `read`, `openWorldHint` with `model-cost` or `external-write`, `destructiveHint: false`, and `idempotentHint` for `read` operations and `ids`;
 - `_meta` with `prddd/effects` and `prddd/command`.
@@ -4891,10 +4891,10 @@ Progress and cancellation:
 
 Tests, in `mcp.test.ts`:
 
-- The equivalence harness gains a third leg. It starts `prd mcp` as a child process and sends each fixture case as a `tools/call` through the SDK client. The `.cairn/` trees and error codes must equal the CLI leg's. Proves prd.agent-access#v2.
+- The equivalence harness gains a third leg. It starts `prd mcp` as a child process and sends each fixture case as a `tools/call` through the SDK client. The `.prddd/` trees and error codes must equal the CLI leg's. Proves prd.agent-access#v2.
 - An end-to-end run in a fresh git repository, with a stub `claude` on a temporary `PATH` that answers from `fixtures/stub-claude/` (as `spec.models` tests the CLI source). The client only sends MCP requests and never runs a shell:
   1. `tools/list` returns exactly the registry's tools, with their schemas and effects.
-  2. `init` creates `.cairn/`, and the test writes a PRD into it, as a person would.
+  2. `init` creates `.prddd/`, and the test writes a PRD into it, as a person would.
   3. `ids` assigns the PRD's IDs.
   4. `plan` returns a statements decision, and `plan_continue` returns the spec decision and then the tasks decision.
   5. `plan_continue` with `yes` writes the manifest.
@@ -4924,8 +4924,8 @@ As each of these commands ships, it gets its operation and its tool. They are in
 | `serve-stop`   | (stopping `prd serve`) | `{}`                                                      | `{ stopped: boolean }`                          | `read`                      |
 
 - `note-add` calls a model to label the note only when a judge is configured. Without a judge it stores the note without a label.
-- `note-add` stores the note and records `.cairn/cairn.db#notes/<id>` in the operation's changes in one uninterruptible step, so an interrupted call reports the note and a retry does not store it twice.
-- `prd link` and `prd note add` check for `.cairn/` before they read the plan, so an uninitialized repository gets `not-initialized` and its hint. `prd note add` with no anchor fails before it reads standard input. An anchor that does not resolve is `invalid-link` from both the CLI and MCP.
+- `note-add` stores the note and records `.prddd/prddd.db#notes/<id>` in the operation's changes in one uninterruptible step, so an interrupted call reports the note and a retry does not store it twice.
+- `prd link` and `prd note add` check for `.prddd/` before they read the plan, so an uninitialized repository gets `not-initialized` and its hint. `prd note add` with no anchor fails before it reads standard input. An anchor that does not resolve is `invalid-link` from both the CLI and MCP.
 - A `since` that is not an ISO date fails naming the `since` field. An unset judge key or token variable is named in `judge`'s error from both interfaces; a provider's own error text is not passed on.
 - `judge` reports progress for each model call it makes. The CLI prints it on stderr.
 - `link` and `note-add` build their URLs on the viewer `serve-start` started when one runs, and on `http://localhost:4310` otherwise.
@@ -4980,7 +4980,7 @@ This diagram shows the path from the files to the screen:
 
 ```mermaid
 flowchart LR
-  files[".cairn/ and git"] --> triggers["watchers and a 2 s poll"]
+  files[".prddd/ and git"] --> triggers["watchers and a 2 s poll"]
   triggers --> debounce["debounce 100 ms"]
   debounce --> hash["input hash unchanged? skip"]
   hash --> build["buildTrace, as prd status --json"]
@@ -5080,10 +5080,10 @@ Tests:
 
 `traceStream(root)` is a scoped `Stream<Result<Trace, TraceLoadError>>`. It follows the files the way the server builds `/api/trace`:
 
-1. `api.ts` exposes `traceInputsHash(input)`, the hash behind the `ETag`, and `buildTrace(notes)`, which reads the inputs once and returns them with their hash, computed the first time a caller reads it and then remembered, and the Trace, built only when a caller asks for it. The route, `traceStream` and `prd status --json` all build through it, and each passes its own notes reader: the route and `prd status --json` read `cairn.db`, as the sessions route does for its notes, and `traceStream` reads its private copy of it. A note row that does not decode is `NoteUnreadable`: the routes answer `500` with it and keep serving, the stream emits it as a `TraceLoadError`, and `prd status --json` exits with it.
+1. `api.ts` exposes `traceInputsHash(input)`, the hash behind the `ETag`, and `buildTrace(notes)`, which reads the inputs once and returns them with their hash, computed the first time a caller reads it and then remembered, and the Trace, built only when a caller asks for it. The route, `traceStream` and `prd status --json` all build through it, and each passes its own notes reader: the route and `prd status --json` read `prddd.db`, as the sessions route does for its notes, and `traceStream` reads its private copy of it. A note row that does not decode is `NoteUnreadable`: the routes answer `500` with it and keep serving, the stream emits it as a `TraceLoadError`, and `prd status --json` exits with it.
 2. Triggers:
-   - a `FileSystem.watch` on `.cairn/`;
-   - a `FileSystem.watch` on the git common directory's `refs/`, `packed-refs` and `HEAD`. The stream asks git for the common directory once the first trace has been built and emitted, as it starts the `.cairn/` watcher; when git fails or has not answered after two seconds, there is no such watcher and the poll sees what git changes;
+   - a `FileSystem.watch` on `.prddd/`;
+   - a `FileSystem.watch` on the git common directory's `refs/`, `packed-refs` and `HEAD`. The stream asks git for the common directory once the first trace has been built and emitted, as it starts the `.prddd/` watcher; when git fails or has not answered after two seconds, there is no such watcher and the poll sees what git changes;
    - a poll every two seconds, whose first tick comes two seconds after the triggers start, since the first build has already run.
 
    The poll catches what a watcher misses: a file replaced by a rewrite, or a laptop waking from sleep. A watcher that fails is re-armed every second, and the poll goes on meanwhile.
@@ -5210,7 +5210,7 @@ The terminal, in `terminal.ts`:
   - the one-second tick.
 - The loop folds Messages through `update`, runs Commands, and draws `view` after each batch, at most once per animation-length tick of 16 ms.
 - A listener only offers a Message to the loop's queue or interrupts the main fiber, and runs no effect of its own. Commands run in the loop's fiber. An effect a Node callback has to run is run with the command's services, `Scope` left out, and scoped on its own (see `spec.refactors.carrying-context`).
-- The trace stream it reads watches the `.cairn/` directory, never a single file. prddd replaces a file by renaming a new one over it, and a watcher on the old file would see nothing after the first write. The `.write-` staging directories that come and go there fall inside the stream's debounce (see `spec.refactors.atomic-writes`).
+- The trace stream it reads watches the `.prddd/` directory, never a single file. prddd replaces a file by renaming a new one over it, and a watcher on the old file would see nothing after the first write. The `.write-` staging directories that come and go there fall inside the stream's debounce (see `spec.refactors.atomic-writes`).
 
 Leaving:
 
@@ -5247,15 +5247,15 @@ It runs three checks, in order. Each one prints one line:
 
 ```text
 ok    git      git version 2.47.0, in /Users/ada/rinkside
-ok    config   .cairn/config.json decodes (planner: cli claude)
+ok    config   .prddd/config.json decodes (planner: cli claude)
 ok    planner  claude 2.1.3 is on PATH
 ```
 
 A failing line starts with `fail` and ends with what to run or set:
 
 ```text
-fail  config   No .cairn directory in /Users/ada/notes. Run prd init.
-fail  planner  ANTHROPIC_API_KEY is not set. Set it in the environment, or name another variable in planner.keyEnv in .cairn/config.json.
+fail  config   No .prddd directory in /Users/ada/notes. Run prd init.
+fail  planner  ANTHROPIC_API_KEY is not set. Set it in the environment, or name another variable in planner.keyEnv in .prddd/config.json.
 ```
 
 The command exits 0 when every line passes and 1 when any line fails, so a script can run it first. Lines are plain text with no colour. The words `ok` and `fail` carry the result.
@@ -5268,14 +5268,14 @@ Checks. `doctor.ts` defines `CheckResult = { name: "git" | "config" | "planner";
    - Git not found: `git was not found on PATH. Install git.`
    - Outside a repository, which git reports as not a git repository: `Not in a git repository. Run git init, or run prd doctor inside your repo.` A git that has not answered after five seconds: `git rev-parse timed out after 5 seconds. Run git rev-parse --git-common-dir and check why it hangs.` Any other error git returns prints git's own message on one line, with its advice: `git rev-parse failed: <git's message>. Run git rev-parse --git-common-dir and fix the reported error.`
 2. config
-   - The check looks for `.cairn/` in the main checkout. Outside a repository, it looks in the current directory.
-   - No `.cairn/`: `No .cairn directory in <dir>. Run prd init.`
-   - It decodes `.cairn/config.json` through the contract's `Config`. A decode failure prints the typed error, which names the file and the field path, then `Fix .cairn/config.json.`
+   - The check looks for `.prddd/` in the main checkout. Outside a repository, it looks in the current directory.
+   - No `.prddd/`: `No .prddd directory in <dir>. Run prd init.`
+   - It decodes `.prddd/config.json` through the contract's `Config`. A decode failure prints the typed error, which names the file and the field path, then `Fix .prddd/config.json.`
    - A missing `config.json` decodes to the defaults, as `spec.contract.config` says. It passes with `no config.json; using the defaults`. I chose to pass it because `prd plan` runs with the defaults, so nothing needs fixing.
 3. planner
-   - The check uses the decoded config. With no `.cairn/` it uses the defaults, so a fresh folder still learns whether its planner would work.
-   - When `config.json` does not decode, the line fails with `Cannot check the planner until .cairn/config.json decodes.`
-   - Source `cli`: the check runs `<planner.cli> --version` with a five-second timeout. A binary that cannot be started fails with the message `spec.models` gives, for example `claude was not found. Install Claude Code, or set planner.cli or planner.source in .cairn/config.json.` It does not check that the CLI is signed in, because that would take a model call.
+   - The check uses the decoded config. With no `.prddd/` it uses the defaults, so a fresh folder still learns whether its planner would work.
+   - When `config.json` does not decode, the line fails with `Cannot check the planner until .prddd/config.json decodes.`
+   - Source `cli`: the check runs `<planner.cli> --version` with a five-second timeout. A binary that cannot be started fails with the message `spec.models` gives, for example `claude was not found. Install Claude Code, or set planner.cli or planner.source in .prddd/config.json.` It does not check that the CLI is signed in, because that would take a model call.
    - Source `api`, key: the variable is `planner.keyEnv`, or else the provider's default from the table in `spec.models`.
      - Unset or empty: the line fails, naming the variable.
      - Provider `openai-compatible` with no key: it passes with `no key needed for openai-compatible`, since a local endpoint takes none.
@@ -5284,7 +5284,7 @@ Checks. `doctor.ts` defines `CheckResult = { name: "git" | "config" | "planner";
 
 The judge is not checked, because the PRD asks only about the planner. `prd plan` already says when judging is skipped.
 
-Wiring. `commands/doctor.ts` runs the three checks and prints `formatChecks(results)`, which is pure and pads the names into columns. When a check fails, the command then fails with `DoctorFailed`, a typed failure the runtime does not log and turns into exit status 1. The command is in the `commands` list in `commands/index.ts`, so the docs reference picks it up with no page edited (see `spec.cli.documentation.reference-from-code`). Unlike the other commands, `main.ts` runs it without first requiring `.cairn/`. It is not an operation or an MCP tool in this section.
+Wiring. `commands/doctor.ts` runs the three checks and prints `formatChecks(results)`, which is pure and pads the names into columns. When a check fails, the command then fails with `DoctorFailed`, a typed failure the runtime does not log and turns into exit status 1. The command is in the `commands` list in `commands/index.ts`, so the docs reference picks it up with no page edited (see `spec.cli.documentation.reference-from-code`). Unlike the other commands, `main.ts` runs it without first requiring `.prddd/`. It is not an operation or an MCP tool in this section.
 
 Tests, in `doctor.test.ts`:
 
@@ -5293,8 +5293,8 @@ Tests, in `doctor.test.ts`:
 
 Tests:
 
-- In a git repository whose `.cairn/config.json` decodes and names the `cli` source with `claude`, and with the stub `claude` on `PATH`, the output is one `ok` line each for git, config and planner, and the exit code is 0. (proves prd.cli.doctor#v1)
-- In a folder with no `.cairn/`, the config line fails and contains `Run prd init`, and the exit code is non-zero. (proves prd.cli.doctor#v2)
+- In a git repository whose `.prddd/config.json` decodes and names the `cli` source with `claude`, and with the stub `claude` on `PATH`, the output is one `ok` line each for git, config and planner, and the exit code is 0. (proves prd.cli.doctor#v1)
+- In a folder with no `.prddd/`, the config line fails and contains `Run prd init`, and the exit code is non-zero. (proves prd.cli.doctor#v2)
 - With `planner.source: "api"`, `provider: "anthropic"`, a model, and no `ANTHROPIC_API_KEY` in the environment, the planner line fails and names `ANTHROPIC_API_KEY`. The git and config lines still print, and the exit code is non-zero. (proves prd.cli.doctor#v3)
 - `planner.keyEnv: "MY_KEY"` unset names `MY_KEY`. `openai-compatible` with no key passes. A `planner.gatewayTokenEnv` whose variable is unset fails, naming it.
 - A config with a bad field fails the config line naming the field. The planner line says it cannot check until the config decodes.
@@ -5336,8 +5336,8 @@ Writing the files. `agentFilesOf(root, shipped)` in `agent-files.ts` returns, fo
 
 `prd init`. The `init` operation's input becomes `{ agentFiles: boolean }`, `true` unless `--no-agent-files` is passed, and its output gains `agentFiles: Array<{ path, change }>`.
 
-- In a repo with no `.cairn/`, init builds `.cairn/` and updates `.gitignore` as `spec.cli` and `spec.refactors.atomic-writes` say, and then, with `agentFiles`, writes the two files. They are written after the rename, so an init that loses a race to another writes none of them.
-- In a repo whose `.cairn/` exists, init with `agentFiles` refreshes the two files and touches nothing else: not `.cairn/`, not `.gitignore`. It prints one line per file, such as `updated  .claude/skills/cairn/SKILL.md`, and exits 0. With `--no-agent-files` it fails with `AlreadyInitialized` as before.
+- In a repo with no `.prddd/`, init builds `.prddd/` and updates `.gitignore` as `spec.cli` and `spec.refactors.atomic-writes` say, and then, with `agentFiles`, writes the two files. They are written after the rename, so an init that loses a race to another writes none of them.
+- In a repo whose `.prddd/` exists, init with `agentFiles` refreshes the two files and touches nothing else: not `.prddd/`, not `.gitignore`. It prints one line per file, such as `updated  .claude/skills/cairn/SKILL.md`, and exits 0. With `--no-agent-files` it fails with `AlreadyInitialized` as before.
 - `--no-agent-files` on a new repo writes neither file.
 
 `prd doctor` gains a fourth check, `agent-files`, after the planner. It compares the repo's `.claude/skills/cairn/SKILL.md` with the shipped skill, byte for byte, and `agentBlockOf(AGENTS.md)` with the shipped block, ignoring line endings.
@@ -5360,8 +5360,8 @@ Tests:
   - A text with one marker fails with `AgentBlockBroken`.
 - In a new temporary git repo, `prd init` writes `.claude/skills/cairn/SKILL.md` equal to the shipped skill, whose frontmatter decodes with `name: cairn`, a non-empty `description`, and a directory named for the skill, which is how Claude Code finds a project skill. It also writes an `AGENTS.md` whose block names `.claude/skills/cairn/SKILL.md`. (proves prd.cli.init.agent-files#v1)
 - In a repo whose `AGENTS.md` holds the fixture text from `fixtures/agent-files/`, with no trailing newline and CRLF endings, `prd init` adds the block and the bytes before it are the fixture's own, followed by one CRLF. A second `prd init` prints `unchanged` for both files and leaves every file in the repo byte for byte as it was, its modification times included. (proves prd.cli.init.agent-files#v2)
-- In an initialized repo, the test overwrites `.claude/skills/cairn/SKILL.md` with an older shipped skill from the fixtures, as an upgrade of prddd would leave it. `prd doctor` prints a `warn` line naming that file as out of date and still exits 0. `prd init` then prints `updated  .claude/skills/cairn/SKILL.md`, the file equals the shipped skill, `prd doctor` prints `ok` for `agent-files`, and every file under `.cairn/` is byte for byte as it was before. (proves prd.cli.init.agent-files#v3)
-- `prd init --no-agent-files` in a new repo writes `.cairn/` and neither agent file. Run in an initialized repo, it fails with `AlreadyInitialized`.
+- In an initialized repo, the test overwrites `.claude/skills/cairn/SKILL.md` with an older shipped skill from the fixtures, as an upgrade of prddd would leave it. `prd doctor` prints a `warn` line naming that file as out of date and still exits 0. `prd init` then prints `updated  .claude/skills/cairn/SKILL.md`, the file equals the shipped skill, `prd doctor` prints `ok` for `agent-files`, and every file under `.prddd/` is byte for byte as it was before. (proves prd.cli.init.agent-files#v3)
+- `prd init --no-agent-files` in a new repo writes `.prddd/` and neither agent file. Run in an initialized repo, it fails with `AlreadyInitialized`.
 - An `AGENTS.md` that links to `CLAUDE.md` in the repo leaves the link in place and writes the block into `CLAUDE.md`. A link to a file outside the checkout fails with `file-error` and leaves the target unchanged.
 - An `AGENTS.md` with only the opening marker fails, names its line, and leaves `AGENTS.md` unchanged.
 
@@ -5394,7 +5394,7 @@ Done when:
 - Opening the link to `prd.launch.workspaces#v3` scrolls the PRD to that statement ... (proved by spec.contract.links.statement-step#t2)
 
 Spec sections:
-- spec.contract.links.statement-step · .cairn/spec.md lines 512–540
+- spec.contract.links.statement-step · .prddd/spec.md lines 512–540
 
 Files the plan expects:
 - packages/contract/src/link.ts
@@ -5413,12 +5413,12 @@ Cairn-Section: spec.contract.links.statement-step
 - Trailers: `Cairn-Task` and one `Cairn-Section` per spec section, in the order `formatTrailers` writes them. These are the trailers the commit-msg hook asks for (see `spec.status.trailer-check`). `Cairn-Session` is not printed: the orchestrator adds it when it gives the session an ID.
 - Viewer: `base` followed by the link path of `[{ kind: "task", id }]` from `LinkFromPath`, as `prd link <task>` prints it. `base` is `http://localhost:4310` unless `--base` gives another, and `--base ""` prints the path alone.
 
-The repo's steps. When `.cairn/brief.md` exists, its text follows the plan's part as it is, after a line reading `---`. prddd adds no steps of its own, before or after it, and does not read the file's text beyond printing it. With no `.cairn/brief.md`, the output ends with the plan's part.
+The repo's steps. When `.prddd/brief.md` exists, its text follows the plan's part as it is, after a line reading `---`. prddd adds no steps of its own, before or after it, and does not read the file's text beyond printing it. With no `.prddd/brief.md`, the output ends with the plan's part.
 
 The command.
 
 - `prd brief <task>...` takes one or more task IDs. `--json` prints `{ tasks: Array<BriefTask>, steps: string | null, markdown: string }` instead, where `BriefTask` holds each field above.
-- An unknown ID prints `Unknown task t999: .cairn/manifest.json has no such task.` on stderr, once per unknown ID, prints no brief, and exits 1.
+- An unknown ID prints `Unknown task t999: .prddd/manifest.json has no such task.` on stderr, once per unknown ID, prints no brief, and exits 1.
 - When every named task has landed, it prints `Every task named has landed.` and exits 0. That message is my choice.
 
 The operation. `brief` joins `operations.ts`, with input `{ tasks: NonEmptyArray<TaskId>; base: string | null }`, the `--json` shape as output, and the effect `read`. An unknown ID fails with `unknown-task`, naming the IDs in `message` and with the hint `Run prd status to list the plan's tasks.`. The tool registry lists it, so `prd mcp` serves it as `brief`, and the agent guide's generated table picks it up.
@@ -5432,8 +5432,8 @@ Tests:
   - For a single root, it returns exactly that stack's unlanded tasks.
   - In its order, every task comes after each selected task it needs.
   - Every spec range starts on its section's heading line, ends at or before the file's last line, and does not reach the next heading.
-- `prd brief t283` on a fixture copy of this repo's `.cairn/`, with `events.jsonl` cut so t283, t284 and t285 have not landed, and a `.cairn/brief.md` holding two steps, prints t283, t284 and t285 in that order. Each has its branch, its done-when statements, its spec sections with line ranges that match the headings' lines in the fixture's `spec.md`, and `Cairn-Task` and `Cairn-Section` lines. The output ends with `---` and the two steps, byte for byte. (proves prd.cli.brief#v1)
-- With no `.cairn/brief.md`, the same command prints the plan's part alone, with no `---` and nothing after the last task. `prd brief t999` prints `t999` on stderr, prints no brief and exits 1. (proves prd.cli.brief#v3)
+- `prd brief t283` on a fixture copy of this repo's `.prddd/`, with `events.jsonl` cut so t283, t284 and t285 have not landed, and a `.prddd/brief.md` holding two steps, prints t283, t284 and t285 in that order. Each has its branch, its done-when statements, its spec sections with line ranges that match the headings' lines in the fixture's `spec.md`, and `Cairn-Task` and `Cairn-Section` lines. The output ends with `---` and the two steps, byte for byte. (proves prd.cli.brief#v1)
+- With no `.prddd/brief.md`, the same command prints the plan's part alone, with no `---` and nothing after the last task. `prd brief t999` prints `t999` on stderr, prints no brief and exits 1. (proves prd.cli.brief#v3)
 - The trailer lines printed for a task, written as a commit message on that task's branch, pass `scripts/trailers/commit-msg.ts`.
 - A task with a draft statement shows it marked as a draft.
 - `prd brief t283 t285` prints those two and not t284.
@@ -5813,7 +5813,7 @@ Stack = {
 
 The canvas's task cards, with their branch, title, worktree and model band, and `stacksView` that draws them, go with the canvas (see `spec.viewer.canvas-removal`).
 
-Tests: properties in `stacks.test.ts` that every task is in exactly one stack; a child shares its parent's stack and sits one row above it; no two tasks in a box share a cell; a stack's level is above every stack it waits on, cycles aside; numbers follow root IDs; and the input order does not change the result. One test reads the Mermaid block from `.cairn/spec.md` and checks that `stacksOf` on `.cairn/manifest.json` gives the same labels with the same tasks in each, so a manifest change that is not redrawn fails `pnpm check`. A Scene test on the demo trace finds the boxes and their labels, a child chip in the row above its parent in the same box, the base branch bar, a gated chip, and for a pinned section its chips marked current and the count over the diagram.
+Tests: properties in `stacks.test.ts` that every task is in exactly one stack; a child shares its parent's stack and sits one row above it; no two tasks in a box share a cell; a stack's level is above every stack it waits on, cycles aside; numbers follow root IDs; and the input order does not change the result. One test reads the Mermaid block from `.prddd/spec.md` and checks that `stacksOf` on `.prddd/manifest.json` gives the same labels with the same tasks in each, so a manifest change that is not redrawn fails `pnpm check`. A Scene test on the demo trace finds the boxes and their labels, a child chip in the row above its parent in the same box, the base branch bar, a gated chip, and for a pinned section its chips marked current and the count over the diagram.
 
 Considered and left out: `@dagrejs/dagre` with compound nodes, which is how Mermaid lays out the diagram. It needs every node's size before it runs and returns absolute positions, so the view would place every chip by hand and measure twice. The rule above is short enough to compute directly, and CSS sizes the boxes.
 
@@ -6139,7 +6139,7 @@ Options:
 
 Code in a diff is syntax-highlighted. With the Highlights backend a diff uses the same lexers and the same light palette as fenced code in the documents (`spec.viewer.markdown-rendering`). Each file's language is the one `@pierre/diffs` infers from its path; a language with no lexer is plain text and keeps its added and removed marks. Highlighting happens inside the mount, which owns that DOM, so it needs no Message. `diffOptionsOf(style)` in `diff.ts` is pure and gives the options the mount passes, so a unit test can check them.
 
-The files touched by a human-gated path are listed first, in the list and in the tree, with the matching pattern as a label. Review notes from `cairn.db` can later use the same line annotations as the turn marks.
+The files touched by a human-gated path are listed first, in the list and in the tree, with the matching pattern as a label. Review notes from `prddd.db` can later use the same line annotations as the turn marks.
 
 Snabbdom hooks do not fire in Scene tests, so a Scene sees the mount element and not the diff inside it. Scene tests check the mount element's key and attributes. Unit tests check the patch-to-files step against real `git show` output, that several commits' patches give a file once per commit, and that `diffOptionsOf` names the Highlights backend and both themes.
 
@@ -6220,7 +6220,7 @@ Tests: a Scene test for a behaviour the reader keeps is moved to the reader, not
 - Files: `apps/viewer/src/demo.ts`, `apps/viewer/src/demo-trace.json`, `scripts/demo-patches/demo-patches.ts`, `apps/viewer/package.json`, `apps/viewer/src/load.ts`, `apps/viewer/src/update.ts`, `apps/viewer/src/view/diffView.ts`, `.github/workflows/ci.yml`, `.gitignore`
 - Depends on: `spec.contract.trace`, `spec.patch-routes`, `spec.viewer.diff-view`
 
-The demo and the deployed site load a `Trace` built from this repo's own `.cairn/` by `traceOf`, the builder `prd status --json` uses. This replaces the three hand-written rows in `demo.ts`. `pnpm demo-trace` builds it from the commits `git log HEAD` lists and `.cairn/backfill.json`, never from a branch name, so one commit gives the same file on every machine.
+The demo and the deployed site load a `Trace` built from this repo's own `.prddd/` by `traceOf`, the builder `prd status --json` uses. This replaces the three hand-written rows in `demo.ts`. `pnpm demo-trace` builds it from the commits `git log HEAD` lists and `.prddd/backfill.json`, never from a branch name, so one commit gives the same file on every machine.
 
 What ran. Until an orchestrator writes `model` and `reasoning` on its `running` events (see `spec.contract.events`), the demo trace's `running` events carry what the session records of the first builds say, for the tasks that have such an event: t6 sonnet low, t8 sonnet low, t9 sonnet medium, t10 sonnet medium, t13 sonnet low, t42 sonnet medium, t43 sonnet medium, t44 haiku low, t45 sonnet medium, t46 sonnet medium, t47 sonnet low, t48 sonnet medium, t49 sonnet medium, t50 sonnet high, t51 sonnet medium and t52 sonnet medium. Every other task shows the plan's choice as planned.
 
@@ -6930,7 +6930,7 @@ The test fails when an agent's `done` approves a gated task, or a landing skips 
 | PRD criterion                                                  | How it is checked                                                                                                                    |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Three or more stacked tasks on a RinkSide feature              | Dogfood run; `prd status` output kept with the feature                                                                               |
-| Trailers and resolvable sessions                               | `prd status` warns on a commit without trailers or with a session missing from `cairn.db`                                            |
+| Trailers and resolvable sessions                               | `prd status` warns on a commit without trailers or with a session missing from `prddd.db`                                            |
 | A migrations task is gated and blocks children                 | Derivation property test: no child leaves `pending` before a human approves its gated parent                                         |
 | Correct status and two clicks to commits                       | Rollup property tests; a Scene test clicks a section and then a commit                                                               |
 | Lint catches orphaned and unmapped sections                    | Lint tests for `unknown-section` and `unmapped-section`                                                                              |
@@ -6953,14 +6953,14 @@ The test fails when an agent's `done` approves a gated task, or a landing skips 
 
 - Implements: `prd.launch`
 
-This is prddd's hosted service. A person visits the site, signs up and lands in their own workspace. They do not enter payment details, open a Cloudflare account or deploy anything. One shared application serves every workspace. The same application, deployed into an operator's own Cloudflare account with billing off, is the self-hosted team offering (see `spec.hosted-launch.self-hosting`). The local CLI, `prd serve` and the files in `.cairn/` work as before and need no account. `prd connect` joins a repo to one hosted PRD (see `spec.hosted-launch.cairn-connect`).
+This is prddd's hosted service. A person visits the site, signs up and lands in their own workspace. They do not enter payment details, open a Cloudflare account or deploy anything. One shared application serves every workspace. The same application, deployed into an operator's own Cloudflare account with billing off, is the self-hosted team offering (see `spec.hosted-launch.self-hosting`). The local CLI, `prd serve` and the files in `.prddd/` work as before and need no account. `prd connect` joins a repo to one hosted PRD (see `spec.hosted-launch.cairn-connect`).
 
 `spec.scope` defers `prd.v2-multiplayer-on-cloudflare` apart from its Accounts section, which `spec.hosted-launch.cloudflare-sign-in` implements. The launch needs some of that architecture: accounts, one room per PRD, D1, R2 and the Alchemy deploy. Those parts are built here, as far as the `prd.launch` sections ask for them. The deferral still covers everything else:
 
 - simultaneous text editing and Loro;
 - carets and selections in presence;
 - code and sessions in the room;
-- syncing notes from `cairn.db`;
+- syncing notes from `prddd.db`;
 - attachments on comments;
 - remote MCP.
 
@@ -7934,22 +7934,22 @@ Tests:
 - Files: `packages/cli/src/commands/connect.ts`, `packages/cli/src/hosted-client.ts`, `packages/cli/src/credentials.ts`, `packages/cli/src/connect-sync.ts`, `packages/cli/src/commands/index.ts`, `packages/cli/src/main.ts`, `packages/contract/src/connect.ts`, `packages/cli/test/connect.test.ts`
 - Depends on: `spec.hosted-launch.agent-credentials-and-gate-approvals`, `spec.hosted-launch.revisions`, `spec.hosted-launch.document-directory`, `spec.cli`, `spec.server`, `spec.contract.javascript-entry`, `spec.status.cairn-status-and-cairn-approve`
 
-`prd connect` maps one repo's `.cairn/` to one hosted PRD.
+`prd connect` maps one repo's `.prddd/` to one hosted PRD.
 
 - `prd connect <address>` takes a PRD's address as copied from the browser. It reads the origin, the workspace and the document from it.
   - When the machine holds no session for that origin, it signs in with device authorization: it prints the code and the address and waits. When the hosted API refuses the stored session, the command signs in this way once more and retries. The consent page never fills the code in from its address; the person types it.
   - A local `prd.md` or `spec.md` that differs from the hosted revision refuses the connection, and nothing is written: no `connect.json` and no recorded connection.
-  - It writes `.cairn/connect.json`: `{ version: 1, origin, workspaceId, documentId, prd: { revision, hash }, spec: { revision, hash } | null, approvalsSeen: Array<string> }`. It does this through the PRD's current revision, then runs a first sync.
+  - It writes `.prddd/connect.json`: `{ version: 1, origin, workspaceId, documentId, prd: { revision, hash }, spec: { revision, hash } | null, approvalsSeen: Array<string> }`. It does this through the PRD's current revision, then runs a first sync.
   - It records the repo's remote URL, when `git remote get-url origin` has one, in `connections`.
 - `prd connect agent <name> [--actions progress,comment]` creates an agent for this PRD with the person's session and stores its token.
 - Credentials live in `~/.config/cairn/credentials.json`, or `%APPDATA%\cairn\credentials.json` on Windows, with mode 0600. Each origin holds a person's session and agent tokens, kept per PRD and name, so an agent named alike for another PRD on the same origin does not replace one. They are never in the repo. `PRDDD_AGENT_TOKEN` in the environment takes the stored agent's place, and is accepted only with `PRDDD_AGENT_ORIGIN` naming its origin. A process that writes the file holds a lock that records its owner, and a waiting process takes the lock over only when that owner process is gone.
-- `prd connect sync [--watch]` runs four steps. `--watch` runs them again whenever `.cairn/` changes, debounced by one second, and is what an orchestrator leaves running. The watcher is a stream the command's fiber consumes, not a callback, so each sync inherits the command's services; each is scoped on its own, so what one sync acquires is released before the next (see `spec.refactors.carrying-context`).
+- `prd connect sync [--watch]` runs four steps. `--watch` runs them again whenever `.prddd/` changes, debounced by one second, and is what an orchestrator leaves running. The watcher is a stream the command's fiber consumes, not a callback, so each sync inherits the command's services; each is scoped on its own, so what one sync acquires is released before the next (see `spec.refactors.carrying-context`).
 
 1. Documents, for `prd.md` and, once it exists, `spec.md`. A file is changed locally when its hash differs from `connect.json`. It is changed remotely when the hosted current revision differs from `connect.json`.
    - Neither changed: nothing happens.
    - Only the local file changed: it saves with `base` set to the recorded revision, and records the result.
    - Only the remote changed: it writes the hosted markdown to the file with `replaceFile`, and records it.
-   - Both changed, or a save comes back stale: it leaves the local file as it is, writes the hosted version to `.cairn/prd.hosted.md` (or `spec.hosted.md`), prints `Both .cairn/prd.md and the hosted PRD changed since the last sync. Merge them, then run prd connect sync.`, and exits 1.
+   - Both changed, or a save comes back stale: it leaves the local file as it is, writes the hosted version to `.prddd/prd.hosted.md` (or `spec.hosted.md`), prints `Both .prddd/prd.md and the hosted PRD changed since the last sync. Merge them, then run prd connect sync.`, and exits 1.
    - No step overwrites unsynced local text.
    - Every file a sync writes goes through `replaceFile`: the document, `connect.json`, and the conflict copy, which is the latest hosted text and replaces an older copy (see `spec.refactors.atomic-writes`).
 2. Events. Each line of `events.jsonl` has the ID SHA-256 of its bytes. The bridge sends the lines in batches of 500, with the agent's token when there is one and the person's session otherwise. The room skips IDs it has already stored, so resending after a drop or a rewrite of the file adds nothing.
@@ -8261,7 +8261,7 @@ The root `package.json` gains `dev:hosted`, which runs `scripts/dev-hosted/dev-h
 What the command does, in order:
 
 1. Find the checkout's root with `git rev-parse --show-toplevel`. This is the worktree's own root, not the main checkout's.
-2. Work out the data directory and the ports with `localPlanOf` (see `spec.hosted-launch.local-development.worktrees-and-agents`). The data directory is `<root>/.cairn-dev/hosted/`, and `.gitignore` lists `.cairn-dev/`.
+2. Work out the data directory and the ports with `localPlanOf` (see `spec.hosted-launch.local-development.worktrees-and-agents`). The data directory is `<root>/.prddd-dev/hosted/`, and `.gitignore` lists `.prddd-dev/`.
 3. With `--reset`, remove the data directory.
 4. Start `localRunner` on `apps/hosted/alchemy.run.ts` with `localSettings(origin)`, where `origin` is `http://localhost:<ports.web>`.
 5. Start the viewer: Vite's dev server on `apps/viewer` in `hosted` mode, on `ports.web`, with `PRDDD_DEV_WORKER` set to the Worker's address.
@@ -8278,7 +8278,7 @@ What it prints at step 8:
 prddd hosted, running locally
   open     http://localhost:4460
   worker   http://localhost:4461
-  data     .cairn-dev/hosted   (pnpm dev:hosted --reset starts from nothing)
+  data     .prddd-dev/hosted   (pnpm dev:hosted --reset starts from nothing)
   sign in as
     owner   owner@prddd.test
     member  member@prddd.test
@@ -8391,7 +8391,7 @@ Tests, in `local-stack.test.ts` unless another file is named:
 - A printed link is refused on its second use.
 - In `seed.test.ts`: `env-file.ts` turns GitHub on only with both of its values, ignores a `CLOUDFLARE_API_TOKEN` line, and returns nothing for a missing file.
 - In `seed.test.ts`: a data directory with no `seeded.json` is wiped before seeding.
-- In a temporary repo with a `.cairn/` and three event lines, `prd connect <the local address of "Launch plan">` signs in. The test approves the device code with the owner's session. `prd connect agent ci` and `prd connect sync` then run, and the room of "Launch plan" holds the three events with an `agent:` actor.
+- In a temporary repo with a `.prddd/` and three event lines, `prd connect <the local address of "Launch plan">` signs in. The test approves the device code with the owner's session. `prd connect agent ci` and `prd connect sync` then run, and the room of "Launch plan" holds the three events with an `agent:` actor.
 - In `connect.test.ts`: an `http://example.com` address is refused, naming the scheme.
 
 #### Worktrees and agents {#spec.hosted-launch.local-development.worktrees-and-agents}
@@ -8404,7 +8404,7 @@ Each git worktree is its own checkout directory, so each gets its own stack from
 
 `localPlanOf(root, isFree)` returns `{ dataDir, ports: { web, worker } }`:
 
-- `dataDir` is `<root>/.cairn-dev/hosted/`. It is inside the worktree, so two worktrees never share a database, a room or a bucket.
+- `dataDir` is `<root>/.prddd-dev/hosted/`. It is inside the worktree, so two worktrees never share a database, a room or a bucket.
 - Ports come in blocks of ten. The first block starts at `4400 + 10 × (n mod 400)`, where `n` is the first two bytes of the SHA-256 of the root's absolute path. `web` is the block's first port and `worker` its second. The rest are left for the local runtime's own needs.
 - When `isFree` says a port of the block is taken, the next block is tried, wrapping at 8400. With no free block after 400 tries the command exits 1 and says so.
 
@@ -8501,7 +8501,7 @@ Tests: the refactor changes no behaviour, so the tests it touches pass as they d
 - Implements: `prd.refactors.errors-that-render-themselves`
 - Files: `packages/cli/src/api.ts`, `packages/cli/src/trace-store.ts`, `packages/cli/src/serve.ts`, `packages/cli/test/api.test.ts`, `tsconfig.base.json`, `.agent_sources/effect/errors-that-render-themselves.md`, `.agent_sources/effect/checklist.md`, `.agent_sources/README.md`
 
-The routes in `api.ts` only fail, and each failure a caller can cause renders itself and sets `ErrorReporter.ignore`. `MalformedParams` is the `400` for a path parameter that does not decode, with what did not decode; `paramsOf` decodes each route's parameters into it. `RevisionUnknown` is the `404` for a SHA git does not have, and `SessionNotFound` in `trace-store.ts` the `404` for a session the store does not hold, each with its message. `GitFailed` renders the `500` with git's message that `spec.patch-routes` asks for, and is reported. Every other failure gets the server's empty `500` and is reported: a `.cairn/` file that is missing under `/api/trace`, a store that fails, and a stored session row that does not decode, which `sessionResponse` turns into a defect so it is not answered as the `400` of a malformed request. A note row that does not decode is `NoteUnreadable`, a `500` with the error as its JSON body, under both `/api/trace` and `/api/sessions/:id`.
+The routes in `api.ts` only fail, and each failure a caller can cause renders itself and sets `ErrorReporter.ignore`. `MalformedParams` is the `400` for a path parameter that does not decode, with what did not decode; `paramsOf` decodes each route's parameters into it. `RevisionUnknown` is the `404` for a SHA git does not have, and `SessionNotFound` in `trace-store.ts` the `404` for a session the store does not hold, each with its message. `GitFailed` renders the `500` with git's message that `spec.patch-routes` asks for, and is reported. Every other failure gets the server's empty `500` and is reported: a `.prddd/` file that is missing under `/api/trace`, a store that fails, and a stored session row that does not decode, which `sessionResponse` turns into a defect so it is not answered as the `400` of a malformed request. A note row that does not decode is `NoteUnreadable`, a `500` with the error as its JSON body, under both `/api/trace` and `/api/sessions/:id`.
 
 `ReportedFailures` in `serve.ts` is the server's `ErrorReporter`. It logs each reported cause as an error. The server calls it outside any fiber, so it logs with the context captured where its layer is built, without that layer's `Scope` (see `spec.refactors.carrying-context`).
 
@@ -8520,7 +8520,7 @@ Tests: `api.test.ts` serves the routes with `ReportedFailures` and a logger that
 
 The CLI writes move onto `replaceFile`: `prd ids`'s `prd.md` and `spec.md`; `prd plan`'s `manifest.json`, `spec.md`, `spec.json`, `judgments.json` and the `prd.md` it saves after each answer about a statement; and `prd judge`'s `judgments.json`. `prd status` writes nothing. `prd approve` still appends to `events.jsonl`.
 
-`prd init` checks that `.cairn/` is absent and reads `.gitignore` first, so a `.gitignore` it cannot read fails it before anything is written. It then builds `.cairn/` in a scoped `.init-` directory in the repository root and renames it to `.cairn/`. A rename that fails while `.cairn/` now exists is `AlreadyInitialized`, so an init that loses a race says so. Only after the rename does it read `.gitignore` again, keeping an edit made meanwhile, and write it with `replaceFile`.
+`prd init` checks that `.prddd/` is absent and reads `.gitignore` first, so a `.gitignore` it cannot read fails it before anything is written. It then builds `.prddd/` in a scoped `.init-` directory in the repository root and renames it to `.prddd/`. A rename that fails while `.prddd/` now exists is `AlreadyInitialized`, so an init that loses a race says so. Only after the rename does it read `.gitignore` again, keeping an edit made meanwhile, and write it with `replaceFile`.
 
 The dry run's in-memory `FileSystem` covers the staging calls. `makeTempDirectoryScoped` only returns a name, `chmod` on a staged file does nothing, and `rename` and `link` move what the run wrote. Asked to move or chmod a file the run did not write, it stops with a defect rather than touch the disk. `stat` reads the disk. A dry run still writes nothing.
 
@@ -8533,8 +8533,8 @@ Decisions:
 - The staging directory sits beside the target, not in the system's temporary directory, because a rename or a link fails across file systems.
 - The staging directory is scoped, so no path a write made outlives it, rather than a temporary file removed in an `ensuring`.
 - A replace keeps the old file's permission bits, so an executable or private file stays one.
-- `prd init` stages the whole directory, since `.cairn/` appearing at all is what the next init checks.
-- `prd init` keeps its check up front. A rename onto an empty `.cairn/` replaces it without an error, and one onto a directory that is not empty fails with `ENOTEMPTY`, which the platform reports as `Unknown`; that failure becomes `AlreadyInitialized` when `.cairn/` exists.
+- `prd init` stages the whole directory, since `.prddd/` appearing at all is what the next init checks.
+- `prd init` keeps its check up front. A rename onto an empty `.prddd/` replaces it without an error, and one onto a directory that is not empty fails with `ENOTEMPTY`, which the platform reports as `Unknown`; that failure becomes `AlreadyInitialized` when `.prddd/` exists.
 - `.gitignore` is written only after the rename succeeds, so an init that loses a race never touches it.
 - Appends are left alone. `events.jsonl` has several writers, and a replace would drop a line appended between the copy and the rename.
 - The Ratstack documents stay `fs.writeFile` until `replaceFile` has a form that takes bytes.
@@ -8545,7 +8545,7 @@ The sections still to build say where it applies to them: `spec.cli.agent-access
 Tests:
 
 - `atomic-write.test.ts` has a property that a replace keeps the new contents and the old mode. A missing file is created. A write that fails, and one that stalls and is then interrupted, leave the old file and no staging directory. A property checks that `createFile` refuses an existing file and keeps its bytes.
-- `init.test.ts`: an init that fails midway, one interrupted midway and one that cannot read `.gitignore` each leave no `.cairn/` and nothing staged. An init that races another keeps the winner's `.cairn/` and `.gitignore` and fails with `AlreadyInitialized`.
+- `init.test.ts`: an init that fails midway, one interrupted midway and one that cannot read `.gitignore` each leave no `.prddd/` and nothing staged. An init that races another keeps the winner's `.prddd/` and `.gitignore` and fails with `AlreadyInitialized`.
 - `plan-dry-run.test.ts` snapshots the recursive listing under the root as well as the bytes, so a staging directory left on disk fails it.
 - `gate.test.ts`: a second check replaces the record with a new inode and the same mode, and leaves no `.write-` entry in `.git`.
 

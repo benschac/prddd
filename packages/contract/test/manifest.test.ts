@@ -1,7 +1,7 @@
 import { expect, it } from "@effect/vitest";
 import { Array, Result, Schema, String, Struct } from "effect";
 
-import repoManifest from "../../../.cairn/manifest.json" with { type: "json" };
+import repoManifest from "../../../.prddd/manifest.json" with { type: "json" };
 import { GateReason, Manifest, ManifestTask } from "../src/index.ts";
 
 const decode = Schema.decodeUnknownResult(Manifest);
@@ -24,7 +24,7 @@ const gate = (reasons: ReadonlyArray<string>) => (t: typeof ManifestTask.Encoded
   humanGate: { reasons, required: true },
 });
 
-it("this repo's .cairn/manifest.json decodes", () => {
+it("this repo's .prddd/manifest.json decodes", () => {
   expect(Result.isSuccess(decode(repoManifest))).toBe(true);
 });
 

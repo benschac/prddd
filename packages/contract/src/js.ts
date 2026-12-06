@@ -1,8 +1,8 @@
 /**
  * What a JavaScript runner needs to read and write a prddd workspace without Effect: find the shared
- * `.cairn/` directory, decode its files, append events and format commit trailers. The parse
+ * `.prddd/` directory, decode its files, append events and format commit trailers. The parse
  * functions and `appendEvent` throw a `PrdddContractError` when their input does not match the
- * contract; `cairnDir` throws git's error outside a checkout.
+ * contract; `prdddDir` throws git's error outside a checkout.
  */
 import { execFileSync } from "node:child_process";
 import { closeSync, constants, fstatSync, openSync, readSync, writeSync } from "node:fs";
@@ -41,7 +41,7 @@ export {
    */
   migrateManifest,
   /**
-   * Decodes `.cairn/config.json`, filling in the defaults the contract gives. A setting with no
+   * Decodes `.prddd/config.json`, filling in the defaults the contract gives. A setting with no
    * default, such as `attempts.maxCostUsd`, stays absent when the file leaves it out.
    *
    * **Example** (Reading the defaults)
@@ -76,7 +76,7 @@ export {
    */
   parseEvent,
   /**
-   * Decodes `.cairn/manifest.json`: every task with its branch, parent, dependencies, spec sections
+   * Decodes `.prddd/manifest.json`: every task with its branch, parent, dependencies, spec sections
    * and gate.
    *
    * **Example** (Refusing a manifest with no tasks)
@@ -118,7 +118,7 @@ const NEWLINE = 10;
  * import { tmpdir } from "node:os"
  * import { join } from "node:path"
  *
- * // A runner writes to join(cairnDir(process.cwd()), "events.jsonl").
+ * // A runner writes to join(prdddDir(process.cwd()), "events.jsonl").
  * const dir = mkdtempSync(join(tmpdir(), "prddd-"))
  * try {
  *   const events = join(dir, "events.jsonl")
@@ -159,13 +159,13 @@ export const appendEvent = (path: string, event: unknown): void => {
 };
 
 /**
- * The main checkout's `.cairn/`, found from git's common directory the way the CLI does,
+ * The main checkout's `.prddd/`, found from git's common directory the way the CLI does,
  * so a linked worktree reaches the same directory as everyone else.
  *
  * **Example** (Finding the manifest from any worktree)
  *
  * ```ts
- * import { cairnDir } from "@prddd/contract/js"
+ * import { prdddDir } from "@prddd/contract/js"
  * import * as assert from "node:assert"
  * import { execFileSync } from "node:child_process"
  * import { mkdtempSync, rmSync } from "node:fs"
@@ -176,8 +176,8 @@ export const appendEvent = (path: string, event: unknown): void => {
  * try {
  *   execFileSync("git", ["init", "-q"], { cwd: repo })
  *   // A runner passes process.cwd(), from the main checkout or any of its worktrees.
- *   const manifest = join(cairnDir(repo), "manifest.json")
- *   assert.strictEqual(basename(dirname(manifest)), ".cairn")
+ *   const manifest = join(prdddDir(repo), "manifest.json")
+ *   assert.strictEqual(basename(dirname(manifest)), ".prddd")
  * } finally {
  *   rmSync(repo, { recursive: true, force: true })
  * }
@@ -185,7 +185,7 @@ export const appendEvent = (path: string, event: unknown): void => {
  *
  * @category workspace
  */
-export const cairnDir = (cwd: string): string => {
+export const prdddDir = (cwd: string): string => {
   const commonDir = String.trim(
     execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], {
       cwd,
@@ -199,5 +199,5 @@ export const cairnDir = (cwd: string): string => {
       path: "cwd",
     });
   }
-  return join(dirname(commonDir), ".cairn");
+  return join(dirname(commonDir), ".prddd");
 };

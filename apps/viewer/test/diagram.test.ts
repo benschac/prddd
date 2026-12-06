@@ -17,7 +17,7 @@ import {
 import { Message } from "../src/message.ts";
 import { data } from "./fixtures.ts";
 
-const spec = readFileSync(new URL("../../../.cairn/spec.md", import.meta.url), "utf8");
+const spec = readFileSync(new URL("../../../.prddd/spec.md", import.meta.url), "utf8");
 
 /** The first Mermaid block in the spec. */
 const specDiagram = Option.getOrThrow(

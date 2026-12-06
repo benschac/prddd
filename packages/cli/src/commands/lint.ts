@@ -7,7 +7,7 @@ import { reportOperationError } from "../operations/cli.ts";
 import type { Finding } from "@prddd/core/lint";
 import type { operations } from "@prddd/contract";
 
-import { CAIRN_DIRECTORY } from "../workspace.ts";
+import { PRDDD_DIRECTORY } from "../workspace.ts";
 
 /** `prd lint` found errors. Warnings alone do not fail it. */
 export class LintErrors extends Schema.TaggedError<LintErrors, { readonly brand: unique symbol }>()(
@@ -20,15 +20,15 @@ export class LintErrors extends Schema.TaggedError<LintErrors, { readonly brand:
   }
 }
 
-/** A finding as `prd lint` prints it: `file:line rule message`, the file under `.cairn/`, and no `:line` when it has none. */
+/** A finding as `prd lint` prints it: `file:line rule message`, the file under `.prddd/`, and no `:line` when it has none. */
 export const formatFinding = (finding: Finding): string =>
-  `${CAIRN_DIRECTORY}/${finding.file}${Option.match(finding.line, {
+  `${PRDDD_DIRECTORY}/${finding.file}${Option.match(finding.line, {
     onNone: () => "",
     onSome: (line) => `:${line}`,
   })} ${finding.rule} ${finding.message}`;
 
 /**
- * Lints the plan in `.cairn/` (see `spec.lint`) and prints each finding. There may be no
+ * Lints the plan in `.prddd/` (see `spec.lint`) and prints each finding. There may be no
  * `manifest.json` yet, and a missing `config.json` is the defaults. Fails with `LintErrors` when
  * any finding is an error; otherwise returns the findings, warnings included.
  */

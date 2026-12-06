@@ -91,11 +91,11 @@ it.effect("init in an empty repository creates exactly the cairn files", () =>
       yield* initIn(root);
       const files = yield* snapshot(root);
       expect(files).toEqual([
-        [".cairn", "<directory>"],
-        [".cairn/config.json", DEFAULT_CONFIG],
-        [".cairn/events.jsonl", ""],
-        [".cairn/prd.md", template],
         [".gitignore", `${IGNORED_LINE}\n`],
+        [".prddd", "<directory>"],
+        [".prddd/config.json", DEFAULT_CONFIG],
+        [".prddd/events.jsonl", ""],
+        [".prddd/prd.md", template],
       ]);
     }),
   ).pipe(Effect.provide(NodeServices.layer)),
@@ -181,14 +181,14 @@ it.effect(
     }),
 );
 
-it.effect("init refuses an existing .cairn/, changes nothing and fails with a typed error", () =>
+it.effect("init refuses an existing .prddd/, changes nothing and fails with a typed error", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* directoryOf;
-      yield* fs.makeDirectory(path.join(root, ".cairn"));
-      yield* fs.writeFileString(path.join(root, ".cairn", "prd.md"), "mine\n");
+      yield* fs.makeDirectory(path.join(root, ".prddd"));
+      yield* fs.writeFileString(path.join(root, ".prddd", "prd.md"), "mine\n");
       yield* fs.writeFileString(path.join(root, ".gitignore"), "node_modules\n");
       const before = yield* snapshot(root);
       const error = yield* Effect.flip(initIn(root));
@@ -199,7 +199,7 @@ it.effect("init refuses an existing .cairn/, changes nothing and fails with a ty
   ).pipe(Effect.provide(NodeServices.layer)),
 );
 
-/** The real file system, whose write of `config.json`, the last file of the new `.cairn/`, does `instead`. */
+/** The real file system, whose write of `config.json`, the last file of the new `.prddd/`, does `instead`. */
 const configWriteDoes = (
   instead: (
     disk: FileSystem.FileSystem,
@@ -220,7 +220,7 @@ const configWriteDoes = (
     }),
   );
 
-it.effect("init that fails midway leaves no .cairn/ and nothing staged", () =>
+it.effect("init that fails midway leaves no .prddd/ and nothing staged", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const root = yield* directoryOf;
@@ -238,12 +238,12 @@ it.effect("init that fails midway leaves no .cairn/ and nothing staged", () =>
       const again = yield* snapshot(root);
       expect(Exit.isFailure(exit)).toBe(true);
       expect(left).toEqual([]);
-      expect(Array.map(again, ([name]) => name)).toContain(".cairn/config.json");
+      expect(Array.map(again, ([name]) => name)).toContain(".prddd/config.json");
     }),
   ).pipe(Effect.provide(NodeServices.layer)),
 );
 
-it.effect("init that cannot read .gitignore fails before it makes .cairn/", () =>
+it.effect("init that cannot read .gitignore fails before it makes .prddd/", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -253,7 +253,7 @@ it.effect("init that cannot read .gitignore fails before it makes .cairn/", () =
       yield* fs.writeFileString(gitignore, "node_modules\n");
       yield* fs.chmod(gitignore, 0o000);
       const exit = yield* Effect.exit(initIn(root));
-      const made = yield* fs.exists(path.join(root, ".cairn"));
+      const made = yield* fs.exists(path.join(root, ".prddd"));
       const names = yield* fs.readDirectory(root);
       expect(Exit.isFailure(exit)).toBe(true);
       expect(made).toBe(false);
@@ -282,13 +282,13 @@ it.effect("init with a .gitignore that is a symbolic link fails with file-error"
         message: ".gitignore is not a regular file",
       });
       const kept = yield* fs.readFileString(target);
-      const made = yield* fs.exists(path.join(root, ".cairn"));
+      const made = yield* fs.exists(path.join(root, ".prddd"));
       expect([kept, made]).toEqual(["node_modules\n", false]);
     }),
   ).pipe(Effect.provide(NodeServices.layer)),
 );
 
-it.effect("init interrupted midway leaves no .cairn/ and nothing staged", () =>
+it.effect("init interrupted midway leaves no .prddd/ and nothing staged", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -301,7 +301,7 @@ it.effect("init interrupted midway leaves no .cairn/ and nothing staged", () =>
       const fiber = yield* Effect.forkChild(initIn(root).pipe(Effect.provide(stalling)));
       yield* Deferred.await(started);
       // prd.md and events.jsonl are written, but only in the staging directory.
-      const during = yield* fs.exists(path.join(root, ".cairn"));
+      const during = yield* fs.exists(path.join(root, ".prddd"));
       yield* Fiber.interrupt(fiber);
       const after = yield* snapshot(root);
       expect(during).toBe(false);
@@ -311,20 +311,20 @@ it.effect("init interrupted midway leaves no .cairn/ and nothing staged", () =>
 );
 
 it.effect(
-  "a .cairn/ made while init writes is kept with .gitignore, and init fails with AlreadyInitialized",
+  "a .prddd/ made while init writes is kept with .gitignore, and init fails with AlreadyInitialized",
   () =>
     Effect.scoped(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* directoryOf;
-        const theirs = path.join(root, ".cairn", "prd.md");
+        const theirs = path.join(root, ".prddd", "prd.md");
         const gitignore = path.join(root, ".gitignore");
         const ignored = `node_modules\n${IGNORED_LINE}\n.env\n`;
         // Another init gets there first, after this one checked, and the person edits .gitignore since.
         const racing = configWriteDoes((disk, file) =>
           disk
-            .makeDirectory(path.join(root, ".cairn"))
+            .makeDirectory(path.join(root, ".prddd"))
             .pipe(
               Effect.andThen(disk.writeFileString(theirs, "theirs\n")),
               Effect.andThen(disk.writeFileString(gitignore, ignored)),
@@ -333,7 +333,7 @@ it.effect(
         );
         const error = yield* Effect.flip(initIn(root).pipe(Effect.provide(racing)));
         const text = yield* fs.readFileString(theirs);
-        const names = yield* fs.readDirectory(path.join(root, ".cairn"));
+        const names = yield* fs.readDirectory(path.join(root, ".prddd"));
         const ignoring = yield* fs.readFileString(gitignore);
         expect(Schema.is(AlreadyInitialized)(error)).toBe(true);
         expect(text).toBe("theirs\n");
@@ -343,15 +343,15 @@ it.effect(
     ).pipe(Effect.provide(NodeServices.layer)),
 );
 
-it.effect("init renews its lease once its .cairn/ is in place, until it ends", () =>
+it.effect("init renews its lease once its .prddd/ is in place, until it ends", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const root = yield* directoryOf;
-      const directory = path.join(root, ".cairn");
+      const directory = path.join(root, ".prddd");
       const placed = yield* Deferred.make<void>();
       const proceed = yield* Deferred.make<void>();
-      // Init waits after it renames .cairn/ into place, before it looks at .gitignore again.
+      // Init waits after it renames .prddd/ into place, before it looks at .gitignore again.
       const waiting = Layer.effect(
         FileSystem.FileSystem,
         Effect.gen(function* () {
@@ -385,7 +385,7 @@ it.effect("init renews its lease once its .cairn/ is in place, until it ends", (
           Result: Schema.Struct({ renewedAt: Schema.Int }),
           execute: () => sql`SELECT renewed_at FROM operations`,
         })(undefined);
-      }).pipe(Effect.provide(sqliteClient(path.join(directory, "cairn.db"))));
+      }).pipe(Effect.provide(sqliteClient(path.join(directory, "prddd.db"))));
       const atRename = yield* renewedAt;
       yield* TestClock.adjust(Duration.seconds(10));
       const tenSecondsOn = yield* renewedAt;
@@ -419,8 +419,8 @@ it.effect("the main checkout comes from git's common directory, not the worktree
       const fromLinked = yield* rootOf.pipe(Effect.provide(MainCheckout.layer(linked)));
       expect(fromLinked).toBe(main);
       yield* init().pipe(Effect.provide(MainCheckout.layer(linked)));
-      const inMain = yield* fs.exists(path.join(main, ".cairn", "prd.md"));
-      const inLinked = yield* fs.exists(path.join(linked, ".cairn"));
+      const inMain = yield* fs.exists(path.join(main, ".prddd", "prd.md"));
+      const inLinked = yield* fs.exists(path.join(linked, ".prddd"));
       expect(inMain).toBe(true);
       expect(inLinked).toBe(false);
     }),
@@ -489,7 +489,7 @@ const repoFiles = (box: Box) =>
           (name) =>
             name !== ".git" &&
             !String.startsWith(".git/")(name) &&
-            !String.startsWith(".cairn/cairn.db")(name),
+            !String.startsWith(".prddd/prddd.db")(name),
         ),
         String.Order,
       ),
@@ -539,7 +539,7 @@ it.effect("init through the operation reports each file as created in a new repo
       Effect.provide(box.checkout),
     );
     expect(result.agentFiles).toEqual(created);
-    expect(result.created).toContain(".cairn/prd.md");
+    expect(result.created).toContain(".prddd/prd.md");
   }).pipe(withPlatform),
 );
 
@@ -564,7 +564,7 @@ it.effect(
 );
 
 it.effect(
-  "init again brings an older skill up to date and leaves .cairn/ and .gitignore alone",
+  "init again brings an older skill up to date and leaves .prddd/ and .gitignore alone",
   () =>
     Effect.gen(function* () {
       const box = yield* sandbox;
@@ -585,7 +585,7 @@ it.effect(
     }).pipe(withPlatform),
 );
 
-it.effect("init --no-agent-files writes neither file, and fails in a repo that has .cairn/", () =>
+it.effect("init --no-agent-files writes neither file, and fails in a repo that has .prddd/", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -594,7 +594,7 @@ it.effect("init --no-agent-files writes neither file, and fails in a repo that h
     const files = yield* Effect.forEach([SKILL_PATH, AGENTS_PATH], (file) =>
       fs.exists(path.join(box.root, file)),
     );
-    const made = yield* fs.exists(path.join(box.root, ".cairn", "prd.md"));
+    const made = yield* fs.exists(path.join(box.root, ".prddd", "prd.md"));
     expect([files, made]).toEqual([[false, false], true]);
     const error = yield* Effect.flip(initRepo(box, "--no-agent-files"));
     expect(error).toMatchObject({ code: "already-initialized" });

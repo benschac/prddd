@@ -1,7 +1,7 @@
 import { Array, pipe, String } from "effect";
 
 // The file in git's common directory, shared by every worktree, that lists checked commits one per line.
-export const RECORD_FILE = "cairn-checked";
+export const RECORD_FILE = "prddd-checked";
 // How many of the latest checked commits the record keeps.
 export const RECORD_LIMIT = 200;
 

@@ -105,7 +105,7 @@ const prompts = Script.use((script) => script.prompts);
 /** Each request the model was given, as its messages' roles and texts. */
 const conversations = Script.use((script) => Effect.map(script.requests, Array.map(turnsOf)));
 
-/** The fixture of a file next to this test, and the repository's own `.cairn` files. */
+/** The fixture of a file next to this test, and the repository's own `.prddd` files. */
 const read = Effect.fn("read")(function* (url: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -238,7 +238,7 @@ it.effect.prop(
 
 it.effect("spec returns this repository's spec as the model wrote it", () =>
   Effect.gen(function* () {
-    const specText = yield* read("../../../.cairn/spec.md");
+    const specText = yield* read("../../../.prddd/spec.md");
     const written = yield* planning([specText], spec("prddd turns a PRD into a stack of branches"));
     expect(written).toBe(specText);
   }).pipe(Effect.provide(NodeServices.layer)),
@@ -257,7 +257,7 @@ it.effect("a model failure while writing the spec is a PlannerError", () =>
 
 it.effect("tasks decodes the drafts behind this repository's manifest", () =>
   Effect.gen(function* () {
-    const manifestJson = yield* read("../../../.cairn/manifest.json");
+    const manifestJson = yield* read("../../../.prddd/manifest.json");
     const manifest = yield* Schema.decodeEffect(Schema.fromJsonString(Manifest))(manifestJson);
     // The reply is built from the manifest as it is now, so it cannot go stale: every task the
     // repository plans has to fit a draft and come back through the model's reply unchanged.
@@ -827,7 +827,7 @@ it.effect.prop(
   [Schema.Array(SpecSectionId).check(Schema.isMinLength(1))],
   ([specSections]) =>
     Effect.gen(function* () {
-      const manifestJson = yield* read("../../../.cairn/manifest.json");
+      const manifestJson = yield* read("../../../.prddd/manifest.json");
       const manifest = yield* Schema.decodeEffect(Schema.fromJsonString(Manifest))(manifestJson);
       const existing = Array.take(manifest.tasks, 3);
       yield* planning(

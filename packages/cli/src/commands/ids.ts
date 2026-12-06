@@ -7,7 +7,7 @@ import { reportOperationError } from "../operations/cli.ts";
 
 import { replaceFile } from "../atomic-write.ts";
 import { MainCheckout } from "../main-checkout.ts";
-import { CAIRN_DIRECTORY } from "../workspace.ts";
+import { PRDDD_DIRECTORY } from "../workspace.ts";
 
 /**
  * `prd ids --check` found headings or statements without an ID or items asking for one. `added` lists the IDs
@@ -28,7 +28,7 @@ export class MissingSectionIds extends Schema.TaggedError<
 }
 
 /**
- * Assigns the missing section IDs in `.cairn/prd.md` (prefix `prd`) and `.cairn/spec.md` (prefix
+ * Assigns the missing section IDs in `.prddd/prd.md` (prefix `prd`) and `.prddd/spec.md` (prefix
  * `spec`), then fills each list item's empty `{#}` and gives each done-when statement without an ID one. A file is written only when IDs were added, and
  * each added ID is printed. With `check` nothing is written and the effect fails with
  * `MissingSectionIds` when any heading or statement lacks an ID or any item asks for one.
@@ -66,7 +66,7 @@ const write = Effect.fn("ids.write")(function* (
   yield* Effect.forEach(
     Array.filter(results, (result) => Array.isReadonlyArrayNonEmpty(result.added)),
     (result) =>
-      replaceFile(path.join(root, CAIRN_DIRECTORY, result.name), result.markdown).pipe(
+      replaceFile(path.join(root, PRDDD_DIRECTORY, result.name), result.markdown).pipe(
         Effect.andThen(
           Effect.forEach(result.added, (id) => Console.log(`Added ${id}`), { discard: true }),
         ),

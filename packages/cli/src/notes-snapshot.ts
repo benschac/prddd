@@ -103,7 +103,7 @@ export const watchNotes = Effect.fn("watch.notes")(function* (database: string) 
       Effect.gen(function* () {
         const scratch = yield* FileSystem.FileSystem;
         const dir = yield* scratch.makeTempDirectoryScoped({ prefix: "prddd-watch-" });
-        const local = path.join(dir, "cairn.db");
+        const local = path.join(dir, "prddd.db");
         yield* Effect.forEach(files, ({ suffix, size }) =>
           attempt(() =>
             copyFile(database + suffix, local + suffix, constants.COPYFILE_FICLONE),

@@ -35,7 +35,7 @@ const planSummary = (result: PlanResult): string =>
 
 const sentences = {
   read: "Reads only.",
-  "local-write": "Writes files in .cairn/.",
+  "local-write": "Writes files in .prddd/.",
   "model-cost": "Calls a model, which can cost money or subscription allowance.",
   "external-write": "Writes outside this machine.",
 } satisfies Record<OperationEffect, string>;

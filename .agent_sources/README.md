@@ -137,7 +137,7 @@ their experimental APIs by name.
 
 Each file in [`patterns/`](patterns/) is one pattern: who showed it and where, with a link to the
 moment, the code adapted to the installed Effect, and a table of the places in this repository and
-in `.cairn/prd.md` where it applies.
+in `.prddd/prd.md` where it applies.
 
 | File | Pattern | Credit |
 | --- | --- | --- |

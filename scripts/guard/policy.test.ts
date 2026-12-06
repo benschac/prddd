@@ -39,10 +39,10 @@ const refused = [
   "gt submit --verify false",
   "pnpm exec gt submit --no-verify",
   'bash -c "gt submit --no-verify"',
-  "echo deadbeef >> .git/cairn-checked",
-  "printf '%s\\n' deadbeef >> \"$(git rev-parse --git-common-dir)/cairn-checked\"",
-  "rm .git/cairn-checked",
-  "cp checked.txt ../cairn/.git/cairn-checked",
+  "echo deadbeef >> .git/prddd-checked",
+  "printf '%s\\n' deadbeef >> \"$(git rev-parse --git-common-dir)/prddd-checked\"",
+  "rm .git/prddd-checked",
+  "cp checked.txt ../cairn/.git/prddd-checked",
 ];
 
 const allowed = [
@@ -65,8 +65,8 @@ const allowed = [
   "gt submit --verify",
   "gt create -m 'add the gate'",
   "gt restack",
-  "cat .git/cairn-checked",
-  "tail -n 5 .git/cairn-checked",
+  "cat .git/prddd-checked",
+  "tail -n 5 .git/prddd-checked",
 ];
 
 await test("refuses every command that skips a hook or forges the checked record", () => {

@@ -7,7 +7,7 @@ import { SessionId } from "./trailers.ts";
 
 /**
  * Text SQLite can hold. It stores UTF-8, where a lone surrogate becomes U+FFFD, so a string with one
- * would not come back as it went in; `cairn.db` refuses it instead.
+ * would not come back as it went in; `prddd.db` refuses it instead.
  */
 export const WellFormedText = Schema.String.check(
   Schema.makeFilter((text: string) =>
@@ -33,7 +33,7 @@ export const NoteStatus = Schema.Literals(["open", "resolved"]);
 export type NoteStatus = typeof NoteStatus.Type;
 
 /**
- * A note, declared once: what `prd note add` hands the store, the `notes` row in `cairn.db` and
+ * A note, declared once: what `prd note add` hands the store, the `notes` row in `prddd.db` and
  * the note the trace and a session carry (see `spec.sessions.notes`). The store gives `id` and
  * `at`, so a note handed to it has neither. Column names are snake_case through the client's name
  * transforms.

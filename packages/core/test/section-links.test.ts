@@ -309,17 +309,17 @@ const allPending: StatusOf = () => "pending";
 
 it("on this repo's plan, Fuzzy search needs Task detail through t95 needs t94, and the reverse link holds (spec.status.section-links#t2, prd.viewer.dependencies#v1)", () => {
   const manifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest))(
-    repo(".cairn/manifest.json"),
+    repo(".prddd/manifest.json"),
   );
   const specIndex = Schema.decodeUnknownSync(Schema.fromJsonString(SpecIndex))(
-    repo(".cairn/spec.json"),
+    repo(".prddd/spec.json"),
   );
-  const prd = repo(".cairn/prd.md");
+  const prd = repo(".prddd/prd.md");
   const sections = sectionsOf(prd);
   const repoTree: SectionTree = {
     items: itemsOf(prd, sections),
     sections,
-    spec: sectionsOf(repo(".cairn/spec.md")),
+    spec: sectionsOf(repo(".prddd/spec.md")),
   };
   const index = indexOf({ manifest, prd, specIndex });
   const pair = { needs: TaskId.make("t94"), task: TaskId.make("t95") };
@@ -432,17 +432,17 @@ it("a task whose spec section implements a heading it does not name links to the
 
 it("on this repo's plan, a task that only builds a spec section implementing Task detail is not one of its own", () => {
   const manifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest))(
-    repo(".cairn/manifest.json"),
+    repo(".prddd/manifest.json"),
   );
   const specIndex = Schema.decodeUnknownSync(Schema.fromJsonString(SpecIndex))(
-    repo(".cairn/spec.json"),
+    repo(".prddd/spec.json"),
   );
-  const prd = repo(".cairn/prd.md");
+  const prd = repo(".prddd/prd.md");
   const sections = sectionsOf(prd);
   const index = indexOf({ manifest, prd, specIndex });
   const links = sectionLinksOf(
     index,
-    { items: itemsOf(prd, sections), sections, spec: sectionsOf(repo(".cairn/spec.md")) },
+    { items: itemsOf(prd, sections), sections, spec: sectionsOf(repo(".prddd/spec.md")) },
     PrdSectionId.make("prd.viewer.task-detail"),
     { statusOf: allPending },
   );

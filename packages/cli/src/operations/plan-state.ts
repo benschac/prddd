@@ -41,7 +41,7 @@ export class PlanningCheckpoint extends Schema.TaggedError<PlanningCheckpoint>()
 export const DecisionPayload = Schema.Struct({ input: PlanInput, state: PendingPlan });
 export type DecisionPayload = typeof DecisionPayload.Type;
 
-/** The SHA-256 of each `.cairn/` file a planning step wrote, as it wrote it. */
+/** The SHA-256 of each `.prddd/` file a planning step wrote, as it wrote it. */
 export class WrittenFiles extends Context.Service<
   WrittenFiles,
   Ref.Ref<Readonly<Record<string, string>>>

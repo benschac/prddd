@@ -140,8 +140,8 @@ const indexOf = (shape: Shape): SpecIndex => {
       () => ({ human: false, implements: [] }),
     );
   return decodeIndex({
-    manifest: ".cairn/manifest.json",
-    prd: ".cairn/prd.md",
+    manifest: ".prddd/manifest.json",
+    prd: ".prddd/prd.md",
     sections: Array.flatMap(sectionsOf(specOf(shape, false)), (section) =>
       Array.map(Option.toArray(Option.fromUndefinedOr(section.id)), (id) => {
         const { human, implements: implemented } = own(id);
@@ -176,7 +176,7 @@ const indexOf = (shape: Shape): SpecIndex => {
         };
       }),
     ),
-    source: ".cairn/spec.md",
+    source: ".prddd/spec.md",
     version: 1,
   });
 };
@@ -561,10 +561,10 @@ it("the stack diagram's section covers nothing, though its Context names the PRD
     "\n",
   );
   const index: SpecIndex = {
-    manifest: ".cairn/manifest.json",
-    prd: ".cairn/prd.md",
+    manifest: ".prddd/manifest.json",
+    prd: ".prddd/prd.md",
     sections: [],
-    source: ".cairn/spec.md",
+    source: ".prddd/spec.md",
     tasks: [],
     version: 1,
   };
@@ -782,8 +782,8 @@ const itemSpecOf = (plan: ItemPlan, edited: boolean): string =>
 const itemIndexOf = (plan: ItemPlan): SpecIndex => {
   const spec = itemSpecOf(plan, false);
   return decodeIndex({
-    manifest: ".cairn/manifest.json",
-    prd: ".cairn/prd.md",
+    manifest: ".prddd/manifest.json",
+    prd: ".prddd/prd.md",
     sections: Array.map(
       derivedOf({
         manifest: { tasks: [] },
@@ -803,7 +803,7 @@ const itemIndexOf = (plan: ItemPlan): SpecIndex => {
           tests: [],
         }),
     ),
-    source: ".cairn/spec.md",
+    source: ".prddd/spec.md",
     version: 1,
   });
 };
