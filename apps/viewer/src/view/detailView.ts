@@ -27,7 +27,8 @@ import { Node, itemsOfTask, judgmentsOf, nodeKeyOf, sectionTitleOf } from "../tr
 import { dotView, labelView, tagView } from "../ui/marks.ts";
 import { copyButtonView } from "./copyLinkView.ts";
 import { usageBlockView } from "./costView.ts";
-import { prdReferenceMessageOf, prdReferenceView } from "./referenceView.ts";
+import { prdReferenceMessageOf, prdReferenceOf, prdReferenceView } from "./referenceView.ts";
+import { summaryContentOf } from "./specPaneView.ts";
 import { NO_MARKS, patchPathsText, patchView } from "./diffView.ts";
 import { sessionSummaryView } from "./sessionView.ts";
 import { NO_NOTES, atSection, ofTask, onLinesOf, type Notes } from "../notes.ts";
@@ -663,7 +664,9 @@ const sectionView = (
     Array.flatMap(Array.fromOption(maybeSection), (section) =>
       Array.appendAll(
         Array.map(Array.fromNullishOr(section.summary), (summary) =>
-          h.p.attr("data-detail-part", "summary").children(summary),
+          h.p
+            .attr("data-detail-part", "summary")
+            .children(summaryContentOf(h, summary, prdReferenceOf(trace))),
         ),
         [keysView(h, trace, section)],
       ),
