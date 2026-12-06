@@ -8572,12 +8572,13 @@ It is tested by checking that:
 #### Name columns and claiming {#spec.hosted-launch.addresses.name-columns-and-claiming}
 
 - Implements: `prd.launch.addresses`
-- Files: `apps/hosted/src/d1/migrations/`, `apps/hosted/src/d1/names.ts`, `apps/hosted/src/auth.ts`, `packages/contract/src/hosted/workspace.ts`, `packages/contract/src/hosted/document.ts`
+- Files: `apps/hosted/src/d1/migrations/`, `apps/hosted/src/d1/names.ts`, `apps/hosted/src/d1/directory.ts`, `apps/hosted/src/d1/queries.ts`, `apps/hosted/src/auth.ts`, `packages/contract/src/hosted/workspace.ts`, `packages/contract/src/hosted/document.ts`
 - Depends on: `spec.hosted-launch.addresses.names`, `spec.hosted-launch.accounts-and-workspaces`, `spec.hosted-launch.document-directory`, `spec.hosted-launch.policy`
 
-A new D1 migration adds the name columns:
+A new D1 migration (the next number in `apps/hosted/src/d1/migrations/`) adds the name columns. `workspaces.name` already holds the display text ("Ada's workspace"), so it becomes `title` first:
 
 ```sql
+alter table workspaces rename column name to title;
 alter table workspaces add column name text;
 update workspaces set name = 'w-' || substr(id, 3);
 create unique index workspaces_name on workspaces(name);
@@ -8586,7 +8587,9 @@ update documents set name = 'doc-' || substr(id, 5);
 create unique index documents_name on documents(workspace_id, name);
 ```
 
-Personal and team workspaces share the one index, so a person's username and a team's name are one namespace. The contract's `Workspace` gains `name: WorkspaceName`, and `Document` gains `name: PrdName`.
+Personal and team workspaces share the one index, so a person's username and a team's name are one namespace. The contract's `Workspace` renames its display `name` to `title` and gains `name: WorkspaceName`; `Document` gains `name: PrdName`. Every reader of the old display field moves to `title` in this section, as the type checker lists them, so the commit passes its checks. `personalWorkspaceName` becomes the personal workspace's title.
+
+`directory.ts` reads `name` in its document columns, and its insert claims a PRD name from the title as below (`nameOf(title)`, or `prd` when that is null), so no document is ever stored without a name. Taking a name from the request is the next section's.
 
 Claiming a name. `claimName(table, scope, candidates)` in `d1/names.ts` inserts with the first candidate that is not reserved. When the unique index refuses it, it tries the next candidate. The index decides between concurrent claims, so two sign-ups never share a name. Candidates are a base, then `withSuffix(base, 2)` up to `withSuffix(base, 99)`.
 
@@ -8607,7 +8610,7 @@ This section leaves out the routes that take a name from a request, renames and 
 - Files: `apps/hosted/src/http/workspaces.ts`, `apps/hosted/src/http/documents.ts`, `apps/hosted/test/names.test.ts`
 - Depends on: `spec.hosted-launch.addresses.name-columns-and-claiming`
 
-A team workspace asks for its name. `POST /api/workspaces` takes `{ name: WorkspaceName; title: string }`. A name that is taken or reserved is `409 conflict` with `field: "name"` and the message `acme is taken`, or `acme is used by the app`.
+A team workspace asks for its name. `POST /api/workspaces` takes `{ name: Name; title: string }`. Request bodies decode `Name`, the format alone, so a malformed name is the usual `400 InvalidInput` naming the rule it breaks. The route then checks the reserved list and claims the name itself: a reserved or taken name is `409 conflict` with `field: "name"` and the message `acme is used by the app`, or `acme is taken`.
 
 A PRD's name:
 
@@ -8703,7 +8706,7 @@ The hosted routes become:
 
 | Route                                            | Screen                                                                             |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `/`, `/explore`, `/shared`, `/invite/<tok>`      | As in `spec.hosted-launch.workspace-screens`, apart from `/` (see `the-prddd-prd`) |
+| `/`, `/explore`, `/shared`, `/invite/<tok>`      | As in `spec.hosted-launch.workspace-screens`                                       |
 | `/<ws>`                                          | The PRD list                                                                       |
 | `/<ws>/settings`                                 | General: the workspace's name, and for a personal workspace, the person's username |
 | `/<ws>/settings/members`, `agents`, `billing`    | The settings pages, moved from `/settings/w/<ws>/…`                                |
@@ -8752,7 +8755,7 @@ Tests:
 #### Unavailable page {#spec.hosted-launch.addresses.unavailable-page}
 
 - Implements: `prd.launch.addresses`
-- Files: `apps/hosted/src/render/page.ts`, `apps/hosted/src/worker.ts`, `apps/hosted/test/unavailable.test.ts`
+- Files: `apps/hosted/src/render/page.ts`, `apps/hosted/src/worker.ts`, `apps/hosted/src/http/public.ts`, `apps/hosted/src/d1/search.ts`, `packages/contract/src/hosted/api.ts`, `apps/hosted/test/unavailable.test.ts`
 - Depends on: `spec.hosted-launch.addresses.route-table`
 
 `page.ts` gives one response to everything a reader cannot open:
@@ -8763,12 +8766,15 @@ Tests:
 
 That response is status `404`, `noindex`, the title `Not available`, the text `This page is not available. It may not exist, or you may not have access.` and "Sign in" when signed out. Its bytes are the same in every case. `worker.ts` serves it for these three cases.
 
+The server-rendered public reader in `public.ts` moves from `/w/:ws/d/:doc` to `/<ws>/<prd>` and its steps, and its canonical URLs and `/sitemap.xml` entries are written by name. Search rows carry the workspace and PRD names, and the contract's search result with them, so every link the server gives out is an address by name.
+
 This section leaves out the viewer's drawing of the same words, which is in `spec.hosted-launch.addresses.viewer-names`.
 
 Tests:
 
 - Signed out, `GET /nope/roadmap` and `GET /acme/launch-plan`, where Launch plan is private, give byte-for-byte identical responses: `404`, title `Not available`, no word of the PRD. (proves prd.launch.addresses#v3)
 - A property over generated names and private PRDs: the signed-out response for a private PRD's address equals the one for a random unused name.
+- `/sitemap.xml` and a public search for Roadmap list `/acme/roadmap`, and no URL of the `/w/` form.
 
 #### Connect by address {#spec.hosted-launch.addresses.connect-by-address}
 
@@ -8776,13 +8782,14 @@ Tests:
 - Files: `packages/cli/src/hosted-client.ts`, `packages/cli/src/commands/connect.ts`, `packages/cli/test/connect.test.ts`
 - Depends on: `spec.hosted-launch.addresses.route-table`
 
-`prd connect <address>` reads `<origin>/<ws>/<prd>` and resolves it with `/api/resolve` before it signs in. An address of the old `/w/…` form is refused, naming the form it expects.
+`prd connect <address>` reads `<origin>/<ws>/<prd>`. It signs in first, through the existing `asPerson` device sign-in in `commands/connect.ts`, and then resolves the address with `/api/resolve` as that person, because the resolver answers a private PRD only to someone who can read it. An address of the old `/w/…` form is refused, naming the form it expects.
 
 This section leaves out the viewer and the hosted page.
 
 Tests:
 
 - `prd connect http://localhost:4460/acme/roadmap` resolves the document, and a `/w/…` address is refused.
+- With no stored credentials, connecting to the person's own private PRD by its address signs in and then resolves it.
 
 ## Refactors {#spec.refactors}
 
