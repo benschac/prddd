@@ -7,6 +7,7 @@ Install the repository's locked dependencies with `pnpm install --frozen-lockfil
 | Setting              | What to supply                                                                                    |
 | -------------------- | ------------------------------------------------------------------------------------------------- |
 | `PRDDD_DOMAIN`       | Your site domain. Configure the sender on a subdomain.                                            |
+| `PRDDD_REDIRECTS`    | Optional. Comma-separated hostnames that redirect to `PRDDD_DOMAIN` with their path and query.    |
 | `PRDDD_STAGE`        | The stage prefix for this deployment's resources. Keep it stable across upgrades.                 |
 | `PRDDD_AUTH`         | A comma-separated list of sign-in methods: `github`, `google`, `cloudflare` and `email`.          |
 | `PRDDD_BILLING`      | Use `off` for a self-hosted team. Every workspace then has self-hosted entitlements.              |
