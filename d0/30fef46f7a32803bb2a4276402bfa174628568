@@ -1,0 +1,29 @@
+apps/viewer/src/demo-trace.json
+  s_5bd4fe9f705fed::t_24c5aaf43fab75 353,5461
+.cairn/prd.md
+  s_5bd4fe9f705fed::t_24c5aaf43fab75 1015,1033,1865
+.cairn/spec.md
+  s_5bd4fe9f705fed::t_24c5aaf43fab75 5517,5527,5595,5617
+LICENSING.md
+  s_5bd4fe9f705fed::t_24c5aaf43fab75 143
+apps/viewer/vite.config.ts
+  s_5bd4fe9f705fed::t_24c5aaf43fab75 77
+.cairn/spec.json
+  s_5bd4fe9f705fed::t_24c5aaf43fab75 30181,30460,30470,30693
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d030fef46f7a32803bb2a4276402bfa174628568",
+  "prompts": {},
+  "sessions": {
+    "s_5bd4fe9f705fed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24c1f-bec5-73c1-92c9-200d95a33d65",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
