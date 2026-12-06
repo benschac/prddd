@@ -74,7 +74,7 @@ export default defineConfig(({ mode }) => {
     define: { __PRDDD_SOURCE__: `"${source.kind}"` },
     // Both viewers run under `pnpm dev` and optimize dependencies independently.
     cacheDir: source.kind === "hosted" ? "node_modules/.vite-hosted" : "node_modules/.vite",
-    // The demo's patches and prototypes are static files only the demo serves.
+    // The demo's patches are static files only the demo serves.
     publicDir: source.kind === "demo" ? "public" : false,
     preview: { proxy: proxied },
     server: {

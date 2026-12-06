@@ -140,9 +140,7 @@ stay where they are, and
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) gives the notice for Effect UI
 (`@effect/ui`, `@effect/ui-kit`; MIT, Copyright (c) 2023 Effectful Technologies Inc),
 which the viewer bundles. No other source file in the repository carries a copyright
-header or SPDX tag, and no fonts or images are committed. The design
-prototypes in `.cairn/design/` and `apps/viewer/public/prototypes/` were
-made for prddd.
+header or SPDX tag, and no fonts or images are committed. The former design prototypes were made for prddd.
 
 ## Historical contributions
 
