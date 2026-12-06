@@ -25,7 +25,7 @@ const manifestOf = (task: {
     feature: "product",
     tasks: [
       {
-        branch: "cairn-mvp/01-store",
+        branch: "prddd-mvp/01-store",
         ...Option.match(Option.fromUndefinedOr(task.category), {
           onNone: () => ({}),
           onSome: (category) => ({ category }),

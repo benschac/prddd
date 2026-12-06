@@ -2,7 +2,7 @@
 
 **Recommendation.** Stop asking the judge `separable`; code answers it. Use the oxc AST that `declarationsOf` already parses, with an identifier walk that checks each identifier's parent and key: one file, syntax only, no new dependency. One declaration depends on another when it references it inside the file, as a type or a value, directly or through other declarations; two that only share a helper do not depend on each other. A pure function in core takes each declaration with what it uses, and the declarations each task's sections name, and returns "reorder the work", "split the file" or the hotspot alone, each with its reason. The cheapest first step was one paid run: today's question on the 54 replayed inputs, twice, scored against the truth code was scored on. It ran on 2026-11-29 and the judge did worse than always answering "reorder" (see "Judge baseline").
 
-Written 2026-11-29. The numbers were rerun that day in `~/cairn-wt-142-r6` at `367523f`; the files read are identical on `main` at `c0a3bf5`. Nothing was installed. The only model calls are the judge baseline's 114 requests to `jev-1.14.0`.
+Written 2026-11-29. The numbers were rerun that day in a worktree at `367523f`; the files read are identical on `main` at `c0a3bf5`. Nothing was installed. The only model calls are the judge baseline's 114 requests to `jev-1.14.0`.
 
 ## What the evidence shows
 
@@ -170,7 +170,7 @@ export declare const shapeOf: (path: string, source: string) => FileShape;
 
 ## Spec change
 
-Applied to `.prddd/spec.md` on the branch `cairn/separable-in-code` on 2026-11-29, with `spec.json` and the demo trace rebuilt. In `spec.planning.conflict-ordering` the `Judging.` paragraph became:
+Applied to `.prddd/spec.md` on the branch `prddd/separable-in-code` on 2026-11-29, with `spec.json` and the demo trace rebuilt. In `spec.planning.conflict-ordering` the `Judging.` paragraph became:
 
 > Hotspots. When `conflicts.hotspot` or more tasks that can run together share one source file, code says whether the file can be split; no model is asked. The CLI reads the file from the main checkout, and `shapeOf(path, source)` gives core each top-level declaration's name with the other top-level names its statement references, as a type or a value. `separableOf(shape, tasks)` is pure. One declaration depends on another when it references it, directly or through other declarations of the file; two that only share a helper do not depend on each other. A task names a declaration when a code span in one of its spec sections' bodies holds the name as a word that is not part of a file path. The first rule that holds decides:
 >

@@ -13,7 +13,7 @@ it.layer(NodeServices.layer)("agent guide", (t) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* path.fromFileUrl(new URL("../../../", import.meta.url));
-        const skill = "skill/cairn/SKILL.md";
+        const skill = "skill/prddd/SKILL.md";
         const pages = yield* Effect.forEach(
           ["apps/docs/pages/10-agents.md", "packages/cli/" + skill],
           (file) =>

@@ -47,7 +47,7 @@ const manifestOf = (model: string) =>
     feature: "product",
     tasks: [
       {
-        branch: "cairn-mvp/01-store",
+        branch: "prddd-mvp/01-store",
         dependsOn: [],
         files: ["src/store.ts"],
         humanGate: { reasons: [], required: false },
@@ -393,7 +393,7 @@ const sharingManifest = (count: number, file = "src/store.ts") =>
     baseBranch: "main",
     feature: "product",
     tasks: Array.map(Array.range(1, count), (n) => ({
-      branch: `cairn-mvp/0${n}-store-${n}`,
+      branch: `prddd-mvp/0${n}-store-${n}`,
       dependsOn: [],
       files: [file],
       humanGate: { reasons: [], required: false },

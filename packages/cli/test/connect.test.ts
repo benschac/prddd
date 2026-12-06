@@ -92,7 +92,7 @@ it.live(
           agentCredential("https://untrusted.example", documentId, "ci"),
         );
         expect(Result.isFailure(other)).toBe(true);
-        const stat = yield* fs.stat(path.join(home, ".config", "cairn", "credentials.json"));
+        const stat = yield* fs.stat(path.join(home, ".config", "prddd", "credentials.json"));
         expect(stat.mode & 0o777).toBe(0o600);
       }).pipe(
         Effect.provide(
@@ -249,13 +249,13 @@ it.live(
 
 const env = (record: Record<string, string>) =>
   Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnvRecord(record)));
-/** A save while `.config/cairn/credentials.json.lock` already holds `owner`, last modified in 1970. */
+/** A save while `.config/prddd/credentials.json.lock` already holds `owner`, last modified in 1970. */
 const saveBehindLock = (owner: { readonly pid: number; readonly token: string }) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const home = yield* fs.makeTempDirectoryScoped();
-    const directory = path.join(home, ".config", "cairn");
+    const directory = path.join(home, ".config", "prddd");
     const lock = path.join(directory, "credentials.json.lock");
     const held = `{"pid":${owner.pid},"birth":null,"origin":null,"token":"${owner.token}"}`;
     yield* fs.makeDirectory(directory, { recursive: true });

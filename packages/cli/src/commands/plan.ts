@@ -1999,7 +1999,7 @@ const tasksStep = Effect.fn("plan.tasksStep")(function* (
   if (options.dryRun === true) {
     return planned;
   }
-  /** What approving `current` writes, in the order step 11 of `spec.planning.cairn-plan` writes it. */
+  /** What approving `current` writes, in the order step 11 of `spec.planning.prd-plan` writes it. */
   const writesOf = (current: Reviewed) =>
     Effect.gen(function* () {
       const previous = yield* loadSpecIndex;
@@ -2379,7 +2379,7 @@ const statementsStep = Effect.fn("plan.statementsStep")(function* (
 });
 
 /**
- * Runs a fresh spec's checkpoint so an interrupt does not lose it (`spec.planning.cairn-plan`).
+ * Runs a fresh spec's checkpoint so an interrupt does not lose it (`spec.planning.prd-plan`).
  * The checkpoint records which sections prddd generated, and without it the next run takes them
  * for a person's. An interrupted run waits for it for `INDEX_GRACE`, then cancels it, and says the
  * index was not saved unless `indexed` says it was: a provider that never answers cannot keep the
@@ -2430,7 +2430,7 @@ const planSteps = Effect.fn("plan.planSteps")(function* (
     const everything = yield* Ref.get(inputs.judged);
     return { ...nothingPlanned, flags: flagsOf(everything), sections, sectionIds: step.sectionIds };
   }
-  // A run that wrote no spec drafts its tasks without asking (step 2 of `spec.planning.cairn-plan`),
+  // A run that wrote no spec drafts its tasks without asking (step 2 of `spec.planning.prd-plan`),
   // and a dry run asks nothing.
   if (specWritten && options.dryRun !== true) {
     const markdown = yield* loadSpec;
@@ -2464,7 +2464,7 @@ const planSteps = Effect.fn("plan.planSteps")(function* (
 });
 
 /**
- * Runs the steps of `prd plan` (`spec.planning.cairn-plan`): the done-when statements, the spec,
+ * Runs the steps of `prd plan` (`spec.planning.prd-plan`): the done-when statements, the spec,
  * then the tasks, each followed by a question. On a plan that has a spec or tasks already it plans again
  * (`spec.planning.again`): spec sections for PRD sections nothing covers, tasks for spec sections
  * nothing builds, and a report of what went stale; no task in the manifest changes. The judging
@@ -2547,7 +2547,7 @@ const toldIn = (told: Ref.Ref<boolean>) => (request: PlanningCheckpoint) =>
 /**
  * Continue from a durable checkpoint using the reviewed files and prior judgments. `edited` says a
  * person edited `spec.md` at the spec review, so its index is built again before the tasks are
- * drafted (step 6 of `spec.planning.cairn-plan`).
+ * drafted (step 6 of `spec.planning.prd-plan`).
  */
 export const resumeCheckpoint = Effect.fn("plan.resumeCheckpoint")(function* (
   options: PlanOptions,

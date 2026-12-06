@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "feature": "cairn-mvp",
+  "feature": "prddd-mvp",
   "baseBranch": "main",
   "source": {
     "prd": "0b1493b0dfedbe273d9e009917a22aaf13d914420aafaab5afe78a6868021dfc"
@@ -12,7 +12,7 @@
       "prdSections": ["prd.redaction"],
       "specSections": ["spec.sessions.redaction"],
       "files": ["packages/core/src/redact.ts", "packages/core/test/redact.test.ts"],
-      "branch": "cairn-mvp/01-redact",
+      "branch": "prddd-mvp/01-redact",
       "parent": null,
       "dependsOn": [],
       "worktree": null,
@@ -35,7 +35,7 @@
         "packages/cli/package.json",
         ".gitignore"
       ],
-      "branch": "cairn-mvp/02-trace-store",
+      "branch": "prddd-mvp/02-trace-store",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-1",
@@ -52,7 +52,7 @@
       "prdSections": ["prd.redaction"],
       "specSections": ["spec.sessions.redaction"],
       "files": ["packages/cli/src/redactor.ts", "packages/cli/test/redactor.test.ts"],
-      "branch": "cairn-mvp/03-redactor-service",
+      "branch": "prddd-mvp/03-redactor-service",
       "parent": "t1",
       "dependsOn": ["t1"],
       "worktree": null,
@@ -73,7 +73,7 @@
         "packages/core/src/task-machine.ts",
         "packages/core/test/task-machine.test.ts"
       ],
-      "branch": "cairn-mvp/05-failed-status",
+      "branch": "prddd-mvp/05-failed-status",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-3",
@@ -95,7 +95,7 @@
         "packages/contract/test/manifest.test.ts",
         "packages/core/test/task-machine.test.ts"
       ],
-      "branch": "cairn-mvp/06-manifest-schema",
+      "branch": "prddd-mvp/06-manifest-schema",
       "parent": "t9",
       "dependsOn": ["t9"],
       "worktree": "wt-7",
@@ -116,7 +116,7 @@
         "packages/contract/src/index.ts",
         "packages/contract/test/decode.test.ts"
       ],
-      "branch": "cairn-mvp/07-decode-error",
+      "branch": "prddd-mvp/07-decode-error",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-5",
@@ -137,7 +137,7 @@
         "packages/contract/src/index.ts",
         "packages/contract/test/events.test.ts"
       ],
-      "branch": "cairn-mvp/08-event-schema",
+      "branch": "prddd-mvp/08-event-schema",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-6",
@@ -159,7 +159,7 @@
         "packages/contract/src/index.ts",
         "packages/contract/test/trailers.test.ts"
       ],
-      "branch": "cairn-mvp/09-trailer-schema",
+      "branch": "prddd-mvp/09-trailer-schema",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-7",
@@ -183,7 +183,7 @@
         "packages/contract/src/judgments.ts",
         "packages/contract/src/manifest.ts"
       ],
-      "branch": "cairn-mvp/10-trace-schema",
+      "branch": "prddd-mvp/10-trace-schema",
       "parent": null,
       "dependsOn": ["t6", "t8", "t9"],
       "worktree": "wt-7",
@@ -204,7 +204,7 @@
         "packages/contract/src/index.ts",
         "packages/contract/test/config.test.ts"
       ],
-      "branch": "cairn-mvp/11-config-schema",
+      "branch": "prddd-mvp/11-config-schema",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-8",
@@ -226,7 +226,7 @@
         "packages/contract/src/index.ts",
         "packages/contract/test/task.test.ts"
       ],
-      "branch": "cairn-mvp/12-machine-manifest-task",
+      "branch": "prddd-mvp/12-machine-manifest-task",
       "parent": null,
       "dependsOn": ["t5", "t6"],
       "worktree": "wt-4",
@@ -248,7 +248,7 @@
         "apps/viewer/src/demo.ts",
         "apps/viewer/test/viewer.scene.test.ts"
       ],
-      "branch": "cairn-mvp/13-viewer-manifest-task",
+      "branch": "prddd-mvp/13-viewer-manifest-task",
       "parent": "t10",
       "dependsOn": ["t10"],
       "worktree": "wt-7",
@@ -269,7 +269,7 @@
         "packages/contract/package.json",
         "packages/contract/test/js.test.ts"
       ],
-      "branch": "cairn-mvp/14-js-parse",
+      "branch": "prddd-mvp/14-js-parse",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-9",
@@ -286,7 +286,7 @@
       "prdSections": ["prd.contract-package", "prd.orchestrator-contract"],
       "specSections": ["spec.contract.javascript-entry", "spec.contract.trailers"],
       "files": ["packages/contract/src/js.ts", "packages/contract/test/append-event.test.ts"],
-      "branch": "cairn-mvp/15-js-append-event",
+      "branch": "prddd-mvp/15-js-append-event",
       "parent": "t14",
       "dependsOn": ["t14"],
       "worktree": "wt-9",
@@ -309,7 +309,7 @@
         "packages/contract/tsconfig.build.json",
         "packages/contract/test/schema-drift.test.ts"
       ],
-      "branch": "cairn-mvp/16-json-schema",
+      "branch": "prddd-mvp/16-json-schema",
       "parent": "t15",
       "dependsOn": ["t15"],
       "worktree": "wt-9",
@@ -332,7 +332,7 @@
         "packages/core/src/sections.ts",
         "packages/core/test/sections.test.ts"
       ],
-      "branch": "cairn-mvp/17-sections-of",
+      "branch": "prddd-mvp/17-sections-of",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-10",
@@ -349,7 +349,7 @@
       "prdSections": ["prd.human-gates"],
       "specSections": ["spec.gates.path-matching"],
       "files": ["packages/core/src/gates.ts", "packages/core/test/gates.test.ts"],
-      "branch": "cairn-mvp/18-gate-path-matching",
+      "branch": "prddd-mvp/18-gate-path-matching",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-11",
@@ -366,7 +366,7 @@
       "prdSections": ["prd.human-gates"],
       "specSections": ["spec.gates.detection"],
       "files": ["packages/core/src/gates.ts", "packages/core/test/gates.test.ts"],
-      "branch": "cairn-mvp/19-gate-detection",
+      "branch": "prddd-mvp/19-gate-detection",
       "parent": null,
       "dependsOn": ["t6", "t17", "t18"],
       "worktree": "wt-11",
@@ -388,7 +388,7 @@
         "packages/core/src/stack.ts",
         "packages/core/test/stack.test.ts"
       ],
-      "branch": "cairn-mvp/20-stack-order",
+      "branch": "prddd-mvp/20-stack-order",
       "parent": "t19",
       "dependsOn": ["t19"],
       "worktree": "wt-11",
@@ -403,13 +403,13 @@
       "id": "t21",
       "title": "Add the Git service with live and in-memory layers",
       "prdSections": ["prd.orchestrator-contract"],
-      "specSections": ["spec.status.cairn-status-and-cairn-approve"],
+      "specSections": ["spec.status.prd-status-and-prd-approve"],
       "files": [
         "packages/cli/src/git.ts",
         "packages/cli/test/git.test.ts",
         "packages/core/test/derive.model.test.ts"
       ],
-      "branch": "cairn-mvp/21-git-service",
+      "branch": "prddd-mvp/21-git-service",
       "parent": null,
       "dependsOn": ["t8", "t9", "t12", "t19"],
       "worktree": "wt-4",
@@ -432,7 +432,7 @@
         "packages/cli/package.json",
         "packages/cli/test/init.test.ts"
       ],
-      "branch": "cairn-mvp/22-cli-init",
+      "branch": "prddd-mvp/22-cli-init",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-12",
@@ -449,7 +449,7 @@
       "prdSections": ["prd.repo-layout", "prd.contract-package"],
       "specSections": ["spec.contract", "spec.cli"],
       "files": ["packages/cli/src/workspace.ts", "packages/cli/test/workspace.test.ts"],
-      "branch": "cairn-mvp/23-workspace-loader",
+      "branch": "prddd-mvp/23-workspace-loader",
       "parent": "t22",
       "dependsOn": ["t22"],
       "worktree": "wt-12",
@@ -464,13 +464,13 @@
       "id": "t24",
       "title": "Add prd ids",
       "prdSections": ["prd.cli", "prd.section-ids"],
-      "specSections": ["spec.sections.cairn-ids"],
+      "specSections": ["spec.sections.prd-ids"],
       "files": [
         "packages/cli/src/commands/ids.ts",
         "packages/cli/src/main.ts",
         "packages/cli/test/ids.test.ts"
       ],
-      "branch": "cairn-mvp/24-cairn-ids",
+      "branch": "prddd-mvp/24-prd-ids",
       "parent": "t17",
       "dependsOn": ["t17"],
       "worktree": "wt-10",
@@ -487,7 +487,7 @@
       "prdSections": ["prd.cli", "prd.section-ids"],
       "specSections": ["spec.lint", "spec.format"],
       "files": ["packages/core/src/lint.ts", "packages/core/test/lint-sections.test.ts"],
-      "branch": "cairn-mvp/25-lint-sections",
+      "branch": "prddd-mvp/25-lint-sections",
       "parent": "t20",
       "dependsOn": ["t20"],
       "worktree": "wt-11",
@@ -504,7 +504,7 @@
       "prdSections": ["prd.cli", "prd.human-gates"],
       "specSections": ["spec.lint"],
       "files": ["packages/core/src/lint.ts", "packages/core/test/lint-stack.test.ts"],
-      "branch": "cairn-mvp/26-lint-stack",
+      "branch": "prddd-mvp/26-lint-stack",
       "parent": "t25",
       "dependsOn": ["t25"],
       "worktree": "wt-11",
@@ -525,7 +525,7 @@
         "packages/cli/src/main.ts",
         "packages/cli/test/lint.test.ts"
       ],
-      "branch": "cairn-mvp/27-cairn-lint",
+      "branch": "prddd-mvp/27-prd-lint",
       "parent": "t26",
       "dependsOn": ["t26"],
       "worktree": "wt-11",
@@ -546,7 +546,7 @@
         "packages/cli/test/planner.test.ts",
         "packages/cli/test/fixtures/"
       ],
-      "branch": "cairn-mvp/28-planner-service",
+      "branch": "prddd-mvp/28-planner-service",
       "parent": "t11",
       "dependsOn": ["t11"],
       "worktree": "wt-8",
@@ -571,7 +571,7 @@
         "packages/cli/test/planner-live.test.ts",
         "packages/cli/test/cli-model.test.ts"
       ],
-      "branch": "cairn-mvp/29-planner-live",
+      "branch": "prddd-mvp/29-planner-live",
       "parent": "t28",
       "dependsOn": ["t28"],
       "worktree": "wt-8",
@@ -586,14 +586,14 @@
       "id": "t30",
       "title": "Add prd plan",
       "prdSections": ["prd.cli", "prd.manifest-schema", "prd.planning.two-reviews"],
-      "specSections": ["spec.planning.cairn-plan"],
+      "specSections": ["spec.planning.prd-plan"],
       "files": [
         "packages/cli/src/commands/plan.ts",
         "packages/cli/src/print-stack.ts",
         "packages/cli/src/main.ts",
         "packages/cli/test/plan.test.ts"
       ],
-      "branch": "cairn-mvp/30-cairn-plan",
+      "branch": "prddd-mvp/30-prd-plan",
       "parent": null,
       "dependsOn": ["t24", "t27", "t29"],
       "worktree": "wt-8",
@@ -610,7 +610,7 @@
       "prdSections": ["prd.orchestrator-contract", "prd.human-gates"],
       "specSections": ["spec.status.derivation"],
       "files": ["packages/core/src/derive.ts", "packages/core/test/derive-events.test.ts"],
-      "branch": "cairn-mvp/31-derive-events",
+      "branch": "prddd-mvp/31-derive-events",
       "parent": null,
       "dependsOn": ["t8", "t9", "t12", "t19"],
       "worktree": "wt-6",
@@ -627,7 +627,7 @@
       "prdSections": ["prd.orchestrator-contract", "prd.human-gates", "prd.acceptance-criteria"],
       "specSections": ["spec.status.derivation"],
       "files": ["packages/core/src/derive.ts", "packages/core/test/derive-commits.test.ts"],
-      "branch": "cairn-mvp/32-derive-commits",
+      "branch": "prddd-mvp/32-derive-commits",
       "parent": "t31",
       "dependsOn": ["t31"],
       "worktree": "wt-6",
@@ -644,7 +644,7 @@
       "prdSections": ["prd.viewer", "prd.acceptance-criteria"],
       "specSections": ["spec.status.section-rollup"],
       "files": ["packages/core/src/rollup.ts", "packages/core/test/rollup.test.ts"],
-      "branch": "cairn-mvp/33-section-rollup",
+      "branch": "prddd-mvp/33-section-rollup",
       "parent": "t32",
       "dependsOn": ["t32"],
       "worktree": "wt-6",
@@ -665,7 +665,7 @@
         "packages/core/src/trace.ts",
         "packages/core/test/trace.test.ts"
       ],
-      "branch": "cairn-mvp/34-trace-schema",
+      "branch": "prddd-mvp/34-trace-schema",
       "parent": null,
       "dependsOn": ["t2", "t21", "t32"],
       "worktree": "wt-4",
@@ -680,14 +680,14 @@
       "id": "t35",
       "title": "Add prd status",
       "prdSections": ["prd.cli", "prd.orchestrator-contract", "prd.acceptance-criteria"],
-      "specSections": ["spec.status.cairn-status-and-cairn-approve"],
+      "specSections": ["spec.status.prd-status-and-prd-approve"],
       "files": [
         "packages/cli/src/commands/status.ts",
         "packages/cli/src/print-stack.ts",
         "packages/cli/src/main.ts",
         "packages/cli/test/status.test.ts"
       ],
-      "branch": "cairn-mvp/35-cairn-status",
+      "branch": "prddd-mvp/35-prd-status",
       "parent": null,
       "dependsOn": ["t21", "t30", "t32", "t116"],
       "worktree": "wt-31",
@@ -702,13 +702,13 @@
       "id": "t36",
       "title": "Add prd approve",
       "prdSections": ["prd.cli", "prd.human-gates"],
-      "specSections": ["spec.status.cairn-status-and-cairn-approve"],
+      "specSections": ["spec.status.prd-status-and-prd-approve"],
       "files": [
         "packages/cli/src/commands/approve.ts",
         "packages/cli/src/main.ts",
         "packages/cli/test/approve.test.ts"
       ],
-      "branch": "cairn-mvp/36-cairn-approve",
+      "branch": "prddd-mvp/36-prd-approve",
       "parent": "t35",
       "dependsOn": ["t35"],
       "worktree": "wt-8",
@@ -723,13 +723,13 @@
       "id": "t37",
       "title": "Add prd session put",
       "prdSections": ["prd.orchestrator-contract", "prd.redaction"],
-      "specSections": ["spec.sessions.cairn-session"],
+      "specSections": ["spec.sessions.prd-session"],
       "files": [
         "packages/cli/src/commands/session.ts",
         "packages/cli/src/main.ts",
         "packages/cli/test/session.test.ts"
       ],
-      "branch": "cairn-mvp/37-cairn-session",
+      "branch": "prddd-mvp/37-prd-session",
       "parent": null,
       "dependsOn": ["t2", "t3"],
       "worktree": null,
@@ -746,7 +746,7 @@
       "prdSections": ["prd.orchestrator-contract", "prd.acceptance-criteria"],
       "specSections": ["spec.orchestrator-adapter", "spec.acceptance"],
       "files": ["packages/cli/test/orchestrator.test.ts"],
-      "branch": "cairn-mvp/38-orchestrator-contract-test",
+      "branch": "prddd-mvp/38-orchestrator-contract-test",
       "parent": null,
       "dependsOn": ["t16", "t36", "t37"],
       "worktree": null,
@@ -767,7 +767,7 @@
         "packages/cli/src/serve.ts",
         "packages/cli/test/api.test.ts"
       ],
-      "branch": "cairn-mvp/39-api-trace",
+      "branch": "prddd-mvp/39-api-trace",
       "parent": null,
       "dependsOn": ["t21", "t34"],
       "worktree": "wt-4",
@@ -788,7 +788,7 @@
         "packages/cli/src/git.ts",
         "packages/cli/test/api.test.ts"
       ],
-      "branch": "cairn-mvp/40-api-sessions-commits",
+      "branch": "prddd-mvp/40-api-sessions-commits",
       "parent": "t39",
       "dependsOn": ["t39"],
       "worktree": "wt-4",
@@ -810,7 +810,7 @@
         "packages/cli/test/serve.test.ts",
         "apps/viewer/vite.config.ts"
       ],
-      "branch": "cairn-mvp/41-cairn-serve",
+      "branch": "prddd-mvp/41-prd-serve",
       "parent": "t40",
       "dependsOn": ["t40"],
       "worktree": "wt-4",
@@ -831,7 +831,7 @@
         "apps/viewer/package.json",
         "apps/viewer/test/markdown.test.ts"
       ],
-      "branch": "cairn-mvp/42-markdown-rendering",
+      "branch": "prddd-mvp/42-markdown-rendering",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-13",
@@ -848,7 +848,7 @@
       "prdSections": ["prd.viewer"],
       "specSections": ["spec.viewer.model-and-messages"],
       "files": ["apps/viewer/src/trace.ts", "apps/viewer/test/trace.test.ts"],
-      "branch": "cairn-mvp/43-chain-of",
+      "branch": "prddd-mvp/43-chain-of",
       "parent": "t13",
       "dependsOn": ["t13"],
       "worktree": "wt-7",
@@ -869,7 +869,7 @@
         "apps/viewer/src/demo-trace.json",
         "apps/viewer/test/demo.test.ts"
       ],
-      "branch": "cairn-mvp/44-demo-trace",
+      "branch": "prddd-mvp/44-demo-trace",
       "parent": "t13",
       "dependsOn": ["t13"],
       "worktree": "wt-14",
@@ -895,7 +895,7 @@
         "apps/viewer/test/stacks.test.ts",
         "apps/viewer/src/markdown.ts"
       ],
-      "branch": "cairn-mvp/45-viewer-columns",
+      "branch": "prddd-mvp/45-viewer-columns",
       "parent": null,
       "dependsOn": ["t42", "t43", "t44"],
       "worktree": "wt-14",
@@ -918,7 +918,7 @@
         "apps/viewer/test/load.test.ts",
         "apps/viewer/test/viewer.scene.test.ts"
       ],
-      "branch": "cairn-mvp/46-trace-polling",
+      "branch": "prddd-mvp/46-trace-polling",
       "parent": "t45",
       "dependsOn": ["t45"],
       "worktree": "wt-14",
@@ -940,7 +940,7 @@
         "apps/viewer/test/viewer.scene.test.ts",
         "apps/viewer/src/markdown.ts"
       ],
-      "branch": "cairn-mvp/47-chain-highlight",
+      "branch": "prddd-mvp/47-chain-highlight",
       "parent": "t46",
       "dependsOn": ["t46"],
       "worktree": "wt-14",
@@ -961,7 +961,7 @@
         "apps/viewer/test/curves.test.ts",
         "apps/viewer/package.json"
       ],
-      "branch": "cairn-mvp/48-curves-of",
+      "branch": "prddd-mvp/48-curves-of",
       "parent": "t47",
       "dependsOn": ["t47"],
       "worktree": "wt-14",
@@ -984,7 +984,7 @@
         "apps/viewer/test/viewer.scene.test.ts",
         "apps/viewer/src/entry.ts"
       ],
-      "branch": "cairn-mvp/49-curves-overlay",
+      "branch": "prddd-mvp/49-curves-overlay",
       "parent": "t48",
       "dependsOn": ["t48"],
       "worktree": "wt-14",
@@ -1008,7 +1008,7 @@
         "apps/viewer/test/load.test.ts",
         "apps/viewer/src/markdown.ts"
       ],
-      "branch": "cairn-mvp/50-canvas-pan-zoom",
+      "branch": "prddd-mvp/50-canvas-pan-zoom",
       "parent": "t49",
       "dependsOn": ["t49"],
       "worktree": "wt-14",
@@ -1034,7 +1034,7 @@
         "packages/core/test/room-machine.test.ts",
         "apps/viewer/test/viewer.scene.test.ts"
       ],
-      "branch": "cairn-mvp/51-canvas-presence",
+      "branch": "prddd-mvp/51-canvas-presence",
       "parent": "t50",
       "dependsOn": ["t50"],
       "worktree": "wt-14",
@@ -1056,7 +1056,7 @@
         "apps/viewer/src/main.ts",
         "apps/viewer/test/drawer.scene.test.ts"
       ],
-      "branch": "cairn-mvp/52-detail-drawer",
+      "branch": "prddd-mvp/52-detail-drawer",
       "parent": "t51",
       "dependsOn": ["t51"],
       "worktree": "wt-14",
@@ -1077,7 +1077,7 @@
         "apps/viewer/src/main.ts",
         "apps/viewer/test/load.test.ts"
       ],
-      "branch": "cairn-mvp/68-api-trace-polling",
+      "branch": "prddd-mvp/68-api-trace-polling",
       "parent": null,
       "dependsOn": ["t52", "t39"],
       "worktree": "wt-14",
@@ -1101,7 +1101,7 @@
         "apps/viewer/test/diff.test.ts",
         "apps/viewer/test/fixtures/"
       ],
-      "branch": "cairn-mvp/53-diff-parse",
+      "branch": "prddd-mvp/53-diff-parse",
       "parent": "t75",
       "dependsOn": ["t75"],
       "worktree": "wt-21",
@@ -1123,7 +1123,7 @@
         "apps/viewer/src/view/codeView.ts",
         "apps/viewer/test/diff-view.scene.test.ts"
       ],
-      "branch": "cairn-mvp/54-diff-render",
+      "branch": "prddd-mvp/54-diff-render",
       "parent": "t53",
       "dependsOn": ["t53"],
       "worktree": "wt-21",
@@ -1145,7 +1145,7 @@
         "packages/contract/src/index.ts",
         "packages/contract/test/judgments.test.ts"
       ],
-      "branch": "cairn-mvp/55-judgment-schema",
+      "branch": "prddd-mvp/55-judgment-schema",
       "parent": "t11",
       "dependsOn": ["t11"],
       "worktree": "wt-15",
@@ -1166,7 +1166,7 @@
         "packages/contract/src/index.ts",
         "packages/contract/test/spec-index.test.ts"
       ],
-      "branch": "cairn-mvp/56-spec-index-schema",
+      "branch": "prddd-mvp/56-spec-index-schema",
       "parent": null,
       "dependsOn": ["t17", "t29"],
       "worktree": "wt-16",
@@ -1187,7 +1187,7 @@
         "packages/cli/package.json",
         "packages/cli/test/models.test.ts"
       ],
-      "branch": "cairn-mvp/57-decision-model",
+      "branch": "prddd-mvp/57-decision-model",
       "parent": "t29",
       "dependsOn": ["t29"],
       "worktree": "wt-17",
@@ -1204,7 +1204,7 @@
       "prdSections": ["prd.judging-the-plan"],
       "specSections": ["spec.judging.questions"],
       "files": ["packages/core/src/judging/questions.ts", "packages/core/test/questions.test.ts"],
-      "branch": "cairn-mvp/58-judging-questions",
+      "branch": "prddd-mvp/58-judging-questions",
       "parent": null,
       "dependsOn": ["t6", "t17"],
       "worktree": "wt-18",
@@ -1221,7 +1221,7 @@
       "prdSections": ["prd.judging-the-plan"],
       "specSections": ["spec.judging.verdicts"],
       "files": ["packages/core/src/judging/verdicts.ts", "packages/core/test/verdicts.test.ts"],
-      "branch": "cairn-mvp/59-verdicts",
+      "branch": "prddd-mvp/59-verdicts",
       "parent": null,
       "dependsOn": ["t55", "t58"],
       "worktree": "wt-18",
@@ -1243,7 +1243,7 @@
         "packages/core/src/judging/questions.ts",
         "packages/core/test/questions.test.ts"
       ],
-      "branch": "cairn-mvp/60-judge-service",
+      "branch": "prddd-mvp/60-judge-service",
       "parent": null,
       "dependsOn": ["t57", "t59"],
       "worktree": "wt-18",
@@ -1264,7 +1264,7 @@
         "packages/cli/prompts/",
         "packages/cli/test/planner.test.ts"
       ],
-      "branch": "cairn-mvp/61-planner-split",
+      "branch": "prddd-mvp/61-planner-split",
       "parent": "t57",
       "dependsOn": ["t57"],
       "worktree": "wt-17",
@@ -1281,7 +1281,7 @@
       "prdSections": ["prd.judging-the-plan"],
       "specSections": ["spec.judging.checkpoints"],
       "files": ["packages/cli/src/refine.ts", "packages/cli/test/refine.test.ts"],
-      "branch": "cairn-mvp/62-refine",
+      "branch": "prddd-mvp/62-refine",
       "parent": null,
       "dependsOn": ["t60", "t61"],
       "worktree": "wt-17",
@@ -1298,7 +1298,7 @@
       "prdSections": ["prd.repo-layout", "prd.cli"],
       "specSections": ["spec.contract.spec-index"],
       "files": ["packages/cli/src/spec-index.ts", "packages/cli/test/spec-index.test.ts"],
-      "branch": "cairn-mvp/63-spec-index-writer",
+      "branch": "prddd-mvp/63-spec-index-writer",
       "parent": null,
       "dependsOn": ["t56", "t61"],
       "worktree": "wt-16",
@@ -1313,9 +1313,9 @@
       "id": "t64",
       "title": "Run the checkpoints inside prd plan",
       "prdSections": ["prd.judging-the-plan", "prd.cli"],
-      "specSections": ["spec.planning.cairn-plan"],
+      "specSections": ["spec.planning.prd-plan"],
       "files": ["packages/cli/src/commands/plan.ts", "packages/cli/test/plan.test.ts"],
-      "branch": "cairn-mvp/64-plan-checkpoints",
+      "branch": "prddd-mvp/64-plan-checkpoints",
       "parent": null,
       "dependsOn": ["t30", "t62", "t63"],
       "worktree": "wt-16",
@@ -1330,13 +1330,13 @@
       "id": "t65",
       "title": "Add prd judge",
       "prdSections": ["prd.judging-the-plan", "prd.cli"],
-      "specSections": ["spec.judging.cairn-judge"],
+      "specSections": ["spec.judging.prd-judge"],
       "files": [
         "packages/cli/src/commands/judge.ts",
         "packages/cli/src/main.ts",
         "packages/cli/test/judge-command.test.ts"
       ],
-      "branch": "cairn-mvp/65-cairn-judge",
+      "branch": "prddd-mvp/65-prd-judge",
       "parent": "t60",
       "dependsOn": ["t60"],
       "worktree": "wt-18",
@@ -1353,7 +1353,7 @@
       "prdSections": ["prd.cli", "prd.repo-layout"],
       "specSections": ["spec.lint"],
       "files": ["packages/core/src/lint.ts", "packages/core/test/lint.test.ts"],
-      "branch": "cairn-mvp/66-index-drift",
+      "branch": "prddd-mvp/66-index-drift",
       "parent": "t27",
       "dependsOn": ["t27"],
       "worktree": "wt-11",
@@ -1376,7 +1376,7 @@
         "apps/viewer/src/drawer.ts",
         "apps/viewer/test/judgments.scene.test.ts"
       ],
-      "branch": "cairn-mvp/67-judgment-markers",
+      "branch": "prddd-mvp/67-judgment-markers",
       "parent": "t54",
       "dependsOn": ["t54"],
       "worktree": "wt-21",
@@ -1393,7 +1393,7 @@
       "prdSections": ["prd.viewer.stacks"],
       "specSections": ["spec.viewer.stacks"],
       "files": ["apps/viewer/src/stacks.ts", "apps/viewer/test/stacks.test.ts"],
-      "branch": "cairn-mvp/69-stacks-of",
+      "branch": "prddd-mvp/69-stacks-of",
       "parent": "t52",
       "dependsOn": ["t52"],
       "worktree": "wt-19",
@@ -1416,7 +1416,7 @@
         "apps/viewer/test/stacks.scene.test.ts",
         "apps/viewer/test/curves.test.ts"
       ],
-      "branch": "cairn-mvp/70-stack-boxes",
+      "branch": "prddd-mvp/70-stack-boxes",
       "parent": "t69",
       "dependsOn": ["t69"],
       "worktree": "wt-19",
@@ -1433,7 +1433,7 @@
       "prdSections": ["prd.viewer.fuzzy-search"],
       "specSections": ["spec.viewer.fuzzy-matching"],
       "files": ["apps/viewer/src/search.ts", "apps/viewer/test/search.test.ts"],
-      "branch": "cairn-mvp/71-fuzzy-matching",
+      "branch": "prddd-mvp/71-fuzzy-matching",
       "parent": "t52",
       "dependsOn": ["t52"],
       "worktree": "wt-20",
@@ -1464,7 +1464,7 @@
         "apps/viewer/src/search.ts",
         "apps/viewer/test/search.scene.test.ts"
       ],
-      "branch": "cairn-mvp/72-search-interaction",
+      "branch": "prddd-mvp/72-search-interaction",
       "parent": "t71",
       "dependsOn": ["t71"],
       "worktree": "wt-20",
@@ -1488,7 +1488,7 @@
         "apps/viewer/test/search.scene.test.ts",
         "apps/viewer/test/markdown.test.ts"
       ],
-      "branch": "cairn-mvp/73-prose-search",
+      "branch": "prddd-mvp/73-prose-search",
       "parent": "t72",
       "dependsOn": ["t72"],
       "worktree": "wt-20",
@@ -1510,7 +1510,7 @@
         "packages/cli/test/api.test.ts",
         "apps/viewer/vite.config.ts"
       ],
-      "branch": "cairn-mvp/74-patch-routes",
+      "branch": "prddd-mvp/74-patch-routes",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-25",
@@ -1537,7 +1537,7 @@
         "apps/viewer/src/view/view.ts",
         "apps/viewer/test/code-view.scene.test.ts"
       ],
-      "branch": "cairn-mvp/75-code-screen",
+      "branch": "prddd-mvp/75-code-screen",
       "parent": "t52",
       "dependsOn": ["t52"],
       "worktree": "wt-21",
@@ -1558,7 +1558,7 @@
         "packages/contract/src/index.ts",
         "packages/contract/test/session.test.ts"
       ],
-      "branch": "cairn-mvp/76-session-schema",
+      "branch": "prddd-mvp/76-session-schema",
       "parent": "t9",
       "dependsOn": ["t9"],
       "worktree": "wt-22",
@@ -1579,7 +1579,7 @@
         "packages/core/test/session.test.ts",
         "packages/core/test/fixtures/"
       ],
-      "branch": "cairn-mvp/77-session-reader",
+      "branch": "prddd-mvp/77-session-reader",
       "parent": "t76",
       "dependsOn": ["t76"],
       "worktree": "wt-22",
@@ -1596,7 +1596,7 @@
       "prdSections": ["prd.code-view"],
       "specSections": ["spec.server"],
       "files": ["packages/cli/src/api.ts", "packages/cli/test/api.test.ts"],
-      "branch": "cairn-mvp/78-session-route",
+      "branch": "prddd-mvp/78-session-route",
       "parent": null,
       "dependsOn": ["t2", "t74", "t77"],
       "worktree": "wt-23",
@@ -1617,7 +1617,7 @@
         "apps/viewer/src/update.ts",
         "apps/viewer/test/session-view.scene.test.ts"
       ],
-      "branch": "cairn-mvp/79-session-pane",
+      "branch": "prddd-mvp/79-session-pane",
       "parent": null,
       "dependsOn": ["t54", "t76"],
       "worktree": "wt-24",
@@ -1639,7 +1639,7 @@
         "apps/viewer/src/view/sessionView.ts",
         "apps/viewer/test/attribution.test.ts"
       ],
-      "branch": "cairn-mvp/80-attribution",
+      "branch": "prddd-mvp/80-attribution",
       "parent": "t79",
       "dependsOn": ["t79"],
       "worktree": "wt-24",
@@ -1667,7 +1667,7 @@
         ".github/workflows/ci.yml",
         ".gitignore"
       ],
-      "branch": "cairn-mvp/81-demo-patches",
+      "branch": "prddd-mvp/81-demo-patches",
       "parent": "t54",
       "dependsOn": ["t54"],
       "worktree": "wt-26",
@@ -1688,7 +1688,7 @@
         "packages/contract/test/events.test.ts",
         "apps/viewer/src/demo-trace.json"
       ],
-      "branch": "cairn-mvp/82-event-model",
+      "branch": "prddd-mvp/82-event-model",
       "parent": "t8",
       "dependsOn": ["t8"],
       "worktree": "wt-27",
@@ -1710,7 +1710,7 @@
         "apps/viewer/src/demo-trace.json",
         "apps/viewer/test/demo.test.ts"
       ],
-      "branch": "cairn-mvp/83-trace-summary",
+      "branch": "prddd-mvp/83-trace-summary",
       "parent": "t82",
       "dependsOn": ["t82"],
       "worktree": "wt-27",
@@ -1727,7 +1727,7 @@
       "prdSections": ["prd.viewer.reader", "prd.viewer.spec-cards", "prd.viewer.models"],
       "specSections": ["spec.viewer.reader", "spec.viewer.spec-cards", "spec.viewer.models"],
       "files": ["apps/viewer/src/reader.ts", "apps/viewer/test/reader.test.ts"],
-      "branch": "cairn-mvp/84-reader-derive",
+      "branch": "prddd-mvp/84-reader-derive",
       "parent": null,
       "dependsOn": ["t69", "t83", "t101"],
       "worktree": "wt-27",
@@ -1753,7 +1753,7 @@
         "apps/viewer/src/view/prdPaneView.ts",
         "apps/viewer/test/reader.scene.test.ts"
       ],
-      "branch": "cairn-mvp/85-reader-screen",
+      "branch": "prddd-mvp/85-reader-screen",
       "parent": "t84",
       "dependsOn": ["t84"],
       "worktree": "wt-27",
@@ -1776,7 +1776,7 @@
         "apps/viewer/src/update.ts",
         "apps/viewer/test/spec-cards.scene.test.ts"
       ],
-      "branch": "cairn-mvp/86-spec-cards",
+      "branch": "prddd-mvp/86-spec-cards",
       "parent": "t85",
       "dependsOn": ["t85"],
       "worktree": "wt-27",
@@ -1801,7 +1801,7 @@
         "apps/viewer/test/markdown.test.ts",
         "apps/viewer/test/spec-cards.scene.test.ts"
       ],
-      "branch": "cairn-mvp/87-card-density",
+      "branch": "prddd-mvp/87-card-density",
       "parent": "t86",
       "dependsOn": ["t86"],
       "worktree": "wt-27",
@@ -1823,7 +1823,7 @@
         "apps/viewer/src/reader.ts",
         "apps/viewer/test/stack-chips.scene.test.ts"
       ],
-      "branch": "cairn-mvp/88-stack-chips",
+      "branch": "prddd-mvp/88-stack-chips",
       "parent": "t87",
       "dependsOn": ["t87"],
       "worktree": "wt-27",
@@ -1840,7 +1840,7 @@
       "prdSections": ["prd.viewer", "prd.viewer.panes"],
       "specSections": ["spec.viewer.curves"],
       "files": ["apps/viewer/src/wires.ts", "apps/viewer/test/wires.test.ts"],
-      "branch": "cairn-mvp/89-wires-of",
+      "branch": "prddd-mvp/89-wires-of",
       "parent": "t88",
       "dependsOn": ["t88"],
       "worktree": "wt-27",
@@ -1867,7 +1867,7 @@
         "apps/viewer/src/update.ts",
         "apps/viewer/test/wires.scene.test.ts"
       ],
-      "branch": "cairn-mvp/90-wires-overlay",
+      "branch": "prddd-mvp/90-wires-overlay",
       "parent": "t89",
       "dependsOn": ["t89"],
       "worktree": "wt-27",
@@ -1893,7 +1893,7 @@
         "apps/viewer/src/update.ts",
         "apps/viewer/test/models.scene.test.ts"
       ],
-      "branch": "cairn-mvp/91-models-switch",
+      "branch": "prddd-mvp/91-models-switch",
       "parent": "t90",
       "dependsOn": ["t90"],
       "worktree": "wt-27",
@@ -1921,7 +1921,7 @@
         "apps/viewer/test/panes.test.ts",
         "apps/viewer/test/panes.scene.test.ts"
       ],
-      "branch": "cairn-mvp/92-pane-dividers",
+      "branch": "prddd-mvp/92-pane-dividers",
       "parent": "t91",
       "dependsOn": ["t91"],
       "worktree": "wt-27",
@@ -1948,7 +1948,7 @@
         "apps/viewer/test/detail.test.ts",
         "apps/viewer/test/detail.scene.test.ts"
       ],
-      "branch": "cairn-mvp/93-detail-trail",
+      "branch": "prddd-mvp/93-detail-trail",
       "parent": "t92",
       "dependsOn": ["t92"],
       "worktree": "wt-27",
@@ -1969,7 +1969,7 @@
         "apps/viewer/src/update.ts",
         "apps/viewer/test/detail-code.scene.test.ts"
       ],
-      "branch": "cairn-mvp/94-detail-code",
+      "branch": "prddd-mvp/94-detail-code",
       "parent": "t93",
       "dependsOn": ["t93"],
       "worktree": "wt-27",
@@ -1995,7 +1995,7 @@
         "apps/viewer/src/update.ts",
         "apps/viewer/test/search-reader.scene.test.ts"
       ],
-      "branch": "cairn-mvp/95-reader-search",
+      "branch": "prddd-mvp/95-reader-search",
       "parent": "t94",
       "dependsOn": ["t94"],
       "worktree": "wt-27",
@@ -2022,7 +2022,7 @@
         "packages/cli/test/presence.test.ts",
         "apps/viewer/test/presence.scene.test.ts"
       ],
-      "branch": "cairn-mvp/96-reading-presence",
+      "branch": "prddd-mvp/96-reading-presence",
       "parent": "t95",
       "dependsOn": ["t95"],
       "worktree": "wt-27",
@@ -2068,7 +2068,7 @@
         "packages/core/test/room-machine.test.ts",
         "packages/cli/test/presence.test.ts"
       ],
-      "branch": "cairn-mvp/97-remove-canvas",
+      "branch": "prddd-mvp/97-remove-canvas",
       "parent": "t96",
       "dependsOn": ["t96"],
       "worktree": "wt-27",
@@ -2090,7 +2090,7 @@
         "apps/viewer/src/update.ts",
         "apps/viewer/test/detail-code.scene.test.ts"
       ],
-      "branch": "cairn-mvp/98-detail-session",
+      "branch": "prddd-mvp/98-detail-session",
       "parent": null,
       "dependsOn": ["t79", "t97"],
       "worktree": "wt-27",
@@ -2114,7 +2114,7 @@
         "apps/viewer/src/view/view.ts",
         "apps/viewer/test/design.test.ts"
       ],
-      "branch": "cairn-mvp/99-design-tokens",
+      "branch": "prddd-mvp/99-design-tokens",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-28",
@@ -2138,7 +2138,7 @@
         "apps/viewer/test/design.test.ts",
         "apps/viewer/test/ui.scene.test.ts"
       ],
-      "branch": "cairn-mvp/100-ui-pieces",
+      "branch": "prddd-mvp/100-ui-pieces",
       "parent": "t99",
       "dependsOn": ["t99"],
       "worktree": "wt-28",
@@ -2165,7 +2165,7 @@
         "apps/viewer/src/ui/components.css",
         "apps/viewer/test/design.test.ts"
       ],
-      "branch": "cairn-mvp/101-restyle-code-view",
+      "branch": "prddd-mvp/101-restyle-code-view",
       "parent": "t100",
       "dependsOn": ["t100"],
       "worktree": "wt-28",
@@ -2190,7 +2190,7 @@
         "AGENTS.md",
         ".agent_sources/xstate/index.md"
       ],
-      "branch": "cairn-mvp/102-xstate-test",
+      "branch": "prddd-mvp/102-xstate-test",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-29",
@@ -2210,7 +2210,7 @@
       ],
       "specSections": ["spec.testing.presence-model"],
       "files": ["packages/cli/test/presence.model.test.ts"],
-      "branch": "cairn-mvp/103-presence-model",
+      "branch": "prddd-mvp/103-presence-model",
       "parent": "t102",
       "dependsOn": ["t102"],
       "worktree": "wt-29",
@@ -2233,7 +2233,7 @@
       ],
       "specSections": ["spec.testing.viewer-models"],
       "files": ["apps/viewer/test/reader.model.test.ts", "apps/viewer/test/panes.model.test.ts"],
-      "branch": "cairn-mvp/104-reader-models",
+      "branch": "prddd-mvp/104-reader-models",
       "parent": null,
       "dependsOn": ["t85", "t92", "t93", "t102"],
       "worktree": "wt-30",
@@ -2254,7 +2254,7 @@
       ],
       "specSections": ["spec.testing.derivation-model"],
       "files": ["packages/core/test/derive.model.test.ts"],
-      "branch": "cairn-mvp/105-derive-model",
+      "branch": "prddd-mvp/105-derive-model",
       "parent": null,
       "dependsOn": ["t32", "t102"],
       "worktree": "wt-31",
@@ -2275,7 +2275,7 @@
         "packages/cli/package.json",
         "packages/cli/test/models.test.ts"
       ],
-      "branch": "cairn-mvp/106-planner-providers",
+      "branch": "prddd-mvp/106-planner-providers",
       "parent": "t29",
       "dependsOn": ["t29"],
       "worktree": "wt-32",
@@ -2296,7 +2296,7 @@
         "packages/contract/test/spec-index.test.ts",
         ".prddd/spec.json"
       ],
-      "branch": "cairn-mvp/107-written-from",
+      "branch": "prddd-mvp/107-written-from",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-33",
@@ -2317,7 +2317,7 @@
         "packages/core/package.json",
         "packages/core/test/diagrams.test.ts"
       ],
-      "branch": "cairn-mvp/108-diagram-draws",
+      "branch": "prddd-mvp/108-diagram-draws",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-34",
@@ -2340,7 +2340,7 @@
         "packages/core/test/stack-diagram.test.ts",
         ".prddd/spec.md"
       ],
-      "branch": "cairn-mvp/109-stack-diagram",
+      "branch": "prddd-mvp/109-stack-diagram",
       "parent": null,
       "dependsOn": ["t88", "t108"],
       "worktree": "wt-34",
@@ -2363,7 +2363,7 @@
         "packages/cli/src/commands/plan.ts",
         "packages/cli/test/plan-diagrams.test.ts"
       ],
-      "branch": "cairn-mvp/110-diagram-checks",
+      "branch": "prddd-mvp/110-diagram-checks",
       "parent": null,
       "dependsOn": ["t30", "t109"],
       "worktree": "wt-34",
@@ -2380,7 +2380,7 @@
       "prdSections": ["prd.planning.again"],
       "specSections": ["spec.planning.stack-order"],
       "files": ["packages/core/src/stack.ts", "packages/core/test/stack.test.ts"],
-      "branch": "cairn-mvp/111-stack-existing",
+      "branch": "prddd-mvp/111-stack-existing",
       "parent": "t20",
       "dependsOn": ["t20"],
       "worktree": "wt-35",
@@ -2401,7 +2401,7 @@
         "packages/core/src/lint.ts",
         "packages/core/test/replan.test.ts"
       ],
-      "branch": "cairn-mvp/112-replan",
+      "branch": "prddd-mvp/112-replan",
       "parent": null,
       "dependsOn": ["t26", "t107"],
       "worktree": "wt-33",
@@ -2416,18 +2416,14 @@
       "id": "t113",
       "title": "Plan again after the PRD changes",
       "prdSections": ["prd.planning.again"],
-      "specSections": [
-        "spec.planning.again",
-        "spec.planning.cairn-plan",
-        "spec.contract.spec-index"
-      ],
+      "specSections": ["spec.planning.again", "spec.planning.prd-plan", "spec.contract.spec-index"],
       "files": [
         "packages/cli/src/commands/plan.ts",
         "packages/cli/src/planner.ts",
         "packages/cli/src/spec-index.ts",
         "packages/cli/test/plan-again.test.ts"
       ],
-      "branch": "cairn-mvp/113-plan-again",
+      "branch": "prddd-mvp/113-plan-again",
       "parent": null,
       "dependsOn": ["t30", "t63", "t110", "t111", "t112"],
       "worktree": "wt-34",
@@ -2448,7 +2444,7 @@
         "packages/cli/src/print-stack.ts",
         "packages/cli/test/plan-dry-run.test.ts"
       ],
-      "branch": "cairn-mvp/114-plan-dry-run",
+      "branch": "prddd-mvp/114-plan-dry-run",
       "parent": null,
       "dependsOn": ["t106", "t113"],
       "worktree": "wt-34",
@@ -2470,7 +2466,7 @@
         "packages/cli/test/planner-live.test.ts",
         "packages/contract/test/config.test.ts"
       ],
-      "branch": "cairn-mvp/115-gateway-token",
+      "branch": "prddd-mvp/115-gateway-token",
       "parent": "t106",
       "dependsOn": ["t106"],
       "worktree": "wt-32",
@@ -2494,7 +2490,7 @@
         "packages/core/test/derive.model.test.ts",
         ".prddd/events.jsonl"
       ],
-      "branch": "cairn-mvp/116-land-from-git",
+      "branch": "prddd-mvp/116-land-from-git",
       "parent": null,
       "dependsOn": ["t32", "t105"],
       "worktree": "wt-31",
@@ -2517,7 +2513,7 @@
         "package.json",
         "AGENTS.md"
       ],
-      "branch": "cairn-mvp/117-trailer-check",
+      "branch": "prddd-mvp/117-trailer-check",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-36",
@@ -2539,7 +2535,7 @@
         "packages/contract/test/link.test.ts",
         "packages/contract/package.json"
       ],
-      "branch": "cairn-mvp/118-add-the-link-schema-that-reads-and-writes-link-paths",
+      "branch": "prddd-mvp/118-add-the-link-schema-that-reads-and-writes-link-paths",
       "parent": null,
       "dependsOn": ["t76", "t102"],
       "worktree": "wt-37",
@@ -2554,7 +2550,7 @@
       "id": "t119",
       "title": "Add prd link",
       "prdSections": ["prd.deep-links.agents"],
-      "specSections": ["spec.cli.cairn-link"],
+      "specSections": ["spec.cli.prd-link"],
       "files": [
         "packages/cli/src/commands/link.ts",
         "packages/cli/src/link-args.ts",
@@ -2562,7 +2558,7 @@
         "packages/cli/test/link.test.ts",
         "AGENTS.md"
       ],
-      "branch": "cairn-mvp/119-add-cairn-link",
+      "branch": "prddd-mvp/119-add-prd-link",
       "parent": null,
       "dependsOn": ["t17", "t21", "t23", "t118"],
       "worktree": "wt-37",
@@ -2585,7 +2581,7 @@
         "apps/viewer/test/links.test.ts",
         "apps/viewer/test/link-notice.scene.test.ts"
       ],
-      "branch": "cairn-mvp/120-resolve-a-link-against-the-trace-and-show-what-is-missing",
+      "branch": "prddd-mvp/120-resolve-a-link-against-the-trace-and-show-what-is-missing",
       "parent": null,
       "dependsOn": ["t53", "t69", "t73", "t100", "t118"],
       "worktree": "wt-20",
@@ -2615,7 +2611,7 @@
         "apps/viewer/test/link-notice.scene.test.ts",
         "apps/viewer/test/links-open.test.ts"
       ],
-      "branch": "cairn-mvp/121-open-a-link-s-steps-in-the-reader-and-the-code-view",
+      "branch": "prddd-mvp/121-open-a-link-s-steps-in-the-reader-and-the-code-view",
       "parent": null,
       "dependsOn": ["t80", "t93", "t120"],
       "worktree": "wt-20",
@@ -2640,7 +2636,7 @@
         "apps/viewer/src/update.ts",
         "apps/viewer/test/links-open.test.ts"
       ],
-      "branch": "cairn-mvp/122-keep-the-address-bar-and-browser-history-in-step-with-the-open-link",
+      "branch": "prddd-mvp/122-keep-the-address-bar-and-browser-history-in-step-with-the-open-link",
       "parent": "t121",
       "dependsOn": ["t121"],
       "worktree": "wt-20",
@@ -2669,7 +2665,7 @@
         "apps/viewer/src/ui/components.css",
         "apps/viewer/test/links-open.scene.test.ts"
       ],
-      "branch": "cairn-mvp/123-mark-linked-passages-stacks-and-lines-in-the-panes",
+      "branch": "prddd-mvp/123-mark-linked-passages-stacks-and-lines-in-the-panes",
       "parent": "t121",
       "dependsOn": ["t121"],
       "worktree": "wt-38",
@@ -2704,7 +2700,7 @@
         "apps/viewer/test/links.test.ts",
         "apps/viewer/test/copy-link.scene.test.ts"
       ],
-      "branch": "cairn-mvp/124-add-copy-link-buttons-to-every-step",
+      "branch": "prddd-mvp/124-add-copy-link-buttons-to-every-step",
       "parent": "t122",
       "dependsOn": ["t122"],
       "worktree": "wt-20",
@@ -2738,7 +2734,7 @@
         "apps/viewer/src/ui/components.css",
         "apps/viewer/test/selection.test.ts"
       ],
-      "branch": "cairn-mvp/125-copy-links-to-selected-passages-and-diff-lines",
+      "branch": "prddd-mvp/125-copy-links-to-selected-passages-and-diff-lines",
       "parent": null,
       "dependsOn": ["t123", "t124"],
       "worktree": "wt-20",
@@ -2765,7 +2761,7 @@
         "packages/cli/src/api.ts",
         "packages/cli/test/note.test.ts"
       ],
-      "branch": "cairn-mvp/126-store-notes-and-add-cairn-note",
+      "branch": "prddd-mvp/126-store-notes-and-add-prd-note",
       "parent": null,
       "dependsOn": ["t39", "t119"],
       "worktree": "wt-37",
@@ -2789,7 +2785,7 @@
         "packages/contract/schema/",
         "packages/contract/test/items.test.ts"
       ],
-      "branch": "cairn-mvp/127-add-item-and-statement-ids-to-the-contract",
+      "branch": "prddd-mvp/127-add-item-and-statement-ids-to-the-contract",
       "parent": null,
       "dependsOn": ["t10", "t56", "t83", "t107"],
       "worktree": "wt-39",
@@ -2812,7 +2808,7 @@
         "packages/contract/schema/",
         "packages/contract/test/relations.test.ts"
       ],
-      "branch": "cairn-mvp/128-declare-the-relation-kinds-and-the-orderedafter-field",
+      "branch": "prddd-mvp/128-declare-the-relation-kinds-and-the-orderedafter-field",
       "parent": null,
       "dependsOn": ["t6", "t127"],
       "worktree": "wt-39",
@@ -2835,7 +2831,7 @@
         "packages/contract/schema/",
         "packages/contract/test/attempts.test.ts"
       ],
-      "branch": "cairn-mvp/129-report-attempts-usage-and-cost-on-events",
+      "branch": "prddd-mvp/129-report-attempts-usage-and-cost-on-events",
       "parent": null,
       "dependsOn": ["t16", "t82"],
       "worktree": "wt-9",
@@ -2857,7 +2853,7 @@
         "packages/cli/src/commands/ids.ts",
         "packages/core/test/items.test.ts"
       ],
-      "branch": "cairn-mvp/130-parse-list-items-and-fill-their-ids-in-cairn-ids",
+      "branch": "prddd-mvp/130-parse-list-items-and-fill-their-ids-in-prd-ids",
       "parent": null,
       "dependsOn": ["t24", "t127"],
       "worktree": "wt-10",
@@ -2882,7 +2878,7 @@
         "packages/core/test/lint.test.ts",
         "packages/core/test/rollup.test.ts"
       ],
-      "branch": "cairn-mvp/131-cover-roll-up-and-gate-list-items",
+      "branch": "prddd-mvp/131-cover-roll-up-and-gate-list-items",
       "parent": null,
       "dependsOn": ["t29", "t33", "t34", "t66", "t130"],
       "worktree": "wt-10",
@@ -2905,7 +2901,7 @@
         "packages/cli/src/commands/ids.ts",
         "packages/core/test/statements.test.ts"
       ],
-      "branch": "cairn-mvp/132-parse-done-when-statements-and-number-them",
+      "branch": "prddd-mvp/132-parse-done-when-statements-and-number-them",
       "parent": null,
       "dependsOn": ["t66", "t130"],
       "worktree": "wt-11",
@@ -2929,7 +2925,7 @@
         "packages/cli/src/commands/plan.ts",
         "packages/cli/test/ask-statements.test.ts"
       ],
-      "branch": "cairn-mvp/133-draft-done-when-statements-and-ask-the-person-about-them",
+      "branch": "prddd-mvp/133-draft-done-when-statements-and-ask-the-person-about-them",
       "parent": null,
       "dependsOn": ["t114", "t132"],
       "worktree": "wt-11",
@@ -2955,7 +2951,7 @@
         "packages/core/test/statements.test.ts",
         "packages/core/test/lint.test.ts"
       ],
-      "branch": "cairn-mvp/134-trace-statements-to-tests-and-tasks",
+      "branch": "prddd-mvp/134-trace-statements-to-tests-and-tasks",
       "parent": null,
       "dependsOn": ["t34", "t63", "t132"],
       "worktree": "wt-40",
@@ -2977,7 +2973,7 @@
         "packages/cli/src/commands/approve.ts",
         "packages/contract/test/js.test.ts"
       ],
-      "branch": "cairn-mvp/135-show-a-task-s-statements-in-its-brief-cairn-status-and-cairn-approve",
+      "branch": "prddd-mvp/135-show-a-task-s-statements-in-its-brief-prd-status-and-prd-approve",
       "parent": null,
       "dependsOn": ["t16", "t36", "t134"],
       "worktree": "wt-40",
@@ -2994,7 +2990,7 @@
       "prdSections": ["prd.done-when.tracing"],
       "specSections": ["spec.planning.done-when.statements-in-briefs-and-reviews"],
       "files": ["apps/viewer/src/view/detailView.ts", "apps/viewer/test/statements.scene.test.ts"],
-      "branch": "cairn-mvp/136-show-done-when-statements-in-the-task-detail",
+      "branch": "prddd-mvp/136-show-done-when-statements-in-the-task-detail",
       "parent": null,
       "dependsOn": ["t93", "t134"],
       "worktree": "wt-41",
@@ -3019,7 +3015,7 @@
         "packages/core/src/stack.ts",
         "packages/core/test/lint.test.ts"
       ],
-      "branch": "cairn-mvp/137-add-task-categories-to-the-plan",
+      "branch": "prddd-mvp/137-add-task-categories-to-the-plan",
       "parent": null,
       "dependsOn": ["t66", "t106", "t111"],
       "worktree": "wt-35",
@@ -3036,7 +3032,7 @@
       "prdSections": ["prd.relations", "prd.relations.index"],
       "specSections": ["spec.status.relation-index"],
       "files": ["packages/core/src/relation-index.ts", "packages/core/test/relation-index.test.ts"],
-      "branch": "cairn-mvp/138-build-the-relation-index",
+      "branch": "prddd-mvp/138-build-the-relation-index",
       "parent": null,
       "dependsOn": ["t128", "t130"],
       "worktree": "wt-39",
@@ -3053,7 +3049,7 @@
       "prdSections": ["prd.relations.sections"],
       "specSections": ["spec.status.section-links"],
       "files": ["packages/core/src/section-links.ts", "packages/core/test/section-links.test.ts"],
-      "branch": "cairn-mvp/139-link-prd-sections-through-their-tasks",
+      "branch": "prddd-mvp/139-link-prd-sections-through-their-tasks",
       "parent": null,
       "dependsOn": ["t131", "t138"],
       "worktree": "wt-39",
@@ -3079,7 +3075,7 @@
         "apps/viewer/src/reader.ts",
         "packages/core/test/index-answers.test.ts"
       ],
-      "branch": "cairn-mvp/140-answer-needs-and-waits-from-the-relation-index-everywhere",
+      "branch": "prddd-mvp/140-answer-needs-and-waits-from-the-relation-index-everywhere",
       "parent": null,
       "dependsOn": ["t35", "t39", "t109", "t116", "t138"],
       "worktree": "wt-31",
@@ -3101,7 +3097,7 @@
         "packages/contract/src/config.ts",
         "packages/core/test/conflicts.test.ts"
       ],
-      "branch": "cairn-mvp/141-score-conflicts-between-parallel-tasks",
+      "branch": "prddd-mvp/141-score-conflicts-between-parallel-tasks",
       "parent": null,
       "dependsOn": ["t21", "t138"],
       "worktree": "wt-42",
@@ -3127,7 +3123,7 @@
         "packages/core/test/conflicts.test.ts",
         "packages/cli/test/plan.test.ts"
       ],
-      "branch": "cairn-mvp/142-order-high-scoring-pairs-at-plan-time",
+      "branch": "prddd-mvp/142-order-high-scoring-pairs-at-plan-time",
       "parent": null,
       "dependsOn": ["t58", "t113", "t141"],
       "worktree": "wt-42",
@@ -3148,7 +3144,7 @@
         "packages/core/src/catalog.ts",
         "packages/core/test/catalog.test.ts"
       ],
-      "branch": "cairn-mvp/143-add-the-model-catalog-and-eligibility",
+      "branch": "prddd-mvp/143-add-the-model-catalog-and-eligibility",
       "parent": null,
       "dependsOn": ["t55", "t129"],
       "worktree": "wt-9",
@@ -3172,7 +3168,7 @@
         "packages/cli/src/migrations/",
         "packages/core/test/attempts.test.ts"
       ],
-      "branch": "cairn-mvp/144-derive-attempts-and-attempt-limits-from-events",
+      "branch": "prddd-mvp/144-derive-attempts-and-attempt-limits-from-events",
       "parent": null,
       "dependsOn": ["t37", "t116", "t129", "t143"],
       "worktree": "wt-9",
@@ -3196,7 +3192,7 @@
         "packages/cli/src/commands/plan.ts",
         "packages/core/test/verdicts.test.ts"
       ],
-      "branch": "cairn-mvp/145-route-tasks-from-the-catalog-with-recommendations-and-overrides",
+      "branch": "prddd-mvp/145-route-tasks-from-the-catalog-with-recommendations-and-overrides",
       "parent": null,
       "dependsOn": ["t64", "t134", "t143"],
       "worktree": "wt-16",
@@ -3221,7 +3217,7 @@
         "packages/cli/test/decision-openai.test.ts",
         "packages/cli/test/fixtures/openai-decisions/"
       ],
-      "branch": "cairn-mvp/146-add-the-openai-decisions-layer",
+      "branch": "prddd-mvp/146-add-the-openai-decisions-layer",
       "parent": null,
       "dependsOn": ["t60", "t145"],
       "worktree": "wt-16",
@@ -3244,7 +3240,7 @@
         "packages/contract/src/config.ts",
         "packages/cli/test/evaluate.test.ts"
       ],
-      "branch": "cairn-mvp/147-compare-decision-providers-within-a-budget",
+      "branch": "prddd-mvp/147-compare-decision-providers-within-a-budget",
       "parent": null,
       "dependsOn": ["t2", "t65", "t146"],
       "worktree": "wt-16",
@@ -3267,7 +3263,7 @@
         "packages/cli/src/commands/plan.ts",
         "packages/cli/test/gateway.test.ts"
       ],
-      "branch": "cairn-mvp/148-route-api-calls-through-cloudflare-ai-gateway",
+      "branch": "prddd-mvp/148-route-api-calls-through-cloudflare-ai-gateway",
       "parent": null,
       "dependsOn": ["t115", "t146"],
       "worktree": "wt-32",
@@ -3284,7 +3280,7 @@
       "prdSections": ["prd.outcomes", "prd.outcomes.metrics"],
       "specSections": ["spec.status.outcome-metrics"],
       "files": ["packages/core/src/metrics.ts", "packages/core/test/metrics.test.ts"],
-      "branch": "cairn-mvp/149-compute-the-outcome-metrics",
+      "branch": "prddd-mvp/149-compute-the-outcome-metrics",
       "parent": null,
       "dependsOn": ["t137", "t144"],
       "worktree": "wt-9",
@@ -3309,7 +3305,7 @@
         "packages/core/test/history.test.ts",
         "packages/cli/test/refine.test.ts"
       ],
-      "branch": "cairn-mvp/150-rank-models-from-history-at-the-routing-checkpoint",
+      "branch": "prddd-mvp/150-rank-models-from-history-at-the-routing-checkpoint",
       "parent": null,
       "dependsOn": ["t145", "t149"],
       "worktree": "wt-9",
@@ -3324,13 +3320,13 @@
       "id": "t151",
       "title": "Add prd stats",
       "prdSections": ["prd.outcomes.reporting", "prd.cli"],
-      "specSections": ["spec.status.cairn-stats"],
+      "specSections": ["spec.status.prd-stats"],
       "files": [
         "packages/cli/src/commands/stats.ts",
         "packages/cli/src/main.ts",
         "packages/cli/test/stats.test.ts"
       ],
-      "branch": "cairn-mvp/151-add-cairn-stats",
+      "branch": "prddd-mvp/151-add-prd-stats",
       "parent": null,
       "dependsOn": ["t35", "t150"],
       "worktree": "wt-9",
@@ -3351,7 +3347,7 @@
         "packages/core/test/codex-usage.test.ts",
         "packages/core/test/fixtures/codex/"
       ],
-      "branch": "cairn-mvp/152-read-per-call-usage-from-codex-rollouts",
+      "branch": "prddd-mvp/152-read-per-call-usage-from-codex-rollouts",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-43",
@@ -3374,7 +3370,7 @@
         "packages/cli/src/migrations/",
         "packages/core/test/usage.test.ts"
       ],
-      "branch": "cairn-mvp/153-store-usage-calls-subagents-and-allocations",
+      "branch": "prddd-mvp/153-store-usage-calls-subagents-and-allocations",
       "parent": null,
       "dependsOn": ["t37", "t152"],
       "worktree": "wt-43",
@@ -3391,7 +3387,7 @@
       "prdSections": ["prd.outcomes.session-cost"],
       "specSections": ["spec.sessions.api-equivalent-cost"],
       "files": ["packages/core/src/estimate.ts", "packages/core/test/estimate.test.ts"],
-      "branch": "cairn-mvp/154-estimate-the-api-equivalent-cost-of-a-session",
+      "branch": "prddd-mvp/154-estimate-the-api-equivalent-cost-of-a-session",
       "parent": null,
       "dependsOn": ["t143", "t152"],
       "worktree": "wt-44",
@@ -3414,7 +3410,7 @@
         "packages/cli/src/migrations/",
         "packages/core/test/allowance.test.ts"
       ],
-      "branch": "cairn-mvp/155-track-subscription-allowance-and-allocate-its-fee",
+      "branch": "prddd-mvp/155-track-subscription-allowance-and-allocate-its-fee",
       "parent": null,
       "dependsOn": ["t153", "t154"],
       "worktree": "wt-44",
@@ -3436,7 +3432,7 @@
         "packages/cli/src/commands/status.ts",
         "packages/cli/test/trace-usage.test.ts"
       ],
-      "branch": "cairn-mvp/156-carry-attempts-and-usage-in-the-trace",
+      "branch": "prddd-mvp/156-carry-attempts-and-usage-in-the-trace",
       "parent": null,
       "dependsOn": ["t35", "t39", "t144", "t155"],
       "worktree": "wt-44",
@@ -3457,7 +3453,7 @@
         "AGENTS.md",
         "packages/cli/test/orchestrator-contract.test.ts"
       ],
-      "branch": "cairn-mvp/157-verify-each-attempt-and-report-its-usage-in-the-orchestrator-contract",
+      "branch": "prddd-mvp/157-verify-each-attempt-and-report-its-usage-in-the-orchestrator-contract",
       "parent": null,
       "dependsOn": ["t151", "t153"],
       "worktree": "wt-43",
@@ -3483,7 +3479,7 @@
         "packages/cli/src/commands/status.ts",
         "packages/core/test/schedule.test.ts"
       ],
-      "branch": "cairn-mvp/158-add-conflict-events-and-the-run-schedule",
+      "branch": "prddd-mvp/158-add-conflict-events-and-the-run-schedule",
       "parent": null,
       "dependsOn": ["t129", "t140", "t141"],
       "worktree": "wt-31",
@@ -3500,7 +3496,7 @@
       "prdSections": ["prd.conflicts.running"],
       "specSections": ["spec.orchestrator-adapter.conflict-aware-running"],
       "files": ["apps/viewer/src/view/detailView.ts", "apps/viewer/test/conflicts.scene.test.ts"],
-      "branch": "cairn-mvp/159-show-conflict-events-in-the-task-timeline",
+      "branch": "prddd-mvp/159-show-conflict-events-in-the-task-timeline",
       "parent": null,
       "dependsOn": ["t93", "t158"],
       "worktree": "wt-31",
@@ -3521,7 +3517,7 @@
         "packages/cli/src/commands/status.ts",
         "packages/core/test/conflicts.test.ts"
       ],
-      "branch": "cairn-mvp/160-record-restacks-and-report-conflict-calibration",
+      "branch": "prddd-mvp/160-record-restacks-and-report-conflict-calibration",
       "parent": "t158",
       "dependsOn": ["t158"],
       "worktree": "wt-45",
@@ -3545,7 +3541,7 @@
         "packages/contract/src/",
         "apps/docs/test/reference.test.ts"
       ],
-      "branch": "cairn-mvp/161-generate-the-docs-reference-from-the-cli-and-schemas",
+      "branch": "prddd-mvp/161-generate-the-docs-reference-from-the-cli-and-schemas",
       "parent": null,
       "dependsOn": ["t16", "t119"],
       "worktree": "wt-46",
@@ -3568,7 +3564,7 @@
         ".github/workflows/ci.yml",
         "pnpm-workspace.yaml"
       ],
-      "branch": "cairn-mvp/162-build-the-docs-site-with-prerendered-pages-and-search",
+      "branch": "prddd-mvp/162-build-the-docs-site-with-prerendered-pages-and-search",
       "parent": null,
       "dependsOn": ["t42", "t71", "t101", "t161"],
       "worktree": "wt-46",
@@ -3585,7 +3581,7 @@
       "prdSections": ["prd.docs"],
       "specSections": ["spec.cli.documentation.pages"],
       "files": ["apps/docs/pages/"],
-      "branch": "cairn-mvp/163-write-the-docs-pages",
+      "branch": "prddd-mvp/163-write-the-docs-pages",
       "parent": "t162",
       "dependsOn": ["t162"],
       "worktree": "wt-46",
@@ -3602,7 +3598,7 @@
       "prdSections": ["prd.docs"],
       "specSections": ["spec.cli.documentation.the-viewer-on-a-page"],
       "files": ["apps/docs/src/viewerEmbed.ts", "apps/docs/test/viewer-embed.test.ts"],
-      "branch": "cairn-mvp/164-embed-the-viewer-in-docs-pages",
+      "branch": "prddd-mvp/164-embed-the-viewer-in-docs-pages",
       "parent": null,
       "dependsOn": ["t44", "t121", "t162"],
       "worktree": "wt-47",
@@ -3631,7 +3627,7 @@
         "apps/viewer/test/items.scene.test.ts",
         "apps/viewer/test/reader.test.ts"
       ],
-      "branch": "cairn-mvp/165-show-list-items-in-the-reader",
+      "branch": "prddd-mvp/165-show-list-items-in-the-reader",
       "parent": null,
       "dependsOn": ["t93", "t131"],
       "worktree": "wt-10",
@@ -3659,7 +3655,7 @@
         "apps/viewer/test/cost.test.ts",
         "apps/viewer/test/cost.scene.test.ts"
       ],
-      "branch": "cairn-mvp/166-show-usage-and-cost-in-spec-cards-and-the-task-detail",
+      "branch": "prddd-mvp/166-show-usage-and-cost-in-spec-cards-and-the-task-detail",
       "parent": null,
       "dependsOn": ["t93", "t156"],
       "worktree": "wt-44",
@@ -3676,7 +3672,7 @@
       "prdSections": ["prd.outcomes.reporting"],
       "specSections": ["spec.viewer.attempts-in-the-detail-panel"],
       "files": ["apps/viewer/src/view/detailView.ts", "apps/viewer/test/attempts.scene.test.ts"],
-      "branch": "cairn-mvp/167-list-attempts-and-the-routing-decision-in-the-task-detail",
+      "branch": "prddd-mvp/167-list-attempts-and-the-routing-decision-in-the-task-detail",
       "parent": null,
       "dependsOn": ["t93", "t150", "t156"],
       "worktree": "wt-48",
@@ -3702,7 +3698,7 @@
         "apps/viewer/src/update.ts",
         "apps/viewer/test/dependencies.scene.test.ts"
       ],
-      "branch": "cairn-mvp/168-show-what-each-section-needs-and-what-needs-it",
+      "branch": "prddd-mvp/168-show-what-each-section-needs-and-what-needs-it",
       "parent": null,
       "dependsOn": ["t139", "t140", "t165"],
       "worktree": "wt-10",
@@ -3730,7 +3726,7 @@
         "apps/viewer/test/menu.test.ts",
         "apps/viewer/test/menu.scene.test.ts"
       ],
-      "branch": "cairn-mvp/169-add-the-command-menu",
+      "branch": "prddd-mvp/169-add-the-command-menu",
       "parent": null,
       "dependsOn": ["t95", "t124"],
       "worktree": "wt-49",
@@ -3759,7 +3755,7 @@
         "apps/viewer/test/notes.test.ts",
         "apps/viewer/test/notes.scene.test.ts"
       ],
-      "branch": "cairn-mvp/170-show-notes-where-they-are-anchored",
+      "branch": "prddd-mvp/170-show-notes-where-they-are-anchored",
       "parent": null,
       "dependsOn": ["t121", "t126"],
       "worktree": "wt-37",
@@ -3780,7 +3776,7 @@
         "packages/core/src/replan.ts",
         "packages/core/test/part.test.ts"
       ],
-      "branch": "cairn-mvp/171-compute-the-part-of-a-prd-and-narrow-a-replan-to-it",
+      "branch": "prddd-mvp/171-compute-the-part-of-a-prd-and-narrow-a-replan-to-it",
       "parent": null,
       "dependsOn": ["t112", "t130"],
       "worktree": "wt-33",
@@ -3801,7 +3797,7 @@
         "packages/cli/prompts/",
         "packages/cli/test/planner-part.test.ts"
       ],
-      "branch": "cairn-mvp/172-keep-the-planner-s-sections-and-drafts-inside-the-part",
+      "branch": "prddd-mvp/172-keep-the-planner-s-sections-and-drafts-inside-the-part",
       "parent": null,
       "dependsOn": ["t113", "t171"],
       "worktree": "wt-33",
@@ -3822,7 +3818,7 @@
         "packages/cli/src/ask-statements.ts",
         "packages/cli/test/plan-part.test.ts"
       ],
-      "branch": "cairn-mvp/173-plan-a-named-part-with-cairn-plan-id",
+      "branch": "prddd-mvp/173-plan-a-named-part-with-prd-plan-id",
       "parent": null,
       "dependsOn": ["t64", "t131", "t133", "t171", "t172"],
       "worktree": "wt-33",
@@ -3845,7 +3841,7 @@
         "packages/core/src/lint.ts",
         "packages/contract/test/operations.test.ts"
       ],
-      "branch": "cairn-mvp/174-declare-agent-operations-and-their-errors-in-the-contract",
+      "branch": "prddd-mvp/174-declare-agent-operations-and-their-errors-in-the-contract",
       "parent": null,
       "dependsOn": ["t10", "t16", "t25"],
       "worktree": "wt-50",
@@ -3867,7 +3863,7 @@
         "packages/cli/src/migrations/",
         "packages/cli/test/operations.test.ts"
       ],
-      "branch": "cairn-mvp/175-run-operations-through-one-entry-point-with-atomic-writes-and-an-operation-log",
+      "branch": "prddd-mvp/175-run-operations-through-one-entry-point-with-atomic-writes-and-an-operation-log",
       "parent": null,
       "dependsOn": ["t2", "t23", "t174"],
       "worktree": "wt-50",
@@ -3889,7 +3885,7 @@
         "packages/cli/src/migrations/",
         "packages/cli/test/plan-decisions.test.ts"
       ],
-      "branch": "cairn-mvp/176-return-planning-s-questions-and-reviews-as-resumable-decisions",
+      "branch": "prddd-mvp/176-return-planning-s-questions-and-reviews-as-resumable-decisions",
       "parent": null,
       "dependsOn": ["t114", "t173", "t175"],
       "worktree": "wt-50",
@@ -3918,7 +3914,7 @@
         "packages/cli/test/fixtures/agent-access/",
         "packages/cli/test/operations.test.ts"
       ],
-      "branch": "cairn-mvp/177-move-init-ids-lint-and-status-onto-the-operation-layer",
+      "branch": "prddd-mvp/177-move-init-ids-lint-and-status-onto-the-operation-layer",
       "parent": null,
       "dependsOn": ["t24", "t27", "t35", "t175"],
       "worktree": "wt-51",
@@ -3939,7 +3935,7 @@
         "packages/cli/src/ask-statements.ts",
         "packages/cli/test/plan-continue.test.ts"
       ],
-      "branch": "cairn-mvp/178-drive-cairn-plan-through-the-plan-decisions",
+      "branch": "prddd-mvp/178-drive-prd-plan-through-the-plan-decisions",
       "parent": null,
       "dependsOn": ["t176", "t177"],
       "worktree": "wt-51",
@@ -3965,7 +3961,7 @@
         "packages/cli/test/mcp.test.ts",
         "packages/cli/test/fixtures/stub-claude/"
       ],
-      "branch": "cairn-mvp/179-add-cairn-mcp-with-operation-tools-over-stdio",
+      "branch": "prddd-mvp/179-add-prd-mcp-with-operation-tools-over-stdio",
       "parent": "t178",
       "dependsOn": ["t178"],
       "worktree": "wt-51",
@@ -3994,7 +3990,7 @@
         "packages/cli/src/commands/note.ts",
         "packages/cli/test/mcp-tools.test.ts"
       ],
-      "branch": "cairn-mvp/180-add-judge-stats-link-and-note-tools",
+      "branch": "prddd-mvp/180-add-judge-stats-link-and-note-tools",
       "parent": null,
       "dependsOn": ["t65", "t119", "t126", "t151", "t179"],
       "worktree": "wt-51",
@@ -4017,7 +4013,7 @@
         "packages/cli/src/commands/serve.ts",
         "packages/cli/test/mcp-serve.test.ts"
       ],
-      "branch": "cairn-mvp/181-start-and-stop-the-viewer-from-mcp",
+      "branch": "prddd-mvp/181-start-and-stop-the-viewer-from-mcp",
       "parent": null,
       "dependsOn": ["t41", "t179"],
       "worktree": "wt-4",
@@ -4034,14 +4030,14 @@
       "prdSections": ["prd.agent-access"],
       "specSections": ["spec.cli.agent-access.agent-guide"],
       "files": [
-        "packages/cli/skill/cairn/SKILL.md",
+        "packages/cli/skill/prddd/SKILL.md",
         "packages/cli/package.json",
         "apps/docs/pages/10-agents.md",
         "apps/docs/scripts/reference.ts",
         "AGENTS.md",
         "apps/docs/test/agents.test.ts"
       ],
-      "branch": "cairn-mvp/182-write-the-agent-guide-skill-and-mcp-setup-page",
+      "branch": "prddd-mvp/182-write-the-agent-guide-skill-and-mcp-setup-page",
       "parent": null,
       "dependsOn": ["t161", "t162", "t180", "t181"],
       "worktree": "wt-4",
@@ -4064,7 +4060,7 @@
         "packages/cli/src/watch/ansi.ts",
         "packages/cli/test/watch/screen.test.ts"
       ],
-      "branch": "cairn-mvp/183-choose-the-terminal-library-and-draw-frames-to-an-ansi-screen",
+      "branch": "prddd-mvp/183-choose-the-terminal-library-and-draw-frames-to-an-ansi-screen",
       "parent": "t22",
       "dependsOn": ["t22"],
       "worktree": "wt-52",
@@ -4087,7 +4083,7 @@
         "apps/viewer/src/reader.ts",
         "packages/core/test/status-tree.test.ts"
       ],
-      "branch": "cairn-mvp/184-move-status-tree-counts-and-ranof-into-core",
+      "branch": "prddd-mvp/184-move-status-tree-counts-and-ranof-into-core",
       "parent": null,
       "dependsOn": ["t35", "t91", "t109"],
       "worktree": "wt-53",
@@ -4108,7 +4104,7 @@
         "packages/cli/src/api.ts",
         "packages/cli/test/trace-stream.test.ts"
       ],
-      "branch": "cairn-mvp/185-follow-the-files-as-a-stream-of-traces",
+      "branch": "prddd-mvp/185-follow-the-files-as-a-stream-of-traces",
       "parent": null,
       "dependsOn": ["t35", "t39"],
       "worktree": "wt-54",
@@ -4134,7 +4130,7 @@
         "packages/cli/test/watch/memory.test.ts",
         "packages/cli/test/fixtures/watch/"
       ],
-      "branch": "cairn-mvp/186-add-the-terminal-view-s-model-update-and-view",
+      "branch": "prddd-mvp/186-add-the-terminal-view-s-model-update-and-view",
       "parent": null,
       "dependsOn": ["t119", "t156", "t183", "t184"],
       "worktree": "wt-53",
@@ -4156,7 +4152,7 @@
         "packages/cli/src/watch/view.ts",
         "packages/cli/test/watch/keys.test.ts"
       ],
-      "branch": "cairn-mvp/187-handle-the-terminal-view-s-keys",
+      "branch": "prddd-mvp/187-handle-the-terminal-view-s-keys",
       "parent": null,
       "dependsOn": ["t118", "t186"],
       "worktree": "wt-53",
@@ -4171,7 +4167,7 @@
       "id": "t188",
       "title": "Add prd watch with a read-only terminal loop",
       "prdSections": ["prd.terminal.terminals", "prd.terminal.library", "prd.cli"],
-      "specSections": ["spec.cli.terminal-view.cairn-watch"],
+      "specSections": ["spec.cli.terminal-view.prd-watch"],
       "files": [
         "packages/cli/src/commands/watch.ts",
         "packages/cli/src/watch/terminal.ts",
@@ -4181,7 +4177,7 @@
         "packages/cli/test/watch/terminal.test.ts",
         "packages/cli/test/watch/watch.test.ts"
       ],
-      "branch": "cairn-mvp/188-add-cairn-watch-with-a-read-only-terminal-loop",
+      "branch": "prddd-mvp/188-add-prd-watch-with-a-read-only-terminal-loop",
       "parent": null,
       "dependsOn": ["t185", "t187"],
       "worktree": "wt-53",
@@ -4203,7 +4199,7 @@
         "apps/viewer/test/boxes.test.ts",
         "apps/viewer/test/stacks.test.ts"
       ],
-      "branch": "cairn-mvp/189-work-out-each-stack-box-s-cells-finished-trunk-and-fork-labels",
+      "branch": "prddd-mvp/189-work-out-each-stack-box-s-cells-finished-trunk-and-fork-labels",
       "parent": null,
       "dependsOn": ["t109", "t120"],
       "worktree": "wt-55",
@@ -4234,7 +4230,7 @@
         "apps/viewer/test/stack-chips.scene.test.ts",
         "apps/viewer/test/stack-fold.scene.test.ts"
       ],
-      "branch": "cairn-mvp/190-fold-finished-trunks-and-label-forks-in-the-stacks-pane",
+      "branch": "prddd-mvp/190-fold-finished-trunks-and-label-forks-in-the-stacks-pane",
       "parent": "t189",
       "dependsOn": ["t189"],
       "worktree": "wt-55",
@@ -4259,7 +4255,7 @@
         "apps/viewer/test/arrows.test.ts",
         "apps/viewer/test/arrows.scene.test.ts"
       ],
-      "branch": "cairn-mvp/191-draw-solid-parent-arrows-inside-the-stack-boxes",
+      "branch": "prddd-mvp/191-draw-solid-parent-arrows-inside-the-stack-boxes",
       "parent": "t190",
       "dependsOn": ["t190"],
       "worktree": "wt-55",
@@ -4285,7 +4281,7 @@
         "apps/viewer/test/stacks.test.ts",
         "apps/viewer/test/dependency-arrows.scene.test.ts"
       ],
-      "branch": "cairn-mvp/192-draw-dashed-dependency-arrows-for-the-task-in-focus",
+      "branch": "prddd-mvp/192-draw-dashed-dependency-arrows-for-the-task-in-focus",
       "parent": "t191",
       "dependsOn": ["t191"],
       "worktree": "wt-55",
@@ -4323,7 +4319,7 @@
         "packages/contract/schema/",
         "packages/contract/test/hosted.test.ts"
       ],
-      "branch": "cairn-mvp/193-add-the-hosted-contract-schemas",
+      "branch": "prddd-mvp/193-add-the-hosted-contract-schemas",
       "parent": null,
       "dependsOn": ["t16", "t118"],
       "worktree": "wt-56",
@@ -4350,7 +4346,7 @@
         "apps/hosted/test/worker.test.ts",
         "pnpm-workspace.yaml"
       ],
-      "branch": "cairn-mvp/194-scaffold-the-hosted-worker-with-its-d1-schema-and-deploy-definition",
+      "branch": "prddd-mvp/194-scaffold-the-hosted-worker-with-its-d1-schema-and-deploy-definition",
       "parent": "t193",
       "dependsOn": ["t193"],
       "worktree": "wt-56",
@@ -4372,7 +4368,7 @@
         "apps/hosted/src/blobs.ts",
         "apps/hosted/test/room-storage.test.ts"
       ],
-      "branch": "cairn-mvp/195-add-the-prdroom-durable-object-with-its-sqlite-and-r2-bodies",
+      "branch": "prddd-mvp/195-add-the-prdroom-durable-object-with-its-sqlite-and-r2-bodies",
       "parent": "t194",
       "dependsOn": ["t194"],
       "worktree": "wt-56",
@@ -4389,7 +4385,7 @@
       "prdSections": ["prd.launch.membership", "prd.launch.sharing"],
       "specSections": ["spec.hosted-launch.policy"],
       "files": ["packages/core/src/policy.ts", "packages/core/test/policy.test.ts"],
-      "branch": "cairn-mvp/196-decide-hosted-access-with-the-policy-function",
+      "branch": "prddd-mvp/196-decide-hosted-access-with-the-policy-function",
       "parent": "t193",
       "dependsOn": ["t193"],
       "worktree": "wt-57",
@@ -4412,7 +4408,7 @@
         "apps/hosted/src/http/workspaces.ts",
         "apps/hosted/test/accounts.test.ts"
       ],
-      "branch": "cairn-mvp/197-sign-people-in-and-give-each-a-personal-workspace",
+      "branch": "prddd-mvp/197-sign-people-in-and-give-each-a-personal-workspace",
       "parent": "t194",
       "dependsOn": ["t194"],
       "worktree": "wt-58",
@@ -4433,7 +4429,7 @@
         "apps/hosted/src/facts.ts",
         "apps/hosted/test/principal.test.ts"
       ],
-      "branch": "cairn-mvp/198-resolve-request-principals-and-load-policy-facts",
+      "branch": "prddd-mvp/198-resolve-request-principals-and-load-policy-facts",
       "parent": null,
       "dependsOn": ["t196", "t197"],
       "worktree": "wt-58",
@@ -4455,7 +4451,7 @@
         "apps/hosted/src/http/entitlements.ts",
         "apps/hosted/test/entitlements.test.ts"
       ],
-      "branch": "cairn-mvp/199-reserve-and-report-plan-entitlements",
+      "branch": "prddd-mvp/199-reserve-and-report-plan-entitlements",
       "parent": "t198",
       "dependsOn": ["t198"],
       "worktree": "wt-58",
@@ -4479,7 +4475,7 @@
         "apps/hosted/test/billing.test.ts",
         "apps/hosted/test/fixtures/stripe/"
       ],
-      "branch": "cairn-mvp/200-bill-workspaces-through-stripe-checkout-and-webhooks",
+      "branch": "prddd-mvp/200-bill-workspaces-through-stripe-checkout-and-webhooks",
       "parent": "t199",
       "dependsOn": ["t199"],
       "worktree": "wt-58",
@@ -4503,7 +4499,7 @@
         "apps/hosted/src/http/state.ts",
         "apps/hosted/test/room.test.ts"
       ],
-      "branch": "cairn-mvp/201-order-room-writes-and-push-live-updates-over-room-sockets",
+      "branch": "prddd-mvp/201-order-room-writes-and-push-live-updates-over-room-sockets",
       "parent": null,
       "dependsOn": ["t195", "t198"],
       "worktree": "wt-56",
@@ -4525,7 +4521,7 @@
         "apps/hosted/src/http/revisions.ts",
         "apps/hosted/test/revisions.test.ts"
       ],
-      "branch": "cairn-mvp/202-store-prd-and-spec-revisions-with-stale-save-refusal-and-restore",
+      "branch": "prddd-mvp/202-store-prd-and-spec-revisions-with-stale-save-refusal-and-restore",
       "parent": null,
       "dependsOn": ["t17", "t201"],
       "worktree": "wt-56",
@@ -4547,7 +4543,7 @@
         "apps/hosted/src/worker.ts",
         "apps/hosted/test/revocation.test.ts"
       ],
-      "branch": "cairn-mvp/203-revoke-access-across-the-worker-and-open-room-sockets",
+      "branch": "prddd-mvp/203-revoke-access-across-the-worker-and-open-room-sockets",
       "parent": "t201",
       "dependsOn": ["t201"],
       "worktree": "wt-59",
@@ -4568,7 +4564,7 @@
         "apps/hosted/src/d1/directory.ts",
         "apps/hosted/test/documents.test.ts"
       ],
-      "branch": "cairn-mvp/204-create-import-rename-find-and-export-prds-in-a-workspace",
+      "branch": "prddd-mvp/204-create-import-rename-find-and-export-prds-in-a-workspace",
       "parent": null,
       "dependsOn": ["t199", "t202"],
       "worktree": "wt-56",
@@ -4591,7 +4587,7 @@
         "apps/hosted/src/d1/migrations/",
         "apps/hosted/test/visibility.test.ts"
       ],
-      "branch": "cairn-mvp/205-switch-prd-visibility-with-public-search-and-discovery",
+      "branch": "prddd-mvp/205-switch-prd-visibility-with-public-search-and-discovery",
       "parent": null,
       "dependsOn": ["t203", "t204"],
       "worktree": "wt-56",
@@ -4615,7 +4611,7 @@
         "packages/core/test/doc-links.test.ts",
         "apps/hosted/test/links.test.ts"
       ],
-      "branch": "cairn-mvp/206-index-links-between-prds-and-answer-them-by-access",
+      "branch": "prddd-mvp/206-index-links-between-prds-and-answer-them-by-access",
       "parent": "t205",
       "dependsOn": ["t205"],
       "worktree": "wt-56",
@@ -4637,7 +4633,7 @@
         "apps/hosted/src/invitations.ts",
         "apps/hosted/test/members.test.ts"
       ],
-      "branch": "cairn-mvp/207-invite-and-remove-workspace-members-and-prd-guests",
+      "branch": "prddd-mvp/207-invite-and-remove-workspace-members-and-prd-guests",
       "parent": null,
       "dependsOn": ["t203", "t204"],
       "worktree": "wt-59",
@@ -4659,7 +4655,7 @@
         "apps/hosted/src/http/progress.ts",
         "apps/hosted/test/agents.test.ts"
       ],
-      "branch": "cairn-mvp/208-issue-scoped-agent-credentials-and-accept-progress-events",
+      "branch": "prddd-mvp/208-issue-scoped-agent-credentials-and-accept-progress-events",
       "parent": "t207",
       "dependsOn": ["t207"],
       "worktree": "wt-59",
@@ -4676,7 +4672,7 @@
       "prdSections": ["prd.launch.sharing"],
       "specSections": ["spec.hosted-launch.visibility"],
       "files": ["apps/hosted/src/public-trace.ts", "apps/hosted/test/public-trace.test.ts"],
-      "branch": "cairn-mvp/209-strip-a-trace-to-its-public-form",
+      "branch": "prddd-mvp/209-strip-a-trace-to-its-public-form",
       "parent": "t194",
       "dependsOn": ["t194"],
       "worktree": "wt-60",
@@ -4698,7 +4694,7 @@
         "packages/cli/src/commands/plan.ts",
         "packages/contract/test/manifest.test.ts"
       ],
-      "branch": "cairn-mvp/210-record-the-prd-hash-a-plan-was-made-from",
+      "branch": "prddd-mvp/210-record-the-prd-hash-a-plan-was-made-from",
       "parent": "t30",
       "dependsOn": ["t30"],
       "worktree": "wt-61",
@@ -4719,7 +4715,7 @@
         "apps/hosted/src/http/plan.ts",
         "apps/hosted/test/plan.test.ts"
       ],
-      "branch": "cairn-mvp/211-store-plan-snapshots-and-their-source-revisions-in-the-room",
+      "branch": "prddd-mvp/211-store-plan-snapshots-and-their-source-revisions-in-the-room",
       "parent": null,
       "dependsOn": ["t202", "t208", "t209", "t210"],
       "worktree": "wt-61",
@@ -4740,7 +4736,7 @@
         "apps/hosted/src/room/approvals.ts",
         "apps/hosted/test/approvals.test.ts"
       ],
-      "branch": "cairn-mvp/212-approve-human-gates-against-recorded-inputs",
+      "branch": "prddd-mvp/212-approve-human-gates-against-recorded-inputs",
       "parent": "t211",
       "dependsOn": ["t211"],
       "worktree": "wt-61",
@@ -4761,7 +4757,7 @@
         "packages/core/test/anchors.test.ts",
         "apps/viewer/test/anchors-agree.test.ts"
       ],
-      "branch": "cairn-mvp/213-match-comment-anchors-against-the-current-revision",
+      "branch": "prddd-mvp/213-match-comment-anchors-against-the-current-revision",
       "parent": null,
       "dependsOn": ["t120", "t193"],
       "worktree": "wt-62",
@@ -4783,7 +4779,7 @@
         "apps/hosted/src/http/discussion.ts",
         "apps/hosted/test/discussion.test.ts"
       ],
-      "branch": "cairn-mvp/214-store-threads-replies-and-resolution-in-the-room",
+      "branch": "prddd-mvp/214-store-threads-replies-and-resolution-in-the-room",
       "parent": null,
       "dependsOn": ["t202", "t213"],
       "worktree": "wt-62",
@@ -4804,7 +4800,7 @@
         "apps/hosted/src/worker.ts",
         "apps/hosted/test/public-page.test.ts"
       ],
-      "branch": "cairn-mvp/215-render-public-prd-pages-with-share-metadata",
+      "branch": "prddd-mvp/215-render-public-prd-pages-with-share-metadata",
       "parent": null,
       "dependsOn": ["t42", "t205", "t214"],
       "worktree": "wt-62",
@@ -4831,7 +4827,7 @@
         "apps/viewer/test/source.test.ts",
         "apps/viewer/test/bundle.test.ts"
       ],
-      "branch": "cairn-mvp/216-choose-the-viewer-s-data-source-at-build-time",
+      "branch": "prddd-mvp/216-choose-the-viewer-s-data-source-at-build-time",
       "parent": null,
       "dependsOn": ["t68", "t81"],
       "worktree": "wt-26",
@@ -4860,7 +4856,7 @@
         "apps/viewer/src/ui/components.css",
         "apps/viewer/test/hosted/shell.scene.test.ts"
       ],
-      "branch": "cairn-mvp/217-add-the-hosted-app-shell-with-sign-in-routes-and-the-workspace-switcher",
+      "branch": "prddd-mvp/217-add-the-hosted-app-shell-with-sign-in-routes-and-the-workspace-switcher",
       "parent": null,
       "dependsOn": ["t100", "t121", "t193", "t216"],
       "worktree": "wt-26",
@@ -4883,7 +4879,7 @@
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/test/hosted/documents.scene.test.ts"
       ],
-      "branch": "cairn-mvp/218-list-a-workspace-s-prds-with-import-empty-states-and-limit-notes",
+      "branch": "prddd-mvp/218-list-a-workspace-s-prds-with-import-empty-states-and-limit-notes",
       "parent": "t217",
       "dependsOn": ["t217"],
       "worktree": "wt-26",
@@ -4904,7 +4900,7 @@
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/test/hosted/editor.scene.test.ts"
       ],
-      "branch": "cairn-mvp/219-edit-a-prd-in-the-browser-with-stale-save-handling",
+      "branch": "prddd-mvp/219-edit-a-prd-in-the-browser-with-stale-save-handling",
       "parent": "t217",
       "dependsOn": ["t217"],
       "worktree": "wt-63",
@@ -4925,7 +4921,7 @@
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/test/hosted/history.scene.test.ts"
       ],
-      "branch": "cairn-mvp/220-show-a-prd-s-history-and-restore-a-revision",
+      "branch": "prddd-mvp/220-show-a-prd-s-history-and-restore-a-revision",
       "parent": "t217",
       "dependsOn": ["t217"],
       "worktree": "wt-64",
@@ -4946,7 +4942,7 @@
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/test/hosted/live.scene.test.ts"
       ],
-      "branch": "cairn-mvp/221-keep-an-open-prd-live-over-its-room-socket",
+      "branch": "prddd-mvp/221-keep-an-open-prd-live-over-its-room-socket",
       "parent": "t217",
       "dependsOn": ["t217"],
       "worktree": "wt-65",
@@ -4970,7 +4966,7 @@
         "apps/viewer/test/hosted/members.scene.test.ts",
         "apps/viewer/test/hosted/agents.scene.test.ts"
       ],
-      "branch": "cairn-mvp/222-add-the-members-agents-and-invitation-screens",
+      "branch": "prddd-mvp/222-add-the-members-agents-and-invitation-screens",
       "parent": "t217",
       "dependsOn": ["t217"],
       "worktree": "wt-66",
@@ -4992,7 +4988,7 @@
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/test/hosted/sharing.scene.test.ts"
       ],
-      "branch": "cairn-mvp/223-add-the-sharing-dialog-with-visibility-explanations",
+      "branch": "prddd-mvp/223-add-the-sharing-dialog-with-visibility-explanations",
       "parent": "t217",
       "dependsOn": ["t217"],
       "worktree": "wt-67",
@@ -5025,7 +5021,7 @@
         "apps/viewer/test/hosted/guard.test.ts",
         "apps/viewer/test/hosted/signed-out.scene.test.ts"
       ],
-      "branch": "cairn-mvp/305-guard-hosted-routes-by-account-and-open-public-prds-signed-out",
+      "branch": "prddd-mvp/305-guard-hosted-routes-by-account-and-open-public-prds-signed-out",
       "parent": null,
       "dependsOn": ["t205", "t217", "t221"],
       "worktree": "wt-89",
@@ -5053,7 +5049,7 @@
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/test/hosted/threads.scene.test.ts"
       ],
-      "branch": "cairn-mvp/224-start-read-and-resolve-comment-threads-in-the-reader",
+      "branch": "prddd-mvp/224-start-read-and-resolve-comment-threads-in-the-reader",
       "parent": null,
       "dependsOn": ["t93", "t125", "t221", "t305"],
       "worktree": "wt-65",
@@ -5074,7 +5070,7 @@
         "apps/viewer/src/hosted/view/backlinksView.ts",
         "apps/viewer/test/hosted/links.scene.test.ts"
       ],
-      "branch": "cairn-mvp/225-show-links-between-prds-and-backlinks-in-the-reader",
+      "branch": "prddd-mvp/225-show-links-between-prds-and-backlinks-in-the-reader",
       "parent": "t218",
       "dependsOn": ["t218"],
       "worktree": "wt-26",
@@ -5095,7 +5091,7 @@
         "apps/viewer/src/view/detailView.ts",
         "apps/viewer/test/hosted/plan-source.scene.test.ts"
       ],
-      "branch": "cairn-mvp/226-show-a-plan-s-source-revision-and-stale-approvals-in-the-viewer",
+      "branch": "prddd-mvp/226-show-a-plan-s-source-revision-and-stale-approvals-in-the-viewer",
       "parent": "t217",
       "dependsOn": ["t217"],
       "worktree": "wt-68",
@@ -5110,7 +5106,7 @@
       "id": "t227",
       "title": "Connect a repo to a hosted PRD with device sign-in and stored credentials",
       "prdSections": ["prd.launch.membership", "prd.launch.acceptance"],
-      "specSections": ["spec.hosted-launch.cairn-connect"],
+      "specSections": ["spec.hosted-launch.prd-connect"],
       "files": [
         "packages/cli/src/commands/connect.ts",
         "packages/cli/src/hosted-client.ts",
@@ -5120,7 +5116,7 @@
         "packages/contract/src/connect.ts",
         "packages/cli/test/connect.test.ts"
       ],
-      "branch": "cairn-mvp/227-connect-a-repo-to-a-hosted-prd-with-device-sign-in-and-stored-credentials",
+      "branch": "prddd-mvp/227-connect-a-repo-to-a-hosted-prd-with-device-sign-in-and-stored-credentials",
       "parent": null,
       "dependsOn": ["t22", "t204", "t208"],
       "worktree": "wt-59",
@@ -5135,13 +5131,13 @@
       "id": "t228",
       "title": "Sync documents, events, plans and approvals with prd connect sync",
       "prdSections": ["prd.launch.history", "prd.launch.membership", "prd.launch.acceptance"],
-      "specSections": ["spec.hosted-launch.cairn-connect"],
+      "specSections": ["spec.hosted-launch.prd-connect"],
       "files": [
         "packages/cli/src/connect-sync.ts",
         "packages/cli/src/commands/connect.ts",
         "packages/cli/test/connect-sync.test.ts"
       ],
-      "branch": "cairn-mvp/228-sync-documents-events-plans-and-approvals-with-cairn-connect-sync",
+      "branch": "prddd-mvp/228-sync-documents-events-plans-and-approvals-with-prd-connect-sync",
       "parent": null,
       "dependsOn": ["t15", "t185", "t212", "t227"],
       "worktree": "wt-59",
@@ -5162,7 +5158,7 @@
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/test/hosted/billing.scene.test.ts"
       ],
-      "branch": "cairn-mvp/229-add-the-billing-settings-screen",
+      "branch": "prddd-mvp/229-add-the-billing-settings-screen",
       "parent": "t218",
       "dependsOn": ["t218"],
       "worktree": "wt-69",
@@ -5183,7 +5179,7 @@
         "apps/hosted/alchemy.run.ts",
         "apps/hosted/test/config.test.ts"
       ],
-      "branch": "cairn-mvp/230-decode-the-deployment-s-self-host-settings",
+      "branch": "prddd-mvp/230-decode-the-deployment-s-self-host-settings",
       "parent": "t200",
       "dependsOn": ["t200"],
       "worktree": "wt-58",
@@ -5207,7 +5203,7 @@
         "packages/cli/src/commands/index.ts",
         "apps/hosted/test/backup.test.ts"
       ],
-      "branch": "cairn-mvp/231-back-up-and-restore-a-deployment-with-cairn-admin",
+      "branch": "prddd-mvp/231-back-up-and-restore-a-deployment-with-prd-admin",
       "parent": null,
       "dependsOn": ["t206", "t212", "t214", "t230"],
       "worktree": "wt-58",
@@ -5224,7 +5220,7 @@
       "prdSections": ["prd.launch.plans", "prd.launch.acceptance"],
       "specSections": ["spec.hosted-launch.self-hosting"],
       "files": [".github/workflows/restore-drill.yml"],
-      "branch": "cairn-mvp/232-run-the-weekly-restore-drill",
+      "branch": "prddd-mvp/232-run-the-weekly-restore-drill",
       "parent": "t231",
       "dependsOn": ["t231"],
       "worktree": "wt-58",
@@ -5246,7 +5242,7 @@
         "apps/docs/pages/13-backup-and-restore.md",
         "apps/docs/pages/14-support.md"
       ],
-      "branch": "cairn-mvp/233-write-the-hosted-self-hosting-backup-and-support-docs-pages",
+      "branch": "prddd-mvp/233-write-the-hosted-self-hosting-backup-and-support-docs-pages",
       "parent": null,
       "dependsOn": ["t163", "t231"],
       "worktree": "wt-46",
@@ -5267,7 +5263,7 @@
         "apps/hosted/test/acceptance/isolation.test.ts",
         "apps/hosted/test/acceptance/checklist.md"
       ],
-      "branch": "cairn-mvp/234-test-the-hosted-launch-acceptance-flows-and-isolation",
+      "branch": "prddd-mvp/234-test-the-hosted-launch-acceptance-flows-and-isolation",
       "parent": null,
       "dependsOn": [
         "t215",
@@ -5294,7 +5290,7 @@
       "id": "t235",
       "title": "Add prd doctor with git, config and planner checks",
       "prdSections": ["prd.cli.doctor"],
-      "specSections": ["spec.cli.cairn-doctor"],
+      "specSections": ["spec.cli.prd-doctor"],
       "files": [
         "packages/cli/src/commands/doctor.ts",
         "packages/cli/src/doctor.ts",
@@ -5303,7 +5299,7 @@
         "packages/cli/test/doctor.test.ts",
         "packages/cli/test/fixtures/stub-claude/"
       ],
-      "branch": "cairn-mvp/235-add-cairn-doctor-with-git-config-and-planner-checks",
+      "branch": "prddd-mvp/235-add-prd-doctor-with-git-config-and-planner-checks",
       "parent": null,
       "dependsOn": ["t23", "t115"],
       "worktree": "wt-12",
@@ -5328,7 +5324,7 @@
         "pnpm-lock.yaml",
         ".agent_sources/effect/"
       ],
-      "branch": "cairn-mvp/236-move-every-effect-package-to-4-1-6",
+      "branch": "prddd-mvp/236-move-every-effect-package-to-4-1-6",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-70",
@@ -5358,7 +5354,7 @@
         ".agent_sources/effect-ui/index.md",
         "AGENTS.md"
       ],
-      "branch": "cairn-mvp/237-try-effect-ui-on-the-controls-and-a-foldkit-bridge",
+      "branch": "prddd-mvp/237-try-effect-ui-on-the-controls-and-a-foldkit-bridge",
       "parent": "t236",
       "dependsOn": ["t236"],
       "worktree": "wt-70",
@@ -5386,7 +5382,7 @@
         "apps/viewer/package.json",
         "apps/viewer/test/effect-ui/host.play.test.ts"
       ],
-      "branch": "cairn-mvp/238-host-the-viewer-on-effect-ui-with-its-foldkit-views-bridged",
+      "branch": "prddd-mvp/238-host-the-viewer-on-effect-ui-with-its-foldkit-views-bridged",
       "parent": null,
       "dependsOn": ["t97", "t237"],
       "worktree": "wt-70",
@@ -5404,7 +5400,7 @@
       "prdSections": ["prd.viewer.effect-ui"],
       "specSections": ["spec.viewer.effect-ui.scene-tests"],
       "files": ["apps/viewer/test/", "apps/viewer/src/effect-ui/bridge.ts"],
-      "branch": "cairn-mvp/239-run-the-scene-and-story-tests-on-the-effect-ui-host",
+      "branch": "prddd-mvp/239-run-the-scene-and-story-tests-on-the-effect-ui-host",
       "parent": "t238",
       "dependsOn": ["t238"],
       "worktree": "wt-70",
@@ -5433,7 +5429,7 @@
         "apps/viewer/src/app.ts",
         "apps/viewer/test/"
       ],
-      "branch": "cairn-mvp/240-write-the-viewer-s-frame-and-top-bar-in-effect-ui",
+      "branch": "prddd-mvp/240-write-the-viewer-s-frame-and-top-bar-in-effect-ui",
       "parent": "t239",
       "dependsOn": ["t239"],
       "worktree": "wt-70",
@@ -5457,7 +5453,7 @@
         "apps/viewer/src/view/wiresView.ts",
         "apps/viewer/test/"
       ],
-      "branch": "cairn-mvp/241-write-the-reader-panes-in-effect-ui",
+      "branch": "prddd-mvp/241-write-the-reader-panes-in-effect-ui",
       "parent": "t240",
       "dependsOn": ["t240"],
       "worktree": "wt-70",
@@ -5480,7 +5476,7 @@
         "apps/viewer/src/view/arrowsView.ts",
         "apps/viewer/test/"
       ],
-      "branch": "cairn-mvp/242-write-the-stacks-pane-in-effect-ui",
+      "branch": "prddd-mvp/242-write-the-stacks-pane-in-effect-ui",
       "parent": "t241",
       "dependsOn": ["t241"],
       "worktree": "wt-70",
@@ -5505,7 +5501,7 @@
         "apps/viewer/src/view/sessionView.ts",
         "apps/viewer/test/"
       ],
-      "branch": "cairn-mvp/243-write-the-task-detail-code-and-diff-views-in-effect-ui",
+      "branch": "prddd-mvp/243-write-the-task-detail-code-and-diff-views-in-effect-ui",
       "parent": "t242",
       "dependsOn": ["t242"],
       "worktree": "wt-70",
@@ -5528,7 +5524,7 @@
         "apps/viewer/src/diagram.ts",
         "apps/viewer/test/"
       ],
-      "branch": "cairn-mvp/244-write-markdown-code-blocks-and-diagrams-in-effect-ui",
+      "branch": "prddd-mvp/244-write-markdown-code-blocks-and-diagrams-in-effect-ui",
       "parent": "t243",
       "dependsOn": ["t243"],
       "worktree": "wt-70",
@@ -5560,7 +5556,7 @@
         "THIRD_PARTY_NOTICES.md",
         "LICENSING.md"
       ],
-      "branch": "cairn-mvp/245-remove-foldkit-from-the-repo",
+      "branch": "prddd-mvp/245-remove-foldkit-from-the-repo",
       "parent": "t244",
       "dependsOn": ["t244"],
       "worktree": "wt-70",
@@ -5586,7 +5582,7 @@
         "apps/viewer/src/view/prdPaneView.ts",
         "apps/viewer/test/"
       ],
-      "branch": "cairn-mvp/246-make-the-prd-pane-its-own-effect-ui-component",
+      "branch": "prddd-mvp/246-make-the-prd-pane-its-own-effect-ui-component",
       "parent": "t245",
       "dependsOn": ["t245"],
       "worktree": "wt-70",
@@ -5612,7 +5608,7 @@
         "apps/viewer/src/view/specPaneView.ts",
         "apps/viewer/test/"
       ],
-      "branch": "cairn-mvp/247-make-the-spec-pane-its-own-effect-ui-component",
+      "branch": "prddd-mvp/247-make-the-spec-pane-its-own-effect-ui-component",
       "parent": "t246",
       "dependsOn": ["t246"],
       "worktree": "wt-70",
@@ -5638,7 +5634,7 @@
         "apps/viewer/src/view/stacksView.ts",
         "apps/viewer/test/"
       ],
-      "branch": "cairn-mvp/248-make-the-stacks-pane-its-own-effect-ui-component",
+      "branch": "prddd-mvp/248-make-the-stacks-pane-its-own-effect-ui-component",
       "parent": "t247",
       "dependsOn": ["t247"],
       "worktree": "wt-70",
@@ -5666,7 +5662,7 @@
         "apps/viewer/src/view/codeView.ts",
         "apps/viewer/test/"
       ],
-      "branch": "cairn-mvp/249-make-the-task-detail-and-code-view-their-own-effect-ui-components",
+      "branch": "prddd-mvp/249-make-the-task-detail-and-code-view-their-own-effect-ui-components",
       "parent": "t248",
       "dependsOn": ["t248"],
       "worktree": "wt-70",
@@ -5695,7 +5691,7 @@
         "packages/core/test/questions.test.ts",
         "packages/cli/test/refine.test.ts"
       ],
-      "branch": "cairn-mvp/250-ask-scope-apart-from-faithful-and-matches",
+      "branch": "prddd-mvp/250-ask-scope-apart-from-faithful-and-matches",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-71",
@@ -5726,7 +5722,7 @@
         "packages/core/test/verdicts.test.ts",
         "packages/cli/test/judge.test.ts"
       ],
-      "branch": "cairn-mvp/251-ask-which-category-each-tasks-work-fits",
+      "branch": "prddd-mvp/251-ask-which-category-each-tasks-work-fits",
       "parent": "t250",
       "dependsOn": ["t250"],
       "worktree": "wt-71",
@@ -5751,7 +5747,7 @@
         "packages/core/test/verdicts.test.ts",
         "packages/contract/test/config.test.ts"
       ],
-      "branch": "cairn-mvp/252-read-each-labels-probability-and-start-at-0-7-and-0-3",
+      "branch": "prddd-mvp/252-read-each-labels-probability-and-start-at-0-7-and-0-3",
       "parent": "t251",
       "dependsOn": ["t251"],
       "worktree": "wt-71",
@@ -5771,7 +5767,7 @@
         "spec.judging.questions",
         "spec.contract.judgments",
         "spec.judging.checkpoints",
-        "spec.judging.cairn-judge"
+        "spec.judging.prd-judge"
       ],
       "files": [
         "packages/core/src/judging/questions.ts",
@@ -5785,7 +5781,7 @@
         "packages/cli/test/judge.test.ts",
         "packages/cli/test/judge-command.test.ts"
       ],
-      "branch": "cairn-mvp/253-ask-built-per-prd-section-and-ordered-per-task",
+      "branch": "prddd-mvp/253-ask-built-per-prd-section-and-ordered-per-task",
       "parent": "t252",
       "dependsOn": ["t252"],
       "worktree": "wt-71",
@@ -5809,7 +5805,7 @@
         "packages/cli/test/judge.test.ts",
         "packages/core/test/questions.test.ts"
       ],
-      "branch": "cairn-mvp/254-ask-the-judge-narrow-questions-during-planning",
+      "branch": "prddd-mvp/254-ask-the-judge-narrow-questions-during-planning",
       "parent": "t253",
       "dependsOn": ["t253"],
       "worktree": "wt-71",
@@ -5831,7 +5827,7 @@
         "packages/cli/src/commands/plan.ts",
         "packages/cli/test/ask-statements.test.ts"
       ],
-      "branch": "cairn-mvp/255-draft-no-statements-for-parts-with-nothing-to-build",
+      "branch": "prddd-mvp/255-draft-no-statements-for-parts-with-nothing-to-build",
       "parent": "t254",
       "dependsOn": ["t254"],
       "worktree": "wt-71",
@@ -5853,7 +5849,7 @@
         "packages/cli/src/planner.ts",
         "packages/cli/test/ask-statements.test.ts"
       ],
-      "branch": "cairn-mvp/256-show-the-judges-notes-under-each-draft-statement",
+      "branch": "prddd-mvp/256-show-the-judges-notes-under-each-draft-statement",
       "parent": "t255",
       "dependsOn": ["t255"],
       "worktree": "wt-71",
@@ -5878,7 +5874,7 @@
         "packages/core/test/replan.test.ts",
         "packages/cli/test/plan-again.test.ts"
       ],
-      "branch": "cairn-mvp/257-keep-a-cosmetic-prd-edit-from-rewriting-its-spec-sections",
+      "branch": "prddd-mvp/257-keep-a-cosmetic-prd-edit-from-rewriting-its-spec-sections",
       "parent": "t254",
       "dependsOn": ["t254"],
       "worktree": "wt-72",
@@ -5903,7 +5899,7 @@
         "packages/core/test/replan.test.ts",
         "packages/cli/test/plan-again.test.ts"
       ],
-      "branch": "cairn-mvp/258-map-a-newly-idd-item-to-the-spec-sections-that-build-it",
+      "branch": "prddd-mvp/258-map-a-newly-idd-item-to-the-spec-sections-that-build-it",
       "parent": "t257",
       "dependsOn": ["t257"],
       "worktree": "wt-72",
@@ -5928,7 +5924,7 @@
         "packages/core/src/judging/questions.ts",
         "packages/cli/test/note.test.ts"
       ],
-      "branch": "cairn-mvp/259-label-notes-when-they-are-written",
+      "branch": "prddd-mvp/259-label-notes-when-they-are-written",
       "parent": "t254",
       "dependsOn": ["t254"],
       "worktree": "wt-73",
@@ -5950,7 +5946,7 @@
         "packages/core/src/judging/questions.ts",
         "packages/cli/test/judge-command.test.ts"
       ],
-      "branch": "cairn-mvp/260-judge-a-failures-reason-when-the-facts-leave-two",
+      "branch": "prddd-mvp/260-judge-a-failures-reason-when-the-facts-leave-two",
       "parent": null,
       "dependsOn": ["t157", "t254"],
       "worktree": "wt-43",
@@ -5972,7 +5968,7 @@
         "apps/viewer/src/view/noteView.ts",
         "apps/viewer/test/notes.test.ts"
       ],
-      "branch": "cairn-mvp/261-show-note-labels-in-the-viewer",
+      "branch": "prddd-mvp/261-show-note-labels-in-the-viewer",
       "parent": null,
       "dependsOn": ["t170", "t259"],
       "worktree": "wt-73",
@@ -5990,7 +5986,7 @@
       "prdSections": ["prd.outcomes.metrics"],
       "specSections": ["spec.status.outcome-metrics"],
       "files": ["packages/core/src/metrics.ts", "packages/core/test/metrics.test.ts"],
-      "branch": "cairn-mvp/262-count-review-findings-per-verified-task",
+      "branch": "prddd-mvp/262-count-review-findings-per-verified-task",
       "parent": null,
       "dependsOn": ["t149", "t259"],
       "worktree": "wt-74",
@@ -6008,7 +6004,7 @@
       "prdSections": ["prd.planning.telemetry"],
       "specSections": ["spec.planning.telemetry.cli-usage"],
       "files": ["packages/cli/src/cli-model.ts", "packages/cli/test/cli-model.test.ts"],
-      "branch": "cairn-mvp/263-read-what-each-claude-call-used",
+      "branch": "prddd-mvp/263-read-what-each-claude-call-used",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-75",
@@ -6035,7 +6031,7 @@
         "packages/cli/test/planner.test.ts",
         "packages/cli/test/plan-dry-run.test.ts"
       ],
-      "branch": "cairn-mvp/264-write-each-runs-calls-to-cairn-runs",
+      "branch": "prddd-mvp/264-write-each-runs-calls-to-prddd-runs",
       "parent": "t263",
       "dependsOn": ["t263"],
       "worktree": "wt-75",
@@ -6060,7 +6056,7 @@
         "packages/cli/test/judge.test.ts",
         "packages/cli/test/plan.test.ts"
       ],
-      "branch": "cairn-mvp/265-record-waits-and-print-a-runs-breakdown",
+      "branch": "prddd-mvp/265-record-waits-and-print-a-runs-breakdown",
       "parent": "t264",
       "dependsOn": ["t264"],
       "worktree": "wt-75",
@@ -6083,7 +6079,7 @@
         "packages/cli/src/planner.ts",
         "packages/cli/test/observability.test.ts"
       ],
-      "branch": "cairn-mvp/266-export-a-runs-spans-over-opentelemetry",
+      "branch": "prddd-mvp/266-export-a-runs-spans-over-opentelemetry",
       "parent": "t265",
       "dependsOn": ["t265"],
       "worktree": "wt-75",
@@ -6106,7 +6102,7 @@
         "apps/hosted/alchemy.run.ts",
         "apps/hosted/test/local-settings.test.ts"
       ],
-      "branch": "cairn-mvp/267-give-every-hosted-deployment-setting-a-local-default",
+      "branch": "prddd-mvp/267-give-every-hosted-deployment-setting-a-local-default",
       "parent": "t230",
       "dependsOn": ["t230"],
       "worktree": "wt-76",
@@ -6129,7 +6125,7 @@
         "apps/hosted/src/http/billing.ts",
         "apps/hosted/test/billing-fixture.test.ts"
       ],
-      "branch": "cairn-mvp/268-run-managed-billing-on-fixture-plans-with-no-payment-provider",
+      "branch": "prddd-mvp/268-run-managed-billing-on-fixture-plans-with-no-payment-provider",
       "parent": "t267",
       "dependsOn": ["t267"],
       "worktree": "wt-76",
@@ -6152,7 +6148,7 @@
         "scripts/dev-hosted/fixtures/second-bucket/alchemy.run.ts",
         "scripts/dev-hosted/fixtures/second-bucket/worker.ts"
       ],
-      "branch": "cairn-mvp/269-start-alchemy-dev-on-the-hosted-declaration-through-a-local-runner",
+      "branch": "prddd-mvp/269-start-alchemy-dev-on-the-hosted-declaration-through-a-local-runner",
       "parent": "t194",
       "dependsOn": ["t194"],
       "worktree": "wt-77",
@@ -6170,7 +6166,7 @@
       "prdSections": ["prd.local-dev.worktrees"],
       "specSections": ["spec.hosted-launch.local-development.worktrees-and-agents"],
       "files": ["scripts/dev-hosted/plan.ts", "scripts/dev-hosted/plan.test.ts"],
-      "branch": "cairn-mvp/270-work-out-each-worktree-s-data-directory-and-ports",
+      "branch": "prddd-mvp/270-work-out-each-worktree-s-data-directory-and-ports",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-78",
@@ -6200,7 +6196,7 @@
         "apps/viewer/vite.config.ts",
         ".gitignore"
       ],
-      "branch": "cairn-mvp/271-add-pnpm-dev-hosted-to-start-the-worker-and-the-viewer-and-print-the-address",
+      "branch": "prddd-mvp/271-add-pnpm-dev-hosted-to-start-the-worker-and-the-viewer-and-print-the-address",
       "parent": null,
       "dependsOn": ["t217", "t267", "t269", "t270"],
       "worktree": "wt-78",
@@ -6223,7 +6219,7 @@
         "scripts/dev-hosted/harness.ts",
         "scripts/dev-hosted/local-stack.test.ts"
       ],
-      "branch": "cairn-mvp/272-print-mail-in-the-terminal-and-sign-in-through-the-printed-link",
+      "branch": "prddd-mvp/272-print-mail-in-the-terminal-and-sign-in-through-the-printed-link",
       "parent": "t271",
       "dependsOn": ["t271"],
       "worktree": "wt-78",
@@ -6248,7 +6244,7 @@
         "apps/viewer/test/hosted/sign-in.scene.test.ts",
         ".gitignore"
       ],
-      "branch": "cairn-mvp/273-turn-on-github-and-google-sign-in-from-a-local-env-file",
+      "branch": "prddd-mvp/273-turn-on-github-and-google-sign-in-from-a-local-env-file",
       "parent": "t272",
       "dependsOn": ["t271"],
       "worktree": "wt-79",
@@ -6275,7 +6271,7 @@
         "apps/viewer/src/hosted/update.ts",
         "apps/viewer/test/hosted/landing.scene.test.ts"
       ],
-      "branch": "cairn-mvp/274-land-a-new-member-on-their-one-team-workspace",
+      "branch": "prddd-mvp/274-land-a-new-member-on-their-one-team-workspace",
       "parent": "t218",
       "dependsOn": ["t218"],
       "worktree": "wt-80",
@@ -6299,7 +6295,7 @@
         "scripts/dev-hosted/seed.test.ts",
         "scripts/dev-hosted/local-stack.test.ts"
       ],
-      "branch": "cairn-mvp/275-seed-a-workspace-with-three-people-two-prds-and-comment-threads",
+      "branch": "prddd-mvp/275-seed-a-workspace-with-three-people-two-prds-and-comment-threads",
       "parent": null,
       "dependsOn": ["t205", "t207", "t214", "t272"],
       "worktree": "wt-78",
@@ -6317,7 +6313,7 @@
       "prdSections": ["prd.local-dev.worktrees"],
       "specSections": ["spec.hosted-launch.local-development.worktrees-and-agents"],
       "files": [".github/workflows/ci.yml", "scripts/dev-hosted/local-stack.test.ts"],
-      "branch": "cairn-mvp/276-check-the-local-stack-in-ci-with-two-worktrees-side-by-side",
+      "branch": "prddd-mvp/276-check-the-local-stack-in-ci-with-two-worktrees-side-by-side",
       "parent": "t275",
       "dependsOn": ["t275"],
       "worktree": "wt-78",
@@ -6339,7 +6335,7 @@
         "scripts/dev-hosted/dev-hosted.ts",
         "scripts/dev-hosted/local-stack.test.ts"
       ],
-      "branch": "cairn-mvp/277-run-the-schedule-locally-and-test-kept-data-reset-and-live-reload",
+      "branch": "prddd-mvp/277-run-the-schedule-locally-and-test-kept-data-reset-and-live-reload",
       "parent": "t275",
       "dependsOn": ["t275"],
       "worktree": "wt-81",
@@ -6361,7 +6357,7 @@
         "packages/cli/test/connect.test.ts",
         "scripts/dev-hosted/local-stack.test.ts"
       ],
-      "branch": "cairn-mvp/278-accept-a-local-address-in-cairn-connect-and-report-into-a-seeded-prd",
+      "branch": "prddd-mvp/278-accept-a-local-address-in-prd-connect-and-report-into-a-seeded-prd",
       "parent": null,
       "dependsOn": ["t228", "t275"],
       "worktree": "wt-59",
@@ -6379,7 +6375,7 @@
       "prdSections": ["prd.local-dev.worktrees"],
       "specSections": ["spec.hosted-launch.local-development.worktrees-and-agents"],
       "files": [".claude/skills/run-dev/SKILL.md", "AGENTS.md"],
-      "branch": "cairn-mvp/279-say-how-to-run-the-hosted-stack-in-the-run-dev-skill-and-agents-md",
+      "branch": "prddd-mvp/279-say-how-to-run-the-hosted-stack-in-the-run-dev-skill-and-agents-md",
       "parent": "t275",
       "dependsOn": ["t275"],
       "worktree": "wt-82",
@@ -6397,7 +6393,7 @@
       "prdSections": ["prd.conflicts.planning"],
       "specSections": ["spec.planning.conflict-ordering"],
       "files": ["packages/core/src/separable.ts", "packages/core/test/separable.test.ts"],
-      "branch": "cairn-mvp/280-decide-in-core-whether-a-hotspot-file-can-be-split",
+      "branch": "prddd-mvp/280-decide-in-core-whether-a-hotspot-file-can-be-split",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-83",
@@ -6415,7 +6411,7 @@
       "prdSections": ["prd.conflicts.planning"],
       "specSections": ["spec.planning.conflict-ordering"],
       "files": ["packages/cli/src/declarations.ts", "packages/cli/test/declarations.test.ts"],
-      "branch": "cairn-mvp/281-read-what-each-top-level-declaration-of-a-hotspot-file-uses",
+      "branch": "prddd-mvp/281-read-what-each-top-level-declaration-of-a-hotspot-file-uses",
       "parent": "t280",
       "dependsOn": ["t280"],
       "worktree": "wt-83",
@@ -6442,7 +6438,7 @@
         "packages/cli/test/judge.test.ts",
         "packages/core/test/questions.test.ts"
       ],
-      "branch": "cairn-mvp/282-report-hotspots-in-the-plan-from-code-and-stop-asking-separable",
+      "branch": "prddd-mvp/282-report-hotspots-in-the-plan-from-code-and-stop-asking-separable",
       "parent": "t281",
       "dependsOn": ["t281"],
       "worktree": "wt-83",
@@ -6464,7 +6460,7 @@
         "packages/contract/test/link.test.ts",
         "packages/contract/schema/"
       ],
-      "branch": "cairn-mvp/283-add-the-statement-step-to-the-link-schema",
+      "branch": "prddd-mvp/283-add-the-statement-step-to-the-link-schema",
       "parent": null,
       "dependsOn": ["t118", "t127"],
       "worktree": "wt-84",
@@ -6494,7 +6490,7 @@
         "apps/viewer/test/markdown.test.ts",
         "apps/viewer/test/statement-links.scene.test.ts"
       ],
-      "branch": "cairn-mvp/284-show-statements-without-their-ids-and-open-statement-links",
+      "branch": "prddd-mvp/284-show-statements-without-their-ids-and-open-statement-links",
       "parent": "t283",
       "dependsOn": ["t283"],
       "worktree": "wt-84",
@@ -6520,7 +6516,7 @@
         "apps/viewer/src/view/detailView.ts",
         "apps/viewer/test/statement-links.scene.test.ts"
       ],
-      "branch": "cairn-mvp/285-click-any-prd-id-to-scroll-the-prd-to-it",
+      "branch": "prddd-mvp/285-click-any-prd-id-to-scroll-the-prd-to-it",
       "parent": "t284",
       "dependsOn": ["t284"],
       "worktree": "wt-84",
@@ -6538,7 +6534,7 @@
       "prdSections": ["prd.cli.brief"],
       "specSections": ["spec.cli.prd-brief"],
       "files": ["packages/core/src/brief.ts", "packages/core/test/brief.test.ts"],
-      "branch": "cairn-mvp/286-choose-the-tasks-a-brief-covers",
+      "branch": "prddd-mvp/286-choose-the-tasks-a-brief-covers",
       "parent": null,
       "dependsOn": ["t109", "t118", "t135", "t138"],
       "worktree": "wt-40",
@@ -6556,7 +6552,7 @@
       "prdSections": ["prd.cli.brief"],
       "specSections": ["spec.cli.prd-brief"],
       "files": ["packages/core/src/brief-format.ts", "packages/core/test/brief-format.test.ts"],
-      "branch": "cairn-mvp/287-format-each-brief-task-s-part-in-core",
+      "branch": "prddd-mvp/287-format-each-brief-task-s-part-in-core",
       "parent": "t286",
       "dependsOn": ["t286"],
       "worktree": "wt-40",
@@ -6579,7 +6575,7 @@
         "packages/cli/test/brief.test.ts",
         "packages/cli/test/fixtures/brief/"
       ],
-      "branch": "cairn-mvp/288-add-the-brief-operation-with-its-schemas-and-tests",
+      "branch": "prddd-mvp/288-add-the-brief-operation-with-its-schemas-and-tests",
       "parent": null,
       "dependsOn": ["t117", "t175", "t286", "t287"],
       "worktree": "wt-40",
@@ -6602,7 +6598,7 @@
         "packages/cli/src/commands/index.ts",
         "packages/cli/src/main.ts"
       ],
-      "branch": "cairn-mvp/289-wire-prd-brief-as-a-command-and-an-mcp-tool",
+      "branch": "prddd-mvp/289-wire-prd-brief-as-a-command-and-an-mcp-tool",
       "parent": null,
       "dependsOn": ["t179", "t288"],
       "worktree": "wt-40",
@@ -6623,7 +6619,7 @@
         "packages/core/src/agent-block-markers.ts",
         "packages/core/test/agent-block-markers.test.ts"
       ],
-      "branch": "cairn-mvp/290-find-the-agents-md-block-markers-and-read-the-block",
+      "branch": "prddd-mvp/290-find-the-agents-md-block-markers-and-read-the-block",
       "parent": null,
       "dependsOn": [],
       "worktree": "wt-85",
@@ -6641,7 +6637,7 @@
       "prdSections": ["prd.cli.init.agent-files"],
       "specSections": ["spec.cli.agent-files"],
       "files": ["packages/core/src/agent-block.ts", "packages/core/test/agent-block.test.ts"],
-      "branch": "cairn-mvp/291-add-the-agents-md-block-between-markers",
+      "branch": "prddd-mvp/291-add-the-agents-md-block-between-markers",
       "parent": "t290",
       "dependsOn": ["t290"],
       "worktree": "wt-85",
@@ -6661,12 +6657,12 @@
       "files": [
         "packages/cli/src/agent-files.ts",
         "packages/cli/skill/agents-block.md",
-        "packages/cli/skill/cairn/SKILL.md",
+        "packages/cli/skill/prddd/SKILL.md",
         "packages/cli/package.json",
         "packages/cli/test/agent-files.test.ts",
         "packages/cli/test/fixtures/agent-files/"
       ],
-      "branch": "cairn-mvp/292-write-the-agent-skill-and-agents-md-block-files",
+      "branch": "prddd-mvp/292-write-the-agent-skill-and-agents-md-block-files",
       "parent": null,
       "dependsOn": ["t182", "t290", "t291"],
       "worktree": "wt-85",
@@ -6689,7 +6685,7 @@
         "packages/contract/src/operations.ts",
         "packages/cli/test/init.test.ts"
       ],
-      "branch": "cairn-mvp/293-add-agent-files-to-prd-init",
+      "branch": "prddd-mvp/293-add-agent-files-to-prd-init",
       "parent": null,
       "dependsOn": ["t177", "t292"],
       "worktree": "wt-85",
@@ -6711,7 +6707,7 @@
         "packages/cli/src/commands/doctor.ts",
         "packages/cli/test/doctor.test.ts"
       ],
-      "branch": "cairn-mvp/294-replace-the-doctor-check-result-s-ok-flag-with-a-three-level-result",
+      "branch": "prddd-mvp/294-replace-the-doctor-check-result-s-ok-flag-with-a-three-level-result",
       "parent": null,
       "dependsOn": ["t235", "t292", "t293"],
       "worktree": "wt-85",
@@ -6729,7 +6725,7 @@
       "prdSections": ["prd.cli.init.agent-files"],
       "specSections": ["spec.cli.agent-files"],
       "files": ["packages/cli/src/doctor.ts", "packages/cli/test/doctor.test.ts"],
-      "branch": "cairn-mvp/295-report-out-of-date-agent-files-in-prd-doctor",
+      "branch": "prddd-mvp/295-report-out-of-date-agent-files-in-prd-doctor",
       "parent": "t294",
       "dependsOn": ["t294"],
       "worktree": "wt-85",
@@ -6752,7 +6748,7 @@
         "packages/contract/schema/",
         "packages/contract/test/labels.test.ts"
       ],
-      "branch": "cairn-mvp/296-add-the-label-contract-and-label-questions",
+      "branch": "prddd-mvp/296-add-the-label-contract-and-label-questions",
       "parent": "t253",
       "dependsOn": ["t253"],
       "worktree": "wt-86",
@@ -6778,7 +6774,7 @@
         "packages/cli/src/commands/judge.ts",
         "packages/cli/test/examples.test.ts"
       ],
-      "branch": "cairn-mvp/297-store-judged-examples-with-their-inputs-and-answers-in-cairn-db",
+      "branch": "prddd-mvp/297-store-judged-examples-with-their-inputs-and-answers-in-prddd-db",
       "parent": null,
       "dependsOn": ["t2", "t3", "t64", "t65", "t296"],
       "worktree": "wt-86",
@@ -6808,7 +6804,7 @@
         "packages/cli/test/label.test.ts",
         "packages/core/test/labels.test.ts"
       ],
-      "branch": "cairn-mvp/298-add-prd-label-and-resolve-effective-labels",
+      "branch": "prddd-mvp/298-add-prd-label-and-resolve-effective-labels",
       "parent": null,
       "dependsOn": ["t36", "t174", "t297"],
       "worktree": "wt-86",
@@ -6831,7 +6827,7 @@
         "packages/contract/schema/",
         "packages/core/test/outcome-labels.test.ts"
       ],
-      "branch": "cairn-mvp/299-derive-outcome-labels-from-a-task-s-attempts",
+      "branch": "prddd-mvp/299-derive-outcome-labels-from-a-task-s-attempts",
       "parent": null,
       "dependsOn": ["t144", "t298"],
       "worktree": "wt-86",
@@ -6861,7 +6857,7 @@
         ".gitignore",
         "packages/cli/test/labels-export.test.ts"
       ],
-      "branch": "cairn-mvp/300-export-labelled-examples-as-redacted-json-lines",
+      "branch": "prddd-mvp/300-export-labelled-examples-as-redacted-json-lines",
       "parent": "t299",
       "dependsOn": ["t299"],
       "worktree": "wt-86",
@@ -6884,7 +6880,7 @@
         "packages/cli/src/operations/plan.ts",
         "packages/cli/test/plan.test.ts"
       ],
-      "branch": "cairn-mvp/301-print-the-prd-label-line-under-flagged-and-unsure-judgments-in-reviews",
+      "branch": "prddd-mvp/301-print-the-prd-label-line-under-flagged-and-unsure-judgments-in-reviews",
       "parent": null,
       "dependsOn": ["t178", "t298"],
       "worktree": "wt-87",
@@ -6913,7 +6909,7 @@
         "packages/core/test/side-questions.test.ts",
         "packages/cli/test/judge.test.ts"
       ],
-      "branch": "cairn-mvp/302-declare-side-questions-and-ask-them-in-the-same-request",
+      "branch": "prddd-mvp/302-declare-side-questions-and-ask-them-in-the-same-request",
       "parent": null,
       "dependsOn": ["t60", "t253", "t265"],
       "worktree": "wt-88",
@@ -6941,7 +6937,7 @@
         "packages/cli/src/commands/judge.ts",
         "packages/cli/test/side-answers.test.ts"
       ],
-      "branch": "cairn-mvp/303-record-side-answers-beside-their-judgments-without-changing-verdicts",
+      "branch": "prddd-mvp/303-record-side-answers-beside-their-judgments-without-changing-verdicts",
       "parent": null,
       "dependsOn": ["t297", "t302"],
       "worktree": "wt-88",
@@ -6969,7 +6965,7 @@
         "packages/core/test/judge-stats.test.ts",
         "packages/cli/test/stats.test.ts"
       ],
-      "branch": "cairn-mvp/304-score-questions-and-side-questions-against-labels-in-prd-stats-judge",
+      "branch": "prddd-mvp/304-score-questions-and-side-questions-against-labels-in-prd-stats-judge",
       "parent": null,
       "dependsOn": ["t151", "t299", "t303"],
       "worktree": "wt-88",
@@ -7000,7 +6996,7 @@
         "apps/viewer/test/hosted/shell.scene.test.ts",
         "apps/docs/pages/12-self-hosting.md"
       ],
-      "branch": "cairn-mvp/306-sign-in-with-cloudflare-and-confirm-its-first-sign-in-by-magic-link",
+      "branch": "prddd-mvp/306-sign-in-with-cloudflare-and-confirm-its-first-sign-in-by-magic-link",
       "parent": null,
       "dependsOn": ["t197", "t217", "t230"],
       "worktree": "wt-90",
@@ -7031,7 +7027,7 @@
         "apps/viewer/test/task-chain.test.ts",
         "apps/viewer/test/stack-chain.scene.test.ts"
       ],
-      "branch": "cairn-mvp/307-focus-the-stacks-pane-on-one-task-s-chain",
+      "branch": "prddd-mvp/307-focus-the-stacks-pane-on-one-task-s-chain",
       "parent": "t192",
       "dependsOn": ["t190", "t192"],
       "worktree": "wt-55",

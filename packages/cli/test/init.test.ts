@@ -83,7 +83,7 @@ const git = Effect.fn("git")(function* (directory: string, args: ReadonlyArray<s
   return yield* spawner.string(ChildProcess.make("git", identity, { cwd: directory }));
 });
 
-it.effect("init in an empty repository creates exactly the cairn files", () =>
+it.effect("init in an empty repository creates exactly the prddd files", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const root = yield* directoryOf;
@@ -521,7 +521,7 @@ it.effect("init in a new repo writes the shipped skill and an AGENTS.md whose bl
     const agents = yield* textAt(box, AGENTS_PATH);
     expect(skill).toBe(shipped.skill);
     // The skill's directory is named for it, which is how Claude Code finds a project skill.
-    expect(String.startsWith("---\nname: cairn\n")(skill)).toBe(true);
+    expect(String.startsWith("---\nname: prddd\n")(skill)).toBe(true);
     expect(Option.getOrThrow(agentBlockOf(agents))).toEqual(shipped.block);
     expect(Array.some(shipped.block, String.includes(SKILL_PATH))).toBe(true);
     expect(Array.filter(lines, String.includes("created  "))).toEqual([

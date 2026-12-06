@@ -96,7 +96,7 @@ await test("taskIds reads single ids, ranges with either dash and ids joined by 
 });
 
 await test("taskIds ignores worktree names, repeats and a range that runs backwards or too far", () => {
-  assert.deepEqual(taskIds("in cairn-wt-31 and wt-28: t5, t5 again"), ["t5"]);
+  assert.deepEqual(taskIds("in prddd-wt-31 and wt-28: t5, t5 again"), ["t5"]);
   assert.deepEqual(taskIds("t9-t3"), ["t9"]);
   assert.deepEqual(taskIds("t1-t500"), ["t1"]);
 });

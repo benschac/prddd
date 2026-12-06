@@ -57,7 +57,7 @@ const MANIFEST = encodeJson({
   feature: "product",
   tasks: [
     {
-      branch: "cairn-mvp/01-store",
+      branch: "prddd-mvp/01-store",
       commits: [],
       dependsOn: [],
       files: ["src/store.ts"],

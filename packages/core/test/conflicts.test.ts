@@ -277,7 +277,7 @@ it("a generated or additive file is never coupled", () => {
   expect(score(["src/model.ts"], ["src/index.ts"], history).reasons).toStrictEqual([]);
 });
 
-const feature = Schema.decodeSync(Slug)("cairn-mvp");
+const feature = Schema.decodeSync(Slug)("prddd-mvp");
 const decodeDraft = Schema.decodeUnknownSync(TaskDraft);
 const PLAN_PRD = "# Product {#prd.product}\n\n## Goal {#prd.goal}\n";
 const PLAN_SPEC = "# Spec {#spec.spec}\n\n- Implements: `prd.goal`\n\n## Store {#spec.store}\n";

@@ -258,7 +258,7 @@ const stale = (claimed: boolean, checkpoint: string, changed: ReadonlyArray<stri
 /**
  * The decision files that changed since `stored` was issued. While the interactive loop's spec
  * question waits, a person may edit `spec.md`: the tasks are drafted from the edited file
- * (step 6 of `spec.planning.cairn-plan`), so for the decision that loop asked about
+ * (step 6 of `spec.planning.prd-plan`), so for the decision that loop asked about
  * (`AskedSpecReview`) that edit alone is not a change. Any other continuation, JSON, MCP or an
  * explicit `--continue`, approves the files the decision was issued with, and such an edit makes
  * it stale.

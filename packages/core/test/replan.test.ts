@@ -192,9 +192,9 @@ const manifestOf = (shape: Shape): Option.Option<Manifest> => {
     : Option.some(
         decodeManifest({
           baseBranch: "main",
-          feature: "cairn-mvp",
+          feature: "prddd-mvp",
           tasks: Array.map(tasked, ({ index, part }, at) => ({
-            branch: `cairn-mvp/0${at + 1}-part`,
+            branch: `prddd-mvp/0${at + 1}-part`,
             dependsOn: [],
             files: [],
             humanGate: { reasons: [], required: false },

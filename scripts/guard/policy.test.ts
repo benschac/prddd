@@ -42,7 +42,7 @@ const refused = [
   "echo deadbeef >> .git/prddd-checked",
   "printf '%s\\n' deadbeef >> \"$(git rev-parse --git-common-dir)/prddd-checked\"",
   "rm .git/prddd-checked",
-  "cp checked.txt ../cairn/.git/prddd-checked",
+  "cp checked.txt ../prddd/.git/prddd-checked",
 ];
 
 const allowed = [

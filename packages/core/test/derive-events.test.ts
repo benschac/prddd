@@ -17,7 +17,7 @@ import type { Derived, DerivedTask } from "../src/derive.ts";
 import type { GateConfig } from "../src/gates.ts";
 
 const task = (id: string, n: string, parent: string | null, gated: boolean) => ({
-  branch: `cairn-mvp/${n}-task`,
+  branch: `prddd-mvp/${n}-task`,
   dependsOn: Option.match(Option.fromNullOr(parent), { onNone: () => [], onSome: (p) => [p] }),
   files: [`packages/core/src/${id}.ts`],
   humanGate: { reasons: gated ? ["path:**/migrations/**"] : [], required: gated },
@@ -34,7 +34,7 @@ const task = (id: string, n: string, parent: string | null, gated: boolean) => (
 /** A stack t1 <- t2 <- t3 where only t1 is gated, and t4 on a stack of its own. */
 const manifest = Schema.decodeUnknownSync(Manifest)({
   baseBranch: "main",
-  feature: "cairn-mvp",
+  feature: "prddd-mvp",
   tasks: [
     task("t1", "01", null, true),
     task("t2", "02", "t1", false),
@@ -391,7 +391,7 @@ it("keeps a terminal task failed and warns when a later start exceeds its limit"
 it("derives a task whose ID names an Object.prototype property like any other", () => {
   const prototypeNamed = Schema.decodeUnknownSync(Manifest)({
     baseBranch: "main",
-    feature: "cairn-mvp",
+    feature: "prddd-mvp",
     tasks: [task("constructor", "01", null, false)],
     version: 1,
   });

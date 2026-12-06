@@ -189,7 +189,7 @@ const derivationModel = setupEffect({
 });
 
 const TASK = "t1";
-const BRANCH = "cairn-mvp/01-derive";
+const BRANCH = "prddd-mvp/01-derive";
 const MIGRATION = "db/migrations/001-init.sql";
 const PLAIN = "packages/core/src/plain.ts";
 const config: GateConfig = { humanPaths: ["**/migrations/**"] };
@@ -197,7 +197,7 @@ const config: GateConfig = { humanPaths: ["**/migrations/**"] };
 /** One task, ungated in the plan, so only a commit can gate it. */
 const manifest = Schema.decodeSync(Manifest)({
   baseBranch: "main",
-  feature: "cairn-mvp",
+  feature: "prddd-mvp",
   tasks: [
     {
       branch: BRANCH,

@@ -42,7 +42,7 @@ import { storedNotes } from "./load-trace.ts";
 import { TraceStore } from "./trace-store.ts";
 import { loadEvents } from "./workspace.ts";
 
-// `prd connect sync` (spec.hosted-launch.cairn-connect): documents, events, plan and approvals, in that
+// `prd connect sync` (spec.hosted-launch.prd-connect): documents, events, plan and approvals, in that
 // order, between one repo's `.prddd/` and the hosted PRD that `connect.json` names.
 
 /** UTF-8 that keeps a leading byte order mark, so a document's hash is of the bytes on disk. */

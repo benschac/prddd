@@ -10,7 +10,7 @@
     "src",
     "prompts",
     "skill/agents-block.md",
-    "skill/cairn/SKILL.md"
+    "skill/prddd/SKILL.md"
   ],
   "type": "module",
   "scripts": {

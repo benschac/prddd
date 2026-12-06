@@ -3,9 +3,9 @@ import { Array, Option, Result, Schema, String, pipe } from "effect";
 import { outsideFence, stepFence } from "./markdown-fence.ts";
 
 /** The marker above the agent block in `AGENTS.md`. */
-export const AGENTS_OPEN = "<!-- cairn:agents -->";
+export const AGENTS_OPEN = "<!-- prddd:agents -->";
 /** The marker below it. */
-export const AGENTS_CLOSE = "<!-- /cairn:agents -->";
+export const AGENTS_CLOSE = "<!-- /prddd:agents -->";
 
 /**
  * `AGENTS.md` has one of the block's markers without its pair: an opening marker never closed,

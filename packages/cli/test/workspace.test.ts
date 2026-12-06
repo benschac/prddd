@@ -162,7 +162,7 @@ it.effect("this repo's own manifest.json, spec.json and backfill.json load", () 
     const manifest = yield* inWorkspace(files, loadManifest);
     const index = yield* inWorkspace(files, loadSpecIndex);
     const backfill = yield* inWorkspace(files, loadBackfill);
-    expect(manifest.feature).toBe("cairn-mvp");
+    expect(manifest.feature).toBe("prddd-mvp");
     expect(Option.isSome(index)).toBe(true);
     expect(Record.isEmptyRecord(backfill.commits)).toBe(false);
   }),

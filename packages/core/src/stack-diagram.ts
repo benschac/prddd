@@ -25,9 +25,9 @@ export interface DiagramManifest extends Pick<Manifest, "feature"> {
 }
 
 /** The marker above the diagram in `spec.md`. */
-export const STACKS_OPEN = "<!-- cairn:stacks -->";
+export const STACKS_OPEN = "<!-- prddd:stacks -->";
 /** The marker below it. */
-export const STACKS_CLOSE = "<!-- /cairn:stacks -->";
+export const STACKS_CLOSE = "<!-- /prddd:stacks -->";
 
 /** The base branch's node, and the class of a task whose model has no colour of its own. */
 const NEUTRAL = "fill:#e5e7eb,color:#111111,stroke:#6b7280";
@@ -55,7 +55,7 @@ const textOf = (text: string): string =>
     String.replaceAll(">", "#gt;"),
   );
 
-/** `01-redact` for the branch `cairn-mvp/01-redact`. */
+/** `01-redact` for the branch `prddd-mvp/01-redact`. */
 const slugOf = (branch: string): string =>
   pipe(
     String.split(branch, "/"),

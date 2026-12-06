@@ -1,4 +1,4 @@
-# prddd MVP {#prd.cairn-mvp}
+# prddd MVP {#prd.prddd-mvp}
 
 A shared workspace for building from PRDs: write and discuss intent, turn it into a spec and stacked tasks, follow implementation, and share progress. The hosted service is the primary signup experience, with a source-available, self-hostable option and a local CLI for repository and agent workflows.
 
@@ -409,11 +409,11 @@ Two branches that plan at the same time both take the next free task ID. With a 
 ## CLI {#prd.cli}
 
 - `prd init` creates `.prddd/` and a PRD template. {#prd.cli.init}
-  - It also writes the files that teach the repo's agents to use prddd: the skill at `.claude/skills/cairn/SKILL.md`, and a block in `AGENTS.md`, between marker comments, that names the skill and the agent guide. It creates `AGENTS.md` when there is none and changes nothing outside the block. `--no-agent-files` skips both. Run again in a repo that is already initialized, it refreshes only these files, and `prd doctor` says when they differ from the ones the installed prddd ships. {#prd.cli.init.agent-files}
+  - It also writes the files that teach the repo's agents to use prddd: the skill at `.claude/skills/prddd/SKILL.md`, and a block in `AGENTS.md`, between marker comments, that names the skill and the agent guide. It creates `AGENTS.md` when there is none and changes nothing outside the block. `--no-agent-files` skips both. Run again in a repo that is already initialized, it refreshes only these files, and `prd doctor` says when they differ from the ones the installed prddd ships. {#prd.cli.init.agent-files}
 
     Done when:
 
-    - In a new repo, `prd init` writes `.claude/skills/cairn/SKILL.md` and an `AGENTS.md` that names it, and a new Claude Code session there lists the `cairn` skill. {#prd.cli.init.agent-files#v1}
+    - In a new repo, `prd init` writes `.claude/skills/prddd/SKILL.md` and an `AGENTS.md` that names it, and a new Claude Code session there lists the `prddd` skill. {#prd.cli.init.agent-files#v1}
     - In a repo whose `AGENTS.md` already has text, `prd init` adds the block and leaves the rest of the file byte for byte as it was, and running it a second time changes nothing. {#prd.cli.init.agent-files#v2}
     - After an upgrade of prddd changes the skill, `prd doctor` reports the repo's copy as out of date, and `prd init` brings it up to date without touching `.prddd/`. {#prd.cli.init.agent-files#v3}
 
@@ -1703,7 +1703,7 @@ A team wants to see what each person's agents did: the diff of a task and the se
 Where they live:
 
 - A diff is never stored. It is computed from the task's commits, as in v1.
-- Once a repo is connected to a room, `prd session put` also pushes the redacted session to the git remote, under a ref of its own: `refs/cairn/sessions/<session ID>`. A clone or a fetch does not bring these refs down unless asked, so no checkout grows. `prddd.db` stays each machine's own store.
+- Once a repo is connected to a room, `prd session put` also pushes the redacted session to the git remote, under a ref of its own: `refs/prddd/sessions/<session ID>`. A clone or a fetch does not bring these refs down unless asked, so no checkout grows. `prddd.db` stays each machine's own store.
 - A session that fails redaction is neither stored nor pushed, as in v1. `sessions.share: false` in `.prddd/config.json` keeps every log on the machine that made it; the room then shows that the session exists and that it was not shared.
 - Redaction is best effort, and a pushed session can be read by everyone who can read the repo. A secret it missed is then shared with all of them. `prd session put` prints the redaction counts before it pushes, as it does before it stores.
 - `prd session unshare <session ID>` deletes the session's ref from the remote, and the room then shows the session as not shared. It cannot take the log back from a clone that already fetched it, so it says that the secret still has to be rotated.
@@ -1736,7 +1736,7 @@ What prddd can read:
 - The App's ID and private key are Alchemy config bindings, like the OAuth client secrets. None is in the repo.
 - GitHub is the only git host the hosted viewer reads at first.
 
-A spike proves the fit before this is built: from a Worker, the App reads a commit's patch and a 20 MB session under `refs/cairn/sessions/` through GitHub's API. If GitHub will not serve those refs, sessions go on one branch, `cairn/sessions`, that no stack is built on, and the rest stands.
+A spike proves the fit before this is built: from a Worker, the App reads a commit's patch and a 20 MB session under `refs/prddd/sessions/` through GitHub's API. If GitHub will not serve those refs, sessions go on one branch, `prddd/sessions`, that no stack is built on, and the rest stands.
 
 [Janitor](https://github.com/Effect-TS/janitor), the Effect team's GitHub App on Cloudflare, does much of this with Effect: the App's JWT and installation tokens in a Worker, webhook signatures, and one rate budget shared by every Worker and Durable Object. Read it before building this. It has no license, so learn from it and do not copy it.
 
@@ -1834,12 +1834,12 @@ Defects:
 - The deployment settings accept two paid plans with the same name or the same price ID, and the lookup takes the first without a word (#411, `decodePlans` in `apps/hosted/src/plans.ts`).
 - The viewer embedded in a docs page is an iframe with no `sandbox` and no `referrerpolicy`, so with `VITE_DEMO_ORIGIN` on another origin it can run scripts and navigate the top page (#387, `apps/docs/src/viewerEmbed.ts`). A sandbox was not added because it could not be checked in a browser.
 - The embed's "Open this example in the full viewer" label and its iframe title are not in the docs search index (#393, `apps/docs/src/viewerEmbed.ts`).
-- The hosted docs build reads `CAIRN_SUPPORT` only from the shell and `apps/hosted/.env`, so a deploy that gives Alchemy its settings another way publishes a support page that disagrees with the Worker's contact (#427, `apps/docs/scripts/build.ts`).
+- The hosted docs build reads `PRDDD_SUPPORT` only from the shell and `apps/hosted/.env`, so a deploy that gives Alchemy its settings another way publishes a support page that disagrees with the Worker's contact (#427, `apps/docs/scripts/build.ts`).
 
 Tests that are missing:
 
 - The credentials file's path under `%APPDATA%` on Windows (#409).
-- The lookup of earlier Alchemy state that keeps the existing D1 database, R2 bucket and Worker from being renamed, and so replaced, when `CAIRN_STAGE` is first set (#411, `apps/hosted/alchemy.run.ts`). Only the pure name function is tested.
+- The lookup of earlier Alchemy state that keeps the existing D1 database, R2 bucket and Worker from being renamed, and so replaced, when `PRDDD_STAGE` is first set (#411, `apps/hosted/alchemy.run.ts`). Only the pure name function is tested.
 - The device consent page's behaviour (#409). Its test checks the text of the served script, because lint refuses the `new Function` a test that runs it would need.
 
 Decisions for the owner:

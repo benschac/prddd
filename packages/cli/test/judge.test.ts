@@ -186,7 +186,7 @@ const section = (id: string, body: string) => ({
 });
 
 const stack: StackJudgingInput = {
-  feature: StackJudgingInput.fields.feature.make("cairn-mvp"),
+  feature: StackJudgingInput.fields.feature.make("prddd-mvp"),
   goal: "Judge the plan",
   prdSections: [],
   tasks: [],

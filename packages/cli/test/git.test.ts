@@ -38,12 +38,12 @@ const SESSION = SessionId.make("s_abc123");
 const SECTION = SpecSectionId.make("spec.status.derivation");
 const TASKS = ["t1", "t2"] as const;
 type Task = (typeof TASKS)[number];
-const branchOf = (task: string) => `cairn-mvp/00-${task}`;
+const branchOf = (task: string) => `prddd-mvp/00-${task}`;
 
 /** Two stacked tasks, t2 on t1, and t3, which never gets a branch. */
 const manifest = Schema.decodeSync(Manifest)({
   baseBranch: "main",
-  feature: "cairn-mvp",
+  feature: "prddd-mvp",
   tasks: Array.map(
     Array.make({ id: "t1", parent: null }, { id: "t2", parent: "t1" }, { id: "t3", parent: null }),
     ({ id, parent }) => ({
@@ -499,7 +499,7 @@ it.effect("a task branch is read from its parent's branch, with its trailers and
       Array.replicate(
         [
           {
-            branch: "cairn-mvp/00-t1",
+            branch: "prddd-mvp/00-t1",
             files: ["db/migrations/café 1.sql", "src/b.ts"],
             onBase: false,
             parents: ["Initial commit"],
@@ -509,7 +509,7 @@ it.effect("a task branch is read from its parent's branch, with its trailers and
             taskId: "t1",
           },
           {
-            branch: "cairn-mvp/00-t2",
+            branch: "prddd-mvp/00-t2",
             files: ["a.txt"],
             onBase: false,
             parents: ["Commit 0"],
@@ -598,7 +598,7 @@ it.effect(
               subject: "Commit 0",
             },
             {
-              branch: "cairn-mvp/00-t2",
+              branch: "prddd-mvp/00-t2",
               files: ["a.txt"],
               onBase: true,
               parents: ["Commit 0"],

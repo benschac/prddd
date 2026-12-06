@@ -44,10 +44,10 @@ const decodeManifest = Schema.decodeUnknownSync(Manifest);
 const manifestOf = (prd: string, gate: { reasons: string[]; required: boolean }) =>
   decodeManifest({
     baseBranch: "main",
-    feature: "cairn-mvp",
+    feature: "prddd-mvp",
     tasks: [
       {
-        branch: "cairn-mvp/01-task",
+        branch: "prddd-mvp/01-task",
         dependsOn: [],
         files: [],
         humanGate: gate,

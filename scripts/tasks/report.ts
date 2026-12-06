@@ -67,7 +67,7 @@ export const parseWorktrees = (porcelain: string): Array<Worktree> =>
 const TRAILER = /^Prddd-Task:[ \t]*(\S+)/u;
 
 // The task ids on the Prddd-Task lines of `git log --format=%B`. It reads lines as the contract's parseTrailers does,
-// not git's trailer block: a commit with a blank line between its Cairn lines and Co-Authored-By has no trailers for git.
+// not git's trailer block: a commit with a blank line between its prddd lines and Co-Authored-By has no trailers for git.
 export const trailerTasks = (log: string): Array<string> =>
   Array.dedupe(
     Array.getSomes(

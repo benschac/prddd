@@ -242,7 +242,7 @@ it("the PRD ids a spec text may name are its sections, items and statements, not
   Array.forEach([OWNER, STATEMENT, "prd.cli", "prd.cli.lint"], (id) =>
     assert(HashSet.has(references, id)).toBe(true),
   );
-  Array.forEach(["prd.cairn-mvp", "prd.cli.no-such-item", "prd.cli#v1"], (id) =>
+  Array.forEach(["prd.prddd-mvp", "prd.cli.no-such-item", "prd.cli#v1"], (id) =>
     assert(HashSet.has(references, id)).toBe(false),
   );
 });

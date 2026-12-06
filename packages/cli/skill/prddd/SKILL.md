@@ -1,5 +1,5 @@
 ---
-name: cairn
+name: prddd
 description: Use prddd to plan a Markdown PRD, relay decisions to its owner, check the plan and report task progress through the CLI or local MCP server.
 ---
 

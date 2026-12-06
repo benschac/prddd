@@ -119,11 +119,11 @@ await test("on a task's branch the hook refuses a message without its trailers a
 
 await test("the hook counts only what git reads as trailers", () => {
   const refused = (text: string) => assert.notEqual(hook(text).status, 0, text);
-  // Cairn lines in a paragraph above the trailer block.
+  // prddd lines in a paragraph above the trailer block.
   refused(
     "Add it\n\nPrddd-Task: t7\nPrddd-Section: spec.one.a\n\nCo-authored-by: Someone <someone@example.com>\n",
   );
-  // Cairn lines straight under prose, with no blank line between.
+  // prddd lines straight under prose, with no blank line between.
   refused("Add it\n\nt7. Body.\nPrddd-Task: t7\nPrddd-Section: spec.one.a\n");
   // A message of one paragraph is all subject.
   refused("Prddd-Task: t7\nPrddd-Section: spec.one.a\n");

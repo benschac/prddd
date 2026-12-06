@@ -11,7 +11,7 @@ index 4d1b5d6..23d402e 100644
 +        "packages/contract/src/judgments.ts",
 +        "packages/contract/src/manifest.ts"
        ],
-       "branch": "cairn-mvp/10-trace-schema",
+       "branch": "prddd-mvp/10-trace-schema",
        "parent": null,
 @@ -215,9 +217,9 @@
          "required": false,

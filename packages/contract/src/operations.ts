@@ -353,7 +353,7 @@ export const operations = {
     name: operationName("init"),
     command: "prd init",
     description:
-      "Initialize the shared repository workspace, and write the cairn skill and the AGENTS.md block into the repository",
+      "Initialize the shared repository workspace, and write the prddd skill and the AGENTS.md block into the repository",
     effects: ["local-write"],
     longRunning: false,
     input: Schema.Struct({ agentFiles: Schema.Boolean }),

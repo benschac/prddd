@@ -136,7 +136,7 @@ export const assemble = (
 };
 
 /**
- * Git as derivation reads it (see `spec.status.cairn-status-and-cairn-approve`). `log` reads every
+ * Git as derivation reads it (see `spec.status.prd-status-and-prd-approve`). `log` reads every
  * task branch of a manifest that exists, from its parent's branch, and the commits on `baseBranch`
  * that carry a `Prddd-Task` trailer or that `backfill` names a task for, and says which of them
  * `baseBranch` reaches. The live layer,

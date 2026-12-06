@@ -43,7 +43,7 @@ and that offer cannot be withdrawn from copies already made: anyone may keep
 using those versions under it. Later versions are not offered under the AGPL: they are under the FSL, with
 its Apache-2.0 grant after two years.
 
-**Names.** The project previously used the name Cairn. Its name is now prddd
+**Names.** The project previously used the name prddd. Its name is now prddd
 and its domain is prddd.com, which hosts the demo. The license and the
 CLA cover the code under both names. The FSL's Trademarks clause grants no
 right to names, so "prddd" and the domains stay the maintainer's.

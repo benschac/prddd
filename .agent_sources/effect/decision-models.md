@@ -327,7 +327,7 @@ Before adding or renaming a question:
     reading "This later extension adds ..." literally; `spec.scope` defers it
     anyway. `prd.repo-layout` got 0.22, so it would get no draft statement.
   - The draft notes: `namesImplementation` caught both statements that name
-    code (0.86, 0.96) and passed one that names a `cairn` command (0.04);
+    code (0.86, 0.96) and passed one that names a `prd` command (0.04);
     `needsPerson` gave 0.96 to a "reads well" statement.
   - Not probed yet: `inScope`, `category`, `built`, `ordered`,
     `noteQuestions` and the `pnpm tasks` reply question. Probe each with

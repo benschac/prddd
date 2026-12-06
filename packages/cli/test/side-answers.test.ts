@@ -75,7 +75,7 @@ const MANIFEST = encodeJson({
   feature: "product",
   tasks: [
     {
-      branch: "cairn-mvp/01-store",
+      branch: "prddd-mvp/01-store",
       commits: [],
       dependsOn: [],
       files: ["src/store.ts"],
@@ -108,7 +108,7 @@ const sections = (...ids: ReadonlyArray<string>): JudgingInputs => ({
     input: { body: `Body of ${id}`, files: [], implements: [], title: id },
   })),
   stack: {
-    feature: Slug.make("cairn-mvp"),
+    feature: Slug.make("prddd-mvp"),
     goal: "Judge the plan",
     prdSections: [],
     tasks: [],

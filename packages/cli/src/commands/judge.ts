@@ -168,7 +168,7 @@ export const formatJudgment = (
   `${placeOf(judgment, manifest, lines)} judge:${judgment.question} ${judgment.verdict} ${judgment.message}`;
 
 /**
- * Judges the spec and manifest in `.prddd/` (`spec.judging.cairn-judge`), writes
+ * Judges the spec and manifest in `.prddd/` (`spec.judging.prd-judge`), writes
  * `judgments.json` and prints a line per `flag` or `unsure`. It changes nothing else. Previous
  * judgments are reused unless `fresh`. With `strict`, a `flag` fails with `JudgeFlagged`, after
  * the file is written. Returns the judgments.

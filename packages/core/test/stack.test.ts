@@ -17,7 +17,7 @@ import {
 
 import { StackOrderError, stackOf } from "../src/stack.ts";
 
-const feature = Schema.decodeSync(Slug)("cairn-mvp");
+const feature = Schema.decodeSync(Slug)("prddd-mvp");
 const decodeDraft = Schema.decodeUnknownSync(TaskDraft);
 
 const draftOf = (title: string, dependsOn: ReadonlyArray<string>): TaskDraft =>
@@ -190,7 +190,7 @@ it.prop(
       expect(Schema.is(ManifestTask)(task)).toBe(true);
       const number = String.padStart(2, "0")(`${at + 1}`);
       expect(task.branch).toMatch(
-        new RegExp(`^cairn-mvp/${number}-[a-z0-9]+(?:-[a-z0-9]+)*$`, "u"),
+        new RegExp(`^prddd-mvp/${number}-[a-z0-9]+(?:-[a-z0-9]+)*$`, "u"),
       );
     });
   },
@@ -413,11 +413,11 @@ it("puts a gated draft first, stacks a chain, and starts a task that joins two s
     ["t5", "Run the command on the store", null, ["t1", "t4"], "wt-1"],
   ]);
   expect(Array.map(tasks, (task) => task.branch)).toEqual([
-    "cairn-mvp/01-add-the-migration",
-    "cairn-mvp/02-add-the-schema",
-    "cairn-mvp/03-add-the-service",
-    "cairn-mvp/04-add-the-command",
-    "cairn-mvp/05-run-the-command-on-the-store",
+    "prddd-mvp/01-add-the-migration",
+    "prddd-mvp/02-add-the-schema",
+    "prddd-mvp/03-add-the-service",
+    "prddd-mvp/04-add-the-command",
+    "prddd-mvp/05-run-the-command-on-the-store",
   ]);
 });
 
@@ -572,7 +572,7 @@ const existingOf = (
   worktree: string | null,
 ): ManifestTask =>
   Schema.decodeSync(ManifestTask)({
-    branch: `cairn-mvp/0${String.slice(1)(id)}-hand-named`,
+    branch: `prddd-mvp/0${String.slice(1)(id)}-hand-named`,
     dependsOn: Option.toArray(Option.fromNullOr(parent)),
     files: [`packages/core/src/${title}.ts`],
     humanGate: gate(false),
@@ -605,9 +605,9 @@ it("orders new drafts after a manifest's tasks and continues its IDs, stacks and
     ["t8", "Add the docs", null, [], "wt-4"],
   ]);
   expect(Array.map(Array.drop(tasks, 3), (task) => task.branch)).toEqual([
-    "cairn-mvp/06-add-the-command",
-    "cairn-mvp/07-wire-the-page",
-    "cairn-mvp/08-add-the-docs",
+    "prddd-mvp/06-add-the-command",
+    "prddd-mvp/07-wire-the-page",
+    "prddd-mvp/08-add-the-docs",
   ]);
 });
 
