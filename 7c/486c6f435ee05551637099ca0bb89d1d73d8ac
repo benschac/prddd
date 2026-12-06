@@ -1,0 +1,19 @@
+packages/cli/vitest.config.ts
+  s_eac8112a7195ba::t_ad05e289fb804b 1,5-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7c486c6f435ee05551637099ca0bb89d1d73d8ac",
+  "prompts": {},
+  "sessions": {
+    "s_eac8112a7195ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2a46ce1-3a2a-477b-866b-bdbe41ff233f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
