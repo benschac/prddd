@@ -28,7 +28,12 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-turbo-${{ steps.node.outputs.node-version }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-turbo-${{ steps.node.outputs.node-version }}-${{ hashFiles('pnpm-lock.yaml') }}-
-      - run: pnpm check
+      # The runner has 4 vCPUs. With turbo's default of 10 tasks at once, typecheck, lint, the builds and
+      # each package's vitest, with 3 workers apiece, all share them. Tests ran 5 to 13 times longer
+      # than on a laptop: core's tests that lint the repository's plan took 15-18 s against the 15 s
+      # timeout, 1.5 s locally. Two tasks at a time leaves the CPUs to fewer processes. CI keeps no record
+      # of checked commits, so it runs the check's tasks without `pnpm check`'s wrapper.
+      - run: pnpm run check:tasks --concurrency=2
 
   # Every push to main deploys the viewer to prddd.com, alongside the check
   # rather than after it, so a failing test does not leave the site behind main.
