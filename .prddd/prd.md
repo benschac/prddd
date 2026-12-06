@@ -83,6 +83,17 @@ This follows workspace names and addresses and is left for later.
 
 - Signed out, opening `prddd.com` shows prddd's own PRD at `prddd.com/prddd/prddd`, and after a push to `main` lands a task, reloading it shows that task landed without anyone syncing by hand. {#prd.launch.home-prd#v1}
 
+### The whole plan on the hosted PRD {#prd.launch.whole-plan}
+
+- A connected PRD's hosted copy holds everything in its repository's `.prddd/`: the PRD, the spec, the manifest, the events, the judgments and the notes. `prd connect` sends all of it in its first sync and `prd connect sync` sends all of what changed, in one go, so no part of the plan is left behind or sent by a separate step.
+- A reader of a hosted PRD with a plan sees what `prd serve` shows for the same checkout: the spec pane, the stacks, each requirement's status, each task's status, model and evidence, and the diff of each landed task. A PRD with no plan still opens as the document alone, with the "Connect implementation" card.
+- Diffs come from the connected repository, as `prd.code-view.github` describes for a public one. A public PRD's signed-out readers see what its code-sharing permission allows (see `prd.v2-multiplayer-on-cloudflare.code-and-sessions`); the spec, tasks and statuses need no such permission.
+
+Done when:
+
+- After `prd connect sync` from a checkout, the hosted PRD shows the same spec sections, the same tasks with the same statuses, and the same diff for a landed task as `prd serve` shows from that checkout. {#prd.launch.whole-plan#v1}
+- A sync after a task lands and the spec is edited sends both changes at once, and reloading the hosted PRD shows the landed task and the edited spec section. {#prd.launch.whole-plan#v2}
+
 ### Members, guests and agents {#prd.launch.membership}
 
 - Workspace members are regular collaborators. Invitations, acceptance, removal and simple owner/admin/member roles are available in the UI. Whole-PRD access distinguishes reading, commenting and editing; managing access and approving human gates require explicit authority.
