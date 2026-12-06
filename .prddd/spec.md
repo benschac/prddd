@@ -1849,23 +1849,19 @@ flowchart BT
   end
   subgraph s167["Stack 167 · hosted-launch"]
     direction BT
-    t312["t312 · 312-read-hosted-paths-by-workspace-and-prd-name<br/>Read hosted paths by workspace and PRD name<br/>wt-89"]
+    t313["t313 · 313-route-hosted-paths-by-name-and-resolve-them-in-the-viewer<br/>Route hosted paths by name and resolve them in the viewer<br/>wt-89"]
   end
   subgraph s168["Stack 168 · hosted-launch"]
     direction BT
-    t313["t313 · 313-resolve-names-in-the-viewer-and-write-links-by-name<br/>Resolve names in the viewer and write links by name<br/>wt-89"]
+    t314["t314 · 314-add-the-workspace-name-settings-screen<br/>Add the workspace name settings screen<br/>wt-89"]
   end
   subgraph s169["Stack 169 · hosted-launch"]
     direction BT
-    t314["t314 · 314-add-the-workspace-name-settings-screen<br/>Add the workspace name settings screen<br/>wt-89"]
+    t315["t315 · 315-serve-one-unavailable-page-for-unknown-names-and-private-prds<br/>Serve one unavailable page for unknown names and private PRDs<br/>wt-91"]
   end
   subgraph s170["Stack 170 · hosted-launch"]
     direction BT
-    t315["t315 · 315-serve-one-unavailable-page-for-unknown-names-and-private-prds<br/>Serve one unavailable page for unknown names and private PRDs<br/>wt-91"]
-  end
-  subgraph s171["Stack 171 · hosted-launch"]
-    direction BT
-    t316["t316 · 316-connect-a-repo-to-a-hosted-prd-by-its-workspace-and-prd-address<br/>Connect a repo to a hosted PRD by its workspace and PRD address<br/>wt-92"]
+    t316["t316 · 316-connect-a-repo-to-a-hosted-prd-by-its-name-address<br/>Connect a repo to a hosted PRD by its name address<br/>wt-59"]
   end
   main --> t1
   main --> t2
@@ -2425,23 +2421,23 @@ flowchart BT
   t198 -.-> t310
   t309 -.-> t310
   t310 --> t311
-  t122 -.-> t312
-  t217 -.-> t312
-  t222 -.-> t312
-  t305 -.-> t312
-  t308 -.-> t312
+  t122 -.-> t313
+  t217 -.-> t313
   t218 -.-> t313
+  t222 -.-> t313
+  t305 -.-> t313
+  t308 -.-> t313
   t311 -.-> t313
-  t312 -.-> t313
   t223 -.-> t314
   t313 -.-> t314
   t215 -.-> t315
   t311 -.-> t315
   t313 -.-> t315
   t227 -.-> t316
-  t311 -.-> t316
+  t278 -.-> t316
+  t313 -.-> t316
   class t1,t3,t20,t31,t32,t58,t60,t62,t80,t105,t111,t112,t116,t118,t120,t121,t122,t138,t139,t140,t142,t144,t145,t148,t149,t150,t152,t154,t155,t158,t171,t175,t176,t179,t196,t198,t199,t200,t201,t203,t205,t206,t207,t208,t209,t212,t228,t231,t237,t238,t246,t247,t248,t249,t253,t257,t258,t281,t299,t306,t307 opus
-  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t312,t313,t314,t315,t316 sonnet
+  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316 sonnet
   class t11,t24,t27,t44,t56,t66,t102,t107,t210 haiku
   class t1,t2,t3,t81,t97,t126,t144,t147,t153,t155,t162,t175,t176,t194,t195,t200,t202,t205,t206,t214,t232,t237,t259,t276,t286,t287,t288,t289,t297,t309 gate
   classDef opus fill:#7c3aed,color:#ffffff,stroke:#4c1d95
@@ -8724,9 +8720,6 @@ The hosted routes become:
 4. Otherwise the second segment is a PRD name.
 
 `edit` and `history` are not link step names, so a third segment is unambiguous.
-
-Until the viewer resolves names (`spec.hosted-launch.addresses.viewer-names`), `route.ts` keeps reading the old forms, `/w/<ws>`, `/w/<ws>/d/<doc>-<slug>` and `/settings/w/<ws>/…`, before the names, so every commit in between still navigates. The old forms start with `w` and `settings`, which are reserved, so they never shadow a name.
-
 `guard` reads the new routes the way it read the old ones:
 
 - Signed out, `/<ws>` and `/<ws>/settings…` are `SignInFirst`, whether the workspace exists or not.
@@ -8737,7 +8730,6 @@ This section leaves out name resolution, the unavailable page, the settings scre
 Tests:
 
 - `route.test.ts` checks that `/acme/roadmap/section/prd.goal` reads as the reader with one section step, `/acme/settings/members` reads as members, and `/settings` reads as an app page.
-- `/w/<ws>/d/<doc>-roadmap` still reads as the reader.
 
 #### Viewer name resolution and links {#spec.hosted-launch.addresses.viewer-names}
 
@@ -8749,7 +8741,7 @@ The viewer resolves the names in an address with `/api/resolve` and keeps the ID
 
 The PRD list shows each PRD's name beside its title.
 
-With the viewer on names, this section removes the old forms from `route.ts`. The server's own links to settings move too: the billing return URL in `billing.ts` and the upgrade URL of `limit-reached` in `entitlements.ts` become `<origin>/<ws>/settings/billing`, built from the workspace's name.
+The server's own links to settings move too: the billing return URL in `billing.ts` and the upgrade URL of `limit-reached` in `entitlements.ts` become `<origin>/<ws>/settings/billing`, built from the workspace's name.
 
 When `/api/resolve` refuses, the viewer draws the same words as the unavailable page: title `Not available`, the text `This page is not available. It may not exist, or you may not have access.` and "Sign in" when signed out. It shows no title and no word of the PRD. The page itself is built in `spec.hosted-launch.addresses.unavailable-page`.
 
@@ -8794,13 +8786,12 @@ Tests:
 - Files: `packages/cli/src/hosted-client.ts`, `packages/cli/src/commands/connect.ts`, `packages/cli/test/connect.test.ts`
 - Depends on: `spec.hosted-launch.addresses.route-table`
 
-`prd connect <address>` reads `<origin>/<ws>/<prd>`. It signs in first, through the existing `asPerson` device sign-in in `commands/connect.ts`, and then resolves the address with `/api/resolve` as that person, because the resolver answers a private PRD only to someone who can read it. An address of the old `/w/…` form is refused, naming the form it expects.
-
+`prd connect <address>` reads `<origin>/<ws>/<prd>`. It signs in first, through the existing `asPerson` device sign-in in `commands/connect.ts`, and then resolves the address with `/api/resolve` as that person, because the resolver answers a private PRD only to someone who can read it.
 This section leaves out the viewer and the hosted page.
 
 Tests:
 
-- `prd connect http://localhost:4460/acme/roadmap` resolves the document, and a `/w/…` address is refused.
+- `prd connect http://localhost:4460/acme/roadmap` resolves the document.
 - With no stored credentials, connecting to the person's own private PRD by its address signs in and then resolves it.
 
 ## Refactors {#spec.refactors}
