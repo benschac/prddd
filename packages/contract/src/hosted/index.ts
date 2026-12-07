@@ -14,6 +14,8 @@ export * from "./document-link.ts";
 
 export * from "./members-api.ts";
 
+export * from "./patch.ts";
+
 export * from "./plan-upload.ts";
 export * from "./public-trace.ts";
 export * from "./support.ts";
