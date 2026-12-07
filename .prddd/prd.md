@@ -1505,7 +1505,7 @@ Hosted links include the workspace and PRD identity; links to stored revisions a
 
 ## Documentation {#prd.docs}
 
-prddd has a docs site for the person setting it up in a repo and for the agents working there. The hosted app serves it at `prddd.com/docs`.
+prddd has a docs site for the person setting it up in a repo and for the agents working there. It is served at `docs.prddd.com`, the one place prddd's documentation lives. `prddd.com/docs/...` and every older docs address redirect to the same page there, and every link prddd prints or shows, in the CLI, the hosted app, the viewer, the agent files and this repository's own files, points at `docs.prddd.com`.
 
 This section is written ahead of its spec on purpose. It is the first section `prd plan` plans on this repo (see planning again): nobody writes its spec sections or tasks by hand.
 
@@ -1513,6 +1513,12 @@ This section is written ahead of its spec on purpose. It is the first section `p
 - The CLI reference is built from the command definitions in `packages/cli`, and the file formats from the schemas in `packages/contract`. A command or a field added there shows up in the docs without editing a page, and a page that names a command that no longer exists fails the build.
 - A picture of the viewer is the viewer: a page shows a sample plan in the real reader and stacks, not a screenshot, so it never goes out of date.
 - Pages are markdown. The site is an Effect UI app, prerendered to static pages, with search across every page, and is deployed with the hosted app.
+- The docs site is the source of truth for prose about prddd. Documentation kept in this repository outside it, such as the design notes under `docs/`, moves into the site, and a page that no longer matches what the product does is fixed in the change that made it wrong.
+
+Done when:
+
+- Opening `prddd.com/docs/hosted-getting-started/` lands on `docs.prddd.com/hosted-getting-started/`, and no CLI message, hosted screen, agent file or file in this repository links to `prddd.com/docs`. {#prd.docs#v1}
+- Each design note that was under `docs/` is a page on `docs.prddd.com`, and the hosted getting-started page says that `prd connect` connects a repository that already has `.prddd/prd.md` only after that PRD is imported into the hosted workspace. {#prd.docs#v2}
 
 ## Implementation in Effect {#prd.implementation-in-effect}
 
