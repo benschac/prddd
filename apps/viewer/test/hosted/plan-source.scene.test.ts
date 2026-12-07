@@ -315,7 +315,7 @@ const detailWith = (facts: PlanFacts, current: number, task = TASK) =>
                 {},
                 {},
                 "unified",
-                { canCopyLink: true, maybeCopied: Option.none(), trailPaths: [""] },
+                { canCopyLink: false, maybeCopied: Option.none(), trailPaths: [""] },
                 approvalsViewOf(h, hosted),
               ),
           }),
