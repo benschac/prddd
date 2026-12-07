@@ -1,0 +1,16 @@
+{
+  "id": 1296269,
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMjk2MjY5",
+  "name": "hello-world",
+  "full_name": "octocat/hello-world",
+  "private": false,
+  "owner": {
+    "login": "octocat",
+    "id": 1,
+    "type": "User"
+  },
+  "html_url": "https://github.com/octocat/hello-world",
+  "fork": false,
+  "default_branch": "main",
+  "visibility": "public"
+}

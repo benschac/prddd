@@ -1,0 +1,16 @@
+{
+  "id": 2468013,
+  "node_id": "MDEwOlJlcG9zaXRvcnkyNDY4MDEz",
+  "name": "secret-plans",
+  "full_name": "octocat/secret-plans",
+  "private": true,
+  "owner": {
+    "login": "octocat",
+    "id": 1,
+    "type": "User"
+  },
+  "html_url": "https://github.com/octocat/secret-plans",
+  "fork": false,
+  "default_branch": "main",
+  "visibility": "private"
+}
