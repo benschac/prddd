@@ -78,17 +78,31 @@ const mayBeLimit = (response: HttpClientResponse.HttpClientResponse) =>
 const unavailable = (status: Option.Option<number>) =>
   new Settled({ result: Unavailable.make({ status }) });
 
-/** The commit JSON, or its next page, did not come: `404` and `422` say GitHub does not have the commit. */
-const byCommitStatus = (response: HttpClientResponse.HttpClientResponse) =>
-  Effect.ignore(response.text).pipe(
-    Effect.andThen(
-      Effect.fail(
-        response.status === 404 || response.status === 422
-          ? new Settled({ result: Missing.make({}) })
-          : unavailable(Option.some(response.status)),
-      ),
-    ),
+/** The one field of a GitHub error body that is read, and only to decide. */
+const ErrorMessage = Schema.Struct({ message: Schema.String });
+
+/** GitHub's `422` for a commit it does not have: "No commit found for SHA: ...". */
+const namesNoCommit = (response: HttpClientResponse.HttpClientResponse) =>
+  HttpClientResponse.schemaBodyJson(ErrorMessage)(response).pipe(
+    Effect.map(({ message }) => String.includes("no commit found")(String.toLowerCase(message))),
+    Effect.orElseSucceed(() => false),
   );
+
+/**
+ * The commit JSON, or its next page, did not come: `404`, or a `422` that says no commit was found,
+ * means GitHub does not have the commit. Any other `422` (validation, spam) is `Unavailable`. The body is
+ * read to decide and kept nowhere.
+ */
+const byCommitStatus = Effect.fn("byCommitStatus")(function* (
+  response: HttpClientResponse.HttpClientResponse,
+) {
+  const missing =
+    response.status === 404 || (response.status === 422 && (yield* namesNoCommit(response)));
+  if (response.status !== 422) yield* Effect.ignore(response.text);
+  return yield* missing
+    ? new Settled({ result: Missing.make({}) })
+    : unavailable(Option.some(response.status));
+});
 
 /** The diff did not come: `406`, or `422` that names the size, is a diff too large to give. */
 const byDiffStatus = Effect.fn("byDiffStatus")(function* (

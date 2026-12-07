@@ -43,6 +43,7 @@ import rateLimited from "./fixtures/github/rate-limited.json" with { type: "json
 import privateRepo from "./fixtures/github/repo-private.json" with { type: "json" };
 import publicRepo from "./fixtures/github/repo-public.json" with { type: "json" };
 import secondaryLimit from "./fixtures/github/secondary-limit.json" with { type: "json" };
+import validationFailed from "./fixtures/github/validation-failed.json" with { type: "json" };
 import { migrate } from "./hosted-fixture.ts";
 
 interface Sent {
@@ -680,7 +681,21 @@ it.effect.each([
 
 it.effect.each([
   { name: "a 404", answer: [404, notFound], expected: { _tag: "Missing" } },
-  { name: "a 422", answer: [422, noCommit], expected: { _tag: "Missing" } },
+  {
+    name: "a 422 that says no commit was found",
+    answer: [422, noCommit],
+    expected: { _tag: "Missing" },
+  },
+  {
+    name: "a 422 that is a validation failure",
+    answer: [422, validationFailed],
+    expected: { _tag: "Unavailable", status: Option.some(422) },
+  },
+  {
+    name: "a 422 with a body that is not GitHub's",
+    answer: [422, "not json"],
+    expected: { _tag: "Unavailable", status: Option.some(422) },
+  },
   { name: "a 500", answer: [500, {}], expected: { _tag: "Unavailable", status: Option.some(500) } },
   {
     name: "a 403",
