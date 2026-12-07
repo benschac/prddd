@@ -1,0 +1,20 @@
+apps/hosted/test/cloudflare-sign-in.test.ts
+  s_81d3b818d5fdee::t_9d97f5dd5ee1f8 615,617,624,626-629,631-638,642-649,655-660
+  s_81d3b818d5fdee::t_b3c40f3611ba80 650-654
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5a7598dac039c10ff134ca629885393460a9b204",
+  "prompts": {},
+  "sessions": {
+    "s_81d3b818d5fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50d335ac-3737-4b5f-a56d-beb3800d495a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
