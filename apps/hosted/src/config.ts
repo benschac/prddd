@@ -75,7 +75,7 @@ export const originFor = (domain: string, explicit: Option.Option<string>) =>
  * A path on this site, where a signed-out visitor to `/` is sent: one leading slash and never two, so
  * it cannot name another host, and no whitespace or backslash.
  */
-export const HomePath = Schema.String.check(Schema.isPattern(/^\/(?!\/)[^\s\\]*$/u));
+export const HomePath = Schema.String.check(Schema.isPattern(/^\/(?![\/?#])[^\s\\]+$/u));
 
 /** The home path a setting names: an empty value is unset. */
 export const homeOf = (raw: string | undefined): Option.Option<string> =>
