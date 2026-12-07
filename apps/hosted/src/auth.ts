@@ -237,6 +237,14 @@ export const cloudflareLinkMail = (to: string, url: string): Mail => ({
 const SIGN_IN_PATHS = ["/sign-in/magic-link", "/magic-link/verify"];
 
 /**
+ * Better Auth's routes that answer a browser with a provider's token: `/get-access-token` and
+ * `/refresh-token` return it, and `/account-info` spends it on the provider's API. A token a
+ * sign-in stored stays server-side; code that needs one calls Better Auth's API in the Worker,
+ * which these do not block.
+ */
+const TOKEN_PATHS = ["/get-access-token", "/refresh-token", "/account-info"];
+
+/**
  * The organization plugin's routes that would change a workspace without its `workspaces` and
  * `usage` rows: a rename, a deletion, and a role change, which also takes a list of roles where
  * prddd's `Role` is one. They stay off until a route keeps the rows in step.
@@ -289,15 +297,19 @@ export const authOptions = (settings: AccountSettingsShape, callbacks: AuthCallb
   baseURL: settings.origin,
   secret: settings.secret,
   advanced: cookieOptions(settings.origin),
-  disabledPaths: Array.appendAll(
+  disabledPaths: Array.flatten([
     UNGUARDED_ORGANIZATION_PATHS,
+    TOKEN_PATHS,
     HashSet.has(settings.ways, "email") ? [] : SIGN_IN_PATHS,
-  ),
+  ]),
   socialProviders: settings.socialProviders,
   account: {
     // One person is one user: a sign-in joins the user with its email only when the provider
     // confirmed that email. No provider is trusted to link an email it has not confirmed.
     accountLinking: { enabled: true, trustedProviders: [], requireLocalEmailVerified: true },
+    // A provider's access and refresh tokens are stored encrypted with `secret`, so a copy of D1
+    // holds none in the clear. A token stored in the clear before this still reads as itself.
+    encryptOAuthTokens: true,
   },
   databaseHooks: {
     user: { create: { after: callbacks.userCreated } },

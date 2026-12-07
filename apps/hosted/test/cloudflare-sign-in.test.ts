@@ -18,6 +18,7 @@ import {
 } from "effect";
 import { HttpRouter } from "effect/http";
 import { SqlClient } from "effect/sql";
+import { symmetricDecrypt } from "better-auth/crypto";
 import { vi } from "vitest";
 
 import { AccountSettings, type AccountSettingsShape } from "../src/auth.ts";
@@ -579,5 +580,65 @@ layer(services)("a deployment whose only way in is Cloudflare", (it) => {
       });
       expect(magic.status).toBe(404);
     }),
+  );
+});
+
+/** The provider tokens a sign-in stored for `email`, as D1 holds them. */
+const tokensOf = (email: string) =>
+  Effect.flatMap(
+    SqlClient.SqlClient,
+    (sql) =>
+      sql<{ readonly accessToken: string | null; readonly refreshToken: string | null }>`
+        select a.accessToken, a.refreshToken from account a join user u on u.id = a.userId
+        where u.email = ${email}`,
+  );
+
+layer(services)("a provider's token", (it) => {
+  it.effect("is stored encrypted, and the deployment's secret reads it back", () =>
+    Effect.gen(function* () {
+      yield* migrate;
+      yield* stubProviders;
+      // The stub's GitHub hands back the code it was given as the access token.
+      const ola = address("ola");
+      const signedIn = yield* signInWith(browser(), "github", ola);
+      expect(startsSession(signedIn)).toBe(true);
+      const [stored] = yield* tokensOf(ola);
+      const accessToken = yield* Effect.fromNullishOr(stored?.accessToken);
+      expect(String.includes(ola)(accessToken)).toBe(false);
+      const read = yield* Effect.promise(() =>
+        symmetricDecrypt({ key: Redacted.value(settings.secret), data: accessToken }),
+      );
+      expect(read).toBe(ola);
+    }),
+  );
+
+  it.effect.prop(
+    "never reaches the browser: the routes that would return or spend it are not found",
+    [Schema.Literals(["/get-access-token", "/refresh-token", "/account-info"])],
+    ([path]) =>
+      Effect.gen(function* () {
+        yield* migrate;
+        yield* stubProviders;
+        const pia = address("pia");
+        const laptop = browser();
+        yield* signInWith(laptop, "github", pia);
+        const listed = yield* visit(laptop, "/api/auth/list-accounts");
+        const listing = yield* Effect.promise(() => listed.text());
+        expect(String.includes(pia)(listing) && String.includes("accessToken")(listing)).toBe(
+          false,
+        );
+        const body = yield* Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))({
+          useAccountCookie: true,
+        });
+        const asked = yield* visit(laptop, `/api/auth${path}`, {
+          method: path === "/account-info" ? "GET" : "POST",
+          headers: { "content-type": "application/json", origin },
+          ...(path === "/account-info" ? {} : { body }),
+        });
+        expect(asked.status).toBe(404);
+        const answer = yield* Effect.promise(() => asked.text());
+        expect(String.includes(pia)(answer)).toBe(false);
+      }),
+    { arbitrary: { runs: 3 } },
   );
 });
