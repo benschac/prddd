@@ -612,33 +612,52 @@ layer(services)("a provider's token", (it) => {
     }),
   );
 
-  it.effect.prop(
+  it.effect(
     "never reaches the browser: the routes that would return or spend it are not found",
-    [Schema.Literals(["/get-access-token", "/refresh-token", "/account-info"])],
-    ([path]) =>
+    () =>
       Effect.gen(function* () {
         yield* migrate;
         yield* stubProviders;
         const pia = address("pia");
         const laptop = browser();
         yield* signInWith(laptop, "github", pia);
+        // The account list answers, names the GitHub account, and carries no token field.
         const listed = yield* visit(laptop, "/api/auth/list-accounts");
-        const listing = yield* Effect.promise(() => listed.text());
-        expect(String.includes(pia)(listing) && String.includes("accessToken")(listing)).toBe(
-          false,
+        expect(listed.status).toBe(200);
+        const accounts = yield* Effect.flatMap(
+          Effect.promise(() => listed.json()),
+          Schema.decodeUnknownEffect(Schema.Array(Schema.Record(Schema.String, Schema.Unknown))),
         );
+        expect(Array.map(accounts, (account) => account["providerId"])).toEqual(["github"]);
+        expect(
+          Array.flatMap(accounts, (account) =>
+            Array.filter(Record.keys(account), (key) =>
+              Array.contains(["accessToken", "refreshToken", "idToken"], key),
+            ),
+          ),
+        ).toEqual([]);
         const body = yield* Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))({
           useAccountCookie: true,
         });
-        const asked = yield* visit(laptop, `/api/auth${path}`, {
-          method: path === "/account-info" ? "GET" : "POST",
-          headers: { "content-type": "application/json", origin },
-          ...(path === "/account-info" ? {} : { body }),
-        });
-        expect(asked.status).toBe(404);
-        const answer = yield* Effect.promise(() => asked.text());
-        expect(String.includes(pia)(answer)).toBe(false);
+        const json = { "content-type": "application/json", origin };
+        const answers = yield* Effect.forEach(
+          [
+            visit(laptop, "/api/auth/get-access-token", { method: "POST", headers: json, body }),
+            visit(laptop, "/api/auth/refresh-token", { method: "POST", headers: json, body }),
+            visit(laptop, "/api/auth/account-info"),
+          ],
+          (asked) =>
+            Effect.gen(function* () {
+              const response = yield* asked;
+              const text = yield* Effect.promise(() => response.text());
+              return { status: response.status, hasToken: String.includes(pia)(text) };
+            }),
+        );
+        expect(answers).toEqual([
+          { status: 404, hasToken: false },
+          { status: 404, hasToken: false },
+          { status: 404, hasToken: false },
+        ]);
       }),
-    { arbitrary: { runs: 3 } },
   );
 });
