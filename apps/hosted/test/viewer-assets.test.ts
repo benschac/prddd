@@ -114,6 +114,7 @@ it("the shared asset settings send API and public discovery routes to the Worker
   expect(viewerAssets).toEqual({
     notFoundHandling: "single-page-application",
     runWorkerFirst: [
+      "/",
       "/api/*",
       "/w/*",
       "/explore",

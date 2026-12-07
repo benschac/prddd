@@ -6,6 +6,7 @@
  *   `/shared`, `/explore`, ...) live in the browser.
  * - A path under `/api/` runs the Worker first, ahead of the files and the fallback, so the hosted API
  *   answers it and an unknown one is a `NotFound` and never the viewer's page.
+ * - So does `/`, which sends a signed-out visitor to the deployment's home when it has one.
  * - So does every page the Worker serves itself, such as `/device`, where `prd connect` is
  *   approved: without it the fallback answers with the viewer's page, which has no such route.
  */
@@ -15,6 +16,7 @@ export const viewerAssets: {
 } = {
   notFoundHandling: "single-page-application",
   runWorkerFirst: [
+    "/",
     "/api/*",
     "/w/*",
     "/explore",

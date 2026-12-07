@@ -12,15 +12,15 @@ import { HostedEnv } from "../env.ts";
 export const ViewerAssetsRoute = HttpRouter.use((router) =>
   Effect.gen(function* () {
     const { ASSETS } = yield* HostedEnv;
-    yield* router.add(
-      "GET",
-      "/*",
-      Effect.gen(function* () {
-        const incoming = yield* HttpServerRequest.HttpServerRequest;
-        const request = yield* HttpServerRequest.toWeb(incoming);
-        const response = yield* Effect.promise(() => ASSETS.fetch(request));
-        return HttpServerResponse.fromWeb(response);
-      }).pipe(Effect.orDie),
-    );
+    yield* router.add("GET", "/*", viewerFile(ASSETS));
   }),
 );
+
+/** The `ASSETS` binding's answer to the request being handled: the file, or the viewer's page. */
+export const viewerFile = (assets: Fetcher) =>
+  Effect.gen(function* () {
+    const incoming = yield* HttpServerRequest.HttpServerRequest;
+    const request = yield* HttpServerRequest.toWeb(incoming);
+    const response = yield* Effect.promise(() => assets.fetch(request));
+    return HttpServerResponse.fromWeb(response);
+  }).pipe(Effect.orDie);

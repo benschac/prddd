@@ -1,0 +1,78 @@
+import { env } from "cloudflare:workers";
+import { it, expect } from "@effect/vitest";
+import { Effect, Option, Schema, Struct } from "effect";
+
+import { homeOf } from "../src/config.ts";
+import { address, migrate, origin, send, signIn, webOver } from "./hosted-fixture.ts";
+
+// `/` with PRDDD_HOME set sends a signed-out visitor there (prd.launch.home-prd). The pool's own
+// bindings set no home, so the other tests' `/` stays the viewer's page.
+const home = "/w/w_home/d/doc_home-prddd";
+const withHome = webOver(Struct.assign(env, { PRDDD_HOME: home }));
+const get = (path: string, headers: Record<string, string> = {}) =>
+  Effect.promise(() => withHome.handler(new Request(`${origin}${path}`, { headers })));
+const page = "the fixture viewer page";
+
+it.effect("a signed-out visitor to / is sent to the home, and is never served a cached copy", () =>
+  Effect.gen(function* () {
+    yield* migrate;
+    const response = yield* get("/");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe(home);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+  }),
+);
+
+it.effect("a signed-in person's / is the viewer's page, which sends them to their workspace", () =>
+  Effect.gen(function* () {
+    yield* migrate;
+    const person = yield* signIn(address("home"));
+    const response = yield* get("/", { cookie: person.cookie });
+    expect(response.status).toBe(200);
+    const body = yield* Effect.promise(() => response.text());
+    expect(body).toContain(page);
+  }),
+);
+
+it.effect("with no home set, a signed-out visitor's / is the viewer's page", () =>
+  Effect.gen(function* () {
+    const response = yield* send("/");
+    expect(response.status).toBe(200);
+    const body = yield* Effect.promise(() => response.text());
+    expect(body).toContain(page);
+  }),
+);
+
+it.effect("only / redirects: another path of a signed-out visitor is the page", () =>
+  Effect.gen(function* () {
+    const response = yield* get("/shared");
+    expect(response.status).toBe(200);
+  }),
+);
+
+it.effect.prop(
+  "a home is a path on this site: an empty, relative, other-host or spaced value sets none",
+  [
+    Schema.Literals([
+      "",
+      "w/x",
+      "//evil.example",
+      "https://evil.example/",
+      "/w/a b",
+      "/\\evil.example",
+    ]),
+  ],
+  ([value]) =>
+    Effect.sync(() => {
+      expect(Option.isNone(homeOf(value))).toBe(true);
+    }),
+);
+
+it.effect.prop(
+  "a path with one leading slash is a home",
+  [Schema.String.check(Schema.isPattern(/^\/[a-z0-9_-]{1,12}(\/[a-z0-9_-]{1,12}){0,3}$/u))],
+  ([path]) =>
+    Effect.sync(() => {
+      expect(homeOf(path)).toEqual(Option.some(path));
+    }),
+);
