@@ -8439,7 +8439,7 @@ A plan says which PRD it was made from:
 The viewer:
 
 - Over the spec pane, when the record's `prdRevision` is not the current PRD revision, it shows `Plan made from revision 4. The PRD is now at revision 6.` with a link to revision 4 in history.
-- With `prdRevision: null`, it shows `Plan made from a local draft that was never synced.`
+- With `prdRevision: null`, a plan made from a local draft no revision has, it shows nothing: that is how a plan made in a checkout first arrives.
 - When they match, it shows nothing.
 
 The task detail shows each approval with its inputs. An approval whose `prdRevision` is not current reads `Approved against PRD revision 4, before the latest edits.` Nothing replans or restacks. Automatic replanning stays in `prd.v2-diverging-state`.
@@ -9388,7 +9388,7 @@ A hosted PRD whose `DocumentView` has `hasPlan: true` loads `GET /api/documents/
 - the detail panel, with each task's status, model, events, judgments, statements and commits;
 - the code view.
 
-No hosted-only view of the plan is written. The PRD pane's markdown stays the current hosted revision. The spec pane reads the trace's spec, so an edit synced in one bundle shows in both.
+No hosted-only view of the plan is written. The page has the reader's one top bar, as `prd serve` draws it, with Edit, History and Share, as the person's access allows, and who is signed in at its right; no title or Export sits over it, and Export stays in the workspace's PRD list. The PRD pane's markdown stays the current hosted revision. The spec pane reads the trace's spec, so an edit synced in one bundle shows in both.
 
 Live updates:
 

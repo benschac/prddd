@@ -33,17 +33,17 @@ const revisionText = (facts: PlanFacts, id: RevisionId, unknown: string): string
     onSome: (number) => `revision ${number}`,
   });
 
-/** What the notice over the spec pane says, and the revision it links to; none when the plan is current. */
+/**
+ * What the notice over the spec pane says, and the revision it links to; none when the plan is
+ * current, and none for a plan made from a local draft no revision has: that is how a plan made in
+ * a checkout first arrives, and nothing in it is older than what the reader shows.
+ */
 export const planNoticeOf = (
   facts: PlanFacts,
   current: RevisionId,
 ): Option.Option<{ readonly revision: Option.Option<RevisionId>; readonly text: string }> =>
   Option.match(Option.fromNullOr(facts.record.source.prdRevision), {
-    onNone: () =>
-      Option.some({
-        revision: Option.none<RevisionId>(),
-        text: "Plan made from a local draft that was never synced.",
-      }),
+    onNone: () => Option.none(),
     onSome: (made) =>
       made === current
         ? Option.none()
@@ -59,8 +59,8 @@ export const planNoticeOf = (
 
 /**
  * The notice over the spec pane, for the PRD the reader shows: the plan was made from an older
- * revision, or from a local draft that was never synced. Nothing when the plan's revision is the
- * current one, and nothing while the facts load, and a line with "Try again" when they did not arrive.
+ * revision. Nothing when the plan's revision is the current one or none, and nothing while the
+ * facts load, and a line with "Try again" when they did not arrive.
  */
 export const planNoticeView = (h: Html.H<Message>, hosted: HostedModel, view: DocumentView) =>
   PlanSource.match(hosted.planSource, {
