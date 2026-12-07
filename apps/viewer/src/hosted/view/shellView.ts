@@ -11,7 +11,7 @@ import { HostedRoute } from "../route.ts";
 import { documentListView } from "./documentListView.ts";
 import { agentsScreenView } from "./agentsView.ts";
 import { billingScreenView } from "./billingView.ts";
-import { documentScreenView } from "./documentView.ts";
+import { documentScreenView, isPlannedReader } from "./documentView.ts";
 import { invitationScreenView, inviteSignInNoteView } from "./invitationView.ts";
 import { membersScreenView } from "./membersView.ts";
 import { editorScreenView } from "./editorView.ts";
@@ -172,11 +172,19 @@ const screenView = (h: Html.H<Message>, model: Model, hosted: HostedModel) =>
   });
 
 /**
- * The hosted build's whole view: its top bar over the screen of the account and the route. The
- * demo's plan is never drawn here.
+ * The hosted build's whole view: its top bar over the screen of the account and the route. A PRD
+ * whose plan has arrived is headed by the reader's own top bar instead, as `prd serve` draws it,
+ * unless the sign-in screen stands in its place. The demo's plan is never drawn here.
  */
 export const hostedView = (h: Html.H<Message>, model: Model, hosted: HostedModel) =>
   h.main
     .class("hosted")
     .attr("data-hosted", "")
-    .children(topbarView(h, hosted), screenView(h, model, hosted));
+    .children(
+      isPlannedReader(model, hosted) && !isSigningIn(hosted.account) ? null : topbarView(h, hosted),
+      screenView(h, model, hosted),
+    );
+
+/** Whether a signed-out visitor asked for the sign-in screen, which is drawn in place of the page. */
+const isSigningIn = (account: Account): boolean =>
+  Account.guards.SignedOut(account) && account.isSigningIn;

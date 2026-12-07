@@ -42,6 +42,15 @@
   white-space: nowrap;
 }
 
+/* The hosted build's end of the reader's bar: the document's actions and who is signed in. */
+.topbar-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
 .topbar > .btn,
 .topbar > .seg {
   flex: none;
@@ -1869,6 +1878,11 @@ li[data-item] > p > .links-button {
 }
 
 /* A window too narrow for the PRD and the card side by side puts the card under it; then the two scroll together. */
+/* A planned PRD is drawn as `prd serve` draws it: the reader's own top bar at the window's edge. */
+.hosted-screen[data-planned] {
+  padding: 0;
+}
+
 .hosted-screen > [data-reader] {
   flex: 1 1 0;
   overflow-y: auto;

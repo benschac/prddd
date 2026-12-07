@@ -191,20 +191,20 @@ it.effect("a plan made from the current revision shows nothing", () =>
   ),
 );
 
-it.effect("a plan made from a draft no revision has says so, whatever the PRD's revision", () =>
-  inHostedBuild(
-    Effect.gen(function* () {
-      const s = yield* opened(viewAt(6));
-      s.resolve(
-        LoadPlanSource.make({ document: DOCUMENT }),
-        settled(Result.succeed(factsOf(null, 6))),
-      );
-      s.expect(data("plan-source")).toHaveText(
-        containing("Plan made from a local draft that was never synced."),
-      );
-      s.expect(data("plan-revision")).toBeAbsent();
-    }),
-  ),
+it.effect(
+  "a plan made from a draft no revision has shows nothing, whatever the PRD's revision",
+  () =>
+    inHostedBuild(
+      Effect.gen(function* () {
+        const s = yield* opened(viewAt(6));
+        s.resolve(
+          LoadPlanSource.make({ document: DOCUMENT }),
+          settled(Result.succeed(factsOf(null, 6))),
+        );
+        s.expect(data("plan-source")).toBeAbsent();
+        s.expect(data("plan-revision")).toBeAbsent();
+      }),
+    ),
 );
 
 it.effect("a reader who may not open history is told the plan is older, without numbers", () =>

@@ -219,6 +219,39 @@ it.effect("signed out, a public PRD's plan in its public form shows the same, wi
 );
 
 it.effect(
+  "a planned PRD has the one top bar `prd serve` draws, with its actions and the account at the right",
+  () =>
+    inHostedBuild(
+      Effect.gen(function* () {
+        const s = yield* opened(viewOf(true));
+        // The record names no revision: a plan made from a local draft says nothing of it.
+        s.resolve(LoadPlanSource.make({ document: DOCUMENT }), planLoaded(Option.some(SHARED)));
+        s.expectMount(KeepOutlineCurrent()).pipe(prdScrolledTo(FIRST_SECTION));
+        s.expect(data("topbar")).toHaveCount(1);
+        s.expect(inside(data("topbar"), data("feature"))).toHaveText(demoTrace.feature);
+        s.expect(inside(data("topbar"), byRole("link", { name: "Edit" }))).toExist();
+        s.expect(inside(data("topbar"), byRole("link", { name: "History" }))).toExist();
+        s.expect(inside(data("topbar"), byRole("button", { name: "Share" }))).toExist();
+        s.expect(inside(data("topbar"), data("user"))).toExist();
+        s.expect(data("document-bar")).toBeAbsent();
+        s.expect(byRole("link", { name: "Export" })).toBeAbsent();
+        s.expect(data("plan-source")).toBeAbsent();
+
+        const visitor = yield* opened(viewOf(true, "public", "read"), false);
+        visitor.resolve(
+          LoadPlanSource.make({ document: DOCUMENT }),
+          planLoaded(Option.some(PUBLIC)),
+        );
+        visitor.expectMount(KeepOutlineCurrent()).pipe(prdScrolledTo(FIRST_SECTION));
+        visitor.expect(data("topbar")).toHaveCount(1);
+        visitor.expect(inside(data("topbar"), byRole("button", { name: "Sign in" }))).toExist();
+        visitor.expect(byRole("link", { name: "History" })).toBeAbsent();
+        visitor.expect(byRole("link", { name: "Export" })).toBeAbsent();
+      }),
+    ),
+);
+
+it.effect(
   "a PRD with no plan, or whose snapshot cannot be read, is the PRD alone with the card",
   () =>
     inHostedBuild(

@@ -52251,7 +52251,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t210", "t211", "t226"],
-      "summary": "Records which PRD a plan was made from: `prd plan` writes the PRD's SHA-256 into the manifest, the hosted room matches it to a PRD revision once when the plan is uploaded, and the viewer warns when the plan or an approval was made against an older PRD revision or an unsynced local draft.",
+      "summary": "Records which PRD a plan was made from: `prd plan` writes the PRD's SHA-256 into the manifest, the hosted room matches it to a PRD revision once when the plan is uploaded, and the viewer warns when the plan or an approval was made against an older PRD revision.",
       "requirements": [
         {
           "id": "spec.hosted-launch.plan-source#r1",
@@ -52311,7 +52311,7 @@
         {
           "id": "spec.hosted-launch.plan-source#r12",
           "level": "must",
-          "text": "When the plan record's `prdRevision` is `null`, the viewer shows over the spec pane `Plan made from a local draft that was never synced.`"
+          "text": "When the plan record's `prdRevision` is `null`, the viewer shows no plan-source notice."
         },
         {
           "id": "spec.hosted-launch.plan-source#r13",
@@ -52450,7 +52450,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "aaaa3cdd6056c96de2d36dbf28fecbef3eeb358b0f16ac5fb18c1588b48a445d",
+        "body": "08ca39940312d8da882b6a5c9c2939aa0b0ab6e19f1707881d26ac9686acc836",
         "prd": {
           "prd.launch.history": "c970380f4bcb39a76b60b5ee01492469486e88b85904b963e6a7c11175b85c7e"
         }
@@ -57850,6 +57850,11 @@
           "id": "spec.hosted-launch.whole-plan.reader#r13",
           "level": "must",
           "text": "A PRD with no plan must open as the document alone, with the \"Connect implementation\" card."
+        },
+        {
+          "id": "spec.hosted-launch.whole-plan.reader#r14",
+          "level": "must",
+          "text": "A planned PRD's page must have only the reader's top bar, with Edit, History and Share, as the person's access allows, and who is signed in at its right, and no document title or Export over it."
         }
       ],
       "artifacts": [
@@ -57968,7 +57973,7 @@
         }
       ],
       "writtenFrom": {
-        "body": "3c74a33596f741f209d048e58c1a0d174422960843d72ae90414ab075ae8a305",
+        "body": "e5e7cf411f9dc619cf935722def81e52236371caf4215028de0c1f5e7ad6bf39",
         "prd": {
           "prd.launch.whole-plan": "c3674162c5167537d7fdaa5ef9d2915779afc74dcefd107bb96581442025ae1a"
         },
@@ -57984,7 +57989,7 @@
           "spec.server": "5a4cc351648b7b9ff56f20b1732d5311bea44cb443d1613b4bac8ceabb3ecabf"
         }
       },
-      "indexedFrom": "3c74a33596f741f209d048e58c1a0d174422960843d72ae90414ab075ae8a305"
+      "indexedFrom": "e5e7cf411f9dc619cf935722def81e52236371caf4215028de0c1f5e7ad6bf39"
     },
     {
       "id": "spec.hosted-launch.public-code-from-github.trace-facts",

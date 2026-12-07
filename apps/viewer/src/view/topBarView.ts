@@ -1,4 +1,5 @@
 import type { Trace } from "@prddd/contract";
+import type { View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
 import { Array, Option, String } from "effect";
 
@@ -82,9 +83,16 @@ const layoutControlsView = (h: Html.H<Message>, layout: Layout) => [
 /**
  * The bar over the plan screen: the logo and name, the feature the trace plans, the search, the
  * Reader / Ledger switch and View stacks, the models switch while the stacks show, notes,
- * and presence where the build has a presence server.
+ * and presence where the build has a presence server. The hosted build gives `end`, drawn at the
+ * right: the document's actions and who is signed in.
  */
-export const topBarView = (h: Html.H<Message>, trace: Trace, model: Model, presence: string) =>
+export const topBarView = (
+  h: Html.H<Message>,
+  trace: Trace,
+  model: Model,
+  presence: string,
+  end: View.Children<Message, never> = [],
+) =>
   h.header
     .class("topbar")
     .attr("data-topbar", "")
@@ -106,4 +114,5 @@ export const topBarView = (h: Html.H<Message>, trace: Trace, model: Model, prese
       Array.isReadonlyArrayNonEmpty(trace.notes) &&
         resolvedNotesSwitchView(h, model.isShowingResolvedNotes),
       String.isNonEmpty(presence) ? h.p.attr("role", "status").children(presence) : null,
+      Option.isSome(model.maybeHosted) ? h.div.class("topbar-end").children(end) : null,
     );

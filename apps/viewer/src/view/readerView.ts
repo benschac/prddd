@@ -105,15 +105,23 @@ export const TRAILING_ROOM = 320;
  *
  * Every pane is Effect UI (`spec.viewer.effect-ui.views`). The grid's `MeasureWires` is an Effect UI mount.
  *
+ * A planned PRD on the hosted app is given the `Planned` layout with what that build adds: the
+ * document's actions and the account at the right of the top bar, and its notices under it, so the
+ * page has the one bar `prd serve` draws.
+ *
  * A PRD that has no plan (the hosted build's) is given the `PrdOnly` layout: the reader then draws
  * the PRD pane alone, full width, with no top bar, spec or stacks pane, and the card beside it when
  * there is one (`spec.hosted-launch.workspace-screens`).
  */
 export type ReaderLayout =
-  | { readonly _tag: "Planned" }
+  | {
+      readonly _tag: "Planned";
+      readonly barEnd: View.Children<Message, never>;
+      readonly notices: View.Children<Message, never>;
+    }
   | { readonly _tag: "PrdOnly"; readonly maybeCard: Option.Option<View.Content<Message>> };
 
-export const PLANNED: ReaderLayout = { _tag: "Planned" };
+export const PLANNED: ReaderLayout = { _tag: "Planned", barEnd: [], notices: [] };
 export const readerView = (
   h: Html.H<Message>,
   trace: Trace,
@@ -126,7 +134,8 @@ export const readerView = (
 ) =>
   Match.value(layout).pipe(
     Match.tagsExhaustive({
-      Planned: () => plannedReaderView(h, trace, model, presence, docLinks, footer, discussion),
+      Planned: ({ barEnd, notices }) =>
+        plannedReaderView(h, trace, model, presence, docLinks, footer, discussion, barEnd, notices),
       PrdOnly: ({ maybeCard }) =>
         prdOnlyReaderView(h, trace, model, maybeCard, docLinks, footer, discussion),
     }),
@@ -296,6 +305,8 @@ const plannedReaderView = (
   docLinks: Readonly<Record<string, DocLinkTarget>>,
   footer: View.Children<Message, never>,
   discussion: DiscussionView,
+  barEnd: View.Children<Message, never>,
+  notices: View.Children<Message, never>,
 ) => {
   const copiedLink = copiedLinkOf(model.clipboard);
   // The hosted build has no source for patches, and its addresses do not open a step yet.
@@ -370,12 +381,13 @@ const plannedReaderView = (
     .children(
       // The notice sits under the top bar, in the grid's first row.
       h.div(
-        topBarView(h, trace, model, presence),
+        topBarView(h, trace, model, presence, barEnd),
         Option.getOrUndefined(
           Option.map(model.maybeLinkNotice, (text) =>
             linkNoticeView(h, text, { onDismiss: Message.ClickedDismissLinkNotice() }),
           ),
         ),
+        notices,
       ),
       model.layout === "stacks"
         ? h.div
