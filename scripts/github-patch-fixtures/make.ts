@@ -48,13 +48,19 @@ const program = Effect.gen(function* () {
             },
           }),
         );
-        const [stdout, exitCode] = yield* Effect.all(
-          [Stream.mkString(Stream.decodeText(handle.stdout)), handle.exitCode],
+        const [stdout, stderr, exitCode] = yield* Effect.all(
+          [
+            Stream.mkString(Stream.decodeText(handle.stdout)),
+            Stream.mkString(Stream.decodeText(handle.stderr)),
+            handle.exitCode,
+          ],
           { concurrency: "unbounded" },
         );
         return exitCode === 0
           ? stdout
-          : yield* Effect.die(`git ${Array.join(args, " ")} failed: ${stdout}`);
+          : yield* Effect.die(
+              `git ${Array.join(args, " ")} failed: ${String.trim(`${stderr}\n${stdout}`)}`,
+            );
       }),
     );
   const write = (name: string, text: string) => fs.writeFileString(path.join(repo, name), text);
