@@ -221,6 +221,13 @@ it.effect("answers every call NotConfigured, and sends nothing, without an OAuth
   Effect.gen(function* () {
     yield* migrate;
     yield* fresh;
+    // The budget is closed, so a client that read it before the credentials would answer RateLimited.
+    yield* TestClock.setTime(DateTime.toEpochMillis(start));
+    yield* Effect.promise(() =>
+      env.DB.prepare(
+        "insert into github_budget (id, until) values (1, '2026-12-07T13:00:00.000Z')",
+      ).run(),
+    );
     yield* Effect.forEach(
       [
         { GITHUB_CLIENT_ID: "", GITHUB_CLIENT_SECRET: "" },
