@@ -5840,13 +5840,18 @@ What each task gets. `briefOf(trace, tasks, { specLines, base, steps })` returns
 
 - Branch: prddd-mvp/283-add-the-statement-step-to-the-link-schema, on main once t118 and t127 have landed
 - Model: sonnet, medium reasoning
+- Gate: needs a person's approval (path:**/migrations/**)
 - Viewer: http://localhost:4310/task/t283
 
 Done when:
 - Opening the link to `prd.launch.workspaces#v3` scrolls the PRD to that statement ... (proved by spec.contract.links.statement-step#t2)
 
+Serves (proved by later tasks):
+- Clicking a PRD section, list item or statement ID ... (proved by spec.viewer.deep-links.statement-links#t1)
+
 Spec sections:
 - spec.contract.links.statement-step · .prddd/spec.md lines 512–540
+  Also built by t290: build only what this task's title names.
 
 Files the plan expects:
 - packages/contract/src/link.ts
@@ -5859,8 +5864,11 @@ Prddd-Section: spec.contract.links.statement-step
 
 - Branch: the task's `branch`. Its parent is the parent task's branch, or `on <baseBranch>`, with the tasks on other stacks it waits for named when it has any.
 - Model and reasoning: the manifest's, as planned. What an earlier attempt ran on is not repeated; the brief says what to run now.
-- Done when: `formatStatements(task, trace, { order: "document" })`, so drafts are marked as drafts. A task with no statement prints `Done when: no statement names this task.`
+- Gate: a line under Model, only for a task whose gate is required (`gate.required` in the trace, which holds the manifest's `humanGate`): `Gate: needs a person's approval`, then its reasons as the manifest gives them in brackets, such as `(path:apps/hosted/src/d1/migrations/**)`. The repo's steps tell an agent to leave a gated task for `prd approve`; this line says which tasks those are. `BriefTask.gate` holds the same `{ required, reasons }`.
+- Done when: `formatStatements(task, trace, { order: "document" })` over the statements the task carries that at least one of its own `specSections` proves. Each statement already names the tests that prove it, `<spec section>#tN`, so a statement is the task's own when one of those sections is among the task's. A statement no test proves yet is the task's own too: nothing says a later task will prove it. Drafts are marked as drafts. A task with no statement prints `Done when: no statement names this task.` A task whose statements none of its own sections prove prints `Done when: none of these statements is proved by this task's spec sections; its spec section's tests are what it must pass.`
+- Serves: the other statements the task carries, under `Serves (proved by later tasks):`, after Done when and with their `(proved by …)` as they are, drafts marked as drafts. It is left out when there are none. `BriefTask.serves` is that text, or `null`; `doneWhen` is the Done when text.
 - Spec sections: each of the task's `specSections`, with its line range in `spec.md`. A range starts at the section's heading and ends on the line before the next heading of any level, or at the end of the file, so a parent's range does not repeat its children's. `specLines` is the number of lines in `spec.md`.
+- Also built by: under a spec section that other tasks which have not landed build too, an indented line `Also built by t338, t345, t346: build only what this task's title names.`, the other tasks in `TaskIdOrder`. It names every such task in the manifest, whether or not the brief covers it, and leaves out the task itself. A section no other unlanded task builds has no such line. `BriefSpecSection.alsoBuiltBy` holds the IDs, empty for none.
 - Files: the task's `files`.
 - Trailers: `Prddd-Task` and one `Prddd-Section` per spec section, in the order `formatTrailers` writes them. These are the trailers the commit-msg hook asks for (see `spec.status.trailer-check`). `Prddd-Session` is not printed: the orchestrator adds it when it gives the session an ID.
 - Viewer: `base` followed by the link path of `[{ kind: "task", id }]` from `LinkFromPath`, as `prd link <task>` prints it. `base` is `http://localhost:4310` unless `--base` gives another, and `--base ""` prints the path alone.
@@ -5890,6 +5898,10 @@ Tests:
 - A task with a draft statement shows it marked as a draft.
 - `prd brief t283 t285` prints those two and not t284.
 - The equivalence harness gains `brief` cases: a stack, an unknown task. The CLI, JSON and MCP legs give the same output and the same `unknown-task` code.
+- Properties and examples in `brief-format.test.ts` over traces with tests that prove statements:
+  - A statement is under Done when when a spec section of the task proves it or no test proves it anywhere, and under Serves when only other sections prove it. Drafts are marked in both lists. A task none of whose sections prove a statement prints the `none of these statements` sentence and lists all of them under Serves.
+  - A task whose gate is required prints `Gate: needs a person's approval` with its reasons under Model, as does its `BriefTask.gate`; a task whose gate is not required prints no Gate line. A manifest that gates a task shows the line in `prd brief`.
+  - A spec section built by other unlanded tasks names them in `TaskIdOrder`, leaves out the task itself and any landed task, and a section no one else builds has no line.
 
 ## Patch routes {#spec.patch-routes}
 

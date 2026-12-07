@@ -10,10 +10,28 @@
           "branch": { "type": "string" },
           "doneWhen": { "type": "string" },
           "files": { "type": "array", "items": { "type": "string" } },
+          "gate": {
+            "type": "object",
+            "properties": {
+              "required": { "type": "boolean" },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "type": "string", "enum": ["tag:human"] },
+                    { "type": "string", "pattern": "^path:[\\s\\S]*?$" }
+                  ]
+                }
+              }
+            },
+            "required": ["required", "reasons"],
+            "additionalProperties": true
+          },
           "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
           "model": { "type": "string" },
           "onBranch": { "type": "string" },
           "reasoning": { "type": "string" },
+          "serves": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
           "specSections": {
             "type": "array",
             "items": {
@@ -34,9 +52,13 @@
                     },
                     { "type": "null" }
                   ]
+                },
+                "alsoBuiltBy": {
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" }
                 }
               },
-              "required": ["id", "path", "range"],
+              "required": ["id", "path", "range", "alsoBuiltBy"],
               "additionalProperties": true
             }
           },
@@ -52,10 +74,12 @@
           "branch",
           "doneWhen",
           "files",
+          "gate",
           "id",
           "model",
           "onBranch",
           "reasoning",
+          "serves",
           "specSections",
           "title",
           "trailers",

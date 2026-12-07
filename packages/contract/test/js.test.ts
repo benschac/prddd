@@ -149,4 +149,16 @@ it("renders a task brief in PRD order and a human-first approval checklist", () 
     "Done when:\n- [ ] A person judges this: The menu reads well.\n- [ ] Saved filters persist. (proved by spec.filters#t1)\n- [ ] DRAFT, nobody has agreed to this: Shared filters persist.",
   );
   expect(formatStatements({ statements: [] }, { prd }, { order: "document" })).toBe("");
+  expect(
+    formatStatements(
+      {
+        statements: Array.take(
+          Array.map(prd.statements, ({ id }) => id),
+          1,
+        ),
+      },
+      { prd },
+      { heading: "Serves:", order: "document" },
+    ),
+  ).toBe("Serves:\n- Saved filters persist. (proved by spec.filters#t1)");
 });

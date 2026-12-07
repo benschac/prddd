@@ -3,8 +3,10 @@ import type {
   BriefRange,
   BriefSpecSection,
   BriefTask,
+  HumanGate,
   TaskId,
   Trace,
+  TraceStatement,
   TraceTask,
 } from "@prddd/contract";
 import { Array, MutableHashMap, Number, Option, Order, Record, Schema, String, pipe } from "effect";
@@ -111,6 +113,68 @@ const trailerLinesOf = (task: Pick<TraceTask, "id" | "specSections">): ReadonlyA
   );
 
 const NO_STATEMENT = "Done when: no statement names this task.";
+const NONE_PROVED_HERE =
+  "Done when: none of these statements is proved by this task's spec sections; its spec section's tests are what it must pass.";
+const SERVES = "Serves (proved by later tasks):";
+
+/**
+ * Whether one of `task`'s spec sections has a test that proves `statement`. A test ID is its
+ * section's ID, `#` and `t` and a number. A statement no test proves yet is not left to later
+ * tasks: nothing says another task will prove it, so it stays with the task that carries it.
+ */
+const provedHere = (
+  task: Pick<TraceTask, "specSections">,
+  statement: Pick<TraceStatement, "provedBy">,
+): boolean =>
+  Array.isReadonlyArrayEmpty(statement.provedBy) ||
+  Array.some(task.specSections, (section) =>
+    Array.some(statement.provedBy, String.startsWith(`${section}#`)),
+  );
+
+/** The statements a task carries, split into the lists `doneWhen` and `serves` print. */
+const statementTextsOf = (
+  task: Pick<TraceTask, "specSections" | "statements">,
+  trace: Pick<Trace, "prd">,
+): { readonly doneWhen: string; readonly serves: string | null } => {
+  const carried = Array.filter(trace.prd.statements, ({ id }) =>
+    Array.contains(task.statements, id),
+  );
+  const here = Array.filter(carried, (statement) => provedHere(task, statement));
+  const later = Array.filter(carried, (statement) => !provedHere(task, statement));
+  const textOf = (own: ReadonlyArray<TraceStatement>, heading: string) =>
+    formatStatements({ statements: Array.map(own, ({ id }) => id) }, trace, {
+      heading,
+      order: "document",
+    });
+  return {
+    doneWhen: Array.isReadonlyArrayEmpty(carried)
+      ? NO_STATEMENT
+      : Array.isReadonlyArrayEmpty(here)
+        ? NONE_PROVED_HERE
+        : textOf(here, "Done when:"),
+    serves: Array.isReadonlyArrayEmpty(later) ? null : textOf(later, SERVES),
+  };
+};
+
+/** The tasks other than `self` that have not landed and build `section`, in `TaskIdOrder`. */
+const alsoBuiltByOf = (
+  tasks: ReadonlyArray<Pick<TraceTask, "id" | "specSections" | "status">>,
+  self: TaskId,
+  section: string,
+): ReadonlyArray<TaskId> =>
+  Array.sort(
+    Array.map(
+      Array.filter(
+        tasks,
+        (other) =>
+          other.id !== self &&
+          other.status !== "landed" &&
+          Array.contains(other.specSections, section),
+      ),
+      ({ id }) => id,
+    ),
+    TaskIdOrder,
+  );
 
 /**
  * The part of the brief for each of `ids`, in that order: an ID the trace does not have is
@@ -138,11 +202,12 @@ export const briefDataOf = (
   return Array.getSomes(
     Array.map(ids, (id) =>
       Option.map(Record.get(byId, id), (task): BriefTask => {
-        const doneWhen = formatStatements(task, trace, { order: "document" });
+        const { doneWhen, serves } = statementTextsOf(task, trace);
         return {
           branch: task.branch,
-          doneWhen: String.isEmpty(doneWhen) ? NO_STATEMENT : doneWhen,
+          doneWhen,
           files: task.files,
+          gate: task.gate,
           id: task.id,
           model: task.model,
           onBranch: pipe(
@@ -151,7 +216,9 @@ export const briefDataOf = (
             Option.match({ onNone: () => trace.baseBranch, onSome: ({ branch }) => branch }),
           ),
           reasoning: task.reasoning,
+          serves,
           specSections: Array.map(task.specSections, (section) => ({
+            alsoBuiltBy: alsoBuiltByOf(trace.tasks, task.id, section),
             id: section,
             path: trace.spec.path,
             range: Option.getOrNull(Record.get(ranges, section)),
@@ -188,33 +255,51 @@ const bullets = (lines: ReadonlyArray<string>): string =>
     "\n",
   );
 
+/** `Gate: needs a person's approval (path:**\/migrations/**)`, with the reasons the gate gives. */
+const gateLine = ({ reasons }: HumanGate): string =>
+  Array.isReadonlyArrayEmpty(reasons)
+    ? "Gate: needs a person's approval"
+    : `Gate: needs a person's approval (${Array.join(reasons, ", ")})`;
+
+/** A spec section with its line range, and the tasks that build it too on the line below. */
+const sectionLine = ({ alsoBuiltBy, id, path, range }: BriefSpecSection): string => {
+  const where = Option.match(Option.fromNullOr(range), {
+    onNone: () => id,
+    onSome: ({ end, start }) => `${id} · ${path} lines ${start}–${end}`,
+  });
+  return Array.isReadonlyArrayEmpty(alsoBuiltBy)
+    ? where
+    : `${where}\n  Also built by ${Array.join(alsoBuiltBy, ", ")}: build only what this task's title names.`;
+};
+
 /** One task's part of the brief, as the spec lays it out. */
 export const formatBriefTask = (task: BriefTask): string => {
   const waits = Array.isReadonlyArrayEmpty(task.waitsFor)
     ? ""
     : ` once ${listOf(task.waitsFor)} ${Array.isReadonlyArrayEmpty(Array.drop(task.waitsFor, 1)) ? "has" : "have"} landed`;
   return Array.join(
-    [
-      `## ${task.id} · ${task.title}`,
-      bullets([
-        `Branch: ${task.branch}, on ${task.onBranch}${waits}`,
-        `Model: ${task.model}, ${task.reasoning} reasoning`,
-        `Viewer: ${task.viewer}`,
-      ]),
-      task.doneWhen,
-      `Spec sections:\n${bullets(
-        Array.map(task.specSections, ({ id, path, range }) =>
-          Option.match(Option.fromNullOr(range), {
-            onNone: () => id,
-            onSome: ({ end, start }) => `${id} · ${path} lines ${start}–${end}`,
-          }),
+    Array.getSomes([
+      Option.some(`## ${task.id} · ${task.title}`),
+      Option.some(
+        bullets(
+          Array.getSomes([
+            Option.some(`Branch: ${task.branch}, on ${task.onBranch}${waits}`),
+            Option.some(`Model: ${task.model}, ${task.reasoning} reasoning`),
+            Option.liftPredicate(gateLine(task.gate), () => task.gate.required),
+            Option.some(`Viewer: ${task.viewer}`),
+          ]),
         ),
-      )}`,
-      Array.isReadonlyArrayEmpty(task.files)
-        ? "Files the plan expects: none."
-        : `Files the plan expects:\n${bullets(task.files)}`,
-      `End every commit with:\n${Array.join(task.trailers, "\n")}`,
-    ],
+      ),
+      Option.some(task.doneWhen),
+      Option.fromNullOr(task.serves),
+      Option.some(`Spec sections:\n${bullets(Array.map(task.specSections, sectionLine))}`),
+      Option.some(
+        Array.isReadonlyArrayEmpty(task.files)
+          ? "Files the plan expects: none."
+          : `Files the plan expects:\n${bullets(task.files)}`,
+      ),
+      Option.some(`End every commit with:\n${Array.join(task.trailers, "\n")}`),
+    ]),
     "\n\n",
   );
 };

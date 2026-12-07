@@ -1,5 +1,5 @@
 import { Manifest, SpecSectionId, TaskId } from "@prddd/contract";
-import type { ManifestTask } from "@prddd/contract";
+import type { GateReason, ManifestTask } from "@prddd/contract";
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import type { PlatformError } from "effect/PlatformError";
 import { expect, it } from "@effect/vitest";
@@ -74,6 +74,8 @@ interface Setup {
   readonly landed?: ReadonlyArray<string>;
   /** Changes the text of `.prddd/prd.md`. */
   readonly prd?: (text: string) => string;
+  /** Tasks whose `humanGate` the manifest sets to required, with these reasons. */
+  readonly gated?: ReadonlyArray<GateReason>;
 }
 
 /** Copies the fixture's `.prddd/` to `dir`, changed as `setup` says. */
@@ -89,6 +91,19 @@ const install = (dir: string, setup: Setup) =>
     if (setup.briefIsDirectory === true) {
       yield* fs.remove(path.join(dir, "brief.md"));
       yield* fs.makeDirectory(path.join(dir, "brief.md"));
+    }
+    if (setup.gated !== undefined) {
+      const reasons = setup.gated;
+      const file = path.join(dir, "manifest.json");
+      const manifest = yield* Effect.flatMap(fs.readFileString(file), decodeManifest);
+      const gated = {
+        ...manifest,
+        tasks: Array.map(manifest.tasks, (task) =>
+          task.id === "t284" ? { ...task, humanGate: { reasons, required: true } } : task,
+        ),
+      };
+      const text = yield* Schema.encodeEffect(Schema.fromJsonString(Manifest))(gated);
+      yield* fs.writeFileString(file, text);
     }
     if (setup.prd !== undefined) {
       const file = path.join(dir, "prd.md");
@@ -226,7 +241,22 @@ it.effect(
             Option.some(
               expect.objectContaining({
                 branch: task.branch,
-                specSections: [{ id: section, path: ".prddd/spec.md", range }],
+                specSections: [
+                  {
+                    alsoBuiltBy: Array.filter(
+                      STACK,
+                      (other) =>
+                        other !== task.id &&
+                        Option.exists(
+                          Record.get(SPEC_SECTIONS, other),
+                          (built) => built === section,
+                        ),
+                    ),
+                    id: section,
+                    path: ".prddd/spec.md",
+                    range,
+                  },
+                ],
                 trailers: [`Prddd-Task: ${task.id}`, `Prddd-Section: ${section}`],
               }),
             ),
@@ -280,7 +310,8 @@ it.effect("brief t283 t285 gives those two tasks and not t284", () =>
         "t283",
         "t285",
       ]);
-      expect(result.markdown).not.toContain("t284");
+      // t285 names t284 as another builder of its section, so only a part's heading is checked.
+      expect(result.markdown).not.toContain("## t284");
     }),
   ),
 );
@@ -392,6 +423,28 @@ it.effect("a draft statement is marked as a draft", () =>
     const plain = yield* markdownOf({});
     expect(plain).not.toContain("DRAFT");
   }),
+);
+
+it.effect(
+  "a task the manifest gates shows its gate under Model, in the markdown and the data (spec.cli.prd-brief#t12)",
+  () =>
+    withFixture({ gated: ["path:**/migrations/**"] }, (box) =>
+      Effect.gen(function* () {
+        const result = yield* brief(box, ["t283"]);
+        const gates = Array.map(result.tasks, ({ gate, id }) => [id, gate.required, gate.reasons]);
+        expect(gates).toEqual([
+          ["t283", false, []],
+          ["t284", true, ["path:**/migrations/**"]],
+          ["t285", false, []],
+        ]);
+        expect(
+          Array.filter(String.split(result.markdown, "\n"), String.startsWith("- Gate:")),
+        ).toEqual(["- Gate: needs a person's approval (path:**/migrations/**)"]);
+        expect(result.markdown).toContain(
+          " reasoning\n- Gate: needs a person's approval (path:**/migrations/**)\n- Viewer: http://localhost:4310/task/t284\n",
+        );
+      }),
+    ),
 );
 
 it.effect("brief writes nothing in the checkout", () =>

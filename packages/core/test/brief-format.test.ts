@@ -3,11 +3,13 @@ import {
   EventStatus,
   Manifest,
   SessionId,
+  SpecSectionId,
+  StatementId,
   TaskId,
   emptyBackfill,
   parseTrailers,
 } from "@prddd/contract";
-import type { TaskStatus } from "@prddd/contract";
+import type { IndexedSection, TaskStatus } from "@prddd/contract";
 import { expect, it } from "@effect/vitest";
 import { Array, DateTime, Option, Order, Record, Result, Schema, String } from "effect";
 
@@ -16,6 +18,24 @@ import { GitCommit } from "../src/derive.ts";
 import { rollupOf } from "../src/rollup.ts";
 import { TaskIdOrder } from "../src/task-order.ts";
 import { traceOf } from "../src/trace.ts";
+
+/** A spec section and the statements each of its tests proves, one test per statement. */
+type ProvingSection = Pick<IndexedSection, "id" | "summary" | "tests">;
+
+/** `{ "spec.server": ["prd.viewer#v1"] }` as the spec index the trace reads. */
+const provingOf = (
+  proofs: Record.ReadonlyRecord<string, ReadonlyArray<string>>,
+): ReadonlyArray<ProvingSection> =>
+  Array.map(Record.toEntries(proofs), ([id, proves]) => ({
+    id: SpecSectionId.make(id),
+    summary: "Summary.",
+    tests: Array.map(proves, (statement, at) => ({
+      id: `${id}#t${at + 1}`,
+      kind: "property" as const,
+      proves: [StatementId.make(statement)],
+      text: "Proves it.",
+    })),
+  }));
 
 const prdOf = (statements: ReadonlyArray<string>) =>
   Array.join(
@@ -47,11 +67,13 @@ const SPEC = Array.join(
   "\n",
 );
 const SPEC_LINES = 15;
+const SECTIONS = ["spec.server", "spec.server.routes", "spec.last"];
 
 interface Shape {
   readonly branch?: string;
   readonly dependsOn?: ReadonlyArray<string>;
   readonly files?: ReadonlyArray<string>;
+  readonly gate?: { readonly reasons: ReadonlyArray<string>; readonly required: boolean };
   readonly parent?: string | null;
   readonly progress?: ReadonlyArray<TaskStatus>;
   readonly specSections?: ReadonlyArray<string>;
@@ -61,6 +83,7 @@ const traceOfShapes = (
   shapes: Record.ReadonlyRecord<string, Shape>,
   statements: ReadonlyArray<string>,
   spec: string = SPEC,
+  specIndex: ReadonlyArray<ProvingSection> = [],
 ) => {
   const ids = Record.keys(shapes);
   const progressOf = (id: string): ReadonlyArray<TaskStatus> =>
@@ -109,7 +132,7 @@ const traceOfShapes = (
           commits: [],
           dependsOn: shape.dependsOn ?? [],
           files: shape.files ?? [],
-          humanGate: { reasons: [], required: false },
+          humanGate: shape.gate ?? { reasons: [], required: false },
           id,
           model: "sonnet",
           parent: shape.parent ?? null,
@@ -128,7 +151,7 @@ const traceOfShapes = (
     prd: prdOf(statements),
     rollup: rollupOf,
     spec,
-    specIndex: [],
+    specIndex,
   });
 };
 
@@ -167,6 +190,7 @@ it("a brief is one part per task in the spec's layout, with a draft marked, the 
         "",
         "Spec sections:",
         "- spec.server · .prddd/spec.md lines 3–6",
+        "  Also built by t2, t3: build only what this task's title names.",
         "",
         "Files the plan expects: none.",
         "",
@@ -186,6 +210,7 @@ it("a brief is one part per task in the spec's layout, with a draft marked, the 
         "",
         "Spec sections:",
         "- spec.server · .prddd/spec.md lines 3–6",
+        "  Also built by t1, t3: build only what this task's title names.",
         "- spec.last · .prddd/spec.md lines 13–15",
         "",
         "Files the plan expects:",
@@ -220,7 +245,9 @@ it("an empty base prints the viewer path alone, and a section the spec has no he
   const trace = traceOfShapes({ t1: { specSections: ["spec.missing"] } }, ["It shows."]);
   const [task] = briefDataOf(trace, ids("t1"), { base: "", specLines: SPEC_LINES });
   expect(task?.viewer).toBe("/task/t1");
-  expect(task?.specSections).toEqual([{ id: "spec.missing", path: ".prddd/spec.md", range: null }]);
+  expect(task?.specSections).toEqual([
+    { alsoBuiltBy: [], id: "spec.missing", path: ".prddd/spec.md", range: null },
+  ]);
   expect(briefOf(trace, ids("t1"), { base: "", specLines: SPEC_LINES, steps: null })).toContain(
     "\nSpec sections:\n- spec.missing\n",
   );
@@ -339,6 +366,173 @@ it.prop(
   },
 );
 
+const THEN = traceOfShapes(
+  {
+    t1: { specSections: ["spec.server"] },
+    t2: { specSections: ["spec.server", "spec.last"] },
+    t3: { specSections: ["spec.last"] },
+    t4: { specSections: ["spec.server.routes"] },
+  },
+  ["It shows.", "Draft: It scrolls."],
+  SPEC,
+  provingOf({ "spec.last": ["prd.viewer#v2"], "spec.server": ["prd.viewer#v1"] }),
+);
+const optionsOf = { base: "", specLines: SPEC_LINES };
+
+it("Done when lists only the statements this task's spec sections prove, and Serves lists the rest with their proof, drafts marked in both (spec.cli.prd-brief#t11)", () => {
+  const [t1, t2, t3] = briefDataOf(THEN, ids("t1", "t2", "t3"), optionsOf);
+  expect(t1?.doneWhen).toBe("Done when:\n- It shows. (proved by spec.server#t1)");
+  expect(t1?.serves).toBe(
+    "Serves (proved by later tasks):\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
+  );
+  expect(t2?.doneWhen).toBe(
+    "Done when:\n- It shows. (proved by spec.server#t1)\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
+  );
+  expect(t2?.serves).toBeNull();
+  expect(t3?.doneWhen).toBe(
+    "Done when:\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
+  );
+  expect(t3?.serves).toBe(
+    "Serves (proved by later tasks):\n- It shows. (proved by spec.server#t1)",
+  );
+  const markdown = briefOf(THEN, ids("t1"), { ...optionsOf, steps: null });
+  expect(markdown).toContain(
+    "\n\nDone when:\n- It shows. (proved by spec.server#t1)\n\nServes (proved by later tasks):\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)\n\nSpec sections:\n",
+  );
+});
+
+it("a task none of whose spec sections prove a statement says so, and still lists them under Serves; a statement nothing proves stays under Done when (spec.cli.prd-brief#t11)", () => {
+  const [t4] = briefDataOf(THEN, ids("t4"), optionsOf);
+  expect(t4?.doneWhen).toBe(
+    "Done when: none of these statements is proved by this task's spec sections; its spec section's tests are what it must pass.",
+  );
+  expect(t4?.serves).toBe(
+    "Serves (proved by later tasks):\n- It shows. (proved by spec.server#t1)\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
+  );
+  const unproved = traceOfShapes({ t1: {} }, ["It shows."]);
+  const [only] = briefDataOf(unproved, ids("t1"), optionsOf);
+  expect(only?.doneWhen).toBe("Done when:\n- It shows.");
+  expect(only?.serves).toBeNull();
+});
+
+it("a gated task prints its gate under Model with the reasons as the manifest gives them, and an ungated task prints none (spec.cli.prd-brief#t12)", () => {
+  const trace = traceOfShapes(
+    {
+      t1: { gate: { reasons: ["path:**/migrations/**", "tag:human"], required: true } },
+      t2: { gate: { reasons: [], required: true } },
+      t3: {},
+    },
+    ["It shows."],
+  );
+  const [t1, t2, t3] = briefDataOf(trace, ids("t1", "t2", "t3"), optionsOf);
+  expect(t1?.gate).toEqual({ reasons: ["path:**/migrations/**", "tag:human"], required: true });
+  expect(t3?.gate).toEqual({ reasons: [], required: false });
+  const partOf = (id: string) =>
+    Option.getOrThrow(
+      Array.findFirst(
+        String.split(
+          briefOf(trace, ids("t1", "t2", "t3"), { ...optionsOf, steps: null }),
+          "\n\n## ",
+        ),
+        String.includes(`${id} · `),
+      ),
+    );
+  expect(partOf("t1")).toContain(
+    "- Model: sonnet, medium reasoning\n- Gate: needs a person's approval (path:**/migrations/**, tag:human)\n- Viewer: /task/t1",
+  );
+  expect(partOf("t2")).toContain(
+    "- Model: sonnet, medium reasoning\n- Gate: needs a person's approval\n- Viewer: /task/t2",
+  );
+  expect(partOf("t3")).not.toContain("Gate:");
+  expect(t2?.gate.required).toBe(true);
+});
+
+it("a spec section other unlanded tasks build too names them in task order, not the task itself or a landed task (spec.cli.prd-brief#t13)", () => {
+  const trace = traceOfShapes(
+    {
+      t1: { specSections: ["spec.server", "spec.last"] },
+      t10: { specSections: ["spec.server"] },
+      t2: { specSections: ["spec.server", "spec.server.routes"] },
+      t3: { progress: ["running", "done", "landed"], specSections: ["spec.server"] },
+      t9: { specSections: ["spec.server"] },
+    },
+    ["It shows."],
+  );
+  const [t1, t2] = briefDataOf(trace, ids("t1", "t2"), optionsOf);
+  expect(Array.map(t1?.specSections ?? [], ({ alsoBuiltBy }) => alsoBuiltBy)).toEqual([
+    ["t2", "t9", "t10"],
+    [],
+  ]);
+  expect(Array.map(t2?.specSections ?? [], ({ alsoBuiltBy }) => alsoBuiltBy)).toEqual([
+    ["t1", "t9", "t10"],
+    [],
+  ]);
+  const markdown = briefOf(trace, ids("t1"), { ...optionsOf, steps: null });
+  expect(markdown).toContain(
+    "\nSpec sections:\n- spec.server · .prddd/spec.md lines 3–6\n  Also built by t2, t9, t10: build only what this task's title names.\n- spec.last · .prddd/spec.md lines 13–15\n\n",
+  );
+  // A section no one else builds has no such line.
+  expect(String.split(markdown, "Also built by")).toHaveLength(2);
+});
+
+const listed = (block: string | null | undefined, text: string) =>
+  String.includes(`\n- ${text}`)(block ?? "");
+
+const StatementName = Schema.Literals(["v1", "v2", "v3"]);
+const Proofs = Schema.Struct({
+  last: Schema.Array(StatementName).check(Schema.isMaxLength(3)),
+  routes: Schema.Array(StatementName).check(Schema.isMaxLength(3)),
+  server: Schema.Array(StatementName).check(Schema.isMaxLength(3)),
+});
+const Built = Schema.Array(Schema.Literals(SECTIONS)).check(
+  Schema.isMinLength(1),
+  Schema.isMaxLength(3),
+);
+
+it.prop(
+  "for any proofs, a statement is under Done when when a spec section of the task proves it or nothing does, and under Serves when only other tasks' sections do (spec.cli.prd-brief#t11)",
+  [Proofs, Built],
+  ([proofs, built]) => {
+    const sectionProofs: Record.ReadonlyRecord<string, ReadonlyArray<string>> = {
+      "spec.last": proofs.last,
+      "spec.server": proofs.server,
+      "spec.server.routes": proofs.routes,
+    };
+    const texts = { v1: "First.", v2: "Second.", v3: "Third." };
+    // t2 builds every section, so the trace knows every test that proves a statement.
+    const trace = traceOfShapes(
+      { t1: { specSections: Array.dedupe(built) }, t2: { specSections: SECTIONS } },
+      Record.values(texts),
+      SPEC,
+      provingOf(
+        Record.map(
+          sectionProofs,
+          Array.map((name) => `prd.viewer#${name}`),
+        ),
+      ),
+    );
+    const [task] = briefDataOf(trace, ids("t1"), optionsOf);
+    const proves = (sections: ReadonlyArray<string>, name: string) =>
+      Array.some(sections, (section) =>
+        Array.contains(
+          Option.getOrElse(Record.get(sectionProofs, section), () => []),
+          name,
+        ),
+      );
+    Array.forEach(Record.toEntries(texts), ([name, text]) => {
+      const here = proves(built, name);
+      const anywhere = proves(SECTIONS, name);
+      expect(listed(task?.doneWhen, text)).toBe(here || !anywhere);
+      expect(listed(task?.serves, text)).toBe(anywhere && !here);
+    });
+    const anyHere = Array.some(
+      Record.keys(texts),
+      (name) => proves(built, name) || !proves(SECTIONS, name),
+    );
+    expect(String.startsWith("Done when: none of these")(task?.doneWhen ?? "")).toBe(!anyHere);
+  },
+);
+
 const Heading = Schema.Struct({
   body: Schema.Int.check(Schema.isBetween({ maximum: 3, minimum: 0 })),
   fenced: Schema.Boolean,
@@ -393,7 +587,6 @@ const Plan = Schema.Array(
 type Plan = typeof Plan.Type;
 
 const nameAt = (at: number) => `t${at + 1}`;
-const SECTIONS = ["spec.server", "spec.server.routes", "spec.last"];
 const PROGRESS: ReadonlyArray<ReadonlyArray<TaskStatus>> = [
   [],
   ["running"],
