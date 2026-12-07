@@ -1,0 +1,19 @@
+AGENTS.md
+  s_8a3e53b04617c9::t_8079d31abbc8b0 106-107,110,112-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "da9857dd0f14875aa901759cf0769881b8e84111",
+  "prompts": {},
+  "sessions": {
+    "s_8a3e53b04617c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1469a286-4248-4fae-9efc-b9d1be836d12",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
