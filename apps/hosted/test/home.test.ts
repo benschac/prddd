@@ -23,12 +23,27 @@ it.effect("a signed-out visitor to / is sent to the home, and is never served a 
   }),
 );
 
+it.effect.prop(
+  "a signed-out visitor's / with a query, such as sign-in's error or confirmation, is the viewer's page",
+  [Schema.Literals(["?error=INVALID_TOKEN", "?error=cloudflare_link_sent", "?"])],
+  ([query]) =>
+    Effect.gen(function* () {
+      const response = yield* get("/" + query);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("cache-control")).toBe("no-store");
+      const body = yield* Effect.promise(() => response.text());
+      expect(body).toContain(page);
+    }),
+);
+
 it.effect("a signed-in person's / is the viewer's page, which sends them to their workspace", () =>
   Effect.gen(function* () {
     yield* migrate;
     const person = yield* signIn(address("home"));
     const response = yield* get("/", { cookie: person.cookie });
     expect(response.status).toBe(200);
+    // It depends on the session, so no shared cache may keep it.
+    expect(response.headers.get("cache-control")).toBe("no-store");
     const body = yield* Effect.promise(() => response.text());
     expect(body).toContain(page);
   }),
@@ -55,6 +70,9 @@ it.effect.prop(
   [
     Schema.Literals([
       "",
+      "/",
+      "/?x=1",
+      "/#top",
       "w/x",
       "//evil.example",
       "https://evil.example/",
