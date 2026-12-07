@@ -85,7 +85,7 @@ This follows workspace names and addresses and is left for later.
 
 ### The whole plan on the hosted PRD {#prd.launch.whole-plan}
 
-- A connected PRD's hosted copy holds everything in its repository's `.prddd/`: the PRD, the spec, the manifest, the events, the judgments and the notes. `prd connect` sends all of it in its first sync and `prd connect sync` sends all of what changed, in one go, so no part of the plan is left behind or sent by a separate step.
+- A connected PRD's hosted copy holds the plan files under `.prddd/` and the notes from `.prddd/prddd.db`, but not local configuration, sessions, runs or research. `prd connect` sends this defined payload in its first sync, and `prd connect sync` sends its changes in one consistent update.
 - A reader of a hosted PRD with a plan sees what `prd serve` shows for the same checkout: the spec pane, the stacks, each requirement's status, each task's status, model and evidence, and the diff of each landed task. A PRD with no plan still opens as the document alone, with the "Connect implementation" card.
 - Diffs come from the connected repository, as `prd.code-view.github` describes for a public one. A public PRD's signed-out readers see what its code-sharing permission allows (see `prd.v2-multiplayer-on-cloudflare.code-and-sessions`); the spec, tasks and statuses need no such permission.
 
