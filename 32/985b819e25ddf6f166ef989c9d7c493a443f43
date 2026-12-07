@@ -1,0 +1,47 @@
+apps/hosted/test/viewer-assets.test.ts
+  s_81d3b818d5fdee::t_70ed973bafcb90 117
+apps/hosted/src/config.ts
+  s_81d3b818d5fdee::t_76e10449d76045 229-232
+  s_81d3b818d5fdee::t_73a5617a198575 74-86
+  s_81d3b818d5fdee::t_fed1fc8e187b43 304
+  s_81d3b818d5fdee::t_09d4a672fc1152 101,104
+apps/hosted/src/http/routes.ts
+  s_81d3b818d5fdee::t_c2c0c31c21fba5 92
+  s_81d3b818d5fdee::t_752327002e379a 16
+apps/hosted/src/viewer-assets.ts
+  s_81d3b818d5fdee::t_de4f3f37deb3bb 19
+  s_81d3b818d5fdee::t_ea5c49dc027b3c 9
+.github/workflows/ci.yml
+  s_81d3b818d5fdee::t_aee13818275eed 107
+  s_81d3b818d5fdee::t_05c6a563a3132c 119
+apps/hosted/alchemy.run.ts
+  s_81d3b818d5fdee::t_2e3a793cb91a18 126-127
+apps/hosted/src/http/assets.ts
+  s_81d3b818d5fdee::t_8149c9c8ec1393 15,18-26
+apps/hosted/src/http/home.ts
+  s_81d3b818d5fdee::t_d149d55fcb022d 23
+  s_81d3b818d5fdee::t_646e14b48da105 1-22,26-34
+  s_81d3b818d5fdee::t_16eacbb9569e85 24-25
+  s_81d3b818d5fdee::t_1107daf1844562 35-37
+apps/hosted/test/home.test.ts
+  s_81d3b818d5fdee::t_1ff722424361a8 1-2,4-17,19-31,34-40,43-66,68-75,77-78
+  s_81d3b818d5fdee::t_80b9ef78cfb060 32-33,41-42
+  s_81d3b818d5fdee::t_c691350b640ffe 3,67,76
+  s_81d3b818d5fdee::t_66ff15b72afaa5 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "32985b819e25ddf6f166ef989c9d7c493a443f43",
+  "prompts": {},
+  "sessions": {
+    "s_81d3b818d5fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50d335ac-3737-4b5f-a56d-beb3800d495a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
