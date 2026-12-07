@@ -1,0 +1,20 @@
+AGENTS.md
+  s_8a3e53b04617c9::t_e7385393e5db37 178
+  s_8a3e53b04617c9::t_6a248c708a0468 7-41,46-50,52-59,62-64,66,68-125,129-130,137-140,144-147,149-153,155-177,179,183,185-188,190,192-209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0d3aa2de1580d50b480f8dc4bfb175bf9cea6b07",
+  "prompts": {},
+  "sessions": {
+    "s_8a3e53b04617c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1469a286-4248-4fae-9efc-b9d1be836d12",
+        "model": "unknown"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
