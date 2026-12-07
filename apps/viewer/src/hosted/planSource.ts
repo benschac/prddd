@@ -4,6 +4,7 @@ import { Command, UiStruct } from "@effect/ui";
 import { Array, Effect, Option, Record, Result, Schema } from "effect";
 import { FetchHttpClient } from "effect/http";
 
+import { HOSTED_CODE, LOCAL_CODE, type CodeAccess } from "../codeAccess.ts";
 import { hostedMessage } from "../message.ts";
 import { TraceData, loadedTraceOf, type Model } from "../model.ts";
 import type { Return } from "../update.ts";
@@ -131,7 +132,25 @@ const retried = (model: Model, hosted: HostedModel, document: string): Return =>
   }),
 });
 
-/** What a Message of the plan's source does. An answer for a PRD that is not the one asked for leaves the Model alone. */
+/**
+ * The plan of `document` asked for again, for a reader that shows it: the room said its trace
+ * changed. The facts held stay shown until the new ones arrive.
+ */
+export const planRefreshed = (hosted: HostedModel, document: string) =>
+  Option.exists(plannedOf(hosted), ({ id }) => id === document)
+    ? {
+        commands: [LoadPlanSource.make({ document })],
+        hosted: PlanSource.guards.Shown(hosted.planSource)
+          ? hosted
+          : withPlanSource(hosted, PlanSource.Loading({ document })),
+      }
+    : { commands: [], hosted };
+
+/**
+ * What a Message of the plan's source does. An answer for a PRD that is not the one asked for leaves
+ * the Model alone. An answer for the PRD shown replaces the facts held, and the trace is drawn again
+ * from its snapshot; a refresh that failed keeps the facts it would have replaced.
+ */
 export const planSourceUpdated = (
   model: Model,
   hosted: HostedModel,
@@ -143,7 +162,8 @@ export const planSourceUpdated = (
         ? retried(model, hosted, hosted.planSource.document)
         : { model },
     SettledLoadPlanSource: ({ document, result }) =>
-      PlanSource.guards.Loading(hosted.planSource) && hosted.planSource.document === document
+      Option.contains(documentOf(hosted.planSource), document) &&
+      !PlanSource.guards.Failed(hosted.planSource)
         ? {
             model: UiStruct.evolve(model, {
               maybeHosted: () =>
@@ -151,11 +171,16 @@ export const planSourceUpdated = (
                   withPlanSource(
                     hosted,
                     Result.match(result, {
-                      onFailure: (error) => PlanSource.Failed({ document, error }),
+                      onFailure: (error) =>
+                        PlanSource.guards.Shown(hosted.planSource)
+                          ? hosted.planSource
+                          : PlanSource.Failed({ document, error }),
                       onSuccess: (facts) => PlanSource.Shown({ document, facts }),
                     }),
                   ),
                 ),
+              // `readerTraceFollowed` draws the new snapshot after this update.
+              trace: (trace) => (Result.isSuccess(result) ? TraceData.Loading() : trace),
             }),
           }
         : { model },
@@ -205,6 +230,28 @@ const readerTraceOf = (model: Model, hosted: HostedModel): TraceData =>
       )
         ? model.trace
         : TraceData.Success({ data: planTraceOf(shown.trace, shown.view.markdown, snapshot) }),
+  });
+
+/**
+ * What the reader can show of the plan's code: nothing opens on the hosted app yet, and a public
+ * plan counts each task's commits and names no one who wrote its events.
+ */
+export const codeAccessOf = (model: Model): CodeAccess =>
+  Option.match(model.maybeHosted, {
+    onNone: () => LOCAL_CODE,
+    onSome: (hosted) =>
+      Option.match(snapshotShownOf(hosted), {
+        onNone: () => HOSTED_CODE,
+        onSome: ({ snapshot }) =>
+          PlanSnapshot.match(snapshot, {
+            Public: ({ trace }) => ({
+              counted: trace.tasks,
+              isActorKnown: false,
+              isCodeAvailable: false,
+            }),
+            Shared: () => HOSTED_CODE,
+          }),
+      }),
   });
 
 const readerTraceFollowed = (returned: Return): Return =>

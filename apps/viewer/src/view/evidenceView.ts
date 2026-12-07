@@ -2,6 +2,7 @@ import { SectionId, type PrdSectionId, type Trace, type TraceTask } from "@prddd
 import type { Html } from "@effect/ui/html";
 import { Array, Option } from "effect";
 
+import { LOCAL_CODE, commitCountOf, type CodeAccess } from "../codeAccess.ts";
 import { memoView } from "../effect-ui/memo.ts";
 import { Message } from "../message.ts";
 import { cardsOf, countsOf, coverageOf, statusWordOf } from "../reader.ts";
@@ -15,9 +16,10 @@ const pluralOf = (count: number, word: string): string =>
 
 /**
  * A task as evidence: a button that opens its detail (status, ID, title and gate), then one that
- * opens its whole diff in the code view while it has commits.
+ * opens its whole diff in the code view while it has commits, or their count where there is no
+ * code to open.
  */
-const taskView = (h: Html.H<Message>, task: TraceTask) =>
+const taskView = (h: Html.H<Message>, task: TraceTask, code: CodeAccess) =>
   h.li.class("evidence-task").children(
     h.button
       .attr("type", "button")
@@ -31,18 +33,27 @@ const taskView = (h: Html.H<Message>, task: TraceTask) =>
         h.span.class("evidence-task-title").children(task.title),
         task.gate.required && gateView(h),
       ),
-    Array.match(task.commits, {
-      onEmpty: () => h.span.class("evidence-task-note").children(statusWordOf(task.status)),
-      onNonEmpty: (commits) =>
-        h.button
+    commitsNoteView(h, task, code),
+  );
+
+/** What follows a task: its status while it has no commit, else a way to its diff or their count. */
+const commitsNoteView = (h: Html.H<Message>, task: TraceTask, code: CodeAccess) => {
+  const count = commitCountOf(code.counted, task);
+  return count === 0
+    ? h.span.class("evidence-task-note").children(statusWordOf(task.status))
+    : code.isCodeAvailable
+      ? h.button
           .attr("type", "button")
           .class("evidence-diff")
           .attr("data-evidence-diff", task.id)
           .attr("aria-label", `Open the diff of ${task.id}`)
           .on("click", Message.ClickedOpenCode({ id: task.id, maybeSha: Option.none() }))
-          .children(`${pluralOf(Array.length(commits), "commit")} · diff`),
-    }),
-  );
+          .children(`${pluralOf(count, "commit")} · diff`)
+      : h.span
+          .class("evidence-task-note")
+          .attr("data-evidence-commits", task.id)
+          .children(pluralOf(count, "commit"));
+};
 
 /** One spec section that implements the section, with its summary and the tasks that build it. */
 const specView = (
@@ -51,6 +62,7 @@ const specView = (
   title: string,
   maybeSummary: Option.Option<string>,
   tasks: ReadonlyArray<TraceTask>,
+  code: CodeAccess,
 ) => {
   const done = Array.length(
     Array.filter(tasks, (task) => task.status === "done" || task.status === "landed"),
@@ -73,13 +85,13 @@ const specView = (
       Array.match(tasks, {
         onEmpty: () => h.p.class("evidence-note").children("No task builds this yet."),
         onNonEmpty: (some) =>
-          h.ul.class("evidence-tasks").children(Array.map(some, (task) => taskView(h, task))),
+          h.ul.class("evidence-tasks").children(Array.map(some, (task) => taskView(h, task, code))),
       }),
     );
 };
 
 /** What the margin says of a section: its counts, or why the spec builds nothing for it. */
-const evidenceBodyView = (h: Html.H<Message>, trace: Trace, id: PrdSectionId) => {
+const evidenceBodyView = (h: Html.H<Message>, trace: Trace, id: PrdSectionId, code: CodeAccess) => {
   const counts = countsOf(trace, id);
   const { cards, strays } = cardsOf(trace, id);
   const maybeCoverage = Option.flatMap(sectionStatusOf(trace, SectionId.make(id)), coverageOf);
@@ -108,21 +120,29 @@ const evidenceBodyView = (h: Html.H<Message>, trace: Trace, id: PrdSectionId) =>
               card.section.title,
               Option.fromNullOr(card.section.summary),
               card.tasks,
+              code,
             ),
           ),
           Array.isReadonlyArrayEmpty(strays)
             ? []
-            : [specView(h, "_", "Tasks without a spec section", Option.none(), strays)],
+            : [specView(h, "_", "Tasks without a spec section", Option.none(), strays, code)],
         ),
   );
 };
 
-/** The margin's content, built again only when the trace or the section changes. */
-const evidenceContentView = (h: Html.H<Message>, trace: Trace, current: PrdSectionId | undefined) =>
+/** The margin's content, built again only when the trace, the section or what the code allows changes. */
+const evidenceContentView = (
+  h: Html.H<Message>,
+  trace: Trace,
+  current: PrdSectionId | undefined,
+  isCodeAvailable: boolean,
+  isActorKnown: boolean,
+  counted: CodeAccess["counted"],
+) =>
   Option.match(Option.fromUndefinedOr(current), {
     onNone: () =>
       h.p.class("evidence-note").children("Choose a section to see the work that implements it."),
-    onSome: (id) => evidenceBodyView(h, trace, id),
+    onSome: (id) => evidenceBodyView(h, trace, id, { counted, isActorKnown, isCodeAvailable }),
   });
 
 /**
@@ -135,6 +155,7 @@ export const evidenceView = (
   h: Html.H<Message>,
   trace: Trace,
   maybeCurrent: Option.Option<PrdSectionId>,
+  code: CodeAccess = LOCAL_CODE,
 ) =>
   h.aside
     .class("evidence")
@@ -142,7 +163,15 @@ export const evidenceView = (
     .attr("data-evidence", "")
     .children(
       labelView(h, "Linked implementation"),
-      memoView(h, evidenceContentView, trace, Option.getOrUndefined(maybeCurrent)),
+      memoView(
+        h,
+        evidenceContentView,
+        trace,
+        Option.getOrUndefined(maybeCurrent),
+        code.isCodeAvailable,
+        code.isActorKnown,
+        code.counted,
+      ),
       Array.isReadonlyArrayEmpty(trace.tasks)
         ? null
         : h.p.class("evidence-foot").children(

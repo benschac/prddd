@@ -972,18 +972,23 @@ const isReaderMessage = (model: Model, hosted: HostedModel, message: Message): b
     (isSelectedPassage(message) && isShown && isAtReader(hosted)) ||
     (isShown &&
       (isPanelControl(message) ||
-        (Message.is("PressedEscape")(message) && isEscapeForPanel(model, hosted))))
+        (Message.is("PressedEscape")(message) &&
+          (isEscapeForPanel(model, hosted) ||
+            (isPlannedReader(model, hosted) && isOverlayClosed(hosted))))))
   );
 };
+
+/** Nothing of the hosted build's is over the reader: the sharing dialog and the switcher are shut. */
+const isOverlayClosed = (hosted: HostedModel): boolean =>
+  Dialog.guards.Closed(hosted.sharing.dialog) &&
+  !(Account.guards.SignedIn(hosted.account) && !Switcher.guards.Closed(hosted.account.switcher));
 
 /**
  * Escape closes the detail panel, a comment thread in the hosted reader, one step at a time. The
  * sharing dialog and the workspace switcher, which are over the reader, take it first.
  */
 const isEscapeForPanel = (model: Model, hosted: HostedModel): boolean =>
-  Array.isReadonlyArrayNonEmpty(model.detail) &&
-  Dialog.guards.Closed(hosted.sharing.dialog) &&
-  !(Account.guards.SignedIn(hosted.account) && !Switcher.guards.Closed(hosted.account.switcher));
+  Array.isReadonlyArrayNonEmpty(model.detail) && isOverlayClosed(hosted);
 
 /**
  * The reader of a hosted PRD draws its plan: the model holds the plan's trace (`hosted/planSource.ts`),
@@ -994,7 +999,8 @@ const isPlannedReader = (model: Model, hosted: HostedModel): boolean =>
 
 /**
  * What the planned reader of a hosted PRD leaves to the hosted update, or has no use for: the
- * hosted build's own facts and its address, the code view, which it has no patches for, the command
+ * hosted build's own facts and its address, Escape while the hosted build has a dialog or the
+ * switcher over the reader (`isOverlayClosed`), the code view, which it has no patches for, the command
  * menu, which it does not draw, the presence socket and the local trace's polls.
  */
 const isOutsidePlannedReader = Message.isAnyOf([

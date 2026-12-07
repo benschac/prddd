@@ -248,6 +248,7 @@ const cardView = (
   isSelectionOverLimit: boolean,
   notes: Notes,
   openedNotes: Record.ReadonlyRecord<string, boolean>,
+  canCopyLink: boolean,
 ) => {
   const maybeHovered = Option.fromUndefinedOr(hovered);
   const maybeActive = Option.fromUndefinedOr(active);
@@ -306,18 +307,20 @@ const cardView = (
             h.span.class("card-arrow").attr("aria-hidden", "true").children("›"),
           ),
           // Beside the header, not in it: a button holds no button.
-          h.div
-            .class("card-copy")
-            .children(
+          h.div.class("card-copy").children(
+            canCopyLink &&
               copyButtonView(h, maybeCopiedLink, sectionPathOf(section.id), "Copy link"),
-              Option.getOrUndefined(
-                Option.map(
+            Option.getOrUndefined(
+              Option.map(
+                Option.filter(
                   passageButtonFor(selectedSection, isSelectionOverLimit, section.id),
-                  (passage) => copyPassageView(h, passage),
+                  () => canCopyLink,
                 ),
+                (passage) => copyPassageView(h, passage),
               ),
-              noteMarkerView(h, section.id, atSection(notes, section.id), openedNotes),
             ),
+            noteMarkerView(h, section.id, atSection(notes, section.id), openedNotes),
+          ),
           cardCostListView(
             h,
             section.id,
@@ -434,6 +437,8 @@ export const specPaneView = (
   isSelectionOverLimit: boolean,
   notes: Notes = NO_NOTES,
   openedNotes: Record.ReadonlyRecord<string, boolean> = NO_OPENED,
+  /** Whether a link opens what it names here: the hosted app's addresses do not open a step yet. */
+  canCopyLink = true,
 ) =>
   Option.match(maybeCurrent, {
     onNone: () => paneView(h, "none", []),
@@ -481,6 +486,7 @@ export const specPaneView = (
                     selectedSection === section.id && isSelectionOverLimit,
                     notes,
                     openedNotes,
+                    canCopyLink,
                   ),
                 ),
                 straysView(

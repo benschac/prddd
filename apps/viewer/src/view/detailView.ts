@@ -26,6 +26,7 @@ import { neededByOf, ranOf, relationsOf, statusWordOf } from "../reader.ts";
 import { Node, itemsOfTask, judgmentsOf, nodeKeyOf, sectionTitleOf } from "../trace.ts";
 import { dotView, labelView, tagView } from "../ui/marks.ts";
 import { copyButtonView } from "./copyLinkView.ts";
+import { CODE_NOT_AVAILABLE, LOCAL_CODE, commitCountOf, type CodeAccess } from "../codeAccess.ts";
 import { usageBlockView } from "./costView.ts";
 import { prdReferenceMessageOf, prdReferenceOf, prdReferenceView } from "./referenceView.ts";
 import { summaryContentOf } from "./specPaneView.ts";
@@ -81,7 +82,8 @@ export const judgmentsView = (h: Html.H<Message>, trace: Trace, node: Node) =>
 const EVENT_SIZE = 20;
 
 /** A task's events, of which only those near the drawer's visible part are in the page. */
-export const eventsView = (h: Html.H<Message>, task: TraceTask) =>
+/** A task's events, with who wrote each one when the plan names them. */
+export const eventsView = (h: Html.H<Message>, task: TraceTask, isActorKnown = true) =>
   h.section.attr("data-drawer-part", "events").children(
     h.h3("Events"),
     VirtualList(h, {
@@ -101,7 +103,11 @@ export const eventsView = (h: Html.H<Message>, task: TraceTask) =>
                       .attr("value", `${index + 1}`),
                     index,
                   })
-                  .children(`${event.status} ${DateTime.formatIso(event.ts)} ${event.actor}`),
+                  .children(
+                    isActorKnown
+                      ? `${event.status} ${DateTime.formatIso(event.ts)} ${event.actor}`
+                      : `${event.status} ${DateTime.formatIso(event.ts)}`,
+                  ),
               ),
             ),
           ),
@@ -181,6 +187,8 @@ const stepLabelOf = (trace: Trace, node: DetailNode): string =>
  * link up to that step.
  */
 export interface DetailCopy {
+  /** Whether a link opens what it names here: the hosted app's addresses do not open a step yet. */
+  readonly canCopyLink: boolean;
   readonly maybeCopied: Option.Option<string>;
   readonly trailPaths: ReadonlyArray<string>;
 }
@@ -210,8 +218,9 @@ const trailView = (h: Html.H<Message>, trace: Trace, trail: Trail, copy: DetailC
             Array.prepend(
               // A thread has no link of the plan's: each of its comments copies its own.
               Array.map(
-                Array.flatMap(Array.fromOption(planNodeOf(node)), () =>
-                  Array.fromOption(Array.get(copy.trailPaths, index)),
+                Array.flatMap(
+                  Array.fromOption(Option.filter(planNodeOf(node), () => copy.canCopyLink)),
+                  () => Array.fromOption(Array.get(copy.trailPaths, index)),
                 ),
                 (path) => copyButtonView(h, copy.maybeCopied, path, "Copy link"),
               ),
@@ -237,13 +246,23 @@ const trailView = (h: Html.H<Message>, trace: Trace, trail: Trail, copy: DetailC
 const headingView = (h: Html.H<Message>, title: string) =>
   h.h2.id(DETAIL_HEADING_ID).attr("tabindex", "-1").children(title);
 
-/** What the detail panel says of a task's code where there is no source for its patches. */
-export const CODE_NOT_AVAILABLE = "The code is not available on the hosted app yet.";
-
-/** A task's commits, listed by subject, where they cannot be opened. */
-const commitListView = (h: Html.H<Message>, task: TraceTask) =>
+/**
+ * A task's commits where they cannot be opened: listed by subject, or, for a plan that carries
+ * only their count, counted.
+ */
+const commitListView = (h: Html.H<Message>, task: TraceTask, count: number) =>
   Array.match(task.commits, {
-    onEmpty: () => [],
+    onEmpty: () =>
+      count === 0
+        ? []
+        : [
+            partView(
+              h,
+              "commits",
+              "Commits",
+              h.p.attr("data-detail-commit-count", `${count}`).children(countText(count, "commit")),
+            ),
+          ],
     onNonEmpty: (commits) => [
       partView(
         h,
@@ -586,7 +605,7 @@ const taskView = (
   approvals: ApprovalsOf,
   isCostOpen: boolean,
   notes: Notes,
-  isCodeAvailable: boolean,
+  code: CodeAccess,
 ): View.Children<Message, never> => {
   const ran = ranOf(task);
   const taskNotes = ofTask(notes, task.id);
@@ -627,12 +646,15 @@ const taskView = (
       Array.isReadonlyArrayNonEmpty(taskNotes) &&
         partView(h, "notes", "Notes", notesListView(h, taskNotes)),
     ],
-    isCodeAvailable
+    code.isCodeAvailable
       ? Array.flatten([
           [commitsView(h, task), codePartView(h, task, patches, diffStyle, notes)],
           sessionPartView(h, task, sessions),
         ])
-      : Array.append(commitListView(h, task), codeNotAvailableView(h)),
+      : Array.append(
+          commitListView(h, task, commitCountOf(code.counted, task)),
+          codeNotAvailableView(h),
+        ),
     [
       tracesView(h, trace, task),
       partView(
@@ -641,7 +663,7 @@ const taskView = (
         "Files the plan expects",
         h.ul(Array.map(task.files, (file) => h.li(h.code(file)))),
       ),
-      eventsView(h, task),
+      eventsView(h, task, code.isActorKnown),
       judgmentsView(h, trace, taskNode(task.id)),
     ],
   ]);
@@ -738,7 +760,7 @@ const bodyOf = (
   isCostOpen: boolean,
   notes: Notes,
   threads: ThreadsOf,
-  isCodeAvailable: boolean,
+  code: CodeAccess,
 ): View.Children<Message, never> =>
   DetailNode.match(node, {
     draft: ({ id }) => threads.draft(id),
@@ -760,7 +782,7 @@ const bodyOf = (
               approvals,
               isCostOpen,
               notes,
-              isCodeAvailable,
+              code,
             ),
         },
       ),
@@ -774,7 +796,7 @@ const withHeadingCopy = (
   h: Html.H<Message>,
   body: View.Children<Message, never>,
   node: DetailNode,
-  maybeCopied: Option.Option<string>,
+  copy: DetailCopy,
 ): View.Children<Message, never> =>
   Array.matchLeft(body, {
     onEmpty: () => [],
@@ -782,8 +804,12 @@ const withHeadingCopy = (
       Array.prepend(
         Array.prependAll(
           rest,
-          Array.map(Array.fromOption(Result.getSuccess(trailStepOf(node))), (step) =>
-            copyButtonView(h, maybeCopied, pathOfLink([step]), "Copy link"),
+          Array.map(
+            Array.filter(
+              Array.fromOption(Result.getSuccess(trailStepOf(node))),
+              () => copy.canCopyLink,
+            ),
+            (step) => copyButtonView(h, copy.maybeCopied, pathOfLink([step]), "Copy link"),
           ),
         ),
         heading,
@@ -809,8 +835,8 @@ export const detailView = (
   isCostOpen = false,
   notes: Notes = NO_NOTES,
   threads: ThreadsOf = NO_THREADS,
-  /** Whether there is a source for the task's patches and sessions; the hosted build has none yet. */
-  isCodeAvailable = true,
+  /** What the reader can show of the code: the hosted build has no source for patches yet. */
+  code: CodeAccess = LOCAL_CODE,
 ) => {
   const node = Array.lastNonEmpty(trail);
   return h.aside
@@ -876,10 +902,10 @@ export const detailView = (
               isCostOpen,
               notes,
               threads,
-              isCodeAvailable,
+              code,
             ),
             node,
-            copy.maybeCopied,
+            copy,
           ),
         ),
     );

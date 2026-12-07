@@ -199,6 +199,8 @@ interface Markup {
   readonly openedNotes: Record.ReadonlyRecord<string, boolean>;
   /** Whether the person may start a thread: signed in, with comment access. */
   readonly canComment: boolean;
+  /** Whether a link opens what it names here: the hosted app's addresses do not open a step yet. */
+  readonly canCopyLink: boolean;
   /** The comment threads of the PRD, and the stretches of the text they are about. */
   readonly threaded: Record.ReadonlyRecord<string, ReadonlyArray<ThreadedRange>>;
   readonly threads: ReadonlyArray<ThreadView>;
@@ -302,14 +304,16 @@ const statementIdView = (
 ): Rendered<Message> => {
   const path = pathOfLink([{ id, kind: "statement" }]);
   return [
-    h.button
-      .attr("type", "button")
-      .class("prd-id statement-id")
-      .attr("data-statement-id", id)
-      .attr("aria-label", `Copy the link to the statement ${id}`)
-      .attr("title", "Copy the statement's link")
-      .on("click", Message.ClickedCopyLink({ path }))
-      .children(Option.contains(markup.maybeCopiedLink, path) ? "copied" : id),
+    markup.canCopyLink
+      ? h.button
+          .attr("type", "button")
+          .class("prd-id statement-id")
+          .attr("data-statement-id", id)
+          .attr("aria-label", `Copy the link to the statement ${id}`)
+          .attr("title", "Copy the statement's link")
+          .on("click", Message.ClickedCopyLink({ path }))
+          .children(Option.contains(markup.maybeCopiedLink, path) ? "copied" : id)
+      : h.span.class("prd-id statement-id").attr("data-statement-id", id).children(id),
   ];
 };
 
@@ -482,9 +486,14 @@ const statusLineView = (
               .children(dotView(h, status), statusLineText(status, countsOf(markup.trace, id))),
             linksButtonView(h, markup, id, "btn links-button"),
             // The pinned section's link, up to its step: the passage when one replaced the section.
-            isPinned && copyButtonView(h, maybeCopiedLink, pinnedPath, "Copy link"),
+            isPinned &&
+              markup.canCopyLink &&
+              copyButtonView(h, maybeCopiedLink, pinnedPath, "Copy link"),
             Option.getOrUndefined(
-              Option.map(maybePassageButton, (button) => copyPassageView(h, button)),
+              Option.map(
+                Option.filter(maybePassageButton, () => markup.canCopyLink),
+                (button) => copyPassageView(h, button),
+              ),
             ),
           ),
         ],
@@ -556,11 +565,12 @@ const identityViews = (
   maybeCopiedLink: Option.Option<string>,
   search: NodeSearch,
   readers: ReadonlyArray<SectionReader>,
+  canCopyLink: boolean,
 ) =>
   Array.appendAll(
     [
       idButtonView(h, id, isCopied, search),
-      copyButtonView(h, maybeCopiedLink, sectionPathOf(id), "Copy link"),
+      canCopyLink && copyButtonView(h, maybeCopiedLink, sectionPathOf(id), "Copy link"),
     ],
     readersView(h, id, readers),
   );
@@ -663,6 +673,7 @@ const headerView = (
                 maybeCopiedLink,
                 searchOf(id),
                 readers,
+                markup.canCopyLink,
               ),
             ),
             headingNotesView(h, markup, section.id),
@@ -768,6 +779,7 @@ const sectionView = (
                   maybeCopiedLink,
                   search,
                   readers,
+                  markup.canCopyLink,
                 ),
               ),
               headingNotesView(h, markup, section.id),
@@ -838,6 +850,7 @@ const prdBodyView = (
   openedNotes: Record.ReadonlyRecord<string, boolean>,
   threads: ReadonlyArray<ThreadView>,
   canComment: boolean,
+  canCopyLink: boolean,
 ) => {
   const maybeCurrent = Option.fromUndefinedOr(current);
   const maybeCopied = Option.fromUndefinedOr(copied);
@@ -845,6 +858,7 @@ const prdBodyView = (
   const maybeActive = Option.fromUndefinedOr(active);
   const markup: Markup = {
     canComment,
+    canCopyLink,
     docLinks,
     document: documentOf(trace.prd.markdown),
     isLinksTransitive,
@@ -941,6 +955,8 @@ export const prdPaneView = (
   openedNotes: Record.ReadonlyRecord<string, boolean> = NO_OPENED,
   threads: ReadonlyArray<ThreadView> = NO_THREAD_LIST,
   canComment = false,
+  /** Whether a link opens what it names here: the hosted app's addresses do not open a step yet. */
+  canCopyLink = true,
 ) =>
   h.div
     .attr("role", "region")
@@ -983,6 +999,7 @@ export const prdPaneView = (
         openedNotes,
         threads,
         canComment,
+        canCopyLink,
       ),
       footer,
     );

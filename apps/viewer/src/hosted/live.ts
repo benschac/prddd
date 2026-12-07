@@ -45,6 +45,7 @@ import {
 import { guard, isOpenAt, isReadable } from "./guard.ts";
 import { HostedMessage } from "./message.ts";
 import { Account, type HostedModel } from "./model.ts";
+import { planRefreshed } from "./planSource.ts";
 import { prdTraceOf } from "./prdTrace.ts";
 import { HostedRoute } from "./route.ts";
 
@@ -443,6 +444,8 @@ const applied = (hosted: HostedModel, document: string, message: RoomMessage): S
           discussion: (discussion) => threadReceived(discussion, document, thread),
         }),
       }),
+      // A new upload of the plan: the reader that shows it asks for it again.
+      trace: () => planRefreshed(hosted, document),
       visibility: ({ visibility }) => ({
         commands: [],
         hosted: viewChanged(hosted, document, (view) =>
@@ -450,7 +453,7 @@ const applied = (hosted: HostedModel, document: string, message: RoomMessage): S
         ),
       }),
     }),
-    // The trace, an event, an approval and who is reading are for the screens that show them.
+    // An event, an approval and who is reading are for the screens that show them.
     Match.orElse((): Step => ({ commands: [], hosted })),
   );
 
