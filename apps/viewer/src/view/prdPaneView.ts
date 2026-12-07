@@ -458,6 +458,12 @@ const commentsRowView = (
             : [],
         );
 
+/** The passage button, when this reader copies links: a hosted reader copies none. */
+const copyablePassageOf = (
+  markup: Markup,
+  maybePassageButton: Option.Option<PassageButton>,
+): Option.Option<PassageButton> => Option.filter(maybePassageButton, () => markup.canCopyLink);
+
 /**
  * A coverage note as text, or the status line as a button that pins the section. The pinned
  * section's row also copies the link up to its step.
@@ -490,9 +496,8 @@ const statusLineView = (
               markup.canCopyLink &&
               copyButtonView(h, maybeCopiedLink, pinnedPath, "Copy link"),
             Option.getOrUndefined(
-              Option.map(
-                Option.filter(maybePassageButton, () => markup.canCopyLink),
-                (button) => copyPassageView(h, button),
+              Option.map(copyablePassageOf(markup, maybePassageButton), (button) =>
+                copyPassageView(h, button),
               ),
             ),
           ),
@@ -503,7 +508,7 @@ const statusLineView = (
       const covered = h.p.class("prd-covnote").attr("data-coverage", status).children(note);
       // A selection in a section with a coverage note puts its button in a row under the note.
       return [
-        Option.match(maybePassageButton, {
+        Option.match(copyablePassageOf(markup, maybePassageButton), {
           onNone: () => covered,
           onSome: (button) =>
             h.div.class("prd-pinrow").children(covered, copyPassageView(h, button)),

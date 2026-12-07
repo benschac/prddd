@@ -6,7 +6,7 @@ import {
   RoomMessage,
   SharedTrace,
 } from "@prddd/contract/hosted";
-import { PrdSectionId, type TaskStatus, type TraceTask } from "@prddd/contract";
+import { PrdSectionId, SectionId, type TaskStatus, type TraceTask } from "@prddd/contract";
 import { Subscription } from "@effect/ui";
 import { HtmlScene } from "@effect/ui/html/testing";
 import { it } from "@effect/vitest";
@@ -331,6 +331,32 @@ it.effect("the hosted reader draws no control it cannot answer: no search and no
       s.expect(both(data("statement-id"), byRole("button"))).toBeAbsent();
     }),
   ),
+);
+
+it.effect(
+  "a passage selected in the hosted reader offers no link to copy, under a note or not",
+  () =>
+    inHostedBuild(
+      Effect.gen(function* () {
+        const s = yield* opened(viewOf(true));
+        s.resolve(LoadPlanSource.make({ document: DOCUMENT }), planLoaded(Option.some(SHARED)));
+        showsThePlan(s);
+        // prd.goal is context, so its row is a coverage note; prd.prddd-mvp is a status line.
+        s.subscription(
+          "selection",
+          Message.SelectedPassage({ quote: "stack manifest", section: SectionId.make("prd.goal") }),
+        );
+        s.expect(data("copy-passage")).toBeAbsent();
+        s.subscription(
+          "selection",
+          Message.SelectedPassage({
+            quote: "shared workspace",
+            section: SectionId.make("prd.prddd-mvp"),
+          }),
+        );
+        s.expect(data("copy-passage")).toBeAbsent();
+      }),
+    ),
 );
 
 /** A section of the demo PRD with a task that has commits among its evidence. */
