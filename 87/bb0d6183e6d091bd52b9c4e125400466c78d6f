@@ -1,0 +1,26 @@
+apps/viewer/test/hosted/plan-reader.scene.test.ts
+  s_580b87e7a49921::t_aa18714e14af91 9
+  s_580b87e7a49921::t_d1037ff0cb3ea1 336-361
+apps/viewer/src/view/prdPaneView.ts
+  s_580b87e7a49921::t_9202b3cb847d17 511
+  s_580b87e7a49921::t_6c48cea1e6369b 499-500
+  s_580b87e7a49921::t_b58b9fe5aa527e 461-466
+apps/viewer/src/hosted/prdTrace.ts
+  s_580b87e7a49921::t_810f12343890fd 99-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87bb0d6183e6d091bd52b9c4e125400466c78d6f",
+  "prompts": {},
+  "sessions": {
+    "s_580b87e7a49921": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f2a4cfa3-d10a-498f-be78-0375bfb5b153",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
