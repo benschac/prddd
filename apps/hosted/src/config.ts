@@ -146,6 +146,24 @@ export const presentSecret = Schema.is(
   Schema.String.check(Schema.makeFilter((s: string) => String.isNonEmpty(String.trim(s)))),
 );
 
+/**
+ * The GitHub OAuth app's credentials, held as `Redacted` from here on, or none when no app is configured.
+ * A blank value is unset, and a `local-only-` one is a local run's stand-in that GitHub would refuse.
+ */
+export const githubCredentials = (raw: {
+  readonly GITHUB_CLIENT_ID: string;
+  readonly GITHUB_CLIENT_SECRET: string;
+}) =>
+  presentSecret(raw.GITHUB_CLIENT_ID) &&
+  presentSecret(raw.GITHUB_CLIENT_SECRET) &&
+  !String.startsWith(LOCAL_ONLY_PREFIX)(raw.GITHUB_CLIENT_ID) &&
+  !String.startsWith(LOCAL_ONLY_PREFIX)(raw.GITHUB_CLIENT_SECRET)
+    ? Option.some({
+        clientId: Redacted.make(raw.GITHUB_CLIENT_ID),
+        clientSecret: Redacted.make(raw.GITHUB_CLIENT_SECRET),
+      })
+    : Option.none();
+
 /** The settings that hold a secret, which a local run fills with a `local-only-` value. */
 const SECRET_SETTINGS = [
   "AUTH_SECRET",
