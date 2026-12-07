@@ -1,0 +1,7 @@
+diff --git a/side.txt b/side.txt
+new file mode 100644
+index 0000000..019baac
+--- /dev/null
++++ b/side.txt
+@@ -0,0 +1 @@
++from the side

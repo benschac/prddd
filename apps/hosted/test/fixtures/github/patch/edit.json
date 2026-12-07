@@ -1,0 +1,13 @@
+{
+  "sha": "7a322e962f90330c91ae01e7a3965765ac641581",
+  "commit": {
+    "author": {
+      "name": "Ada Lovelace",
+      "email": "ada@example.test",
+      "date": "2026-12-03T08:00:01Z"
+    },
+    "message": "Move the notes and greet the world\n\nThe second paragraph says why.\n\n    an indented line\nA trailer: with a colon"
+  },
+  "parents": [{ "sha": "52b4337724594583efebe17a64cd1a989ea2b380" }],
+  "files": [{ "filename": "docs/notes.txt" }, { "filename": "greet.txt" }]
+}

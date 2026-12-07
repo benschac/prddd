@@ -1,0 +1,13 @@
+{
+  "sha": "52b4337724594583efebe17a64cd1a989ea2b380",
+  "commit": {
+    "author": {
+      "name": "Ada Lovelace",
+      "email": "ada@example.test",
+      "date": "2026-12-01T09:30:00Z"
+    },
+    "message": "Add notes and a greeting"
+  },
+  "parents": [],
+  "files": [{ "filename": "greet.txt" }, { "filename": "notes.txt" }]
+}

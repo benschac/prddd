@@ -1,0 +1,19 @@
+diff --git a/notes.txt b/docs/notes.txt
+similarity index 82%
+rename from notes.txt
+rename to docs/notes.txt
+index b566061..2019eda 100644
+--- a/notes.txt
++++ b/docs/notes.txt
+@@ -4,3 +4,4 @@ three
+ four
+ five
+ six
++seven
+diff --git a/greet.txt b/greet.txt
+index ce01362..94954ab 100644
+--- a/greet.txt
++++ b/greet.txt
+@@ -1 +1,2 @@
+ hello
++world

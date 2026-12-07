@@ -1,0 +1,19 @@
+diff --git a/greet.txt b/greet.txt
+new file mode 100644
+index 0000000..ce01362
+--- /dev/null
++++ b/greet.txt
+@@ -0,0 +1 @@
++hello
+diff --git a/notes.txt b/notes.txt
+new file mode 100644
+index 0000000..b566061
+--- /dev/null
++++ b/notes.txt
+@@ -0,0 +1,6 @@
++one
++two
++three
++four
++five
++six

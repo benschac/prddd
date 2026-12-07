@@ -65,6 +65,22 @@ const waitOf = Effect.fn("waitOf")(function* (
   };
 });
 
+/** When the shared budget reopens, none when it is open now. */
+export const closedUntil = Effect.fn("closedUntil")(function* () {
+  const sql = yield* D1Client.D1Client;
+  const now = yield* DateTime.now;
+  const stored = yield* sql`select until from github_budget where id=${BUDGET_ID}`.pipe(
+    Effect.flatMap(Schema.decodeUnknownEffect(Schema.Array(Row))),
+    Effect.orDie,
+  );
+  return Option.filter(
+    Option.flatMap(Array.head(stored), (row) =>
+      Option.flatMap(Option.fromNullOr(row.until), DateTime.make),
+    ),
+    (until) => DateTime.isGreaterThan(until, now),
+  );
+});
+
 /**
  * Passes `send` through the shared budget. A `until` in the future in D1 fails the call with
  * `RateLimited` and `send` does not run. A response that says the budget is spent moves `until` later,
@@ -74,17 +90,8 @@ export const withBudget = Effect.fn("withBudget")(function* <E, R>(
   send: Effect.Effect<HttpClientResponse.HttpClientResponse, E, R>,
 ) {
   const sql = yield* D1Client.D1Client;
-  const before = yield* DateTime.now;
-  const stored = yield* sql`select until from github_budget where id=${BUDGET_ID}`.pipe(
-    Effect.flatMap(Schema.decodeUnknownEffect(Schema.Array(Row))),
-    Effect.orDie,
-  );
-  const closed = Option.flatMap(Array.head(stored), (row) =>
-    Option.flatMap(Option.fromNullOr(row.until), DateTime.make),
-  );
-  if (Option.isSome(closed) && DateTime.isGreaterThan(closed.value, before)) {
-    return yield* new RateLimited({ until: closed.value });
-  }
+  const closed = yield* closedUntil();
+  if (Option.isSome(closed)) return yield* new RateLimited({ until: closed.value });
   const answered = yield* send;
   const after = yield* DateTime.now;
   const { response, until } = yield* waitOf(answered, after);
