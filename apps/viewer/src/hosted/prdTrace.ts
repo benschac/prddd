@@ -90,16 +90,16 @@ const sharedTaskOf = (task: (typeof SharedTrace.Type)["tasks"][number]): TraceTa
   Struct.assign(task, { attempts: [], terminal: false, usage: NO_USAGE, usageEvents: [] });
 
 /**
- * A public task as the reader's task. Its commits are a count, and its files, worktree, events and
- * statements are not sent, so each is empty: the reader shows none of them, and no code.
- */
-/**
  * A public event as the trace holds one: what it permits, decoded as an event that names no actor,
  * which the schema reads as the orchestrator's. The reader of a public plan shows no actor.
  */
 const statusEventOf = (event: PublicEvent): Option.Option<StatusEvent> =>
   Schema.decodeOption(StatusEvent)(Schema.encodeSync(PublicEvent)(event));
 
+/**
+ * A public task as the reader's task. Its commits are a count, and its files, worktree and
+ * statements are not sent, so each is empty: the reader shows none of them, and no code.
+ */
 const publicTaskOf = (task: PublicTask): TraceTask => ({
   attempts: [],
   branch: task.branch,
