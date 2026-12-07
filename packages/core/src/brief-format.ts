@@ -115,7 +115,7 @@ const trailerLinesOf = (task: Pick<TraceTask, "id" | "specSections">): ReadonlyA
 const NO_STATEMENT = "Done when: no statement names this task.";
 const NONE_PROVED_HERE =
   "Done when: none of these statements is proved by this task's spec sections; its spec section's tests are what it must pass.";
-const SERVES = "Serves (proved by later tasks):";
+const SERVES = "Serves (proved by other spec sections):";
 
 /**
  * Whether one of `task`'s spec sections has a test that proves `statement`. A test ID is its
