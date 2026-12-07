@@ -1,0 +1,36 @@
+apps/hosted/test/cloudflare-sign-in.test.ts
+  s_81d3b818d5fdee::t_e9bae082f04fc2 21,586-597,601,603-611,613-640
+  s_81d3b818d5fdee::t_acaac694e2fd71 585,598-600,602,612,641-642
+  s_81d3b818d5fdee::t_ae688412082cad 643-644
+apps/hosted/src/auth.ts
+  s_81d3b818d5fdee::t_c25261a685c653 302
+  s_81d3b818d5fdee::t_26d6a99ffb014c 240-246
+  s_81d3b818d5fdee::t_5850120b2deff7 300,304
+  s_81d3b818d5fdee::t_f387be23104f47 310-311
+  s_81d3b818d5fdee::t_2cf578202845f8 312
+  s_dd2462b395241a::t_9a66137f386b0e 239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2835ce845401c5f36860d60857373f821de69f17",
+  "prompts": {},
+  "sessions": {
+    "s_81d3b818d5fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50d335ac-3737-4b5f-a56d-beb3800d495a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    },
+    "s_dd2462b395241a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24da8-625a-7df3-85b7-0c97cec41324",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
