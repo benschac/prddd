@@ -1,0 +1,34 @@
+README.md
+  s_e619420ab622e4::t_3b08469c3450ca 5,10-15,17-82,104-112,125-137,142-145,152-158,173-201,214-218,241,264,281,286-288,308,310-314
+  s_e619420ab622e4::t_1388552e7a7e7b 6-8
+  s_e619420ab622e4::t_edb95ab0c25a49 122
+  s_e619420ab622e4::t_12711dd2ce0ce7 83-103,113-121,123-124,138-141,146-151,159-172,202-213,290-306
+  s_152e5b7743a51c::t_15b2c6c2e202a2 307
+VISION.md
+  s_e619420ab622e4::t_01ee1472b84b13 100-102
+  s_e619420ab622e4::t_053897d4cd19ca 10-15,18-21,26-37,41,50-65,69,71-72,81-85,91-92,97-99,107-108,121-123,147-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "15bfbd16fa2fede73281f1522225c541378f0774",
+  "prompts": {},
+  "sessions": {
+    "s_152e5b7743a51c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e3a99bef-6659-4fab-9ced-cfe6786ceb03",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    },
+    "s_e619420ab622e4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df5397ec-2554-4839-9929-e1a8fadfe824",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
