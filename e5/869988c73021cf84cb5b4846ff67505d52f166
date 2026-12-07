@@ -1,0 +1,77 @@
+apps/viewer/src/hosted/view/documentView.ts
+  s_01ed2f5819118b::t_1c35369e5e2407 14
+  s_01ed2f5819118b::t_70984c3359afdb 59-62,68-89,91-93
+  s_01ed2f5819118b::t_281d0f2694b4e3 63-67
+  s_01ed2f5819118b::t_a0d0421b9737f7 4
+  s_01ed2f5819118b::t_5297f91b5b3c71 115-116
+  s_01ed2f5819118b::t_72fffcc67d371e 161-162
+  s_01ed2f5819118b::t_c2de00080ff1a8 143-160,165-175,185
+  s_01ed2f5819118b::t_6098d9a0f7f458 192
+  s_01ed2f5819118b::t_f2d5971ea719cc 90
+  s_01ed2f5819118b::t_c4e40c2851fa7c 23
+  s_01ed2f5819118b::t_6cb93742dd137c 8
+  s_01ed2f5819118b::t_490e3f33da6757 2
+  s_ed2c0d862365bf::t_3c4691cdbffb3e 163,176-184,186
+apps/viewer/src/hosted/view/topbarView.ts
+  s_01ed2f5819118b::t_43073772d6df3b 1
+  s_01ed2f5819118b::t_1167bc83316830 27-28
+  s_01ed2f5819118b::t_a698ba45e02258 34
+  s_01ed2f5819118b::t_4c581a22f6d43c 15-16,19-21,26,29-33,35
+  s_01ed2f5819118b::t_c2724d405c1339 22-25
+apps/viewer/src/ui/components.css
+  s_01ed2f5819118b::t_effff249b34a3e 1881-1885
+  s_01ed2f5819118b::t_44708b1d8a85ea 45-53
+apps/viewer/src/hosted/view/shellView.ts
+  s_01ed2f5819118b::t_4fecaa92b068ac 175-177,183,185-190
+  s_01ed2f5819118b::t_f15745ba3c3807 184
+  s_01ed2f5819118b::t_e9c51fc1c3be8f 14
+apps/viewer/src/view/topBarView.ts
+  s_01ed2f5819118b::t_a9dc57f3783d48 86-87,89-95
+  s_01ed2f5819118b::t_839f54b979e784 117
+  s_01ed2f5819118b::t_afe295d3852a48 2
+apps/viewer/test/hosted/plan-source.scene.test.ts
+  s_01ed2f5819118b::t_a8b2c90c51708f 194-202
+  s_01ed2f5819118b::t_4d60112e08571d 203-207
+apps/viewer/src/hosted/view/planSourceView.ts
+  s_01ed2f5819118b::t_2ce104807d1d3c 36-40,46
+  s_01ed2f5819118b::t_859f1f5e60b477 62-63
+apps/viewer/test/hosted/plan-reader.scene.test.ts
+  s_01ed2f5819118b::t_88e97a10b266cc 229,245
+  s_01ed2f5819118b::t_b91d7e0f64d5c6 222-228,230-244,246-253
+  s_01ed2f5819118b::t_8836fda3a68cdc 221
+apps/viewer/src/view/readerView.ts
+  s_01ed2f5819118b::t_03ffa72fca8560 384,390
+  s_01ed2f5819118b::t_d1bb1da4d774d8 108-111,117-121,124
+  s_01ed2f5819118b::t_c0a5c6e7b48df3 137-138
+  s_01ed2f5819118b::t_21c28c5b809947 308-309
+.prddd/spec.json
+  s_01ed2f5819118b::t_c4a25d3fab8082 52254,52314,52453,57853-57857,57976,57992
+.prddd/spec.md
+  s_01ed2f5819118b::t_a6fb9246589405 8442,9391
+apps/viewer/src/demo-trace.json
+  s_01ed2f5819118b::t_ae62ff718d7ac2 4497,5857,5861,5865,5869,5881,5885,5938,11458,35017,35371,40244,50709-50734,50749,50754-50799,50812,50814,50839-50864,50879,50884-50926,50940-50941,51206-51231,51246,51251-51295,51309-51310,51445-51470,51485,51490-51522,51536,51596,51652,51769
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e5869988c73021cf84cb5b4846ff67505d52f166",
+  "prompts": {},
+  "sessions": {
+    "s_01ed2f5819118b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a455a6f-6465-40b6-9e7e-92420886293e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    },
+    "s_ed2c0d862365bf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c2f6-3235-7e31-b3e7-bb45bf5a75d4",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
