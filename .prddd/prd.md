@@ -94,6 +94,24 @@ Done when:
 - After `prd connect sync` from a checkout, the hosted PRD shows the same spec sections and the same tasks with the same statuses; when the connected repository is public and code sharing permits it, it also shows the same diff for a landed task as `prd serve` shows from that checkout. {#prd.launch.whole-plan#v1}
 - A sync after a task lands and the spec is edited sends both changes at once, and reloading the hosted PRD shows the landed task and the edited spec section. {#prd.launch.whole-plan#v2}
 
+### Private code from a teammate's checkout {#prd.launch.private-code}
+
+- A hosted PRD connected to a private repository shows its diffs from a checkout that already has them. While a teammate runs `prd connect sync --watch` in a checkout of that repository, the room asks that process for a commit's patch when a reader opens a diff, and the process answers with the same patch `prd serve` would show. The reader needs no checkout, no GitHub account and no GitHub App, and prddd needs no access to the repository.
+- The room asks only for a reader the PRD's code-sharing permission allows, and refuses anyone else before asking. A teammate can turn answering off in `.prddd/config.json`, and then their process sends no code.
+- With no connected checkout online, or none that has the commit, the diff pane says the code is not available right now and that it comes from a teammate's running `prd connect`, and shows no diff. A partial patch is labelled, never shown as complete.
+- prddd never stores private code. A relayed patch passes through the room's Worker to the reader's browser and is written to no storage, no cache and no log, and the response is sent `Cache-Control: no-store`.
+- A team does not have to take that on trust:
+  - The Worker's source is public. A page on `docs.prddd.com`, "What prddd stores", lists what the hosted service holds for a private repository and what it never holds, and links to the code that relays a patch and to the test that checks it.
+  - A test opens a private diff through the room, then searches every store the Worker has, D1, R2, Durable Object storage, the Cache API and its logs, and fails if any line of the patch is in one.
+- Public repositories keep reading code from GitHub (see `prd.code-view.github`). Sessions are not relayed this way yet.
+
+Done when:
+
+- With a teammate's `prd connect sync --watch` running in a checkout of a private repository, a collaborator on another machine, with no checkout, opens a landed task on the hosted PRD and sees its diff. {#prd.launch.private-code#v1}
+- With no connected checkout online, the same diff pane says the code is not available right now and that it comes from a teammate's running `prd connect`, and shows no diff. {#prd.launch.private-code#v2}
+- After a private diff has been shown, the room's Durable Object storage, R2, D1, the Cache API and the Worker's logs hold no line of it, and its response carried `Cache-Control: no-store`. {#prd.launch.private-code#v3}
+- The "What prddd stores" page on `docs.prddd.com` lists what the hosted service holds for a private repository and links to the code that relays a patch and to the test of `prd.launch.private-code#v3`. {#prd.launch.private-code#v4}
+
 ### Members, guests and agents {#prd.launch.membership}
 
 - Workspace members are regular collaborators. Invitations, acceptance, removal and simple owner/admin/member roles are available in the UI. Whole-PRD access distinguishes reading, commenting and editing; managing access and approving human gates require explicit authority.
@@ -1773,6 +1791,7 @@ How the viewer gets them depends on where it runs:
 - The hosted viewer has no checkout to read. For a public GitHub repository, the room's Worker reads code as `prd.code-view.github` describes, without requiring an App installation, a GitHub sign-in or a personal access token from the reader. prddd's document and code/session permissions still apply; anonymous PRD reading alone does not grant transcript access. Publicly available shared sessions use the same fetching path only when authorized for that audience.
 - Public API requests are authenticated server-side by default. When a person has signed in with GitHub and prddd has a valid OAuth access token, the Worker uses that token: the normal REST allowance is 5,000 requests per hour per user, shared with other requests made on that user's behalf. Signing in alone does not raise the limit; the API request must carry the token.
 - For people signed in through Google or email, anonymous readers authorized for the public material, or anyone without a usable GitHub user token, the Worker uses prddd's OAuth app credentials, as `prd.code-view.github` describes. This grants no private repository access. User access tokens, like the OAuth app secret, stay server-side and never appear in browser responses or logs.
+- A private repository's code is first shown from a teammate's checkout (see `prd.launch.private-code`). The GitHub App below is for a team that wants private code with nobody's checkout online, and comes after it.
 - For a private repository, showing code is optional. The team installs a GitHub App on its personal account or organisation and grants access to selected repositories, with read-only Contents permission and GitHub's required Metadata permission. Connecting one of those repositories to a room explicitly enables its code access; signing in with GitHub alone does not grant it.
 - The Worker uses short-lived installation access tokens scoped to the connected repository. The App's private key and tokens never reach the browser. It passes fetched code and sessions to the browser and writes them to no storage and no log.
 - When a person opens a private diff or session without the required installation or repository access, the pane explains what is missing and offers to install the App or update its repository selection. A person who cannot install it on the organisation is sent to GitHub's request to an owner; prddd shows access as pending until GitHub grants it.
@@ -1932,7 +1951,6 @@ Billing, set aside until there are paid tiers (#410):
 - Judging during a run: before a task starts, and on its diff after it is done.
 - Adapters for Vercel Board and other agent message boards.
 - Notes across rooms, such as every open note for one person, indexed in D1.
-- Code from a signed-in person's own machine: a background process started by `prd connect` sends the hosted viewer the diffs of private or unpushed commits, with no GitHub App. Public code is already read from GitHub (see `prd.code-view.github`).
 - Code and sessions read from GitLab and other git hosts, and sessions encrypted on the machine that made them, for a team that wants a hosted room unable to read them even in passing.
 - A SOC 2 report for the hosted service.
 - [Effect Cluster](https://alchemy.run/cluster/what-is-effect-cluster/) as a later implementation option for durable background work and scheduled cleanup. Workspace and guest invitations already work at launch without depending on this adoption. On Cloudflare its [Durable Object pool](https://alchemy.run/cluster/cloudflare) makes each entity a Durable Object reached over RPC, with its state in memory, so the room itself stays a plain Durable Object with hibernatable WebSockets.
