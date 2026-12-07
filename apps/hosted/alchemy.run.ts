@@ -123,6 +123,8 @@ const publicBindings = {
   PRDDD_AUTH: Config.String("PRDDD_AUTH").pipe(Config.withDefault("github,google,email")),
   PRDDD_BILLING: Config.String("PRDDD_BILLING").pipe(Config.withDefault("managed")),
   PRDDD_SOCIAL_IMAGE: Config.String("PRDDD_SOCIAL_IMAGE"),
+  // Where a signed-out visitor to `/` goes, such as prddd's own public PRD; empty keeps the sign-in screen.
+  PRDDD_HOME: Config.String("PRDDD_HOME").pipe(Config.withDefault("")),
   PRDDD_SUPPORT: Config.String("PRDDD_SUPPORT").pipe(
     Config.withDefault("https://github.com/benschac/prddd/issues"),
   ),

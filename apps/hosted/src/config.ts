@@ -71,6 +71,19 @@ export const LOCAL_ONLY_PREFIX = "local-only-";
 /** The origin a deployment has when it sets none: its domain over HTTPS. */
 export const originFor = (domain: string, explicit: Option.Option<string>) =>
   Option.getOrElse(explicit, () => `https://${domain}`);
+/**
+ * A path on this site, where a signed-out visitor to `/` is sent: one leading slash and never two, so
+ * it cannot name another host, and no whitespace or backslash.
+ */
+export const HomePath = Schema.String.check(Schema.isPattern(/^\/(?!\/)[^\s\\]*$/u));
+
+/** The home path a setting names: an empty value is unset. */
+export const homeOf = (raw: string | undefined): Option.Option<string> =>
+  Option.flatMap(
+    Option.filter(Option.fromUndefinedOr(raw), String.isNonEmpty),
+    Schema.decodeUnknownOption(HomePath),
+  );
+
 export const DeploymentFields = Schema.Struct({
   PRDDD_DOMAIN: Domain,
   PRDDD_STAGE: StageName,
@@ -85,9 +98,10 @@ export const DeploymentFields = Schema.Struct({
   PRDDD_ORIGIN: Schema.optional(Origin),
   PRDDD_MAIL: Schema.optional(MailMode),
   PRDDD_PAYMENTS: Schema.optional(PaymentsMode),
+  PRDDD_HOME: Schema.optional(HomePath),
 });
 /** Every setting a deployment may leave out, which keeps its default. */
-type OptionalFields = "PRDDD_ORIGIN" | "PRDDD_MAIL" | "PRDDD_PAYMENTS";
+type OptionalFields = "PRDDD_ORIGIN" | "PRDDD_MAIL" | "PRDDD_PAYMENTS" | "PRDDD_HOME";
 export type DeploymentInput = Record<
   Exclude<keyof typeof DeploymentFields.Encoded, OptionalFields>,
   string
@@ -212,6 +226,10 @@ export const decodeDeployment = Effect.fn("decodeDeployment")(function* (
     PRDDD_ORIGIN: raw.PRDDD_ORIGIN,
     PRDDD_MAIL: raw.PRDDD_MAIL,
     PRDDD_PAYMENTS: raw.PRDDD_PAYMENTS,
+    // An empty setting is unset: GitHub hands a variable nobody set to the deploy as "".
+    PRDDD_HOME: Option.getOrUndefined(
+      Option.filter(Option.fromUndefinedOr(raw.PRDDD_HOME), String.isNonEmpty),
+    ),
   }).pipe(
     Effect.mapError(() => {
       const field = Array.findFirst(
@@ -283,6 +301,7 @@ export const decodeDeployment = Effect.fn("decodeDeployment")(function* (
     billing: fields.PRDDD_BILLING,
     socialImage: fields.PRDDD_SOCIAL_IMAGE,
     support,
+    home: Option.fromUndefinedOr(fields.PRDDD_HOME),
     operatorToken: Redacted.make(raw.OPERATOR_TOKEN),
   };
 });

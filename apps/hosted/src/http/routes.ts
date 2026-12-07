@@ -13,6 +13,7 @@ import { Auth, AuthenticationLive, AuthRoutes, CloudflareConfirmRoute } from "..
 import { PlanSettings } from "../plans.ts";
 import { Principals } from "../principal.ts";
 import { ViewerAssetsRoute } from "./assets.ts";
+import { HomeRoute } from "./home.ts";
 import { NoStore } from "./caching.ts";
 import { DecodeFailuresLive } from "./decode-failures.ts";
 import { EntitlementsLive } from "./entitlements.ts";
@@ -88,6 +89,7 @@ export const RoutesWithBilling = routesFor(
     DeviceRoutes,
     BackupRoute,
     PublicRoutes.pipe(Layer.provide(Principals.layer)),
+    HomeRoute.pipe(Layer.provide(Principals.layer)),
     WebhookRoute,
     ViewerAssetsRoute,
   ),
