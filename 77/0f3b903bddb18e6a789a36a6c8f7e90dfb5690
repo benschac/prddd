@@ -1,0 +1,57 @@
+apps/hosted/test/fixtures/github/repo-public.json
+  s_152e5b7743a51c::t_1c366ca9d2f89c 1-16
+apps/hosted/src/github/client.ts
+  s_152e5b7743a51c::t_f14adebb39d717 3-53,55-57,59-60,65-68,74-78
+  s_152e5b7743a51c::t_d6fa45eb18a4d2 54,61
+  s_152e5b7743a51c::t_c389eef81147bd 58
+  s_152e5b7743a51c::t_a337d92554918c 72
+  s_152e5b7743a51c::t_75d861a4016d2f 1-2,62-64,69-71,73
+apps/hosted/src/config.ts
+  s_152e5b7743a51c::t_7da8b40e2bcb29 149-158,160-166
+  s_152e5b7743a51c::t_83c2a5ebbef17f 159
+apps/hosted/test/fixtures/github/repo-private.json
+  s_152e5b7743a51c::t_d7af1366fd419b 1-16
+apps/hosted/test/github-client.test.ts
+  s_152e5b7743a51c::t_9aa90986162cfe 1-2,5-16,18-24,35-73,76-77,80-92,97-100,114-160,162-172,175-182,185-186
+  s_152e5b7743a51c::t_aade9b6e1c4495 93-96
+  s_152e5b7743a51c::t_00eafc0bb7ee07 183-184
+  s_152e5b7743a51c::t_0ba2052fbf26e9 74-75,78-79,173-174
+  s_152e5b7743a51c::t_5c76a7fc1dd8a2 25-32,34
+  s_152e5b7743a51c::t_6aa155ee41f055 4
+  s_152e5b7743a51c::t_f0f9c9f97d9419 3
+  s_152e5b7743a51c::t_989b54b85f1231 101-113
+  s_152e5b7743a51c::t_1ffb89e843eeaa 161
+  s_152e5b7743a51c::t_397be7b7ede6a4 17
+  s_152e5b7743a51c::t_847c76d178c91a 33
+apps/hosted/test/fixtures/github/not-found.json
+  s_152e5b7743a51c::t_4abb1544a69a5a 1-5
+apps/hosted/src/d1/migrations/0017_github_repos.sql
+  s_152e5b7743a51c::t_e3233246a97932 1-4
+apps/hosted/src/github/visibility.ts
+  s_152e5b7743a51c::t_c2c67d47be073b 1,3-6,8-22,26-62,64-67,71,77-80,84
+  s_152e5b7743a51c::t_1e876b1a8703cd 23-25
+  s_152e5b7743a51c::t_6812e938bbf265 83
+  s_152e5b7743a51c::t_58a5f212260909 2
+  s_152e5b7743a51c::t_9b2c5d26cec8ce 7
+  s_152e5b7743a51c::t_e8f43796120974 68-70,72-76
+  s_152e5b7743a51c::t_5ad7330b264413 81
+  s_152e5b7743a51c::t_f64997771ef836 63,82,85-86
+apps/hosted/test/backup-restore.test.ts
+  s_152e5b7743a51c::t_766525aeec9c17 717
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "770f3b903bddb18e6a789a36a6c8f7e90dfb5690",
+  "prompts": {},
+  "sessions": {
+    "s_152e5b7743a51c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e3a99bef-6659-4fab-9ced-cfe6786ceb03",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
