@@ -42,6 +42,14 @@ export const routeOfUrl = (url: Url): Option.Option<HostedRoute> =>
 export const homeRouteOf = (path: string): Option.Option<HostedRoute> =>
   Option.filter(HostedRoute.parse(path), HostedRoute.guards.Reader);
 
+/** Whether `route` is the reader `/` shows, which the address bar names as `/`. */
+export const isHomeRoute = (maybeHome: Option.Option<HostedRoute>, route: HostedRoute): boolean =>
+  Option.exists(maybeHome, (home) => pathOfRoute(home) === pathOfRoute(route));
+
+/** The address bar's path for a route: `/` for the home's reader, else the route's own. */
+export const addressOf = (maybeHome: Option.Option<HostedRoute>, route: HostedRoute): string =>
+  isHomeRoute(maybeHome, route) ? "/" : pathOfRoute(route);
+
 /** The route an address names, where `/` is the home's reader when the page has one. */
 export const routeAt = (
   url: Url,

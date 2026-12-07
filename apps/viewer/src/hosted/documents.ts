@@ -31,7 +31,7 @@ import { Guarded, guard, isOpenAt, isReadable } from "./guard.ts";
 import { HostedMessage } from "./message.ts";
 import { Account, type HostedModel } from "./model.ts";
 import { prdTraceOf, slugOfTitle } from "./prdTrace.ts";
-import { HostedRoute, pathOfRoute } from "./route.ts";
+import { isHomeRoute, HostedRoute, pathOfRoute } from "./route.ts";
 
 // WHAT THE PRD LIST AND THE READER OF A HOSTED PRD DO. `update.ts` calls `entered` when a route
 // opens and `documentsUpdated` for each `DocumentsMessage`; nothing else of it is shared.
@@ -651,7 +651,8 @@ export const documentsUpdated = (
 
 /**
  * The PRD arrived: the reader shows it. A `<doc>-<slug>` address whose slug is not the title's is
- * replaced with the one that is, so an old address of a renamed PRD still opens it.
+ * replaced with the one that is, so an old address of a renamed PRD still opens it. The home's
+ * reader keeps the address `/`: only the route it stands for is made canonical.
  */
 const readerOpened = (
   model: Model,
@@ -672,12 +673,14 @@ const readerOpened = (
     maybeReader,
     (route) => route.params.document === canonical.params.document,
   );
+  const isHome = Option.exists(maybeReader, (route) => isHomeRoute(hosted.maybeHome, route));
   const shown = UiStruct.evolve(hosted, {
     documents: (documents) => UiStruct.evolve(documents, { opened: () => shownOf(document, view) }),
+    maybeHome: (home) => (isHome ? Option.some<HostedRoute>(canonical) : home),
     maybeRoute: (route) => (isCanonical ? route : Option.some<HostedRoute>(canonical)),
   });
   return {
-    commands: isCanonical ? [] : [ReplaceUrl.make({ path: pathOfRoute(canonical) })],
+    commands: isCanonical || isHome ? [] : [ReplaceUrl.make({ path: pathOfRoute(canonical) })],
     model: UiStruct.evolve(model, { maybeHosted: () => Option.some(shown) }),
   };
 };

@@ -10,9 +10,13 @@ import { escapeHtml } from "../render/page.ts";
 import { viewerFile } from "./assets.ts";
 import { publicPage } from "./public.ts";
 
-/** The workspace and PRD a home path names when it is a PRD's reader address, `/w/<ws>/d/<doc>`. */
+/**
+ * The workspace and PRD a home path names when it is exactly a PRD's reader address,
+ * `/w/<ws>/d/<doc>`, as the viewer's `homeRouteOf` reads it. Anything after it, such as `/edit`,
+ * `/history` or a link's steps, is not one, and `/` redirects there.
+ */
 const readerOf = (path: string) =>
-  Option.map(String.match(/^\/w\/([^/]+)\/d\/([^/?#]+)/u)(path), (found) => ({
+  Option.map(String.match(/^\/w\/([^/]+)\/d\/([^/?#]+)$/u)(path), (found) => ({
     doc: found[2],
     ws: found[1],
   }));

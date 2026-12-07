@@ -45,10 +45,19 @@
 /* The hosted build's end of the reader's bar: the document's actions and who is signed in. */
 .topbar-end {
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: 14px;
+  gap: 8px 14px;
+  min-width: 0;
   margin-left: auto;
+}
+
+/* At the bar's right end, the switcher's panel opens leftward so it stays in the window. */
+.topbar-end .switcher-panel {
+  right: 0;
+  left: auto;
 }
 
 .topbar > .btn,

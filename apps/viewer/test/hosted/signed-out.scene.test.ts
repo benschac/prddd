@@ -134,6 +134,29 @@ it.effect(
     ),
 );
 
+it.effect(
+  "signed out, the home's reader keeps the address / when the marker's slug is not the title's",
+  () =>
+    inHostedBuild(
+      Effect.gen(function* () {
+        const s = yield* HtmlScene.make(Viewer, {
+          maybeHome: Option.some(`/w/${PERSONAL.id}/d/doc_cccccccccccc-old-title`),
+          maybeUrl: urlFromString("https://prddd.test/"),
+        });
+        s.resolve(LoadMe, signedOut(KNOWN_WAYS));
+        // An ordinary reader address with that slug is replaced; the home's `/` asks for no ReplaceUrl.
+        s.resolve(
+          LoadDocument.make({ document: PRIVATE.id }),
+          settledDocument(Result.succeed(viewOf(PUBLIC, MARKDOWN, "read"))),
+        );
+        s.resolve(LoadDocLinks.make({ document: PRIVATE.id }), docLinksLoaded(PRIVATE.id));
+        s.resolve(LoadThreads.make({ document: PRIVATE.id }), threadsLoaded(PRIVATE.id));
+        s.pipe(prdScrolledTo(FIRST_SECTION));
+        s.expect(byRole("region", { name: "PRD" })).toHaveText(/first version/u);
+      }),
+    ),
+);
+
 it.effect("signed out, a / with no home marker asks for a sign-in", () =>
   inHostedBuild(
     Effect.gen(function* () {

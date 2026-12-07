@@ -38,7 +38,14 @@ import { discussionFollowed, discussionUpdated } from "./discussionUpdate.ts";
 import { docLinksFollowed, docLinksUpdated } from "./docLinksUpdate.ts";
 import { isOpenAt } from "./guard.ts";
 import { planSourceFollowed, planSourceUpdated } from "./planSource.ts";
-import { HostedRoute, pathOfRoute, routeAt, workspaceOf, workspaceRoute } from "./route.ts";
+import {
+  HostedRoute,
+  addressOf,
+  pathOfRoute,
+  routeAt,
+  workspaceOf,
+  workspaceRoute,
+} from "./route.ts";
 import { settingsEntered, settingsUpdated } from "./settingsUpdate.ts";
 import { Dialog, SharingMessage, shutSharing } from "./sharing.ts";
 import { sharingUpdated } from "./sharingUpdate.ts";
@@ -242,7 +249,10 @@ const opened = (
   const browsing = historyEntered(hosted.history, account, route, isShown);
   return {
     commands: Array.flatten([
-      Option.match(route, { onNone: () => [], onSome: (r) => writeOf(how, pathOfRoute(r)) }),
+      Option.match(route, {
+        onNone: () => [],
+        onSome: (r) => writeOf(how, addressOf(hosted.maybeHome, r)),
+      }),
       Array.map(Option.toArray(remembered), (id) => RememberWorkspace.make({ id })),
       loading.commands,
       settling.commands,
