@@ -91,7 +91,7 @@ This follows workspace names and addresses and is left for later.
 
 Done when:
 
-- After `prd connect sync` from a checkout, the hosted PRD shows the same spec sections, the same tasks with the same statuses, and the same diff for a landed task as `prd serve` shows from that checkout. {#prd.launch.whole-plan#v1}
+- After `prd connect sync` from a checkout, the hosted PRD shows the same spec sections and the same tasks with the same statuses; when the connected repository is public and code sharing permits it, it also shows the same diff for a landed task as `prd serve` shows from that checkout. {#prd.launch.whole-plan#v1}
 - A sync after a task lands and the spec is edited sends both changes at once, and reloading the hosted PRD shows the landed task and the edited spec section. {#prd.launch.whole-plan#v2}
 
 ### Members, guests and agents {#prd.launch.membership}
