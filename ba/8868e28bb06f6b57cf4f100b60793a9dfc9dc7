@@ -1,0 +1,19 @@
+.prddd/brief.md
+  s_81d3b818d5fdee::t_509e97707b873a 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ba8868e28bb06f6b57cf4f100b60793a9dfc9dc7",
+  "prompts": {},
+  "sessions": {
+    "s_81d3b818d5fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50d335ac-3737-4b5f-a56d-beb3800d495a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
