@@ -383,7 +383,7 @@ it("Done when lists only the statements this task's spec sections prove, and Ser
   const [t1, t2, t3] = briefDataOf(THEN, ids("t1", "t2", "t3"), optionsOf);
   expect(t1?.doneWhen).toBe("Done when:\n- It shows. (proved by spec.server#t1)");
   expect(t1?.serves).toBe(
-    "Serves (proved by later tasks):\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
+    "Serves (proved by other spec sections):\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
   );
   expect(t2?.doneWhen).toBe(
     "Done when:\n- It shows. (proved by spec.server#t1)\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
@@ -393,11 +393,11 @@ it("Done when lists only the statements this task's spec sections prove, and Ser
     "Done when:\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
   );
   expect(t3?.serves).toBe(
-    "Serves (proved by later tasks):\n- It shows. (proved by spec.server#t1)",
+    "Serves (proved by other spec sections):\n- It shows. (proved by spec.server#t1)",
   );
   const markdown = briefOf(THEN, ids("t1"), { ...optionsOf, steps: null });
   expect(markdown).toContain(
-    "\n\nDone when:\n- It shows. (proved by spec.server#t1)\n\nServes (proved by later tasks):\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)\n\nSpec sections:\n",
+    "\n\nDone when:\n- It shows. (proved by spec.server#t1)\n\nServes (proved by other spec sections):\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)\n\nSpec sections:\n",
   );
 });
 
@@ -407,7 +407,7 @@ it("a task none of whose spec sections prove a statement says so, and still list
     "Done when: none of these statements is proved by this task's spec sections; its spec section's tests are what it must pass.",
   );
   expect(t4?.serves).toBe(
-    "Serves (proved by later tasks):\n- It shows. (proved by spec.server#t1)\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
+    "Serves (proved by other spec sections):\n- It shows. (proved by spec.server#t1)\n- DRAFT, nobody has agreed to this: It scrolls. (proved by spec.last#t1)",
   );
   const unproved = traceOfShapes({ t1: {} }, ["It shows."]);
   const [only] = briefDataOf(unproved, ids("t1"), optionsOf);

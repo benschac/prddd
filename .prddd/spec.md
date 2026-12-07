@@ -5840,18 +5840,16 @@ What each task gets. `briefOf(trace, tasks, { specLines, base, steps })` returns
 
 - Branch: prddd-mvp/283-add-the-statement-step-to-the-link-schema, on main once t118 and t127 have landed
 - Model: sonnet, medium reasoning
-- Gate: needs a person's approval (path:**/migrations/**)
 - Viewer: http://localhost:4310/task/t283
 
 Done when:
 - Opening the link to `prd.launch.workspaces#v3` scrolls the PRD to that statement ... (proved by spec.contract.links.statement-step#t2)
 
-Serves (proved by later tasks):
+Serves (proved by other spec sections):
 - Clicking a PRD section, list item or statement ID ... (proved by spec.viewer.deep-links.statement-links#t1)
 
 Spec sections:
 - spec.contract.links.statement-step · .prddd/spec.md lines 512–540
-  Also built by t290: build only what this task's title names.
 
 Files the plan expects:
 - packages/contract/src/link.ts
@@ -5864,9 +5862,9 @@ Prddd-Section: spec.contract.links.statement-step
 
 - Branch: the task's `branch`. Its parent is the parent task's branch, or `on <baseBranch>`, with the tasks on other stacks it waits for named when it has any.
 - Model and reasoning: the manifest's, as planned. What an earlier attempt ran on is not repeated; the brief says what to run now.
-- Gate: a line under Model, only for a task whose gate is required (`gate.required` in the trace, which holds the manifest's `humanGate`): `Gate: needs a person's approval`, then its reasons as the manifest gives them in brackets, such as `(path:apps/hosted/src/d1/migrations/**)`. The repo's steps tell an agent to leave a gated task for `prd approve`; this line says which tasks those are. `BriefTask.gate` holds the same `{ required, reasons }`.
-- Done when: `formatStatements(task, trace, { order: "document" })` over the statements the task carries that at least one of its own `specSections` proves. Each statement already names the tests that prove it, `<spec section>#tN`, so a statement is the task's own when one of those sections is among the task's. A statement no test proves yet is the task's own too: nothing says a later task will prove it. Drafts are marked as drafts. A task with no statement prints `Done when: no statement names this task.` A task whose statements none of its own sections prove prints `Done when: none of these statements is proved by this task's spec sections; its spec section's tests are what it must pass.`
-- Serves: the other statements the task carries, under `Serves (proved by later tasks):`, after Done when and with their `(proved by …)` as they are, drafts marked as drafts. It is left out when there are none. `BriefTask.serves` is that text, or `null`; `doneWhen` is the Done when text.
+- Gate: a line under Model, only for a task whose gate is required (`gate.required` in the trace, which is the manifest's `humanGate` with what detection finds in the task's sections, the config and the files its commits changed; a gate the manifest records is never dropped): `Gate: needs a person's approval`, then the trace gate's reasons in brackets, such as `(path:apps/hosted/src/d1/migrations/**)`. The repo's steps tell an agent to leave a gated task for `prd approve`; this line says which tasks those are. `BriefTask.gate` holds the same `{ required, reasons }`.
+- Done when: `formatStatements(task, trace, { order: "document" })` over the statements the task carries that one of its own `specSections` proves, and those no test proves anywhere. Each statement already names the tests that prove it, `<spec section>#tN`, so a statement is the task's own when one of those sections is among the task's. A statement no test proves yet stays here because nothing says another task will prove it. Drafts are marked as drafts. A task with no statement prints `Done when: no statement names this task.` A task whose statements none of its own sections prove prints `Done when: none of these statements is proved by this task's spec sections; its spec section's tests are what it must pass.`
+- Serves: the other statements the task carries, under `Serves (proved by other spec sections):`, after Done when and with their `(proved by …)` as they are, drafts marked as drafts. It is left out when there are none. `BriefTask.serves` is that text, or `null`; `doneWhen` is the Done when text.
 - Spec sections: each of the task's `specSections`, with its line range in `spec.md`. A range starts at the section's heading and ends on the line before the next heading of any level, or at the end of the file, so a parent's range does not repeat its children's. `specLines` is the number of lines in `spec.md`.
 - Also built by: under a spec section that other tasks which have not landed build too, an indented line `Also built by t338, t345, t346: build only what this task's title names.`, the other tasks in `TaskIdOrder`. It names every such task in the manifest, whether or not the brief covers it, and leaves out the task itself. A section no other unlanded task builds has no such line. `BriefSpecSection.alsoBuiltBy` holds the IDs, empty for none.
 - Files: the task's `files`.
