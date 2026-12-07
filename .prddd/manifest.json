@@ -3,7 +3,7 @@
   "feature": "prddd-mvp",
   "baseBranch": "main",
   "source": {
-    "prd": "0dcba4344d493d4382d61480e920ad6bdefb0f368979cb1e9787b4620000ee67"
+    "prd": "529060dd0aa94157b1cd3f12b58bbf70f3c89ddcf1b3f47e7f744344d1901eca"
   },
   "tasks": [
     {
@@ -7359,6 +7359,257 @@
         "reasons": []
       },
       "category": "test"
+    },
+    {
+      "id": "t323",
+      "title": "Add the docs origin constant and docsUrl",
+      "prdSections": ["prd.docs.address"],
+      "specSections": ["spec.cli.documentation.docs-origin"],
+      "files": [
+        "packages/contract/src/docs.ts",
+        "packages/contract/src/index.ts",
+        "packages/contract/test/docs.test.ts"
+      ],
+      "branch": "prddd-mvp/323-add-the-docs-origin-constant-and-docsurl",
+      "parent": null,
+      "dependsOn": [],
+      "worktree": "wt-94",
+      "model": "sonnet",
+      "reasoning": "low",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t324",
+      "title": "Map older docs paths to docs.prddd.com pages",
+      "prdSections": ["prd.docs.address"],
+      "specSections": ["spec.cli.documentation.legacy-docs-redirects"],
+      "files": ["apps/docs/redirects.ts", "apps/docs/test/redirects.test.ts"],
+      "branch": "prddd-mvp/324-map-older-docs-paths-to-docs-prddd-com-pages",
+      "parent": null,
+      "dependsOn": ["t162", "t323"],
+      "worktree": "wt-94",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t325",
+      "title": "Build docs at the site root with validated legacy paths",
+      "prdSections": ["prd.docs.address"],
+      "specSections": ["spec.cli.documentation.docs-site-serving"],
+      "files": ["apps/docs/scripts/build.ts"],
+      "branch": "prddd-mvp/325-build-docs-at-the-site-root-with-validated-legacy-paths",
+      "parent": null,
+      "dependsOn": ["t162", "t323", "t324"],
+      "worktree": "wt-94",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t326",
+      "title": "Add the PRDDD_SERVE_DOCS setting and docs Worker",
+      "prdSections": ["prd.docs.address"],
+      "specSections": ["spec.cli.documentation.docs-site-serving"],
+      "files": ["apps/hosted/alchemy.run.ts", "apps/hosted/src/config.ts"],
+      "branch": "prddd-mvp/326-add-the-prddd-serve-docs-setting-and-docs-worker",
+      "parent": null,
+      "dependsOn": ["t194", "t230"],
+      "worktree": "wt-95",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t327",
+      "title": "Stage docs for the docs Worker instead of hosted assets",
+      "prdSections": ["prd.docs.address"],
+      "specSections": ["spec.cli.documentation.docs-site-serving"],
+      "files": ["apps/site/stage-docs.ts"],
+      "branch": "prddd-mvp/327-stage-docs-for-the-docs-worker-instead-of-hosted-assets",
+      "parent": null,
+      "dependsOn": ["t325", "t326"],
+      "worktree": "wt-95",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t328",
+      "title": "Redirect older docs addresses from the hosted Worker",
+      "prdSections": ["prd.docs.address", "prd.docs"],
+      "specSections": ["spec.cli.documentation.docs-redirect-route"],
+      "files": [
+        "apps/hosted/src/http/docs-redirect.ts",
+        "apps/hosted/src/worker.ts",
+        "apps/hosted/src/viewer-assets.ts",
+        "apps/hosted/test/docs-redirect.test.ts"
+      ],
+      "branch": "prddd-mvp/328-redirect-older-docs-addresses-from-the-hosted-worker",
+      "parent": null,
+      "dependsOn": ["t194", "t315", "t324"],
+      "worktree": "wt-91",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t329",
+      "title": "Build every docs link on docsUrl",
+      "prdSections": ["prd.docs.address"],
+      "specSections": ["spec.cli.documentation.docs-link-moves"],
+      "files": [
+        "packages/cli/skill/agents-block.md",
+        "packages/cli/src/",
+        "apps/viewer/src/hosted/view/emptyView.ts",
+        "AGENTS.md",
+        "README.md"
+      ],
+      "branch": "prddd-mvp/329-build-every-docs-link-on-docsurl",
+      "parent": null,
+      "dependsOn": ["t218", "t292", "t323"],
+      "worktree": "wt-96",
+      "model": "haiku",
+      "reasoning": "low",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "mechanical"
+    },
+    {
+      "id": "t330",
+      "title": "Check that no file links to prddd.com/docs and every docsUrl names a page",
+      "prdSections": ["prd.docs.address", "prd.docs"],
+      "specSections": ["spec.cli.documentation.docs-link-check"],
+      "files": [
+        "scripts/docs-links/check.ts",
+        "scripts/docs-links/allow.json",
+        "scripts/docs-links/check.test.ts",
+        "package.json"
+      ],
+      "branch": "prddd-mvp/330-check-that-no-file-links-to-prddd-com-docs-and-every-docsurl-names-a-page",
+      "parent": null,
+      "dependsOn": ["t325", "t326", "t327", "t328", "t329"],
+      "worktree": "wt-96",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t331",
+      "title": "Move the design notes into the docs site and delete docs/",
+      "prdSections": ["prd.docs.source-of-truth", "prd.docs"],
+      "specSections": ["spec.cli.documentation.design-notes-move"],
+      "files": [
+        "docs/",
+        "apps/docs/pages/design/",
+        "apps/docs/src/sidebar.ts",
+        "apps/docs/redirects.ts",
+        "apps/docs/test/design-notes.test.ts",
+        "scripts/docs-links/check.ts",
+        "scripts/docs-links/check.test.ts"
+      ],
+      "branch": "prddd-mvp/331-move-the-design-notes-into-the-docs-site-and-delete-docs",
+      "parent": "t330",
+      "dependsOn": ["t330"],
+      "worktree": "wt-96",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "docs"
+    },
+    {
+      "id": "t332",
+      "title": "Fail the docs build on pages that name missing flags, config fields or files",
+      "prdSections": ["prd.docs.source-of-truth"],
+      "specSections": ["spec.cli.documentation.page-claims-check"],
+      "files": [
+        "apps/docs/scripts/check-pages.ts",
+        "apps/docs/scripts/build.ts",
+        "apps/docs/test/check-pages.test.ts"
+      ],
+      "branch": "prddd-mvp/332-fail-the-docs-build-on-pages-that-name-missing-flags-config-fields-or-files",
+      "parent": null,
+      "dependsOn": ["t161", "t331"],
+      "worktree": "wt-96",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t333",
+      "title": "Add the page update rule to AGENTS.md and the pull request template",
+      "prdSections": ["prd.docs.source-of-truth"],
+      "specSections": ["spec.cli.documentation.page-update-rule"],
+      "files": ["AGENTS.md", "README.md", ".github/pull_request_template.md"],
+      "branch": "prddd-mvp/333-add-the-page-update-rule-to-agents-md-and-the-pull-request-template",
+      "parent": "t331",
+      "dependsOn": ["t331"],
+      "worktree": "wt-97",
+      "model": "haiku",
+      "reasoning": "low",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "docs"
+    },
+    {
+      "id": "t334",
+      "title": "Say on the hosted getting-started page that a local PRD is imported before connecting",
+      "prdSections": ["prd.docs.source-of-truth", "prd.docs"],
+      "specSections": ["spec.cli.documentation.hosted-getting-started"],
+      "files": [
+        "apps/docs/pages/11-hosted-getting-started.md",
+        "apps/docs/test/hosted-getting-started.test.ts"
+      ],
+      "branch": "prddd-mvp/334-say-on-the-hosted-getting-started-page-that-a-local-prd-is-imported-before-connecting",
+      "parent": null,
+      "dependsOn": ["t233", "t332"],
+      "worktree": "wt-96",
+      "model": "sonnet",
+      "reasoning": "low",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "docs"
     }
   ]
 }
