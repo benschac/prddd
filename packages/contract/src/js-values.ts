@@ -65,11 +65,17 @@ export const migrateManifest = (input: unknown): unknown => {
   return input;
 };
 
-/** Render a task's acceptance criteria from the PRD in its trace. */
+/**
+ * Render a task's acceptance criteria from the PRD in its trace, under `heading` (`Done when:`
+ * unless given another).
+ */
 export const formatStatements = (
   task: Pick<TraceTask, "statements">,
   trace: Pick<Trace, "prd">,
-  { order }: { readonly order: "document" | "review" },
+  {
+    heading = "Done when:",
+    order,
+  }: { readonly heading?: string; readonly order: "document" | "review" },
 ): string => {
   const statements = Array.filter(trace.prd.statements, (statement) =>
     Array.contains(task.statements, statement.id),
@@ -92,7 +98,7 @@ export const formatStatements = (
           : ` (proved by ${Array.join(statement.provedBy, ", ")})`;
         return `- ${order === "review" ? "[ ] " : ""}${draft}${humanLabel}${statement.text}${proof}`;
       }),
-      "Done when:",
+      heading,
     ),
     "\n",
   );

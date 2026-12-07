@@ -2,7 +2,7 @@ import { Schema } from "effect";
 import type { NonEmptyReadonlyArray } from "effect/Array";
 
 import { PrdSectionId, SectionId, Slug, SpecSectionId, StatementId, TaskId } from "./ids.ts";
-import { GateReason } from "./manifest.ts";
+import { GateReason, HumanGate } from "./manifest.ts";
 import { PlannerProvider } from "./config.ts";
 import { NoteKind } from "./note.ts";
 import { NoteId } from "./link.ts";
@@ -220,6 +220,8 @@ export const BriefSpecSection = Schema.Struct({
   path: Schema.String,
   /** `null` when `spec.md` has no heading with this ID. */
   range: Schema.NullOr(BriefRange),
+  /** The other tasks that have not landed and build this section too, in `TaskIdOrder`. */
+  alsoBuiltBy: Schema.Array(TaskId),
 });
 export type BriefSpecSection = typeof BriefSpecSection.Type;
 
@@ -230,14 +232,24 @@ export type BriefSpecSection = typeof BriefSpecSection.Type;
 export const BriefTask = Schema.Struct({
   /** The task's branch. */
   branch: Schema.String,
-  /** The text under `Done when`: the statements, or the sentence that none names this task. */
+  /**
+   * The text under `Done when`: the statements one of the task's spec sections proves, or the
+   * sentence that none does or that none names this task.
+   */
   doneWhen: Schema.String,
   files: Schema.Array(Schema.String),
+  /** Whether a person has to approve the task, and why, as the trace gives it. */
+  gate: HumanGate,
   id: TaskId,
   model: Schema.String,
   /** The parent task's branch, or the base branch for a task with no parent. */
   onBranch: Schema.String,
   reasoning: Schema.String,
+  /**
+   * The text under `Serves`: the statements only other tasks' spec sections prove, each with the
+   * tests that do; `null` when there are none.
+   */
+  serves: Schema.NullOr(Schema.String),
   specSections: Schema.Array(BriefSpecSection),
   title: Schema.String,
   /** `Prddd-Task` and one `Prddd-Section` per spec section: the lines to end every commit with. */
