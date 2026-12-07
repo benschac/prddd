@@ -333,6 +333,38 @@ it.effect("the hosted reader draws no control it cannot answer: no search and no
   ),
 );
 
+it.effect("a hosted PRD with no plan draws no Copy link either", () =>
+  inHostedBuild(
+    Effect.gen(function* () {
+      const s = yield* opened(viewOf(false));
+      s.expect(data("unplanned")).toExist();
+      s.expect(data("copy-link")).toBeAbsent();
+    }),
+  ),
+);
+
+it.effect("a PRD opened before its first plan shows the plan the room announces", () =>
+  inHostedBuild(
+    Effect.gen(function* () {
+      const s = yield* opened(viewOf(false));
+      roomOpened(s);
+      s.expect(data("unplanned")).toExist();
+      s.subscription(
+        socket,
+        liveMessage(
+          LiveMessage.ReceivedRoomMessage({
+            connection: 0,
+            document: DOCUMENT,
+            message: TRACE_CHANGED,
+          }),
+        ),
+      );
+      s.resolve(LoadPlanSource.make({ document: DOCUMENT }), planLoaded(Option.some(SHARED)));
+      showsThePlan(s);
+    }),
+  ),
+);
+
 it.effect(
   "a passage selected in the hosted reader offers no link to copy, under a note or not",
   () =>

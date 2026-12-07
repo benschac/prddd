@@ -444,8 +444,13 @@ const applied = (hosted: HostedModel, document: string, message: RoomMessage): S
           discussion: (discussion) => threadReceived(discussion, document, thread),
         }),
       }),
-      // A new upload of the plan: the reader that shows it asks for it again.
-      trace: () => planRefreshed(hosted, document),
+      // A new upload of the plan: the PRD has one now, even when it had none when it opened, and
+      // the reader that shows it asks for it again.
+      trace: () =>
+        planRefreshed(
+          viewChanged(hosted, document, (view) => UiStruct.evolve(view, { hasPlan: () => true })),
+          document,
+        ),
       visibility: ({ visibility }) => ({
         commands: [],
         hosted: viewChanged(hosted, document, (view) =>
