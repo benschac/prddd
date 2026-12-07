@@ -1,0 +1,133 @@
+apps/hosted/src/github/show-patch.ts
+  s_152e5b7743a51c::t_ed3057efd5c30c 2-10,12-40,42-57,64-68
+  s_152e5b7743a51c::t_bae1ca19a2e97f 1,11
+  s_152e5b7743a51c::t_fc366082780ed4 58
+  s_152e5b7743a51c::t_3f6ef09080d7a1 59-60,62-63
+  s_152e5b7743a51c::t_d696e0ffb14112 41
+  s_152e5b7743a51c::t_6f06622e8f854a 61
+apps/hosted/test/raw.d.ts
+  s_152e5b7743a51c::t_c0bc5b429c06f4 1-5
+apps/hosted/test/fixtures/github/diff-too-large.json
+  s_152e5b7743a51c::t_14871135e8b120 1-12
+apps/hosted/test/fixtures/github/no-commit.json
+  s_152e5b7743a51c::t_4bdbd50b751f71 1-5
+apps/hosted/src/github/budget.ts
+  s_152e5b7743a51c::t_a0f9952099ec56 68-83
+  s_152e5b7743a51c::t_c95b9b5bfd9211 93-94
+apps/hosted/test/github-client.test.ts
+  s_152e5b7743a51c::t_396798c1d8f1cc 668
+  s_152e5b7743a51c::t_72bbf26defe627 816
+  s_152e5b7743a51c::t_2243d89f1f21a4 3-10,12-16,18-21
+  s_152e5b7743a51c::t_9f87f0cf622f41 790-792,794-795,798-799
+  s_152e5b7743a51c::t_e0c07fd94d10c1 31,33-41
+  s_152e5b7743a51c::t_b8f891402f0d9c 744-747
+  s_152e5b7743a51c::t_4d9907c7357e3e 17
+  s_152e5b7743a51c::t_d1ef43fefda31a 29
+  s_152e5b7743a51c::t_7d8f6907d4b5d9 572-576
+  s_152e5b7743a51c::t_49f91484fcfa80 750
+  s_152e5b7743a51c::t_9608e886e5dd9a 796
+  s_152e5b7743a51c::t_4418e3c1627240 804-805,814-815,817,825-826,828-829,833,835,845-852,854,857,859-867,876-881,888-892,894,897-900,907-910
+  s_152e5b7743a51c::t_8910028b4f61aa 53-54
+  s_152e5b7743a51c::t_dc2fc704457e95 505-538,540-549,551-567,569-571,577-610,637-642,644-647,649-667,669-678,680-683,685-719,721-726,728-733,735-741,743,748-749,751-789,797,800-803,813,818-824,827,834,836-844,853,855-856,858,875,882-885,895-896,901-903,906,911-915
+  s_152e5b7743a51c::t_811941678f23e4 550
+  s_152e5b7743a51c::t_1364d70b7ac862 611-626,628-636
+  s_152e5b7743a51c::t_46e6473275078a 648
+  s_152e5b7743a51c::t_bb4117a5e630b4 734
+  s_152e5b7743a51c::t_b70ae7df916953 806-812
+  s_152e5b7743a51c::t_423d1faefa6810 830,832
+  s_152e5b7743a51c::t_027a8af8ca87c7 868-874
+  s_152e5b7743a51c::t_14fa2cb817f1c0 26-27
+  s_152e5b7743a51c::t_4378264fbd0695 886-887
+  s_152e5b7743a51c::t_85460242f02563 76-78,81-83
+  s_152e5b7743a51c::t_d37a34e70cd1de 73-75,84,86-95
+  s_152e5b7743a51c::t_96852f5e4aeaf3 11
+  s_152e5b7743a51c::t_7598914096c472 79-80
+  s_152e5b7743a51c::t_f252d1621490be 85
+  s_152e5b7743a51c::t_e195fa9abea744 539
+  s_152e5b7743a51c::t_3a66a56177ba34 568
+  s_152e5b7743a51c::t_dcfc5007ec447e 627
+  s_152e5b7743a51c::t_3524dfe029601e 643
+  s_152e5b7743a51c::t_e628344ce8dde2 679
+  s_152e5b7743a51c::t_1bf232c1234321 684
+  s_152e5b7743a51c::t_16a236f35376dd 720
+  s_152e5b7743a51c::t_3434d23ce91839 727
+  s_152e5b7743a51c::t_67200699165f0b 742
+  s_152e5b7743a51c::t_f6ed5aba09e08c 793
+  s_152e5b7743a51c::t_b79c679feef588 831
+  s_152e5b7743a51c::t_5d7c974e31ad57 893
+  s_152e5b7743a51c::t_42286bbaaf38ce 904-905
+scripts/github-patch-fixtures/make.ts
+  s_152e5b7743a51c::t_9ec0b10f6ca392 20
+  s_152e5b7743a51c::t_75435241f676b8 13-14
+  s_152e5b7743a51c::t_1e3db17cd289b1 1-12,15-16,18-19,21-34,36-56,58-88,95,98-109,113,115-121,124-139
+  s_152e5b7743a51c::t_ff9ed51dfda3c8 96-97
+  s_152e5b7743a51c::t_496690b442d252 122-123
+  s_152e5b7743a51c::t_4f6a621a2659a2 17
+  s_152e5b7743a51c::t_9817ba151b09b1 110-111,114
+  s_152e5b7743a51c::t_465a768d0b8374 57
+  s_152e5b7743a51c::t_07b50827faf647 35
+  s_152e5b7743a51c::t_0749e37c9fcc9a 89-94
+  s_152e5b7743a51c::t_157c6643ec67cb 112,140-152
+apps/hosted/src/github/client.ts
+  s_152e5b7743a51c::t_de78aa31eaea24 240-241
+  s_152e5b7743a51c::t_f0205f8dd909df 31-73,78-98,101-106
+  s_152e5b7743a51c::t_0abaf88155915a 6
+  s_152e5b7743a51c::t_a93b2e944ee9e6 139
+  s_152e5b7743a51c::t_ca7728488217e9 198-201
+  s_152e5b7743a51c::t_fa08e4f672eef2 74-77
+  s_152e5b7743a51c::t_17fd0d01b47591 2
+  s_152e5b7743a51c::t_ff895d90d5d2d4 193-197,202-210
+  s_152e5b7743a51c::t_931ec7004daf9b 158
+  s_152e5b7743a51c::t_10d5f82dfa0972 99-100
+  s_152e5b7743a51c::t_b09b64290c96ed 121-129
+  s_152e5b7743a51c::t_7d1694e58ca930 171-183
+  s_152e5b7743a51c::t_5b761348043f5a 143-144,167,170,184-192,211-220,225-237,239,244-250,256
+  s_152e5b7743a51c::t_bbfc0debff8f65 222
+  s_152e5b7743a51c::t_aa7c4a33f036ea 152,251-255
+  s_152e5b7743a51c::t_ca5c7c4dd85b61 3
+  s_152e5b7743a51c::t_76b48e476a7a20 154
+  s_152e5b7743a51c::t_77a668f1c00ab1 238
+  s_152e5b7743a51c::t_6bb3568003fce0 7
+  s_152e5b7743a51c::t_4e4db0aa1df110 242-243
+  s_152e5b7743a51c::t_11a857a8f3ad25 221,223-224
+  s_152e5b7743a51c::t_33179f767a2f93 140-142
+  s_152e5b7743a51c::t_aab121c8621c78 145-147,149-151
+  s_152e5b7743a51c::t_62fe649fa3c081 155-157
+  s_152e5b7743a51c::t_fee8814d12810f 159-160
+  s_152e5b7743a51c::t_6fb2f870dbd71a 168-169
+  s_152e5b7743a51c::t_5593e692080c7b 148,162-165
+apps/hosted/test/fixtures/github/patch/edit.diff
+  s_152e5b7743a51c::t_8489a2ceb856fd 1-19
+apps/hosted/test/fixtures/github/patch/edit.json
+  s_152e5b7743a51c::t_fc9e6f7db6b452 1-13
+apps/hosted/test/fixtures/github/patch/edit.show
+  s_152e5b7743a51c::t_02782d5d1e6237 1-30
+apps/hosted/test/fixtures/github/patch/merge.diff
+  s_152e5b7743a51c::t_735b777bb334d1 1-7
+apps/hosted/test/fixtures/github/patch/merge.json
+  s_152e5b7743a51c::t_b8ada335633db6 1-16
+apps/hosted/test/fixtures/github/patch/merge.show
+  s_152e5b7743a51c::t_c1d5f3c32e317c 1-7
+apps/hosted/test/fixtures/github/patch/root.diff
+  s_152e5b7743a51c::t_5d22a6cc237cd2 1-19
+apps/hosted/test/fixtures/github/patch/root.json
+  s_152e5b7743a51c::t_f5e7e7aa4d6cf0 1-13
+apps/hosted/test/fixtures/github/patch/root.show
+  s_152e5b7743a51c::t_debf70db597810 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "77e175d3bafa4500ec574f0329f91ae9d92de435",
+  "prompts": {},
+  "sessions": {
+    "s_152e5b7743a51c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e3a99bef-6659-4fab-9ced-cfe6786ceb03",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
