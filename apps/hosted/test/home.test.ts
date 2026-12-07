@@ -62,6 +62,18 @@ it.effect(
     }),
 );
 
+it.effect.prop(
+  "a home that names a PRD's editor, history or a link in it is a redirect, as the viewer does not read it as the reader",
+  [Schema.Literals(["/edit", "/history", "/history/rev_aaaaaaaaaaaa", "/prd.goal"])],
+  ([rest]) =>
+    Effect.gen(function* () {
+      const path = `/w/w_aaaaaaaaaaaa/d/doc_aaaaaaaaaaaa-home${rest}`;
+      const response = yield* Effect.promise(() => handlerFor(path)(new Request(`${origin}/`)));
+      expect(response.status).toBe(302);
+      expect(response.headers.get("location")).toBe(path);
+    }),
+);
+
 it.effect("a home that is not a PRD's address is a redirect, never served a cached copy", () =>
   Effect.gen(function* () {
     yield* migrate;
