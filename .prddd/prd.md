@@ -103,6 +103,7 @@ Done when:
 - A team does not have to take that on trust:
   - The Worker's source is public. A page on `docs.prddd.com`, "What prddd stores", lists what the hosted service holds for a private repository and what it never holds, and links to the code that relays a patch and to the test that checks it.
   - A test opens a private diff through the room, instruments every write and log path, verifies the patch bytes never reach D1, R2, Durable Object storage, the Cache API or logs, and inspects decoded stored values for the patch.
+  - The same page gives a prompt to copy into the team's own coding agent. It asks the agent to clone prddd's public repository, follow a relayed patch from the request to the browser, look for any place it could be written to storage, a cache or a log, run the test above, and report what it found with the files and lines it read, so the team gets an answer that does not come from prddd. The prompt names no file the agent should take on trust; it says where to start reading.
 - Public repositories keep reading code from GitHub (see `prd.code-view.github`). Sessions are not relayed this way yet.
 
 Done when:
@@ -111,6 +112,7 @@ Done when:
 - With no connected checkout online, the same diff pane says the code is not available right now and that it comes from a teammate's running `prd connect`, and shows no diff. {#prd.launch.private-code#v2}
 - After a private diff has been shown, the room's Durable Object storage, R2, D1, the Cache API and the Worker's logs hold no line of it, and its response carried `Cache-Control: no-store`. {#prd.launch.private-code#v3}
 - The "What prddd stores" page on `docs.prddd.com` lists what the hosted service holds for a private repository and links to the code that relays a patch and to the test of `prd.launch.private-code#v3`. {#prd.launch.private-code#v4}
+- Pasting the page's prompt into Claude Code or Codex in an empty directory has the agent clone prddd, run the test of `prd.launch.private-code#v3`, and report where a relayed patch goes, naming the files and lines it read. {#prd.launch.private-code#v5}
 
 ### Members, guests and agents {#prd.launch.membership}
 
