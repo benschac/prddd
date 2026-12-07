@@ -12,18 +12,25 @@ import { view } from "./view/view.ts";
 const addressed = withAddress(update);
 
 /**
- * The viewer as one Effect UI component (`spec.viewer.effect-ui`). Its one prop is the address it
- * opens at; with none, as in a test, it starts at `/`. `init` and `update` say what the Model
+ * The viewer as one Effect UI component (`spec.viewer.effect-ui`). Its props are the address it
+ * opens at, and the hosted page's home marker, if it has one; with no address, as in a test, it
+ * starts at `/`. `init` and `update` say what the Model
  * becomes and which Commands run, and each step sets that Model and runs each Command with `$.run`.
  */
 export const Viewer = Html.component({
   message: Message,
   model: Model,
   name: "Viewer",
-  props: Schema.Struct({ maybeUrl: Schema.Option(Url) }),
+  props: Schema.Struct({
+    maybeUrl: Schema.Option(Url),
+    maybeHome: Schema.optionalKey(Schema.Option(Schema.String)),
+  }),
 }).make({
   init: ($) => {
-    const { commands, model }: Return = init(Option.getOrUndefined($.props.maybeUrl));
+    const { commands, model }: Return = init(
+      Option.getOrUndefined($.props.maybeUrl),
+      Option.getOrUndefined(Option.flatten(Option.fromUndefinedOr($.props.maybeHome))),
+    );
     return Array.reduce(
       Option.getOrElse(Option.fromUndefinedOr(commands), Array.empty),
       $.set(model),

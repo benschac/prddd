@@ -109,6 +109,43 @@ it.effect(
 );
 
 it.effect(
+  "signed out, the / of a page whose home marker names a PRD opens that PRD in place, and the address stays /",
+  () =>
+    inHostedBuild(
+      Effect.gen(function* () {
+        const s = yield* HtmlScene.make(Viewer, {
+          maybeHome: Option.some(READER_PATH),
+          maybeUrl: urlFromString("https://prddd.test/"),
+        });
+        s.resolve(LoadMe, signedOut(KNOWN_WAYS));
+        // No PushUrl or ReplaceUrl is asked for: the scene would refuse to end with one unsettled.
+        s.resolve(
+          LoadDocument.make({ document: PRIVATE.id }),
+          settledDocument(Result.succeed(viewOf(PUBLIC, MARKDOWN, "read"))),
+        );
+        s.resolve(LoadDocLinks.make({ document: PRIVATE.id }), docLinksLoaded(PRIVATE.id));
+        s.resolve(LoadThreads.make({ document: PRIVATE.id }), threadsLoaded(PRIVATE.id));
+        s.pipe(prdScrolledTo(FIRST_SECTION));
+        s.expect(data("screen", "reader")).toExist();
+        s.expect(byRole("region", { name: "PRD" })).toHaveText(/first version/u);
+        s.expect(data("sign-in")).toBeAbsent();
+        s.expect(byRole("button", { name: "Sign in" })).toExist();
+      }),
+    ),
+);
+
+it.effect("signed out, a / with no home marker asks for a sign-in", () =>
+  inHostedBuild(
+    Effect.gen(function* () {
+      const s = yield* openedAt("/");
+      s.resolve(LoadMe, signedOut(KNOWN_WAYS));
+      s.expect(data("sign-in")).toExist();
+      s.expect(byRole("region", { name: "PRD" })).toBeAbsent();
+    }),
+  ),
+);
+
+it.effect(
   "signed out, a private PRD's address is refused: Not available and Sign in, and no title",
   () =>
     inHostedBuild(

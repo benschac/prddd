@@ -45,8 +45,14 @@ const revalidated = Effect.fn("revalidated")(function* (body: string, contentTyp
     ? HttpServerResponse.empty({ status: 304, headers })
     : HttpServerResponse.text(body, { contentType, headers });
 });
-const page = Effect.gen(function* () {
-  const params = yield* HttpRouter.params;
+/**
+ * The page of PRD `params.doc` in workspace `params.ws`, as `/w/:ws/d/:doc` serves it, with
+ * `extra` added to its head. `/` serves the deployment's home PRD through it (`home.ts`).
+ */
+export const publicPage = Effect.fn("publicPage")(function* (
+  params: Readonly<Record<string, string | undefined>>,
+  extra: string,
+) {
   const id = Schema.decodeUnknownOption(DocumentId)(
     Array.headNonEmpty(String.split(params.doc ?? "", "-")),
   );
@@ -81,7 +87,7 @@ const page = Effect.gen(function* () {
       })
       .on("head", {
         element: (el) => {
-          el.append(head + (article === "" ? "" : publicArticleStyle), { html: true });
+          el.append(head + extra + (article === "" ? "" : publicArticleStyle), { html: true });
         },
       })
       .on("body", {
@@ -126,6 +132,8 @@ const page = Effect.gen(function* () {
   );
   return yield* render(head, article);
 });
+
+const page = Effect.flatMap(HttpRouter.params, (params) => publicPage(params, ""));
 
 export const PublicRoutes = HttpRouter.use((router) =>
   Effect.gen(function* () {
