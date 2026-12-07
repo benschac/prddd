@@ -187,6 +187,7 @@ const prdOnlyReaderView = (
         model.openedNotes,
         discussion.threads,
         discussion.canComment,
+        Option.isNone(model.maybeHosted),
       ),
     );
   // A comment thread opens in the detail panel, as a task does in the planned reader. The trail
