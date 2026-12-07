@@ -1,0 +1,16 @@
+{
+  "sha": "89ecd9a4b344b985d7c67078c063794914ec893e",
+  "commit": {
+    "author": {
+      "name": "Ada Lovelace",
+      "email": "ada@example.test",
+      "date": "2026-12-04T17:45:30Z"
+    },
+    "message": "Merge branch 'side'"
+  },
+  "parents": [
+    { "sha": "7a322e962f90330c91ae01e7a3965765ac641581" },
+    { "sha": "223a20ae7bbfe4c7e619fd412d9f5c049cd0afca" }
+  ],
+  "files": [{ "filename": "side.txt" }]
+}

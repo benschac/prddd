@@ -1,0 +1,25 @@
+commit 52b4337724594583efebe17a64cd1a989ea2b380
+Author: Ada Lovelace <ada@example.test>
+Date:   Tue Dec 1 09:30:00 2026 +0000
+
+    Add notes and a greeting
+
+diff --git a/greet.txt b/greet.txt
+new file mode 100644
+index 0000000..ce01362
+--- /dev/null
++++ b/greet.txt
+@@ -0,0 +1 @@
++hello
+diff --git a/notes.txt b/notes.txt
+new file mode 100644
+index 0000000..b566061
+--- /dev/null
++++ b/notes.txt
+@@ -0,0 +1,6 @@
++one
++two
++three
++four
++five
++six

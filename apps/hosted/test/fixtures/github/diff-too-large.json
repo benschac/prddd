@@ -1,0 +1,12 @@
+{
+  "message": "Sorry, the diff exceeded the maximum number of lines (20000)",
+  "errors": [
+    {
+      "resource": "Commit",
+      "field": "diff",
+      "code": "too_large"
+    }
+  ],
+  "documentation_url": "https://docs.github.com/rest/commits/commits#get-a-commit",
+  "status": "406"
+}
