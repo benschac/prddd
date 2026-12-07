@@ -102,7 +102,7 @@ Done when:
 - prddd never stores private code. A relayed patch passes through the room's Worker to the reader's browser and is written to no storage, no cache and no log, and the response is sent `Cache-Control: no-store`.
 - A team does not have to take that on trust:
   - The Worker's source is public. A page on `docs.prddd.com`, "What prddd stores", lists what the hosted service holds for a private repository and what it never holds, and links to the code that relays a patch and to the test that checks it.
-  - A test opens a private diff through the room, then searches every store the Worker has, D1, R2, Durable Object storage, the Cache API and its logs, and fails if any line of the patch is in one.
+  - A test opens a private diff through the room, instruments every write and log path, verifies the patch bytes never reach D1, R2, Durable Object storage, the Cache API or logs, and inspects decoded stored values for the patch.
 - Public repositories keep reading code from GitHub (see `prd.code-view.github`). Sessions are not relayed this way yet.
 
 Done when:
