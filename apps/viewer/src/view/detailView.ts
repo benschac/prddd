@@ -237,6 +237,38 @@ const trailView = (h: Html.H<Message>, trace: Trace, trail: Trail, copy: DetailC
 const headingView = (h: Html.H<Message>, title: string) =>
   h.h2.id(DETAIL_HEADING_ID).attr("tabindex", "-1").children(title);
 
+/** What the detail panel says of a task's code where there is no source for its patches. */
+export const CODE_NOT_AVAILABLE = "The code is not available on the hosted app yet.";
+
+/** A task's commits, listed by subject, where they cannot be opened. */
+const commitListView = (h: Html.H<Message>, task: TraceTask) =>
+  Array.match(task.commits, {
+    onEmpty: () => [],
+    onNonEmpty: (commits) => [
+      partView(
+        h,
+        "commits",
+        "Commits",
+        h.ul(
+          Array.map(commits, (commit) =>
+            h.li
+              .attr("data-detail-commit", commit.sha)
+              .children(`${commit.subject} ${shortSha(commit.sha)}`),
+          ),
+        ),
+      ),
+    ],
+  });
+
+/** The code part where there is no source for patches: it says so, and opens nothing. */
+const codeNotAvailableView = (h: Html.H<Message>) =>
+  partView(
+    h,
+    "code",
+    "Code",
+    h.p.attr("data-detail-code-note", "unavailable").children(CODE_NOT_AVAILABLE),
+  );
+
 const commitsView = (h: Html.H<Message>, task: TraceTask) =>
   partView(h, "commits", "Commits", [
     h.ul(
@@ -554,6 +586,7 @@ const taskView = (
   approvals: ApprovalsOf,
   isCostOpen: boolean,
   notes: Notes,
+  isCodeAvailable: boolean,
 ): View.Children<Message, never> => {
   const ran = ranOf(task);
   const taskNotes = ofTask(notes, task.id);
@@ -593,10 +626,13 @@ const taskView = (
       task.gate.required && gateView(h, task),
       Array.isReadonlyArrayNonEmpty(taskNotes) &&
         partView(h, "notes", "Notes", notesListView(h, taskNotes)),
-      commitsView(h, task),
-      codePartView(h, task, patches, diffStyle, notes),
     ],
-    sessionPartView(h, task, sessions),
+    isCodeAvailable
+      ? Array.flatten([
+          [commitsView(h, task), codePartView(h, task, patches, diffStyle, notes)],
+          sessionPartView(h, task, sessions),
+        ])
+      : Array.append(commitListView(h, task), codeNotAvailableView(h)),
     [
       tracesView(h, trace, task),
       partView(
@@ -702,6 +738,7 @@ const bodyOf = (
   isCostOpen: boolean,
   notes: Notes,
   threads: ThreadsOf,
+  isCodeAvailable: boolean,
 ): View.Children<Message, never> =>
   DetailNode.match(node, {
     draft: ({ id }) => threads.draft(id),
@@ -713,7 +750,18 @@ const bodyOf = (
         {
           onNone: () => [headingView(h, id)],
           onSome: (task) =>
-            taskView(h, trace, task, patches, sessions, diffStyle, approvals, isCostOpen, notes),
+            taskView(
+              h,
+              trace,
+              task,
+              patches,
+              sessions,
+              diffStyle,
+              approvals,
+              isCostOpen,
+              notes,
+              isCodeAvailable,
+            ),
         },
       ),
   });
@@ -761,6 +809,8 @@ export const detailView = (
   isCostOpen = false,
   notes: Notes = NO_NOTES,
   threads: ThreadsOf = NO_THREADS,
+  /** Whether there is a source for the task's patches and sessions; the hosted build has none yet. */
+  isCodeAvailable = true,
 ) => {
   const node = Array.lastNonEmpty(trail);
   return h.aside
@@ -826,6 +876,7 @@ export const detailView = (
               isCostOpen,
               notes,
               threads,
+              isCodeAvailable,
             ),
             node,
             copy.maybeCopied,

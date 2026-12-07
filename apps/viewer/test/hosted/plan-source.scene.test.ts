@@ -16,7 +16,7 @@ import { expect, vi } from "vitest";
 
 import { Viewer } from "../../src/app.ts";
 import { demoTrace } from "../../src/demo.ts";
-import { fetchApprovals, fetchPlanRecord, fetchRevisions } from "../../src/hosted/api.ts";
+import { fetchApprovals, fetchPlan, fetchRevisions } from "../../src/hosted/api.ts";
 import { DocumentsMessage, Opened } from "../../src/hosted/directory.ts";
 import { LoadDocument, documentsMessage } from "../../src/hosted/documents.ts";
 import { LoadDocLinks } from "../../src/hosted/docLinksUpdate.ts";
@@ -107,6 +107,7 @@ const factsOf = (
   approvals: ReadonlyArray<ReturnType<typeof approvalOf>> = [],
 ): PlanFacts => ({
   approvals,
+  maybeSnapshot: Option.none(),
   numbers: Record.fromEntries(Array.map(Array.range(1, upto), (n) => [revisionId(n), n])),
   record: recordFrom(made),
 });
@@ -449,10 +450,12 @@ it.effect("the record, the approvals and the revisions come from the routes the 
     [`/api/documents/${DOCUMENT}/state`]: { approvals: [encoded.approval], seq: 3 },
   });
   return Effect.gen(function* () {
-    const record = yield* fetchPlanRecord(DOCUMENT);
+    const { maybeSnapshot, record } = yield* fetchPlan(DOCUMENT);
     const approvals = yield* fetchApprovals(DOCUMENT);
     const revisions = yield* fetchRevisions(DOCUMENT, "prd");
     expect(record.source.prdRevision).toBe(revisionId(4));
+    // A snapshot that is no trace is none: the reader draws the PRD alone.
+    expect(maybeSnapshot).toEqual(Option.none());
     expect(Array.map(approvals, (approval) => approval.inputs.prdRevision)).toEqual([
       revisionId(4),
     ]);

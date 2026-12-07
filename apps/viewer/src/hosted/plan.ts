@@ -1,6 +1,6 @@
-import { GateApproval, PlanViewRecord } from "@prddd/contract/hosted";
+import { GateApproval, PlanViewRecord, PublicTrace, SharedTrace } from "@prddd/contract/hosted";
 import { UiSchema } from "@effect/ui";
-import { Schema } from "effect";
+import { Option, Schema } from "effect";
 
 // THE MODEL AND MESSAGES OF A PLAN'S SOURCE (spec.hosted-launch.plan-source)
 //
@@ -8,12 +8,34 @@ import { Schema } from "effect";
 // shares nothing else with the others. Its Commands and update are in `planSource.ts`, its views
 // in `view/planSourceView.ts`.
 
-/** What the notice and the approvals are drawn from, once the plan's facts have arrived. */
+/**
+ * The plan's latest snapshot, as `GET /api/documents/:id/plan` sends it: the shared trace to a
+ * reader who may see the PRD's history, its public form to anyone else.
+ */
+export const PlanSnapshot = UiSchema.TaggedEnum({
+  Public: { trace: Schema.toType(PublicTrace) },
+  Shared: { trace: Schema.toType(SharedTrace) },
+});
+export type PlanSnapshot = typeof PlanSnapshot.Type;
+
+const decodeShared = Schema.decodeUnknownOption(SharedTrace);
+const decodePublic = Schema.decodeUnknownOption(PublicTrace);
+
+/** The snapshot a reply holds, as the shared trace or else its public form; none when it is neither. */
+export const planSnapshotOf = (snapshot: unknown): Option.Option<PlanSnapshot> =>
+  Option.orElse(
+    Option.map(decodeShared(snapshot), (trace) => PlanSnapshot.Shared({ trace })),
+    () => Option.map(decodePublic(snapshot), (trace) => PlanSnapshot.Public({ trace })),
+  );
+
+/** What the notice, the approvals and the planned reader are drawn from, once the plan's facts have arrived. */
 export const PlanFacts = Schema.Struct({
   /** The latest approvals the room holds, each with the revisions it was made against. */
   approvals: Schema.Array(Schema.toType(GateApproval)),
   /** Each revision of the PRD and the spec by its ID, to its number. A reader who may not see history has none. */
   numbers: Schema.Record(Schema.String, Schema.Int),
+  /** The plan's snapshot; none when the reply held none the viewer can read. */
+  maybeSnapshot: Schema.Option(PlanSnapshot),
   record: Schema.toType(PlanViewRecord),
 });
 export type PlanFacts = typeof PlanFacts.Type;

@@ -162,6 +162,8 @@ interface Fetches {
  * alone; one that is new, or failed before, is marked loading and fetched.
  */
 const patchRequested = (model: Model, path: string): Fetches =>
+  // The hosted build has no source for patches yet: its detail panel says so and asks for none.
+  Option.isSome(model.maybeHosted) ||
   Option.exists(Record.get(model.patches, path), (data) => !PatchData.guards.Failed(data))
     ? { commands: Array.empty(), model }
     : {
@@ -191,6 +193,7 @@ const withPatchRequested = (model: Model): Fetches =>
  * is loading or loaded is left alone, and one that is new, or failed before, is fetched.
  */
 const sessionRequested = (model: Model, id: string): Fetches =>
+  Option.isSome(model.maybeHosted) ||
   Option.exists(Record.get(model.sessions, id), (data) => !SessionData.guards.Failed(data))
     ? { commands: Array.empty(), model }
     : {
@@ -964,6 +967,7 @@ export const update = (model: Model, message: Message): Return =>
 const isReaderMessage = (model: Model, hosted: HostedModel, message: Message): boolean => {
   const isShown = Opened.guards.Shown(hosted.documents.opened);
   return (
+    (isShown && isPlannedReader(model, hosted) && !isOutsidePlannedReader(message)) ||
     (isPrdPaneControl(message) && (isShown || isReadingRevision(hosted))) ||
     (isSelectedPassage(message) && isShown && isAtReader(hosted)) ||
     (isShown &&
@@ -980,6 +984,61 @@ const isEscapeForPanel = (model: Model, hosted: HostedModel): boolean =>
   Array.isReadonlyArrayNonEmpty(model.detail) &&
   Dialog.guards.Closed(hosted.sharing.dialog) &&
   !(Account.guards.SignedIn(hosted.account) && !Switcher.guards.Closed(hosted.account.switcher));
+
+/**
+ * The reader of a hosted PRD draws its plan: the model holds the plan's trace (`hosted/planSource.ts`),
+ * and the route is the reader.
+ */
+const isPlannedReader = (model: Model, hosted: HostedModel): boolean =>
+  Option.isSome(traceOf(model)) && isAtReader(hosted);
+
+/**
+ * What the planned reader of a hosted PRD leaves to the hosted update, or has no use for: the
+ * hosted build's own facts and its address, the code view, which it has no patches for, the command
+ * menu, which it does not draw, the presence socket and the local trace's polls.
+ */
+const isOutsidePlannedReader = Message.isAnyOf([
+  "Hosted",
+  "ChangedUrl",
+  "ClickedLink",
+  "CompletedNavigation",
+  "PressedEscape",
+  "ClickedOpenCode",
+  "ClickedBackToPlan",
+  "ClickedDiffStyle",
+  "ClickedTurn",
+  "ClickedMoreOfTurn",
+  "ClickedHunkMark",
+  "ClickedTreeCommit",
+  "ClickedTreeFile",
+  "ClickedTreeTask",
+  "SelectedDiffLines",
+  "ClearedDiffLines",
+  "CompletedRenderDiff",
+  "ReceivedPatch",
+  "ReceivedSession",
+  "ClickedMenuTrigger",
+  "ClickedMenuResult",
+  "ClickedMenuBackdrop",
+  "ChangedMenuQuery",
+  "OpenedMenuPage",
+  "PressedMenuShortcut",
+  "PressedMenuArrowDown",
+  "PressedMenuArrowUp",
+  "PressedMenuEnter",
+  "PressedMenuEscape",
+  "PressedMenuBackspace",
+  "PressedMenuTab",
+  "HoveredMenuResult",
+  "BlurredMenuInput",
+  "CompletedFocusMenuInput",
+  "CompletedFocusMenuReturn",
+  "CompletedScrollMenuResult",
+  "OpenedPresence",
+  "ClosedPresence",
+  "ReceivedPresence",
+  "SettledLoadTrace",
+]);
 
 /** The route is the reader of a PRD, not its history or one of its revisions. */
 const isAtReader = (hosted: HostedModel): boolean =>
@@ -1041,7 +1100,7 @@ const stepByStep = (link: Link) =>
 /**
  * What an update writes to the address, from the model before it and after it:
  *
- * - A `ChangedUrl` came from the address, so it writes nothing.
+ * - A `ChangedUrl` came from the address, so it writes nothing, and nor does the hosted build.
  * - The first trace opens the link that waited for it, written one entry per step.
  * - A patch or session that leaves a waiting link's step missing replaces the address.
  * - Any other message that changes `linkOf` pushes the new link.
@@ -1054,7 +1113,8 @@ const addressWritten = (model: Model, message: Message, next: Model) => {
     Option.isSome(traceOf(next));
   const written = (write: typeof PushUrl | typeof ReplaceUrl) =>
     Array.fromOption(Option.map(linkRoute.print(link), (path) => write.make({ path })));
-  return isUrlChange(message)
+  // The hosted build's address is its route, which its own update writes.
+  return isUrlChange(message) || Option.isSome(model.maybeHosted)
     ? []
     : isFirstTrace
       ? stepByStep(link)
