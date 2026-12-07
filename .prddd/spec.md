@@ -1887,6 +1887,48 @@ flowchart BT
     direction BT
     t322["t322 · 322-test-that-a-synced-hosted-plan-matches-prd-serve-s-trace-and-diffs<br/>Test that a synced hosted plan matches prd serve's trace and diffs<br/>wt-93"]
   end
+  subgraph s177["Stack 177 · cli"]
+    direction BT
+    t323["t323 · 323-add-the-docs-origin-constant-and-docsurl<br/>Add the docs origin constant and docsUrl<br/>wt-94"]
+  end
+  subgraph s178["Stack 178 · cli"]
+    direction BT
+    t324["t324 · 324-map-older-docs-paths-to-docs-prddd-com-pages<br/>Map older docs paths to docs.prddd.com pages<br/>wt-94"]
+  end
+  subgraph s179["Stack 179 · cli"]
+    direction BT
+    t325["t325 · 325-build-docs-at-the-site-root-with-validated-legacy-paths<br/>Build docs at the site root with validated legacy paths<br/>wt-94"]
+  end
+  subgraph s180["Stack 180 · cli"]
+    direction BT
+    t326["t326 · 326-add-the-prddd-serve-docs-setting-and-docs-worker<br/>Add the PRDDD_SERVE_DOCS setting and docs Worker<br/>wt-95"]
+  end
+  subgraph s181["Stack 181 · cli"]
+    direction BT
+    t327["t327 · 327-stage-docs-for-the-docs-worker-instead-of-hosted-assets<br/>Stage docs for the docs Worker instead of hosted assets<br/>wt-95"]
+  end
+  subgraph s182["Stack 182 · cli"]
+    direction BT
+    t328["t328 · 328-redirect-older-docs-addresses-from-the-hosted-worker<br/>Redirect older docs addresses from the hosted Worker<br/>wt-91"]
+  end
+  subgraph s183["Stack 183 · cli"]
+    direction BT
+    t329["t329 · 329-build-every-docs-link-on-docsurl<br/>Build every docs link on docsUrl<br/>wt-96"]
+  end
+  subgraph s184["Stack 184 · cli"]
+    direction BT
+    t330["t330 · 330-check-that-no-file-links-to-prddd-com-docs-and-every-docsurl-names-a-page<br/>Check that no file links to prddd.com/docs and every docsUrl names a page<br/>wt-96"]
+    t331["t331 · 331-move-the-design-notes-into-the-docs-site-and-delete-docs<br/>Move the design notes into the docs site and delete docs/<br/>wt-96"]
+    t333["t333 · 333-add-the-page-update-rule-to-agents-md-and-the-pull-request-template<br/>Add the page update rule to AGENTS.md and the pull request template<br/>wt-97"]
+  end
+  subgraph s185["Stack 185 · cli"]
+    direction BT
+    t332["t332 · 332-fail-the-docs-build-on-pages-that-name-missing-flags-config-fields-or-files<br/>Fail the docs build on pages that name missing flags, config fields or files<br/>wt-96"]
+  end
+  subgraph s186["Stack 186 · cli"]
+    direction BT
+    t334["t334 · 334-say-on-the-hosted-getting-started-page-that-a-local-prd-is-imported-before-connecting<br/>Say on the hosted getting-started page that a local PRD is imported before connecting<br/>wt-96"]
+  end
   main --> t1
   main --> t2
   t1 --> t3
@@ -2480,9 +2522,36 @@ flowchart BT
   t319 -.-> t321
   t320 -.-> t322
   t321 -.-> t322
+  main --> t323
+  t162 -.-> t324
+  t323 -.-> t324
+  t162 -.-> t325
+  t323 -.-> t325
+  t324 -.-> t325
+  t194 -.-> t326
+  t230 -.-> t326
+  t325 -.-> t327
+  t326 -.-> t327
+  t194 -.-> t328
+  t315 -.-> t328
+  t324 -.-> t328
+  t218 -.-> t329
+  t292 -.-> t329
+  t323 -.-> t329
+  t325 -.-> t330
+  t326 -.-> t330
+  t327 -.-> t330
+  t328 -.-> t330
+  t329 -.-> t330
+  t330 --> t331
+  t161 -.-> t332
+  t331 -.-> t332
+  t331 --> t333
+  t233 -.-> t334
+  t332 -.-> t334
   class t1,t3,t20,t31,t32,t58,t60,t62,t80,t105,t111,t112,t116,t118,t120,t121,t122,t138,t139,t140,t142,t144,t145,t148,t149,t150,t152,t154,t155,t158,t171,t175,t176,t179,t196,t198,t199,t200,t201,t203,t205,t206,t207,t208,t209,t212,t228,t231,t237,t238,t246,t247,t248,t249,t253,t257,t258,t281,t299,t306,t307,t318,t320 opus
-  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316,t317,t319,t321,t322 sonnet
-  class t11,t24,t27,t44,t56,t66,t102,t107,t210 haiku
+  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316,t317,t319,t321,t322,t323,t324,t325,t326,t327,t328,t330,t331,t332,t334 sonnet
+  class t11,t24,t27,t44,t56,t66,t102,t107,t210,t329,t333 haiku
   class t1,t2,t3,t81,t97,t126,t144,t147,t153,t155,t162,t175,t176,t194,t195,t200,t202,t205,t206,t214,t232,t237,t259,t276,t286,t287,t288,t289,t297,t309,t318 gate
   classDef opus fill:#7c3aed,color:#ffffff,stroke:#4c1d95
   classDef sonnet fill:#2563eb,color:#ffffff,stroke:#1e3a8a
@@ -4767,6 +4836,200 @@ Tests:
 
 - A `prddd-viewer` block renders an iframe whose `src` is the decoded link on the viewer origin.
 - A block whose path does not decode through `LinkFromPath` fails the build, naming the page and the step.
+
+#### Docs origin {#spec.cli.documentation.docs-origin}
+
+- Implements: `prd.docs.address`
+- Files: `packages/contract/src/docs.ts`, `packages/contract/src/index.ts`, `packages/contract/test/docs.test.ts`
+- Depends on: `spec.cli.documentation.docs-site`, `spec.cli.documentation.pages`, `spec.hosted-launch.worker-and-storage`, `spec.hosted-launch.self-hosting`, `spec.hosted-launch.addresses.unavailable-page`, `spec.cli.agent-files`
+
+The docs site moves from `prddd.com/docs/` to `docs.prddd.com`. Every docs link prddd prints or shows is built from one constant. This section defines that constant and the function built on it.
+
+`packages/contract/src/docs.ts` exports:
+
+```ts
+DOCS_ORIGIN = "https://docs.prddd.com"
+docsUrl(page: string, anchor?: string): string // "agents" gives "https://docs.prddd.com/agents/"
+```
+
+`page` is a page's path without slashes at either end, and `""` is the home page. `index.ts` re-exports both. The CLI, the hosted Worker, the viewer and the docs build all import it, and no other file writes the docs origin.
+
+A self-hosted deployment links to `DOCS_ORIGIN` too. The PRD makes `docs.prddd.com` the one place prddd's documentation lives, so an operator's own domain gets no docs copy. I chose this over a per-deployment docs setting, which would make each self-hosted site a second home for the docs.
+
+This section leaves out the callers of `docsUrl`, the redirects and the serving of the site. Other sections cover them.
+
+Tests, in `docs.test.ts`: `docsUrl("agents")` is `https://docs.prddd.com/agents/`, `docsUrl("")` is the origin with `/`, and an anchor is kept.
+
+#### Legacy docs redirects {#spec.cli.documentation.legacy-docs-redirects}
+
+- Implements: `prd.docs.address`
+- Files: `apps/docs/redirects.ts`, `apps/docs/test/redirects.test.ts`
+- Depends on: `spec.cli.documentation.docs-origin`
+
+Every older docs address answers with a permanent redirect to the same page on `docs.prddd.com`. This section builds the pure module that decides where an older path goes. The Worker route that uses it is a separate section.
+
+`apps/docs/redirects.ts` is pure:
+
+```ts
+legacyPaths: Record<string, string> // an older docs path to the page it became
+docsRedirectOf(path: string, search: string): string | null
+```
+
+- `/docs` and `/docs/` go to `DOCS_ORIGIN + "/"`.
+- `/docs/<rest>` goes to `DOCS_ORIGIN + "/" + <rest>`. When `<rest>`, with its trailing slash removed, is a key of `legacyPaths`, the mapped page is used instead.
+- The query string is kept. Any other path gives `null`.
+
+`legacyPaths` lists every docs address that served a page before this change and now names a different page. The task fills it from the git history of `apps/docs/pages/` and `apps/site/`, and from the sitemap of the deployed site, and says in its pull request which addresses it found.
+
+The check that a value of `legacyPaths` is a built page lives in the docs build, in `spec.cli.documentation.docs-site-serving`.
+
+Tests, in `redirects.test.ts`, properties over generated page paths: `docsRedirectOf("/docs/" + p, "")` is `DOCS_ORIGIN + "/" + p` for a `p` not in `legacyPaths`; a path outside `/docs` gives `null`; the query string is kept.
+
+#### Docs site serving {#spec.cli.documentation.docs-site-serving}
+
+- Implements: `prd.docs.address`
+- Files: `apps/docs/scripts/build.ts`, `apps/site/stage-docs.ts`, `apps/hosted/alchemy.run.ts`, `apps/hosted/src/config.ts`
+- Depends on: `spec.cli.documentation.docs-origin`, `spec.cli.documentation.legacy-docs-redirects`, `spec.cli.documentation.docs-site`, `spec.hosted-launch.worker-and-storage`, `spec.hosted-launch.self-hosting`
+
+This section serves the docs site on `docs.prddd.com`, from the root of that host.
+
+`apps/hosted/alchemy.run.ts` gains a second Worker, `docs`, that serves only the built docs as static assets, on the custom domain `docs.prddd.com`. It exists only when the new setting `PRDDD_SERVE_DOCS` is `on`. The setting is decoded in `config.ts`, defaults to `off`, and only prddd's own managed deploy sets it. The docs are still deployed with the hosted app, by the same `alchemy deploy`. A path the docs build does not have gets the docs site's own `404` page.
+
+- `apps/site/stage-docs.ts --hosted` stops staging the docs into the hosted Worker's assets. It stages them for the `docs` Worker instead.
+- The docs build writes pages at the root, `docs.prddd.com/<page>/`, not under `/docs/`. Its internal links and its search index's URLs follow, and they are built on `docsUrl`.
+- The docs build fails when a value of `legacyPaths` is not a page it built, so a redirect never lands on a `404`.
+- The docs build exposes its page list, which the docs link check reads as its input.
+
+This section leaves out the redirect route in the hosted Worker, which is a separate section. It adds no test file of its own. The build's failure on a bad `legacyPaths` value is exercised through the redirect tests' fixtures and the docs link check.
+
+#### Docs redirect route {#spec.cli.documentation.docs-redirect-route}
+
+- Implements: `prd.docs.address`
+- Files: `apps/hosted/src/http/docs-redirect.ts`, `apps/hosted/src/worker.ts`, `apps/hosted/src/viewer-assets.ts`, `apps/hosted/test/docs-redirect.test.ts`
+- Depends on: `spec.cli.documentation.legacy-docs-redirects`, `spec.hosted-launch.worker-and-storage`, `spec.hosted-launch.addresses.unavailable-page`
+
+The hosted Worker answers the older docs addresses with a permanent redirect.
+
+`apps/hosted/src/http/docs-redirect.ts` runs `docsRedirectOf` before every other route, on every host the Worker answers, `www.prddd.com` included. A hit answers `301` with `Location` set to its result and `Cache-Control: max-age=86400`. `worker.ts` wires the route in first.
+
+`viewer-assets.ts` runs the Worker first for `/docs` and `/docs/*`, so the viewer's page never answers them. `docs` stays a reserved workspace name (see `spec.hosted-launch.addresses.names`), so no workspace can take the path.
+
+Tests, in `docs-redirect.test.ts`, in the Workers test pool:
+
+- `GET https://prddd.com/docs/hosted-getting-started/` answers `301` with `Location: https://docs.prddd.com/hosted-getting-started/`.
+- An older address of that page, `/docs/11-hosted-getting-started/` added to `legacyPaths` in the test's fixture, and the same path on `www.prddd.com` each answer `301` to the same location.
+
+(proves prd.docs.address#v1, prd.docs#v1)
+
+#### Docs link moves {#spec.cli.documentation.docs-link-moves}
+
+- Implements: `prd.docs.address`
+- Files: `packages/cli/skill/agents-block.md`, `packages/cli/src/`, `apps/viewer/src/hosted/view/emptyView.ts`, `AGENTS.md`, `README.md`
+- Depends on: `spec.cli.documentation.docs-origin`, `spec.cli.agent-files`
+
+Every place that links to a docs page is rebuilt on `docsUrl`. Each of these changes:
+
+- the AGENTS.md block in `packages/cli/skill/agents-block.md`, which named `https://prddd.com/docs/agents/`;
+- every docs link in a CLI message, in `packages/cli/src/`;
+- the hosted app's "Connect implementation" card and empty states, in `apps/viewer/src/hosted/view/emptyView.ts`, and any other hosted screen or viewer view that links to a docs page;
+- `AGENTS.md` and `README.md`.
+
+Every call passes a string literal as its first argument, so the docs link check can verify the page. This section leaves out the check itself. The check, and the test that the AGENTS.md block `prd init` writes holds `https://docs.prddd.com/agents/`, are in `spec.cli.documentation.docs-link-check`.
+
+#### Docs link check {#spec.cli.documentation.docs-link-check}
+
+- Implements: `prd.docs.address`
+- Files: `scripts/docs-links/check.ts`, `scripts/docs-links/allow.json`, `scripts/docs-links/check.test.ts`, `package.json`
+- Depends on: `spec.cli.documentation.docs-origin`, `spec.cli.documentation.docs-site-serving`, `spec.cli.documentation.docs-link-moves`, `spec.cli.documentation.docs-redirect-route`
+
+`scripts/docs-links/check.ts` runs in `pnpm check` as `check:docs-links`, wired in `package.json`. It reads every file `git ls-files` lists and fails on any match of `(?:https?://)?(?:www\.)?prddd\.com/docs\b`, printing `file:line` and the match.
+
+`scripts/docs-links/allow.json` lists the files allowed to hold such text, each with its reason. It holds only the redirect module, its tests, the check's own files, and `.prddd/prd.md` and `.prddd/spec.md`, which describe the redirect.
+
+A second step of the check reads every `docsUrl(...)` call in the CLI, hosted, viewer and skill sources whose first argument is a string literal, and fails when the built docs have no page at that path. A call whose argument is not a literal fails the check too, so every page a link names can be checked. The docs build's page list is its input.
+
+Tests, in `check.test.ts`:
+
+- On a fixture repository, the check fails on a CLI source file and on a viewer view that hold `prddd.com/docs/`, naming each file and line.
+- It fails on `docsUrl("no-such-page")` and on a `docsUrl` call with a variable.
+- On this repository it passes, so no CLI message, hosted screen, viewer view, agent file or other file here links to `prddd.com/docs`.
+- The AGENTS.md block `prd init` writes holds `https://docs.prddd.com/agents/`.
+
+(proves prd.docs.address#v2, prd.docs#v1)
+
+#### Design notes move {#spec.cli.documentation.design-notes-move}
+
+- Implements: `prd.docs.source-of-truth`
+- Files: `docs/`, `apps/docs/pages/design/`, `apps/docs/src/sidebar.ts`, `apps/docs/redirects.ts`, `apps/docs/test/design-notes.test.ts`, `scripts/docs-links/check.ts`, `scripts/docs-links/check.test.ts`
+- Depends on: `spec.cli.documentation.docs-link-check`, `spec.cli.documentation.reference-from-code`, `spec.cli.documentation.docs-site`, `spec.hosted-launch.prd-connect`
+
+Prose about prddd lives in the docs site and nowhere else in the repository.
+
+Moving the design notes. Each markdown file under `docs/` moves, in one change, to `apps/docs/pages/design/<name>.md`, where `<name>` is the file's name without its extension.
+
+- Its text is kept. Relative links between notes are rewritten to the page paths they now have.
+- The sidebar gains a "Design notes" group that lists them in name order.
+- `docs/` is deleted.
+- Every link in the repository to `docs/<name>.md` is rewritten to `docsUrl("design/<name>")`.
+
+What stays in the repository. README.md, AGENTS.md, the skill files, LICENSING.md, THIRD_PARTY_NOTICES.md, `.agent_sources/` and `.prddd/` stay. Each has a job other than telling a person about prddd: they set up the repository, instruct its agents, state licences, or are the plan itself. README.md keeps a short paragraph and links to `docsUrl("")` for the rest. I chose this line; the PRD names only the design notes.
+
+The link check of `spec.cli.documentation.docs-link-check` gains a rule: it fails when any markdown file sits under a top-level `docs/` directory, naming the file and saying to move it into `apps/docs/pages/`.
+
+Tests:
+
+- In `design-notes.test.ts`, run on this repository: for each file that `git log --diff-filter=D --name-only -- docs/` shows was deleted from `docs/` by the move, the docs build wrote `design/<name>/index.html`, and its text holds the note's first heading. No file is left under `docs/`. (proves prd.docs.source-of-truth#v1, prd.docs#v2)
+- In `check.test.ts`: a fixture repository with `docs/notes.md` fails the link check, naming the file.
+
+#### Page claims check {#spec.cli.documentation.page-claims-check}
+
+- Implements: `prd.docs.source-of-truth`
+- Files: `apps/docs/scripts/check-pages.ts`, `apps/docs/scripts/build.ts`, `apps/docs/test/check-pages.test.ts`
+- Depends on: `spec.cli.documentation.design-notes-move`
+
+Keeping pages true. The reference pages are built from code (see `spec.cli.documentation.reference-from-code`), so they cannot drift. For the pages written by hand, `check-pages.ts` widens its check from command names to what a page claims about the product. In backticks, a page that names any of these fails the build, naming the page, the line and the name:
+
+- `prd <command> --<flag>`, where the command has no such option;
+- a config field path such as `judge.pass` or `planner.keyEnv`, where the `Config` schema has no such field;
+- a `.prddd/` file name that `prd init` and the contract do not define.
+
+Field paths come from walking `Config`'s schema. Flags come from the `commands` list.
+
+Tests, in `check-pages.test.ts`, on a fixture command list and config schema:
+
+- A page names `prd plan --spec` and `judge.pass` and passes.
+- The command's option is renamed to `--spec-only` in the fixture, and the same page fails the build naming `--spec`.
+- The page is updated to `--spec-only` and passes again.
+- Removing `judge.pass` from the fixture schema fails the page naming the field.
+
+(proves prd.docs.source-of-truth#v2)
+
+#### Page update rule {#spec.cli.documentation.page-update-rule}
+
+- Implements: `prd.docs.source-of-truth`
+- Files: `AGENTS.md`, `README.md`, `.github/pull_request_template.md`
+- Depends on: `spec.cli.documentation.design-notes-move`
+
+Every change still has to update the pages it makes wrong. Two pieces carry that:
+
+- AGENTS.md gains the rule: a change that makes the product behave differently from what a docs page says updates that page in the same change, and the pull request names the pages it changed or says no page describes the behaviour.
+- `.github/pull_request_template.md` holds the same line as a checkbox.
+
+README.md, with AGENTS.md, stays in the repository as described in `spec.cli.documentation.design-notes-move`. README.md keeps a short paragraph and links to `docsUrl("")` for the rest.
+
+This section has no tests of its own. It is prose and a template.
+
+#### Hosted getting started {#spec.cli.documentation.hosted-getting-started}
+
+- Implements: `prd.docs.source-of-truth`
+- Files: `apps/docs/pages/11-hosted-getting-started.md`, `apps/docs/test/hosted-getting-started.test.ts`
+- Depends on: `spec.cli.documentation.page-claims-check`
+
+The hosted getting-started page. `11-hosted-getting-started.md` is fixed to match what `prd connect` does (see `spec.hosted-launch.prd-connect`). A repository that already has `.prddd/prd.md` connects only after that PRD is imported into the hosted workspace, because a local PRD that differs from the hosted revision refuses the connection. The page says so before it gives the `prd connect` command, and links to the import step on the same page.
+
+Tests:
+
+- In `hosted-getting-started.test.ts`: the built page says that a repository with `.prddd/prd.md` is connected after its PRD is imported, and that sentence comes before the first `prd connect` command on the page. (proves prd.docs#v2)
 
 ### Agent access {#spec.cli.agent-access}
 

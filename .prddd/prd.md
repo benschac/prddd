@@ -1505,15 +1505,27 @@ Hosted links include the workspace and PRD identity; links to stored revisions a
 
 ## Documentation {#prd.docs}
 
-prddd has a docs site for the person setting it up in a repo and for the agents working there. It is served at `docs.prddd.com`, the one place prddd's documentation lives. `prddd.com/docs/...` and every older docs address redirect to the same page there, and every link prddd prints or shows, in the CLI, the hosted app, the viewer, the agent files and this repository's own files, points at `docs.prddd.com`.
+prddd has a docs site for the person setting it up in a repo and for the agents working there.
 
 This section is written ahead of its spec on purpose. It is the first section `prd plan` plans on this repo (see planning again): nobody writes its spec sections or tasks by hand.
+
+- It is served at `docs.prddd.com`, the one place prddd's documentation lives. `prddd.com/docs/...` and every older docs address redirect to the same page there, and every link prddd prints or shows, in the CLI, the hosted app, the viewer, the agent files and this repository's own files, points at `docs.prddd.com`. {#prd.docs.address}
+
+  Done when:
+
+  - Draft: Opening `prddd.com/docs/hosted-getting-started/`, or an older docs address for the same page, lands on that page at `docs.prddd.com/hosted-getting-started/`. {#prd.docs.address#v1}
+  - Draft: Every docs link that the CLI prints, or that the hosted app, the viewer or the agent files show, opens a page on `docs.prddd.com`, and none points at `prddd.com/docs`. {#prd.docs.address#v2}
 
 - It covers getting started (from `prd init` to a landed stack), every CLI command, the files in `.prddd/`, and how planning, judging and gates work.
 - The CLI reference is built from the command definitions in `packages/cli`, and the file formats from the schemas in `packages/contract`. A command or a field added there shows up in the docs without editing a page, and a page that names a command that no longer exists fails the build.
 - A picture of the viewer is the viewer: a page shows a sample plan in the real reader and stacks, not a screenshot, so it never goes out of date.
 - Pages are markdown. The site is an Effect UI app, prerendered to static pages, with search across every page, and is deployed with the hosted app.
-- The docs site is the source of truth for prose about prddd. Documentation kept in this repository outside it, such as the design notes under `docs/`, moves into the site, and a page that no longer matches what the product does is fixed in the change that made it wrong.
+- The docs site is the source of truth for prose about prddd. Documentation kept in this repository outside it, such as the design notes under `docs/`, moves into the site, and a page that no longer matches what the product does is fixed in the change that made it wrong. {#prd.docs.source-of-truth}
+
+  Done when:
+
+  - Draft: Each design note that was kept in the repository outside the docs site can be read as a page on `docs.prddd.com`, and the repository no longer keeps its own copy. {#prd.docs.source-of-truth#v1}
+  - Draft: A change that makes the product behave differently from what a docs page says also updates that page, so reading the page after the change matches what the product does. {#prd.docs.source-of-truth#v2}
 
 Done when:
 

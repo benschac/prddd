@@ -7309,7 +7309,7 @@
       "id": "spec.planning.prd-plan",
       "title": "`prd plan`",
       "level": 3,
-      "line": 2496,
+      "line": 2565,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -7617,7 +7617,7 @@
       "id": "spec.planning.again",
       "title": "Planning again",
       "level": 3,
-      "line": 2527,
+      "line": 2596,
       "parent": "spec.planning",
       "children": ["spec.planning.again.cosmetic-edits", "spec.planning.again.mapping-items"],
       "human": false,
@@ -7832,7 +7832,7 @@
       "id": "spec.planning.again.cosmetic-edits",
       "title": "Cosmetic PRD edits",
       "level": 4,
-      "line": 2550,
+      "line": 2619,
       "parent": "spec.planning.again",
       "children": [],
       "human": false,
@@ -8001,7 +8001,7 @@
       "id": "spec.planning.again.mapping-items",
       "title": "Mapping new items",
       "level": 4,
-      "line": 2568,
+      "line": 2637,
       "parent": "spec.planning.again",
       "children": [],
       "human": false,
@@ -8193,7 +8193,7 @@
       "id": "spec.planning.stack-diagram",
       "title": "Stack diagram",
       "level": 3,
-      "line": 2592,
+      "line": 2661,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -8402,7 +8402,7 @@
       "id": "spec.planning.dry-run",
       "title": "Dry runs",
       "level": 3,
-      "line": 2609,
+      "line": 2678,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -8569,7 +8569,7 @@
       "id": "spec.planning.done-when",
       "title": "Done when",
       "level": 3,
-      "line": 2621,
+      "line": 2690,
       "parent": "spec.planning",
       "children": [
         "spec.planning.done-when.statements",
@@ -8658,7 +8658,7 @@
       "id": "spec.planning.done-when.statements",
       "title": "Statements",
       "level": 4,
-      "line": 2635,
+      "line": 2704,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -8897,7 +8897,7 @@
       "id": "spec.planning.done-when.asking-the-person",
       "title": "Asking the person",
       "level": 4,
-      "line": 2670,
+      "line": 2739,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9128,7 +9128,7 @@
       "id": "spec.planning.done-when.judging-drafts",
       "title": "Judging drafts",
       "level": 4,
-      "line": 2716,
+      "line": 2785,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9306,7 +9306,7 @@
       "id": "spec.planning.done-when.tracing-statements",
       "title": "Tracing statements",
       "level": 4,
-      "line": 2739,
+      "line": 2808,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9557,7 +9557,7 @@
       "id": "spec.planning.done-when.statements-in-briefs-and-reviews",
       "title": "Statements in briefs and reviews",
       "level": 4,
-      "line": 2773,
+      "line": 2842,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9722,7 +9722,7 @@
       "id": "spec.planning.task-categories",
       "title": "Task categories",
       "level": 3,
-      "line": 2801,
+      "line": 2870,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -9941,7 +9941,7 @@
       "id": "spec.planning.conflict-scores",
       "title": "Conflict scores",
       "level": 3,
-      "line": 2827,
+      "line": 2896,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -10206,7 +10206,7 @@
       "id": "spec.planning.conflict-ordering",
       "title": "Conflict ordering",
       "level": 3,
-      "line": 2869,
+      "line": 2938,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -10687,7 +10687,7 @@
       "id": "spec.planning.planning-a-part",
       "title": "Planning a part",
       "level": 3,
-      "line": 2930,
+      "line": 2999,
       "parent": "spec.planning",
       "children": ["spec.planning.planning-a-part.index"],
       "human": false,
@@ -11106,7 +11106,7 @@
       "id": "spec.planning.planning-a-part.index",
       "title": "Reading the index in a part run",
       "level": 4,
-      "line": 3008,
+      "line": 3077,
       "parent": "spec.planning.planning-a-part",
       "children": [],
       "human": false,
@@ -11273,7 +11273,7 @@
       "id": "spec.planning.telemetry",
       "title": "Run telemetry",
       "level": 3,
-      "line": 3036,
+      "line": 3105,
       "parent": "spec.planning",
       "children": [
         "spec.planning.telemetry.cli-usage",
@@ -11321,7 +11321,7 @@
       "id": "spec.planning.telemetry.cli-usage",
       "title": "Usage from the agent CLI",
       "level": 4,
-      "line": 3043,
+      "line": 3112,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -11581,7 +11581,7 @@
       "id": "spec.planning.telemetry.run-folder",
       "title": "The run folder",
       "level": 4,
-      "line": 3056,
+      "line": 3125,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -11933,7 +11933,7 @@
       "id": "spec.planning.telemetry.breakdown",
       "title": "Waits, judging and the breakdown",
       "level": 4,
-      "line": 3087,
+      "line": 3156,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -12029,7 +12029,7 @@
       "id": "spec.planning.telemetry.otlp",
       "title": "OpenTelemetry export",
       "level": 4,
-      "line": 3100,
+      "line": 3169,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -12183,7 +12183,7 @@
       "id": "spec.lint",
       "title": "Lint",
       "level": 2,
-      "line": 3113,
+      "line": 3182,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -12591,7 +12591,7 @@
       "id": "spec.judging",
       "title": "Judging",
       "level": 2,
-      "line": 3143,
+      "line": 3212,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.judging.questions",
@@ -12659,7 +12659,7 @@
       "id": "spec.judging.questions",
       "title": "Questions",
       "level": 3,
-      "line": 3149,
+      "line": 3218,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -12830,7 +12830,7 @@
       "id": "spec.judging.verdicts",
       "title": "Verdicts",
       "level": 3,
-      "line": 3178,
+      "line": 3247,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13040,7 +13040,7 @@
       "id": "spec.judging.judge-service",
       "title": "Judge service",
       "level": 3,
-      "line": 3197,
+      "line": 3266,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13255,7 +13255,7 @@
       "id": "spec.judging.checkpoints",
       "title": "Checkpoints",
       "level": 3,
-      "line": 3208,
+      "line": 3277,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13488,7 +13488,7 @@
       "id": "spec.judging.prd-judge",
       "title": "`prd judge`",
       "level": 3,
-      "line": 3230,
+      "line": 3299,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13614,7 +13614,7 @@
       "id": "spec.judging.asking-during-planning",
       "title": "Asking during planning",
       "level": 3,
-      "line": 3244,
+      "line": 3313,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13796,7 +13796,7 @@
       "id": "spec.judging.model-catalog",
       "title": "Model catalog",
       "level": 3,
-      "line": 3270,
+      "line": 3339,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -14311,7 +14311,7 @@
       "id": "spec.judging.openai-decisions",
       "title": "OpenAI Decisions",
       "level": 3,
-      "line": 3356,
+      "line": 3425,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -14640,7 +14640,7 @@
       "id": "spec.judging.comparing-decision-providers",
       "title": "Comparing decision providers",
       "level": 3,
-      "line": 3404,
+      "line": 3473,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -14920,7 +14920,7 @@
       "id": "spec.judging.cloudflare-ai-gateway",
       "title": "Cloudflare AI Gateway",
       "level": 3,
-      "line": 3438,
+      "line": 3507,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -15223,7 +15223,7 @@
       "id": "spec.judging.routing-from-history",
       "title": "Routing from history",
       "level": 3,
-      "line": 3485,
+      "line": 3554,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -15491,7 +15491,7 @@
       "id": "spec.judging.labels",
       "title": "Labels",
       "level": 3,
-      "line": 3543,
+      "line": 3612,
       "parent": "spec.judging",
       "children": [
         "spec.judging.labels.example-store",
@@ -15647,7 +15647,7 @@
       "id": "spec.judging.labels.example-store",
       "title": "Example store",
       "level": 4,
-      "line": 3578,
+      "line": 3647,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16097,7 +16097,7 @@
       "id": "spec.judging.labels.prd-label",
       "title": "`prd label`",
       "level": 4,
-      "line": 3658,
+      "line": 3727,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16340,7 +16340,7 @@
       "id": "spec.judging.labels.outcome-labels",
       "title": "Outcome labels",
       "level": 4,
-      "line": 3705,
+      "line": 3774,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16538,7 +16538,7 @@
       "id": "spec.judging.labels.export",
       "title": "Export",
       "level": 4,
-      "line": 3742,
+      "line": 3811,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16817,7 +16817,7 @@
       "id": "spec.judging.labels.review-hints",
       "title": "Review hints",
       "level": 4,
-      "line": 3784,
+      "line": 3853,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16945,7 +16945,7 @@
       "id": "spec.judging.labels.judge-stats",
       "title": "Judge stats",
       "level": 4,
-      "line": 3799,
+      "line": 3868,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -17182,7 +17182,7 @@
       "id": "spec.judging.side-questions",
       "title": "Side questions",
       "level": 3,
-      "line": 3850,
+      "line": 3919,
       "parent": "spec.judging",
       "children": [
         "spec.judging.side-questions.declaring",
@@ -17264,7 +17264,7 @@
       "id": "spec.judging.side-questions.declaring",
       "title": "Declaring side questions",
       "level": 4,
-      "line": 3866,
+      "line": 3935,
       "parent": "spec.judging.side-questions",
       "children": [],
       "human": false,
@@ -17475,7 +17475,7 @@
       "id": "spec.judging.side-questions.recording",
       "title": "Recording side answers",
       "level": 4,
-      "line": 3901,
+      "line": 3970,
       "parent": "spec.judging.side-questions",
       "children": [],
       "human": false,
@@ -17729,7 +17729,7 @@
       "id": "spec.status",
       "title": "Status",
       "level": 2,
-      "line": 3936,
+      "line": 4005,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.status.task-machine",
@@ -17767,7 +17767,7 @@
       "id": "spec.status.task-machine",
       "title": "Task machine",
       "level": 3,
-      "line": 3938,
+      "line": 4007,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -17874,7 +17874,7 @@
       "id": "spec.status.derivation",
       "title": "Derivation",
       "level": 3,
-      "line": 3946,
+      "line": 4015,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18136,7 +18136,7 @@
       "id": "spec.status.section-rollup",
       "title": "Section rollup",
       "level": 3,
-      "line": 3967,
+      "line": 4036,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18241,7 +18241,7 @@
       "id": "spec.status.prd-status-and-prd-approve",
       "title": "`prd status` and `prd approve`",
       "level": 3,
-      "line": 3983,
+      "line": 4052,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18405,7 +18405,7 @@
       "id": "spec.status.trailer-check",
       "title": "Trailer check",
       "level": 3,
-      "line": 3995,
+      "line": 4064,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18533,7 +18533,7 @@
       "id": "spec.status.attempts",
       "title": "Attempts",
       "level": 3,
-      "line": 4003,
+      "line": 4072,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18838,7 +18838,7 @@
       "id": "spec.status.outcome-metrics",
       "title": "Outcome metrics",
       "level": 3,
-      "line": 4042,
+      "line": 4111,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19108,7 +19108,7 @@
       "id": "spec.status.prd-stats",
       "title": "`prd stats`",
       "level": 3,
-      "line": 4084,
+      "line": 4153,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19298,7 +19298,7 @@
       "id": "spec.status.relation-index",
       "title": "Relation index",
       "level": 3,
-      "line": 4125,
+      "line": 4194,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19534,7 +19534,7 @@
       "id": "spec.status.section-links",
       "title": "Section links",
       "level": 3,
-      "line": 4173,
+      "line": 4242,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19698,7 +19698,7 @@
       "id": "spec.status.answers-from-the-index",
       "title": "Answers from the index",
       "level": 3,
-      "line": 4193,
+      "line": 4262,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19948,7 +19948,7 @@
       "id": "spec.status.conflict-record",
       "title": "Conflict record",
       "level": 3,
-      "line": 4213,
+      "line": 4282,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -20059,7 +20059,7 @@
       "id": "spec.sessions",
       "title": "Sessions",
       "level": 2,
-      "line": 4243,
+      "line": 4312,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.sessions.trace-store",
@@ -20093,7 +20093,7 @@
       "id": "spec.sessions.trace-store",
       "title": "Trace store",
       "level": 3,
-      "line": 4245,
+      "line": 4314,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -20312,7 +20312,7 @@
       "id": "spec.sessions.redaction",
       "title": "Redaction",
       "level": 3,
-      "line": 4276,
+      "line": 4345,
       "parent": "spec.sessions",
       "children": [],
       "human": true,
@@ -20517,7 +20517,7 @@
       "id": "spec.sessions.prd-session",
       "title": "`prd session`",
       "level": 3,
-      "line": 4296,
+      "line": 4365,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -20606,7 +20606,7 @@
       "id": "spec.sessions.reading",
       "title": "Reading a session",
       "level": 3,
-      "line": 4306,
+      "line": 4375,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -20755,7 +20755,7 @@
       "id": "spec.sessions.usage-records",
       "title": "Usage records",
       "level": 3,
-      "line": 4331,
+      "line": 4400,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -21231,7 +21231,7 @@
       "id": "spec.sessions.api-equivalent-cost",
       "title": "API-equivalent cost",
       "level": 3,
-      "line": 4393,
+      "line": 4462,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -21473,7 +21473,7 @@
       "id": "spec.sessions.subscription-allowance",
       "title": "Subscription allowance",
       "level": 3,
-      "line": 4419,
+      "line": 4488,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -21761,7 +21761,7 @@
       "id": "spec.sessions.notes",
       "title": "Notes",
       "level": 3,
-      "line": 4470,
+      "line": 4539,
       "parent": "spec.sessions",
       "children": ["spec.sessions.notes.labels"],
       "human": false,
@@ -22031,7 +22031,7 @@
       "id": "spec.sessions.notes.labels",
       "title": "Note labels",
       "level": 4,
-      "line": 4509,
+      "line": 4578,
       "parent": "spec.sessions.notes",
       "children": [],
       "human": false,
@@ -22225,7 +22225,7 @@
       "id": "spec.orchestrator-adapter",
       "title": "Orchestrator adapter",
       "level": 2,
-      "line": 4523,
+      "line": 4592,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.orchestrator-adapter.attempts-and-verification",
@@ -22449,7 +22449,7 @@
       "id": "spec.orchestrator-adapter.attempts-and-verification",
       "title": "Attempts and verification",
       "level": 3,
-      "line": 4541,
+      "line": 4610,
       "parent": "spec.orchestrator-adapter",
       "children": [],
       "human": false,
@@ -22788,7 +22788,7 @@
       "id": "spec.orchestrator-adapter.conflict-aware-running",
       "title": "Conflict-aware running",
       "level": 3,
-      "line": 4565,
+      "line": 4634,
       "parent": "spec.orchestrator-adapter",
       "children": [],
       "human": false,
@@ -23155,7 +23155,7 @@
       "id": "spec.cli",
       "title": "CLI",
       "level": 2,
-      "line": 4624,
+      "line": 4693,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.cli.prd-link",
@@ -23300,7 +23300,7 @@
       "id": "spec.cli.prd-link",
       "title": "`prd link`",
       "level": 3,
-      "line": 4633,
+      "line": 4702,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -23569,13 +23569,23 @@
       "id": "spec.cli.documentation",
       "title": "Documentation",
       "level": 3,
-      "line": 4685,
+      "line": 4754,
       "parent": "spec.cli",
       "children": [
         "spec.cli.documentation.reference-from-code",
         "spec.cli.documentation.docs-site",
         "spec.cli.documentation.pages",
-        "spec.cli.documentation.the-viewer-on-a-page"
+        "spec.cli.documentation.the-viewer-on-a-page",
+        "spec.cli.documentation.docs-origin",
+        "spec.cli.documentation.legacy-docs-redirects",
+        "spec.cli.documentation.docs-site-serving",
+        "spec.cli.documentation.docs-redirect-route",
+        "spec.cli.documentation.docs-link-moves",
+        "spec.cli.documentation.docs-link-check",
+        "spec.cli.documentation.design-notes-move",
+        "spec.cli.documentation.page-claims-check",
+        "spec.cli.documentation.page-update-rule",
+        "spec.cli.documentation.hosted-getting-started"
       ],
       "human": false,
       "implements": ["prd.docs"],
@@ -23636,7 +23646,7 @@
       "id": "spec.cli.documentation.reference-from-code",
       "title": "Reference from code",
       "level": 4,
-      "line": 4691,
+      "line": 4760,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -23807,7 +23817,7 @@
       "id": "spec.cli.documentation.docs-site",
       "title": "Docs site",
       "level": 4,
-      "line": 4711,
+      "line": 4780,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24006,7 +24016,7 @@
       "id": "spec.cli.documentation.pages",
       "title": "Pages",
       "level": 4,
-      "line": 4734,
+      "line": 4803,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24114,7 +24124,7 @@
       "id": "spec.cli.documentation.the-viewer-on-a-page",
       "title": "The viewer on a page",
       "level": 4,
-      "line": 4756,
+      "line": 4825,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24216,10 +24226,1300 @@
       "indexedFrom": "216f20e9ceab79103df0b29532630ed95c974f4719bd4a417f7d4c061dd81fcf"
     },
     {
+      "id": "spec.cli.documentation.docs-origin",
+      "title": "Docs origin",
+      "level": 4,
+      "line": 4840,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.address"],
+      "files": [
+        "packages/contract/src/docs.ts",
+        "packages/contract/src/index.ts",
+        "packages/contract/test/docs.test.ts"
+      ],
+      "dependsOn": [
+        "spec.cli.documentation.docs-site",
+        "spec.cli.documentation.pages",
+        "spec.hosted-launch.worker-and-storage",
+        "spec.hosted-launch.self-hosting",
+        "spec.hosted-launch.addresses.unavailable-page",
+        "spec.cli.agent-files"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t323"],
+      "summary": "Defines the single DOCS_ORIGIN constant and the docsUrl function in the contract package, so every docs link prddd prints or shows is built from one place at docs.prddd.com.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.docs-origin#r1",
+          "level": "must",
+          "text": "docs.ts must export DOCS_ORIGIN with the value \"https://docs.prddd.com\"."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#r2",
+          "level": "must",
+          "text": "docs.ts must export docsUrl(page, anchor?) which returns the docs URL for a page, so that \"agents\" gives \"https://docs.prddd.com/agents/\"."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#r3",
+          "level": "must",
+          "text": "docsUrl must take page as a path without slashes at either end, and the empty string \"\" must give the home page, the origin followed by \"/\"."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#r4",
+          "level": "must",
+          "text": "docsUrl must keep the anchor in the URL when one is given."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#r5",
+          "level": "must",
+          "text": "index.ts must re-export both DOCS_ORIGIN and docsUrl."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#r6",
+          "level": "must",
+          "text": "The CLI, the hosted Worker, the viewer and the docs build must import the docs origin from this module."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#r7",
+          "level": "must-not",
+          "text": "No file other than docs.ts may write the docs origin."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#r8",
+          "level": "must",
+          "text": "A self-hosted deployment must link to DOCS_ORIGIN, and an operator's own domain must not get a docs copy."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Constant holding the docs origin \"https://docs.prddd.com\".",
+          "id": "spec.cli.documentation.docs-origin#constant:docs-origin",
+          "kind": "type",
+          "location": "packages/contract/src/docs.ts",
+          "name": "DOCS_ORIGIN"
+        },
+        {
+          "description": "Builds a docs URL from a page path and an optional anchor, on DOCS_ORIGIN.",
+          "id": "spec.cli.documentation.docs-origin#function:docs-url",
+          "kind": "function",
+          "location": "packages/contract/src/docs.ts",
+          "name": "docsUrl",
+          "signature": "docsUrl(page: string, anchor?: string): string"
+        },
+        {
+          "description": "Module that defines DOCS_ORIGIN and docsUrl.",
+          "id": "spec.cli.documentation.docs-origin#file:docs-ts",
+          "kind": "file",
+          "location": "packages/contract/src/docs.ts",
+          "name": "packages/contract/src/docs.ts"
+        },
+        {
+          "description": "Contract package index that re-exports DOCS_ORIGIN and docsUrl.",
+          "id": "spec.cli.documentation.docs-origin#file:index-ts",
+          "kind": "file",
+          "location": "packages/contract/src/index.ts",
+          "name": "packages/contract/src/index.ts"
+        },
+        {
+          "description": "Test file for docsUrl.",
+          "id": "spec.cli.documentation.docs-origin#file:docs-test-ts",
+          "kind": "file",
+          "location": "packages/contract/test/docs.test.ts",
+          "name": "packages/contract/test/docs.test.ts"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.cli.documentation.docs-origin#t1",
+          "kind": "example",
+          "proves": [],
+          "text": "docsUrl(\"agents\") is \"https://docs.prddd.com/agents/\"."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "docsUrl(\"\") is the docs origin with \"/\"."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#t3",
+          "kind": "example",
+          "proves": [],
+          "text": "docsUrl keeps an anchor when one is given."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.cli.documentation.docs-origin#d1",
+          "text": "The docs site moves from prddd.com/docs/ to docs.prddd.com, and every docs link is built from one constant.",
+          "why": null
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#d2",
+          "text": "Self-hosted deployments link to DOCS_ORIGIN instead of having a per-deployment docs setting or their own docs copy.",
+          "why": "The PRD makes docs.prddd.com the one place the documentation lives; a per-deployment docs setting would make each self-hosted site a second home for the docs."
+        },
+        {
+          "id": "spec.cli.documentation.docs-origin#d3",
+          "text": "This section leaves out the callers of docsUrl, the redirects and the serving of the site; other sections cover them.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "08b983f39d9412f3cedec9b788f2e7bf82909573de3629f33b3e6691b106c27a",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.docs-site": "f93e6b8077245e8fbba9217081542f1476a73497c8367775d16377715ea217ae",
+          "spec.cli.documentation.pages": "ed08cf4c6627799585006bcb4c7c4e8a265cc874694e89ac8a0802311e9282fa",
+          "spec.hosted-launch.worker-and-storage": "66e3a9ff884357371992369cf15853230eaed60d8e62b44db5a50111c7f71f9f",
+          "spec.hosted-launch.self-hosting": "d4e402053a59fc89d167c14e36c8aaeb2f70be25d9e9308adb58e10463aec224",
+          "spec.hosted-launch.addresses.unavailable-page": "0f2586d7267999799bd67d78183557bfd03990754dd1e4aa3e23d2d29ac65e61",
+          "spec.cli.agent-files": "1d478e1b8da7df10e388bfd12a1658f970fa87a5b4bd8c21e22dd19b92979cec"
+        }
+      },
+      "indexedFrom": "08b983f39d9412f3cedec9b788f2e7bf82909573de3629f33b3e6691b106c27a"
+    },
+    {
+      "id": "spec.cli.documentation.legacy-docs-redirects",
+      "title": "Legacy docs redirects",
+      "level": 4,
+      "line": 4863,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.address"],
+      "files": ["apps/docs/redirects.ts", "apps/docs/test/redirects.test.ts"],
+      "dependsOn": ["spec.cli.documentation.docs-origin"],
+      "defers": [],
+      "context": [],
+      "tasks": ["t324"],
+      "summary": "Builds the pure module apps/docs/redirects.ts that maps older docs paths to permanent-redirect targets on docs.prddd.com, using a legacyPaths table and a docsRedirectOf function. The Worker route that uses it is a separate section.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#r1",
+          "level": "must",
+          "text": "`docsRedirectOf` must map `/docs` and `/docs/` to `DOCS_ORIGIN + \"/\"`."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#r2",
+          "level": "must",
+          "text": "`docsRedirectOf` must map `/docs/<rest>` to `DOCS_ORIGIN + \"/\" + <rest>`."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#r3",
+          "level": "must",
+          "text": "When `<rest>`, with its trailing slash removed, is a key of `legacyPaths`, `docsRedirectOf` must use the mapped page instead of `<rest>`."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#r4",
+          "level": "must",
+          "text": "`docsRedirectOf` must keep the query string in the redirect target."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#r5",
+          "level": "must",
+          "text": "`docsRedirectOf` must return `null` for any path that is not `/docs` or under `/docs/`."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#r6",
+          "level": "must",
+          "text": "`apps/docs/redirects.ts` must be pure."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#r7",
+          "level": "must",
+          "text": "`legacyPaths` must list every docs address that served a page before this change and now names a different page."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#r8",
+          "level": "must",
+          "text": "The task must fill `legacyPaths` from the git history of `apps/docs/pages/` and `apps/site/` and from the sitemap of the deployed site, and must say in its pull request which addresses it found."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#r9",
+          "level": "must",
+          "text": "Every older docs address must answer with a permanent redirect to the same page on `docs.prddd.com`."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Pure module deciding where an older docs path redirects to.",
+          "id": "spec.cli.documentation.legacy-docs-redirects#file:apps-docs-redirects-ts",
+          "kind": "file",
+          "location": "apps/docs/redirects.ts",
+          "name": "apps/docs/redirects.ts"
+        },
+        {
+          "description": "Tests for the redirects module.",
+          "id": "spec.cli.documentation.legacy-docs-redirects#file:apps-docs-test-redirects-test-ts",
+          "kind": "file",
+          "location": "apps/docs/test/redirects.test.ts",
+          "name": "apps/docs/test/redirects.test.ts"
+        },
+        {
+          "description": "Record mapping an older docs path to the page it became.",
+          "id": "spec.cli.documentation.legacy-docs-redirects#type:legacy-paths",
+          "kind": "type",
+          "location": "apps/docs/redirects.ts",
+          "name": "legacyPaths",
+          "signature": "Record<string, string>"
+        },
+        {
+          "description": "Returns the redirect target on the docs origin for an older docs path and query string, or null for any other path.",
+          "id": "spec.cli.documentation.legacy-docs-redirects#function:docs-redirect-of",
+          "kind": "function",
+          "location": "apps/docs/redirects.ts",
+          "name": "docsRedirectOf",
+          "signature": "docsRedirectOf(path: string, search: string): string | null"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#t1",
+          "kind": "property",
+          "proves": [],
+          "text": "Over generated page paths, `docsRedirectOf(\"/docs/\" + p, \"\")` is `DOCS_ORIGIN + \"/\" + p` for a `p` not in `legacyPaths`."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#t2",
+          "kind": "property",
+          "proves": [],
+          "text": "A path outside `/docs` gives `null`."
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#t3",
+          "kind": "property",
+          "proves": [],
+          "text": "The query string is kept in the redirect target."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#d1",
+          "text": "The redirect logic is a pure module; the Worker route that uses it is a separate section.",
+          "why": null
+        },
+        {
+          "id": "spec.cli.documentation.legacy-docs-redirects#d2",
+          "text": "The check that a value of `legacyPaths` is a built page lives in the docs build (spec.cli.documentation.docs-site-serving), not in this module.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "6526b314ddb7b69a69d8b611808d8183bbca4d0ca2e33dbbd6ab8448d801c7e3",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.docs-origin": "08b983f39d9412f3cedec9b788f2e7bf82909573de3629f33b3e6691b106c27a"
+        }
+      },
+      "indexedFrom": "6526b314ddb7b69a69d8b611808d8183bbca4d0ca2e33dbbd6ab8448d801c7e3"
+    },
+    {
+      "id": "spec.cli.documentation.docs-site-serving",
+      "title": "Docs site serving",
+      "level": 4,
+      "line": 4888,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.address"],
+      "files": [
+        "apps/docs/scripts/build.ts",
+        "apps/site/stage-docs.ts",
+        "apps/hosted/alchemy.run.ts",
+        "apps/hosted/src/config.ts"
+      ],
+      "dependsOn": [
+        "spec.cli.documentation.docs-origin",
+        "spec.cli.documentation.legacy-docs-redirects",
+        "spec.cli.documentation.docs-site",
+        "spec.hosted-launch.worker-and-storage",
+        "spec.hosted-launch.self-hosting"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t325", "t326", "t327"],
+      "summary": "Serves the docs site from the root of docs.prddd.com via a second `docs` Worker in the hosted app, enabled by the `PRDDD_SERVE_DOCS` setting. It also changes the docs build to emit root-level pages, validate `legacyPaths`, and expose its page list.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r1",
+          "level": "must",
+          "text": "The docs site is served on `docs.prddd.com` from the root of that host."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r2",
+          "level": "must",
+          "text": "`apps/hosted/alchemy.run.ts` defines a second Worker, `docs`, that serves only the built docs as static assets on the custom domain `docs.prddd.com`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r3",
+          "level": "must",
+          "text": "The `docs` Worker exists only when the setting `PRDDD_SERVE_DOCS` is `on`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r4",
+          "level": "must",
+          "text": "`PRDDD_SERVE_DOCS` is decoded in `apps/hosted/src/config.ts` and defaults to `off`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r5",
+          "level": "must",
+          "text": "Only prddd's own managed deploy sets `PRDDD_SERVE_DOCS`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r6",
+          "level": "must",
+          "text": "The docs are deployed with the hosted app, by the same `alchemy deploy`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r7",
+          "level": "must",
+          "text": "A path the docs build does not have gets the docs site's own `404` page."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r8",
+          "level": "must-not",
+          "text": "`apps/site/stage-docs.ts --hosted` does not stage the docs into the hosted Worker's assets."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r9",
+          "level": "must",
+          "text": "`apps/site/stage-docs.ts --hosted` stages the docs for the `docs` Worker."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r10",
+          "level": "must",
+          "text": "The docs build writes pages at the root, `docs.prddd.com/<page>/`, not under `/docs/`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r11",
+          "level": "must",
+          "text": "The docs build's internal links and its search index's URLs follow the root layout and are built on `docsUrl`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r12",
+          "level": "must",
+          "text": "The docs build fails when a value of `legacyPaths` is not a page it built, so a redirect never lands on a `404`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#r13",
+          "level": "must",
+          "text": "The docs build exposes its page list, which the docs link check reads as its input."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Second Worker that serves only the built docs as static assets on the custom domain docs.prddd.com, present only when PRDDD_SERVE_DOCS is on.",
+          "id": "spec.cli.documentation.docs-site-serving#service:docs",
+          "kind": "service",
+          "location": "apps/hosted/alchemy.run.ts",
+          "name": "docs"
+        },
+        {
+          "description": "Setting that turns on the docs Worker; defaults to off and is set only by prddd's own managed deploy.",
+          "id": "spec.cli.documentation.docs-site-serving#config-key:prddd-serve-docs",
+          "kind": "config-key",
+          "location": "apps/hosted/src/config.ts",
+          "name": "PRDDD_SERVE_DOCS",
+          "values": ["on", "off"]
+        },
+        {
+          "description": "Flag of stage-docs.ts that stages the docs for the docs Worker instead of the hosted Worker's assets.",
+          "id": "spec.cli.documentation.docs-site-serving#flag:hosted",
+          "kind": "flag",
+          "location": "apps/site/stage-docs.ts",
+          "name": "--hosted"
+        },
+        {
+          "description": "The docs build, which writes root-level pages, validates legacyPaths and exposes the page list.",
+          "id": "spec.cli.documentation.docs-site-serving#file:apps-docs-scripts-build-ts",
+          "kind": "file",
+          "location": "apps/docs/scripts/build.ts",
+          "name": "apps/docs/scripts/build.ts"
+        },
+        {
+          "description": "Script that stages the built docs.",
+          "id": "spec.cli.documentation.docs-site-serving#file:apps-site-stage-docs-ts",
+          "kind": "file",
+          "location": "apps/site/stage-docs.ts",
+          "name": "apps/site/stage-docs.ts"
+        }
+      ],
+      "tests": [],
+      "decisions": [
+        {
+          "id": "spec.cli.documentation.docs-site-serving#d1",
+          "text": "The docs are served by a separate `docs` Worker on its own custom domain, not from the hosted Worker's assets, yet deployed by the same `alchemy deploy`.",
+          "why": null
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#d2",
+          "text": "The `docs` Worker is gated by `PRDDD_SERVE_DOCS`, defaulting to off and set only by prddd's own managed deploy.",
+          "why": null
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#d3",
+          "text": "The redirect route in the hosted Worker is left out of this section; it is a separate section.",
+          "why": null
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#d4",
+          "text": "This section adds no test file of its own; the build's failure on a bad `legacyPaths` value is exercised through the redirect tests' fixtures and the docs link check.",
+          "why": null
+        },
+        {
+          "id": "spec.cli.documentation.docs-site-serving#d5",
+          "text": "The docs build fails on a `legacyPaths` value that is not a built page.",
+          "why": "A redirect must never land on a 404."
+        }
+      ],
+      "writtenFrom": {
+        "body": "ce949671d7e95d40b2287c4b2c5e3a28d1a98e64e051cde7ad38262643d11faf",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.docs-origin": "08b983f39d9412f3cedec9b788f2e7bf82909573de3629f33b3e6691b106c27a",
+          "spec.cli.documentation.legacy-docs-redirects": "6526b314ddb7b69a69d8b611808d8183bbca4d0ca2e33dbbd6ab8448d801c7e3",
+          "spec.cli.documentation.docs-site": "f93e6b8077245e8fbba9217081542f1476a73497c8367775d16377715ea217ae",
+          "spec.hosted-launch.worker-and-storage": "66e3a9ff884357371992369cf15853230eaed60d8e62b44db5a50111c7f71f9f",
+          "spec.hosted-launch.self-hosting": "d4e402053a59fc89d167c14e36c8aaeb2f70be25d9e9308adb58e10463aec224"
+        }
+      },
+      "indexedFrom": "ce949671d7e95d40b2287c4b2c5e3a28d1a98e64e051cde7ad38262643d11faf"
+    },
+    {
+      "id": "spec.cli.documentation.docs-redirect-route",
+      "title": "Docs redirect route",
+      "level": 4,
+      "line": 4905,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.address"],
+      "files": [
+        "apps/hosted/src/http/docs-redirect.ts",
+        "apps/hosted/src/worker.ts",
+        "apps/hosted/src/viewer-assets.ts",
+        "apps/hosted/test/docs-redirect.test.ts"
+      ],
+      "dependsOn": [
+        "spec.cli.documentation.legacy-docs-redirects",
+        "spec.hosted-launch.worker-and-storage",
+        "spec.hosted-launch.addresses.unavailable-page"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t328"],
+      "summary": "Adds a route in the hosted Worker that answers older docs addresses (/docs and /docs/*) with a permanent 301 redirect to docs.prddd.com, running before every other route on every host.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#r1",
+          "level": "must",
+          "text": "The hosted Worker must answer the older docs addresses with a permanent redirect."
+        },
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#r2",
+          "level": "must",
+          "text": "docs-redirect.ts must run `docsRedirectOf` before every other route, on every host the Worker answers, including www.prddd.com."
+        },
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#r3",
+          "level": "must",
+          "text": "On a hit, the route must answer 301 with `Location` set to the result of `docsRedirectOf` and `Cache-Control: max-age=86400`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#r4",
+          "level": "must",
+          "text": "worker.ts must wire the docs redirect route in first."
+        },
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#r5",
+          "level": "must",
+          "text": "viewer-assets.ts must run the Worker first for `/docs` and `/docs/*`, so the viewer's page never answers them."
+        },
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#r6",
+          "level": "must",
+          "text": "`docs` must stay a reserved workspace name, so no workspace can take the path."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Computes the redirect location for an older docs address; its result becomes the Location header of the 301.",
+          "id": "spec.cli.documentation.docs-redirect-route#function:docs-redirect-of",
+          "kind": "function",
+          "location": "apps/hosted/src/http/docs-redirect.ts",
+          "name": "docsRedirectOf"
+        },
+        {
+          "description": "Route that answers /docs and /docs/* with a 301 to docs.prddd.com, run before all other routes on every host.",
+          "id": "spec.cli.documentation.docs-redirect-route#route:docs-redirect",
+          "kind": "route",
+          "location": "apps/hosted/src/http/docs-redirect.ts",
+          "name": "Docs redirect route"
+        },
+        {
+          "description": "Worker entry that wires the docs redirect route in first.",
+          "id": "spec.cli.documentation.docs-redirect-route#file:worker-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/worker.ts",
+          "name": "apps/hosted/src/worker.ts"
+        },
+        {
+          "description": "Viewer asset config that runs the Worker first for /docs and /docs/*.",
+          "id": "spec.cli.documentation.docs-redirect-route#file:viewer-assets-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/viewer-assets.ts",
+          "name": "apps/hosted/src/viewer-assets.ts"
+        },
+        {
+          "description": "Tests for the docs redirect route, run in the Workers test pool.",
+          "id": "spec.cli.documentation.docs-redirect-route#file:docs-redirect-test-ts",
+          "kind": "file",
+          "location": "apps/hosted/test/docs-redirect.test.ts",
+          "name": "apps/hosted/test/docs-redirect.test.ts"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#t1",
+          "kind": "example",
+          "proves": ["prd.docs.address#v1", "prd.docs#v1"],
+          "text": "GET https://prddd.com/docs/hosted-getting-started/ answers 301 with Location: https://docs.prddd.com/hosted-getting-started/."
+        },
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#t2",
+          "kind": "example",
+          "proves": ["prd.docs.address#v1", "prd.docs#v1"],
+          "text": "An older address of that page, /docs/11-hosted-getting-started/ added to legacyPaths in the test's fixture, and the same path on www.prddd.com each answer 301 to the same location."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#d1",
+          "text": "The docs redirect runs before every other route and on every host, www.prddd.com included.",
+          "why": null
+        },
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#d2",
+          "text": "The redirect is permanent (301) with a one-day cache (max-age=86400).",
+          "why": null
+        },
+        {
+          "id": "spec.cli.documentation.docs-redirect-route#d3",
+          "text": "The Worker runs first for /docs and /docs/* so the viewer's page never answers them; `docs` stays a reserved workspace name.",
+          "why": "So no workspace can take the path."
+        }
+      ],
+      "writtenFrom": {
+        "body": "85fb478b0cce6559859a051bf6e856f4d07a0e3ebdfe4064d6117c1fda5fe79a",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.legacy-docs-redirects": "6526b314ddb7b69a69d8b611808d8183bbca4d0ca2e33dbbd6ab8448d801c7e3",
+          "spec.hosted-launch.worker-and-storage": "66e3a9ff884357371992369cf15853230eaed60d8e62b44db5a50111c7f71f9f",
+          "spec.hosted-launch.addresses.unavailable-page": "0f2586d7267999799bd67d78183557bfd03990754dd1e4aa3e23d2d29ac65e61"
+        }
+      },
+      "indexedFrom": "85fb478b0cce6559859a051bf6e856f4d07a0e3ebdfe4064d6117c1fda5fe79a"
+    },
+    {
+      "id": "spec.cli.documentation.docs-link-moves",
+      "title": "Docs link moves",
+      "level": 4,
+      "line": 4924,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.address"],
+      "files": [
+        "packages/cli/skill/agents-block.md",
+        "packages/cli/src/",
+        "apps/viewer/src/hosted/view/emptyView.ts",
+        "AGENTS.md",
+        "README.md"
+      ],
+      "dependsOn": ["spec.cli.documentation.docs-origin", "spec.cli.agent-files"],
+      "defers": [],
+      "context": [],
+      "tasks": ["t329"],
+      "summary": "Rebuilds every docs link in the AGENTS.md block, CLI messages, hosted/viewer views, AGENTS.md and README.md on the `docsUrl` function, always called with a string literal first argument so the docs link check can verify the page.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.docs-link-moves#r1",
+          "level": "must",
+          "text": "The AGENTS.md block in packages/cli/skill/agents-block.md must build its docs link (formerly https://prddd.com/docs/agents/) on docsUrl."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-moves#r2",
+          "level": "must",
+          "text": "Every docs link in a CLI message in packages/cli/src/ must be built on docsUrl."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-moves#r3",
+          "level": "must",
+          "text": "The hosted app's \"Connect implementation\" card and empty states in apps/viewer/src/hosted/view/emptyView.ts must build their docs links on docsUrl."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-moves#r4",
+          "level": "must",
+          "text": "Any other hosted screen or viewer view that links to a docs page must build that link on docsUrl."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-moves#r5",
+          "level": "must",
+          "text": "AGENTS.md and README.md must have their docs links built on docsUrl."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-moves#r6",
+          "level": "must",
+          "text": "Every docsUrl call must pass a string literal as its first argument, so the docs link check can verify the page."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Function that builds a docs page link; every docs link in the repo is rebuilt on it, called with a string literal page as its first argument.",
+          "id": "spec.cli.documentation.docs-link-moves#function:docs-url",
+          "kind": "function",
+          "location": null,
+          "name": "docsUrl"
+        },
+        {
+          "description": "The AGENTS.md block template, which named https://prddd.com/docs/agents/ and now links via docsUrl.",
+          "id": "spec.cli.documentation.docs-link-moves#file:packages-cli-skill-agents-block-md",
+          "kind": "file",
+          "location": "packages/cli/skill/agents-block.md",
+          "name": "packages/cli/skill/agents-block.md"
+        },
+        {
+          "description": "Hosted view holding the \"Connect implementation\" card and empty states, whose docs links move to docsUrl.",
+          "id": "spec.cli.documentation.docs-link-moves#file:apps-viewer-src-hosted-view-empty-view-ts",
+          "kind": "file",
+          "location": "apps/viewer/src/hosted/view/emptyView.ts",
+          "name": "apps/viewer/src/hosted/view/emptyView.ts"
+        }
+      ],
+      "tests": [],
+      "decisions": [
+        {
+          "id": "spec.cli.documentation.docs-link-moves#d1",
+          "text": "The docs link check itself and the test that the AGENTS.md block written by `prd init` holds https://docs.prddd.com/agents/ are left out of this section and live in spec.cli.documentation.docs-link-check.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "b8ca52f566511d04c3eef65969fe5e5e156045334fa0da9449a75a6e315a39d1",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.docs-origin": "08b983f39d9412f3cedec9b788f2e7bf82909573de3629f33b3e6691b106c27a",
+          "spec.cli.agent-files": "1d478e1b8da7df10e388bfd12a1658f970fa87a5b4bd8c21e22dd19b92979cec"
+        }
+      },
+      "indexedFrom": "b8ca52f566511d04c3eef65969fe5e5e156045334fa0da9449a75a6e315a39d1"
+    },
+    {
+      "id": "spec.cli.documentation.docs-link-check",
+      "title": "Docs link check",
+      "level": 4,
+      "line": 4939,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.address"],
+      "files": [
+        "scripts/docs-links/check.ts",
+        "scripts/docs-links/allow.json",
+        "scripts/docs-links/check.test.ts",
+        "package.json"
+      ],
+      "dependsOn": [
+        "spec.cli.documentation.docs-origin",
+        "spec.cli.documentation.docs-site-serving",
+        "spec.cli.documentation.docs-link-moves",
+        "spec.cli.documentation.docs-redirect-route"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t330"],
+      "summary": "Adds a `check:docs-links` step to `pnpm check` that fails on any tracked file containing a prddd.com/docs link outside an allowlist. It also verifies that every literal `docsUrl(...)` call points to a page in the built docs.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.docs-link-check#r1",
+          "level": "must",
+          "text": "The check script `scripts/docs-links/check.ts` runs in `pnpm check` as `check:docs-links`, wired in `package.json`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#r2",
+          "level": "must",
+          "text": "The check reads every file that `git ls-files` lists."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#r3",
+          "level": "must",
+          "text": "The check fails on any match of the pattern `(?:https?://)?(?:www\\.)?prddd\\.com/docs\\b` in a listed file that is not in the allowlist."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#r4",
+          "level": "must",
+          "text": "For each match, the check prints the `file:line` and the matched text."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#r5",
+          "level": "must",
+          "text": "`scripts/docs-links/allow.json` lists the files allowed to hold such text, each with its reason."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#r6",
+          "level": "must",
+          "text": "The allowlist holds only the redirect module, its tests, the check's own files, and `.prddd/prd.md` and `.prddd/spec.md`, which describe the redirect."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#r7",
+          "level": "must",
+          "text": "A second step of the check reads every `docsUrl(...)` call in the CLI, hosted, viewer and skill sources whose first argument is a string literal, and fails when the built docs have no page at that path."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#r8",
+          "level": "must",
+          "text": "A `docsUrl(...)` call whose first argument is not a string literal fails the check, so every page a link names can be checked."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#r9",
+          "level": "must",
+          "text": "The second step uses the docs build's page list as its input."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "The docs link check script: scans tracked files for prddd.com/docs links and validates literal docsUrl calls against the built docs pages.",
+          "id": "spec.cli.documentation.docs-link-check#file:scripts-docs-links-check-ts",
+          "kind": "file",
+          "location": "scripts/docs-links/check.ts",
+          "name": "scripts/docs-links/check.ts"
+        },
+        {
+          "description": "Allowlist of files permitted to hold prddd.com/docs text, each with its reason.",
+          "id": "spec.cli.documentation.docs-link-check#file:scripts-docs-links-allow-json",
+          "kind": "file",
+          "location": "scripts/docs-links/allow.json",
+          "name": "scripts/docs-links/allow.json"
+        },
+        {
+          "description": "Tests for the docs link check.",
+          "id": "spec.cli.documentation.docs-link-check#file:scripts-docs-links-check-test-ts",
+          "kind": "file",
+          "location": "scripts/docs-links/check.test.ts",
+          "name": "scripts/docs-links/check.test.ts"
+        },
+        {
+          "description": "Wires the `check:docs-links` script into `pnpm check`.",
+          "id": "spec.cli.documentation.docs-link-check#file:package-json",
+          "kind": "file",
+          "location": "package.json",
+          "name": "package.json"
+        },
+        {
+          "description": "The package script that runs the docs link check as part of `pnpm check`.",
+          "id": "spec.cli.documentation.docs-link-check#command:check-docs-links",
+          "kind": "command",
+          "location": "package.json",
+          "name": "check:docs-links"
+        },
+        {
+          "description": "Helper whose calls in CLI, hosted, viewer and skill sources are checked: the first argument must be a string literal naming an existing docs page.",
+          "id": "spec.cli.documentation.docs-link-check#function:docs-url",
+          "kind": "function",
+          "location": null,
+          "name": "docsUrl"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.cli.documentation.docs-link-check#t1",
+          "kind": "example",
+          "proves": ["prd.docs.address#v2"],
+          "text": "On a fixture repository, the check fails on a CLI source file and on a viewer view that hold `prddd.com/docs/`, naming each file and line."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#t2",
+          "kind": "example",
+          "proves": ["prd.docs.address#v2"],
+          "text": "The check fails on `docsUrl(\"no-such-page\")` and on a `docsUrl` call with a variable."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#t3",
+          "kind": "integration",
+          "proves": ["prd.docs.address#v2", "prd.docs#v1"],
+          "text": "On this repository the check passes, so no CLI message, hosted screen, viewer view, agent file or other file here links to `prddd.com/docs`."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#t4",
+          "kind": "example",
+          "proves": ["prd.docs.address#v2", "prd.docs#v1"],
+          "text": "The AGENTS.md block `prd init` writes holds `https://docs.prddd.com/agents/`."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.cli.documentation.docs-link-check#d1",
+          "text": "A `docsUrl` call with a non-literal first argument fails the check rather than being skipped.",
+          "why": "So every page a link names can be checked."
+        },
+        {
+          "id": "spec.cli.documentation.docs-link-check#d2",
+          "text": "The allowlist is limited to the redirect module, its tests, the check's own files, and `.prddd/prd.md` and `.prddd/spec.md`.",
+          "why": "The `.prddd` files describe the redirect, and the others are the redirect and check themselves."
+        }
+      ],
+      "writtenFrom": {
+        "body": "682d4566cd8787de911e5807b32d33dd4db67a9d70ca4a78a2d7de5fd6d6a46e",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.docs-origin": "08b983f39d9412f3cedec9b788f2e7bf82909573de3629f33b3e6691b106c27a",
+          "spec.cli.documentation.docs-site-serving": "ce949671d7e95d40b2287c4b2c5e3a28d1a98e64e051cde7ad38262643d11faf",
+          "spec.cli.documentation.docs-link-moves": "b8ca52f566511d04c3eef65969fe5e5e156045334fa0da9449a75a6e315a39d1",
+          "spec.cli.documentation.docs-redirect-route": "85fb478b0cce6559859a051bf6e856f4d07a0e3ebdfe4064d6117c1fda5fe79a"
+        }
+      },
+      "indexedFrom": "682d4566cd8787de911e5807b32d33dd4db67a9d70ca4a78a2d7de5fd6d6a46e"
+    },
+    {
+      "id": "spec.cli.documentation.design-notes-move",
+      "title": "Design notes move",
+      "level": 4,
+      "line": 4960,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.source-of-truth"],
+      "files": [
+        "docs/",
+        "apps/docs/pages/design/",
+        "apps/docs/src/sidebar.ts",
+        "apps/docs/redirects.ts",
+        "apps/docs/test/design-notes.test.ts",
+        "scripts/docs-links/check.ts",
+        "scripts/docs-links/check.test.ts"
+      ],
+      "dependsOn": [
+        "spec.cli.documentation.docs-link-check",
+        "spec.cli.documentation.reference-from-code",
+        "spec.cli.documentation.docs-site",
+        "spec.hosted-launch.prd-connect"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t331"],
+      "summary": "Moves every markdown design note from `docs/` into the docs site as `design/<name>` pages, adds a sidebar group, rewrites links, deletes `docs/`, and extends the docs link check to fail on any markdown left under top-level `docs/`.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.design-notes-move#r1",
+          "level": "must",
+          "text": "Prose about prddd must live in the docs site and nowhere else in the repository."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#r2",
+          "level": "must",
+          "text": "In one change, each markdown file under `docs/` must move to `apps/docs/pages/design/<name>.md`, where `<name>` is the file's name without its extension."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#r3",
+          "level": "must",
+          "text": "Each moved note's text must be kept."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#r4",
+          "level": "must",
+          "text": "Relative links between notes must be rewritten to the page paths the notes now have."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#r5",
+          "level": "must",
+          "text": "The docs sidebar must gain a \"Design notes\" group that lists the notes in name order."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#r6",
+          "level": "must",
+          "text": "The `docs/` directory must be deleted."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#r7",
+          "level": "must",
+          "text": "Every link in the repository to `docs/<name>.md` must be rewritten to `docsUrl(\"design/<name>\")`."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#r8",
+          "level": "must",
+          "text": "README.md, AGENTS.md, the skill files, LICENSING.md, THIRD_PARTY_NOTICES.md, `.agent_sources/` and `.prddd/` must stay in the repository."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#r9",
+          "level": "must",
+          "text": "README.md must keep a short paragraph and link to `docsUrl(\"\")` for the rest."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#r10",
+          "level": "must",
+          "text": "The docs link check must fail when any markdown file sits under a top-level `docs/` directory, naming the file and saying to move it into `apps/docs/pages/`."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "The new location of each moved design note, one page per former `docs/` markdown file.",
+          "id": "spec.cli.documentation.design-notes-move#file:apps-docs-pages-design",
+          "kind": "file",
+          "location": "apps/docs/pages/design/",
+          "name": "apps/docs/pages/design/<name>.md"
+        },
+        {
+          "description": "Sidebar group listing the design notes in name order.",
+          "id": "spec.cli.documentation.design-notes-move#config-key:design-notes-sidebar-group",
+          "kind": "config-key",
+          "location": "apps/docs/src/sidebar.ts",
+          "name": "Design notes"
+        },
+        {
+          "description": "Helper used to link to docs site pages, e.g. `docsUrl(\"design/<name>\")` and `docsUrl(\"\")`.",
+          "id": "spec.cli.documentation.design-notes-move#function:docs-url",
+          "kind": "function",
+          "location": null,
+          "name": "docsUrl",
+          "signature": "docsUrl(path: string)"
+        },
+        {
+          "description": "Link check rule that fails when any markdown file sits under a top-level `docs/` directory, naming the file and saying to move it into `apps/docs/pages/`.",
+          "id": "spec.cli.documentation.design-notes-move#lint-rule:no-markdown-under-docs",
+          "kind": "lint-rule",
+          "location": "scripts/docs-links/check.ts",
+          "name": "no markdown under top-level docs/"
+        },
+        {
+          "description": "Docs redirects file listed among the section's files.",
+          "id": "spec.cli.documentation.design-notes-move#file:redirects",
+          "kind": "file",
+          "location": "apps/docs/redirects.ts",
+          "name": "apps/docs/redirects.ts"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.cli.documentation.design-notes-move#t1",
+          "kind": "integration",
+          "proves": ["prd.docs.source-of-truth#v1", "prd.docs#v2"],
+          "text": "In `design-notes.test.ts`, run on this repository: for each file that `git log --diff-filter=D --name-only -- docs/` shows was deleted from `docs/` by the move, the docs build wrote `design/<name>/index.html` whose text holds the note's first heading, and no file is left under `docs/`."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "In `check.test.ts`, a fixture repository with `docs/notes.md` fails the link check, naming the file."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.cli.documentation.design-notes-move#d1",
+          "text": "README.md, AGENTS.md, the skill files, LICENSING.md, THIRD_PARTY_NOTICES.md, `.agent_sources/` and `.prddd/` stay in the repository rather than moving to the docs site.",
+          "why": "Each has a job other than telling a person about prddd: they set up the repository, instruct its agents, state licences, or are the plan itself."
+        },
+        {
+          "id": "spec.cli.documentation.design-notes-move#d2",
+          "text": "The line on what stays is the author's own choice; the PRD names only the design notes.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "59e74a8cea67e2a692026cd01963c099ccbb11cb0f93a2c4af72c2d68097431a",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.reference-from-code": "f5a988605fc5a438f968547911339e1165921a4247c833998c5986ed07b1e228",
+          "spec.cli.documentation.docs-site": "f93e6b8077245e8fbba9217081542f1476a73497c8367775d16377715ea217ae",
+          "spec.hosted-launch.prd-connect": "ee9d0f345ce8c1a4f9c2cab7c2bef65b70f72bc59f4045c89a88b7b65dd4edc6"
+        }
+      },
+      "indexedFrom": "a3ef407251d6a22aeefe07dda4145a77d5e502e48133e635fc952e4904b435f3"
+    },
+    {
+      "id": "spec.cli.documentation.page-claims-check",
+      "title": "Page claims check",
+      "level": 4,
+      "line": 4984,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.source-of-truth"],
+      "files": [
+        "apps/docs/scripts/check-pages.ts",
+        "apps/docs/scripts/build.ts",
+        "apps/docs/test/check-pages.test.ts"
+      ],
+      "dependsOn": ["spec.cli.documentation.design-notes-move"],
+      "defers": [],
+      "context": [],
+      "tasks": ["t332"],
+      "summary": "Extends check-pages.ts so hand-written docs pages are checked for false claims: flags on commands, config field paths, and .prddd/ file names. Failures break the build and name the page, line and name.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.page-claims-check#r1",
+          "level": "must",
+          "text": "check-pages.ts must fail the build when a hand-written page names in backticks `prd <command> --<flag>` and the command has no such option, reporting the page, the line and the name."
+        },
+        {
+          "id": "spec.cli.documentation.page-claims-check#r2",
+          "level": "must",
+          "text": "check-pages.ts must fail the build when a hand-written page names in backticks a config field path (such as `judge.pass` or `planner.keyEnv`) that the Config schema does not have, reporting the page, the line and the name."
+        },
+        {
+          "id": "spec.cli.documentation.page-claims-check#r3",
+          "level": "must",
+          "text": "check-pages.ts must fail the build when a hand-written page names in backticks a .prddd/ file name that `prd init` and the contract do not define, reporting the page, the line and the name."
+        },
+        {
+          "id": "spec.cli.documentation.page-claims-check#r4",
+          "level": "must",
+          "text": "Config field paths must be derived by walking the Config schema."
+        },
+        {
+          "id": "spec.cli.documentation.page-claims-check#r5",
+          "level": "must",
+          "text": "Valid flags must be derived from the commands list."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Script that checks hand-written pages' claims about flags, config fields and .prddd/ files, widened from checking command names only.",
+          "id": "spec.cli.documentation.page-claims-check#file:check-pages-ts",
+          "kind": "file",
+          "location": "apps/docs/scripts/check-pages.ts",
+          "name": "apps/docs/scripts/check-pages.ts"
+        },
+        {
+          "description": "Docs build script, which fails when the page claims check fails.",
+          "id": "spec.cli.documentation.page-claims-check#file:build-ts",
+          "kind": "file",
+          "location": "apps/docs/scripts/build.ts",
+          "name": "apps/docs/scripts/build.ts"
+        },
+        {
+          "description": "Tests for the page claims check, run on a fixture command list and config schema.",
+          "id": "spec.cli.documentation.page-claims-check#file:check-pages-test-ts",
+          "kind": "file",
+          "location": "apps/docs/test/check-pages.test.ts",
+          "name": "apps/docs/test/check-pages.test.ts"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.cli.documentation.page-claims-check#t1",
+          "kind": "example",
+          "proves": ["prd.docs.source-of-truth#v2"],
+          "text": "On a fixture command list and config schema, a page naming `prd plan --spec` and `judge.pass` passes."
+        },
+        {
+          "id": "spec.cli.documentation.page-claims-check#t2",
+          "kind": "example",
+          "proves": ["prd.docs.source-of-truth#v2"],
+          "text": "After the fixture renames the command's option to `--spec-only`, the same page fails the build naming `--spec`."
+        },
+        {
+          "id": "spec.cli.documentation.page-claims-check#t3",
+          "kind": "example",
+          "proves": ["prd.docs.source-of-truth#v2"],
+          "text": "After the page is updated to `--spec-only`, it passes again."
+        },
+        {
+          "id": "spec.cli.documentation.page-claims-check#t4",
+          "kind": "example",
+          "proves": ["prd.docs.source-of-truth#v2"],
+          "text": "Removing `judge.pass` from the fixture schema fails the page, naming the field."
+        }
+      ],
+      "decisions": [],
+      "writtenFrom": {
+        "body": "78888c5b75975c7dff825c86a7661edb452e48c507320ea01213533e7d4aa8d7",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.design-notes-move": "59e74a8cea67e2a692026cd01963c099ccbb11cb0f93a2c4af72c2d68097431a"
+        }
+      },
+      "indexedFrom": "78888c5b75975c7dff825c86a7661edb452e48c507320ea01213533e7d4aa8d7"
+    },
+    {
+      "id": "spec.cli.documentation.page-update-rule",
+      "title": "Page update rule",
+      "level": 4,
+      "line": 5007,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.source-of-truth"],
+      "files": ["AGENTS.md", "README.md", ".github/pull_request_template.md"],
+      "dependsOn": ["spec.cli.documentation.design-notes-move"],
+      "defers": [],
+      "context": [],
+      "tasks": ["t333"],
+      "summary": "Adds a rule to AGENTS.md and a matching PR template checkbox so any change that makes a docs page wrong must update that page. README.md stays as a short paragraph linking to the docs site.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.page-update-rule#r1",
+          "level": "must",
+          "text": "AGENTS.md must state the rule that a change that makes the product behave differently from what a docs page says updates that page in the same change."
+        },
+        {
+          "id": "spec.cli.documentation.page-update-rule#r2",
+          "level": "must",
+          "text": "AGENTS.md must state that the pull request names the pages it changed, or says that no page describes the behaviour."
+        },
+        {
+          "id": "spec.cli.documentation.page-update-rule#r3",
+          "level": "must",
+          "text": ".github/pull_request_template.md must hold the same line as a checkbox."
+        },
+        {
+          "id": "spec.cli.documentation.page-update-rule#r4",
+          "level": "must",
+          "text": "README.md and AGENTS.md must stay in the repository as described in spec.cli.documentation.design-notes-move."
+        },
+        {
+          "id": "spec.cli.documentation.page-update-rule#r5",
+          "level": "must",
+          "text": "README.md must keep a short paragraph and link to docsUrl(\"\") for the rest."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Agent instructions file that gains the page update rule.",
+          "id": "spec.cli.documentation.page-update-rule#file:agents-md",
+          "kind": "file",
+          "location": "AGENTS.md",
+          "name": "AGENTS.md"
+        },
+        {
+          "description": "Pull request template holding the page update line as a checkbox.",
+          "id": "spec.cli.documentation.page-update-rule#file:pull-request-template-md",
+          "kind": "file",
+          "location": ".github/pull_request_template.md",
+          "name": ".github/pull_request_template.md"
+        },
+        {
+          "description": "Readme that keeps a short paragraph and links to docsUrl(\"\") for the rest.",
+          "id": "spec.cli.documentation.page-update-rule#file:readme-md",
+          "kind": "file",
+          "location": "README.md",
+          "name": "README.md"
+        },
+        {
+          "description": "Function whose result for the empty path is the link target README.md uses for the full docs.",
+          "id": "spec.cli.documentation.page-update-rule#function:docsurl",
+          "kind": "function",
+          "location": null,
+          "name": "docsUrl",
+          "signature": "docsUrl(path: string)"
+        }
+      ],
+      "tests": [],
+      "decisions": [
+        {
+          "id": "spec.cli.documentation.page-update-rule#d1",
+          "text": "The section has no tests of its own, because it is prose and a template.",
+          "why": "It is prose and a template."
+        }
+      ],
+      "writtenFrom": {
+        "body": "31c11df37c2781add211e0896b61b12f33f50157aa28531f99141db3380c3888",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.design-notes-move": "59e74a8cea67e2a692026cd01963c099ccbb11cb0f93a2c4af72c2d68097431a"
+        }
+      },
+      "indexedFrom": "31c11df37c2781add211e0896b61b12f33f50157aa28531f99141db3380c3888"
+    },
+    {
+      "id": "spec.cli.documentation.hosted-getting-started",
+      "title": "Hosted getting started",
+      "level": 4,
+      "line": 5022,
+      "parent": "spec.cli.documentation",
+      "children": [],
+      "human": false,
+      "implements": ["prd.docs.source-of-truth"],
+      "files": [
+        "apps/docs/pages/11-hosted-getting-started.md",
+        "apps/docs/test/hosted-getting-started.test.ts"
+      ],
+      "dependsOn": ["spec.cli.documentation.page-claims-check"],
+      "defers": [],
+      "context": [],
+      "tasks": ["t334"],
+      "summary": "Fixes the hosted getting-started docs page so it matches what `prd connect` does. It tells repositories with an existing `.prddd/prd.md` to import their PRD before connecting, and a test checks the order.",
+      "requirements": [
+        {
+          "id": "spec.cli.documentation.hosted-getting-started#r1",
+          "level": "must",
+          "text": "The page `11-hosted-getting-started.md` must match what `prd connect` does (see `spec.hosted-launch.prd-connect`)."
+        },
+        {
+          "id": "spec.cli.documentation.hosted-getting-started#r2",
+          "level": "must",
+          "text": "The page must say that a repository that already has `.prddd/prd.md` connects only after that PRD is imported into the hosted workspace, because a local PRD that differs from the hosted revision refuses the connection."
+        },
+        {
+          "id": "spec.cli.documentation.hosted-getting-started#r3",
+          "level": "must",
+          "text": "The page must give the statement about importing the PRD before it gives the `prd connect` command."
+        },
+        {
+          "id": "spec.cli.documentation.hosted-getting-started#r4",
+          "level": "must",
+          "text": "The page must link to the import step on the same page."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "The hosted getting-started documentation page.",
+          "id": "spec.cli.documentation.hosted-getting-started#file:11-hosted-getting-started-md",
+          "kind": "file",
+          "location": "apps/docs/pages/11-hosted-getting-started.md",
+          "name": "11-hosted-getting-started.md"
+        },
+        {
+          "description": "Test file that checks the built hosted getting-started page.",
+          "id": "spec.cli.documentation.hosted-getting-started#file:hosted-getting-started-test-ts",
+          "kind": "file",
+          "location": "apps/docs/test/hosted-getting-started.test.ts",
+          "name": "hosted-getting-started.test.ts"
+        },
+        {
+          "description": "The command that connects a repository to the hosted workspace, as described on the page.",
+          "id": "spec.cli.documentation.hosted-getting-started#command:prd-connect",
+          "kind": "command",
+          "location": null,
+          "name": "prd connect"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.cli.documentation.hosted-getting-started#t1",
+          "kind": "check",
+          "proves": ["prd.docs#v2"],
+          "text": "In `hosted-getting-started.test.ts`: the built page says that a repository with `.prddd/prd.md` is connected after its PRD is imported, and that sentence comes before the first `prd connect` command on the page."
+        }
+      ],
+      "decisions": [],
+      "writtenFrom": {
+        "body": "512d44c69966eed2a4d72221145943c6514ee4dcbaab2204e442177087fd7840",
+        "prd": {},
+        "spec": {
+          "spec.cli.documentation.page-claims-check": "78888c5b75975c7dff825c86a7661edb452e48c507320ea01213533e7d4aa8d7"
+        }
+      },
+      "indexedFrom": "512d44c69966eed2a4d72221145943c6514ee4dcbaab2204e442177087fd7840"
+    },
+    {
       "id": "spec.cli.agent-access",
       "title": "Agent access",
       "level": 3,
-      "line": 4771,
+      "line": 5034,
       "parent": "spec.cli",
       "children": [
         "spec.cli.agent-access.operations",
@@ -24367,7 +25667,7 @@
       "id": "spec.cli.agent-access.operations",
       "title": "Operations",
       "level": 4,
-      "line": 4785,
+      "line": 5048,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -24873,7 +26173,7 @@
       "id": "spec.cli.agent-access.review-checkpoints",
       "title": "Review checkpoints",
       "level": 4,
-      "line": 4851,
+      "line": 5114,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -25363,7 +26663,7 @@
       "id": "spec.cli.agent-access.mcp-server",
       "title": "MCP server",
       "level": 4,
-      "line": 4941,
+      "line": 5204,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -25699,7 +26999,7 @@
       "id": "spec.cli.agent-access.more-tools",
       "title": "More tools",
       "level": 4,
-      "line": 4999,
+      "line": 5262,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -26050,7 +27350,7 @@
       "id": "spec.cli.agent-access.agent-guide",
       "title": "Agent guide",
       "level": 4,
-      "line": 5033,
+      "line": 5296,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -26258,7 +27558,7 @@
       "id": "spec.cli.terminal-view",
       "title": "Terminal view",
       "level": 3,
-      "line": 5063,
+      "line": 5326,
       "parent": "spec.cli",
       "children": [
         "spec.cli.terminal-view.rendering-library",
@@ -26466,7 +27766,7 @@
       "id": "spec.cli.terminal-view.rendering-library",
       "title": "Rendering library",
       "level": 4,
-      "line": 5100,
+      "line": 5363,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -26811,7 +28111,7 @@
       "id": "spec.cli.terminal-view.shared-derivations",
       "title": "Shared derivations",
       "level": 4,
-      "line": 5144,
+      "line": 5407,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -26986,7 +28286,7 @@
       "id": "spec.cli.terminal-view.trace-stream",
       "title": "Trace stream",
       "level": 4,
-      "line": 5165,
+      "line": 5428,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -27220,7 +28520,7 @@
       "id": "spec.cli.terminal-view.model-update-and-view",
       "title": "Model, update and view",
       "level": 4,
-      "line": 5193,
+      "line": 5456,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -27582,7 +28882,7 @@
       "id": "spec.cli.terminal-view.keys",
       "title": "Keys",
       "level": 4,
-      "line": 5241,
+      "line": 5504,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -27808,7 +29108,7 @@
       "id": "spec.cli.terminal-view.prd-watch",
       "title": "`prd watch`",
       "level": 4,
-      "line": 5280,
+      "line": 5543,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -28018,7 +29318,7 @@
       "id": "spec.cli.prd-doctor",
       "title": "`prd doctor`",
       "level": 3,
-      "line": 5328,
+      "line": 5591,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -28377,7 +29677,7 @@
       "id": "spec.cli.agent-files",
       "title": "Agent files",
       "level": 3,
-      "line": 5396,
+      "line": 5659,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -28773,7 +30073,7 @@
       "id": "spec.cli.prd-brief",
       "title": "`prd brief`",
       "level": 3,
-      "line": 5458,
+      "line": 5721,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -29160,7 +30460,7 @@
       "id": "spec.patch-routes",
       "title": "Patch routes",
       "level": 2,
-      "line": 5532,
+      "line": 5795,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -29326,7 +30626,7 @@
       "id": "spec.server",
       "title": "Server",
       "level": 2,
-      "line": 5552,
+      "line": 5815,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -29528,7 +30828,7 @@
       "id": "spec.viewer",
       "title": "Viewer",
       "level": 2,
-      "line": 5574,
+      "line": 5837,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.viewer.model-and-messages",
@@ -29583,7 +30883,7 @@
       "id": "spec.viewer.model-and-messages",
       "title": "Model and messages",
       "level": 3,
-      "line": 5576,
+      "line": 5839,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -29756,7 +31056,7 @@
       "id": "spec.viewer.markdown-rendering",
       "title": "Markdown rendering",
       "level": 3,
-      "line": 5592,
+      "line": 5855,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -29922,7 +31222,7 @@
       "id": "spec.viewer.design-system",
       "title": "Design system",
       "level": 3,
-      "line": 5601,
+      "line": 5864,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -30607,7 +31907,7 @@
       "id": "spec.viewer.reader",
       "title": "Reader",
       "level": 3,
-      "line": 5701,
+      "line": 5964,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31144,7 +32444,7 @@
       "id": "spec.viewer.spec-cards",
       "title": "Spec cards",
       "level": 3,
-      "line": 5753,
+      "line": 6016,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31430,7 +32730,7 @@
       "id": "spec.viewer.fuzzy-matching",
       "title": "Fuzzy matching",
       "level": 3,
-      "line": 5780,
+      "line": 6043,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31602,7 +32902,7 @@
       "id": "spec.viewer.search-interaction",
       "title": "Search controls and chain highlighting",
       "level": 3,
-      "line": 5799,
+      "line": 6062,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31857,7 +33157,7 @@
       "id": "spec.viewer.prose-search",
       "title": "Prose search and inline highlights",
       "level": 3,
-      "line": 5821,
+      "line": 6084,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -32065,7 +33365,7 @@
       "id": "spec.viewer.curves",
       "title": "Curves",
       "level": 3,
-      "line": 5843,
+      "line": 6106,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -32371,7 +33671,7 @@
       "id": "spec.viewer.stacks",
       "title": "Stacks",
       "level": 3,
-      "line": 5870,
+      "line": 6133,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.stacks.boxes",
@@ -32674,7 +33974,7 @@
       "id": "spec.viewer.stacks.boxes",
       "title": "Boxes, forks and finished trunks",
       "level": 4,
-      "line": 5910,
+      "line": 6173,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -33051,7 +34351,7 @@
       "id": "spec.viewer.stacks.box-view",
       "title": "Drawing a box",
       "level": 4,
-      "line": 5952,
+      "line": 6215,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -33311,7 +34611,7 @@
       "id": "spec.viewer.stacks.arrows",
       "title": "Parent arrows",
       "level": 4,
-      "line": 5976,
+      "line": 6239,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -33547,7 +34847,7 @@
       "id": "spec.viewer.stacks.dependencies",
       "title": "Dependency arrows",
       "level": 4,
-      "line": 6000,
+      "line": 6263,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -33806,7 +35106,7 @@
       "id": "spec.viewer.stacks.focus",
       "title": "Focusing a task's chain",
       "level": 4,
-      "line": 6025,
+      "line": 6288,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -34028,7 +35328,7 @@
       "id": "spec.viewer.models",
       "title": "Models and reasoning",
       "level": 3,
-      "line": 6093,
+      "line": 6356,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -34253,7 +35553,7 @@
       "id": "spec.viewer.panes",
       "title": "Panes",
       "level": 3,
-      "line": 6113,
+      "line": 6376,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -34552,7 +35852,7 @@
       "id": "spec.viewer.presence",
       "title": "Presence in the reader",
       "level": 3,
-      "line": 6134,
+      "line": 6397,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -34724,7 +36024,7 @@
       "id": "spec.viewer.detail-panel",
       "title": "Detail panel",
       "level": 3,
-      "line": 6149,
+      "line": 6412,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35014,7 +36314,7 @@
       "id": "spec.viewer.code-view",
       "title": "Code view",
       "level": 3,
-      "line": 6183,
+      "line": 6446,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35362,7 +36662,7 @@
       "id": "spec.viewer.diff-view",
       "title": "Diff view",
       "level": 3,
-      "line": 6207,
+      "line": 6470,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35675,7 +36975,7 @@
       "id": "spec.viewer.session-view",
       "title": "Session pane",
       "level": 3,
-      "line": 6233,
+      "line": 6496,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35835,7 +37135,7 @@
       "id": "spec.viewer.attribution",
       "title": "Hunks and turns",
       "level": 3,
-      "line": 6249,
+      "line": 6512,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35998,7 +37298,7 @@
       "id": "spec.viewer.detail-code",
       "title": "Code in the detail panel",
       "level": 3,
-      "line": 6269,
+      "line": 6532,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36218,7 +37518,7 @@
       "id": "spec.viewer.canvas-removal",
       "title": "Replacing the canvas",
       "level": 3,
-      "line": 6283,
+      "line": 6546,
       "parent": "spec.viewer",
       "children": [],
       "human": true,
@@ -36503,7 +37803,7 @@
       "id": "spec.viewer.demo-data",
       "title": "Demo data",
       "level": 3,
-      "line": 6304,
+      "line": 6567,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36629,7 +37929,7 @@
       "id": "spec.viewer.deep-links",
       "title": "Deep links",
       "level": 3,
-      "line": 6318,
+      "line": 6581,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.deep-links.resolving-a-link",
@@ -36710,7 +38010,7 @@
       "id": "spec.viewer.deep-links.resolving-a-link",
       "title": "Resolving a link",
       "level": 4,
-      "line": 6330,
+      "line": 6593,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -37095,7 +38395,7 @@
       "id": "spec.viewer.deep-links.opening-a-link",
       "title": "Opening a link",
       "level": 4,
-      "line": 6387,
+      "line": 6650,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -37521,7 +38821,7 @@
       "id": "spec.viewer.deep-links.copying-a-link",
       "title": "Copying a link",
       "level": 4,
-      "line": 6473,
+      "line": 6736,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -37878,7 +39178,7 @@
       "id": "spec.viewer.deep-links.statement-links",
       "title": "Statement links",
       "level": 4,
-      "line": 6514,
+      "line": 6777,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -38187,7 +39487,7 @@
       "id": "spec.viewer.list-items",
       "title": "List items",
       "level": 3,
-      "line": 6557,
+      "line": 6820,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -38441,7 +39741,7 @@
       "id": "spec.viewer.cost-on-the-graph",
       "title": "Cost on the graph",
       "level": 3,
-      "line": 6583,
+      "line": 6846,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -38679,7 +39979,7 @@
       "id": "spec.viewer.attempts-in-the-detail-panel",
       "title": "Attempts in the detail panel",
       "level": 3,
-      "line": 6621,
+      "line": 6884,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -38819,7 +40119,7 @@
       "id": "spec.viewer.what-depends-on-what",
       "title": "What depends on what",
       "level": 3,
-      "line": 6643,
+      "line": 6906,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39055,7 +40355,7 @@
       "id": "spec.viewer.command-menu",
       "title": "Command menu",
       "level": 3,
-      "line": 6667,
+      "line": 6930,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39539,7 +40839,7 @@
       "id": "spec.viewer.notes",
       "title": "Notes",
       "level": 3,
-      "line": 6746,
+      "line": 7009,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39769,7 +41069,7 @@
       "id": "spec.viewer.effect-ui",
       "title": "Effect UI",
       "level": 3,
-      "line": 6781,
+      "line": 7044,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.effect-ui.effect-upgrade",
@@ -39956,7 +41256,7 @@
       "id": "spec.viewer.effect-ui.effect-upgrade",
       "title": "Effect 4.1.6",
       "level": 4,
-      "line": 6799,
+      "line": 7062,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40116,7 +41416,7 @@
       "id": "spec.viewer.effect-ui.spike",
       "title": "Spike",
       "level": 4,
-      "line": 6810,
+      "line": 7073,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": true,
@@ -40333,7 +41633,7 @@
       "id": "spec.viewer.effect-ui.host",
       "title": "The host",
       "level": 4,
-      "line": 6834,
+      "line": 7097,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40579,7 +41879,7 @@
       "id": "spec.viewer.effect-ui.scene-tests",
       "title": "Scene tests",
       "level": 4,
-      "line": 6852,
+      "line": 7115,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40714,7 +42014,7 @@
       "id": "spec.viewer.effect-ui.views",
       "title": "Views",
       "level": 4,
-      "line": 6864,
+      "line": 7127,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -40884,7 +42184,7 @@
       "id": "spec.viewer.effect-ui.foldkit-removal",
       "title": "Removing Foldkit",
       "level": 4,
-      "line": 6884,
+      "line": 7147,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41129,7 +42429,7 @@
       "id": "spec.viewer.effect-ui.components",
       "title": "Components",
       "level": 4,
-      "line": 6902,
+      "line": 7165,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41298,7 +42598,7 @@
       "id": "spec.testing",
       "title": "Testing",
       "level": 2,
-      "line": 6916,
+      "line": 7179,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.testing.model-based",
@@ -41344,7 +42644,7 @@
       "id": "spec.testing.model-based",
       "title": "Model-based tests",
       "level": 3,
-      "line": 6920,
+      "line": 7183,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -41598,7 +42898,7 @@
       "id": "spec.testing.presence-model",
       "title": "Presence against the room machine",
       "level": 3,
-      "line": 6940,
+      "line": 7203,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -41786,7 +43086,7 @@
       "id": "spec.testing.viewer-models",
       "title": "Reader interactions against models",
       "level": 3,
-      "line": 6956,
+      "line": 7219,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -42122,7 +43422,7 @@
       "id": "spec.testing.derivation-model",
       "title": "Derivation against a model of its inputs",
       "level": 3,
-      "line": 6986,
+      "line": 7249,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -42386,7 +43686,7 @@
       "id": "spec.acceptance",
       "title": "Acceptance",
       "level": 2,
-      "line": 7004,
+      "line": 7267,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -42791,7 +44091,7 @@
       "id": "spec.hosted-launch",
       "title": "Hosted launch",
       "level": 2,
-      "line": 7030,
+      "line": 7293,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.hosted-launch.hosted-contract",
@@ -43032,7 +44332,7 @@
       "id": "spec.hosted-launch.hosted-contract",
       "title": "Hosted contract",
       "level": 3,
-      "line": 7068,
+      "line": 7331,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -44452,7 +45752,7 @@
       "id": "spec.hosted-launch.policy",
       "title": "Policy",
       "level": 3,
-      "line": 7225,
+      "line": 7488,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -44783,7 +46083,7 @@
       "id": "spec.hosted-launch.worker-and-storage",
       "title": "Worker and storage",
       "level": 3,
-      "line": 7290,
+      "line": 7553,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -45602,7 +46902,7 @@
       "id": "spec.hosted-launch.accounts-and-workspaces",
       "title": "Accounts and workspaces",
       "level": 3,
-      "line": 7333,
+      "line": 7596,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -45881,7 +47181,7 @@
       "id": "spec.hosted-launch.cloudflare-sign-in",
       "title": "Cloudflare sign-in",
       "level": 3,
-      "line": 7365,
+      "line": 7628,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46059,7 +47359,7 @@
       "id": "spec.hosted-launch.entitlements",
       "title": "Entitlements",
       "level": 3,
-      "line": 7389,
+      "line": 7652,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46397,7 +47697,7 @@
       "id": "spec.hosted-launch.room",
       "title": "Room",
       "level": 3,
-      "line": 7422,
+      "line": 7685,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46847,7 +48147,7 @@
       "id": "spec.hosted-launch.revisions",
       "title": "Revisions",
       "level": 3,
-      "line": 7491,
+      "line": 7754,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47193,7 +48493,7 @@
       "id": "spec.hosted-launch.document-directory",
       "title": "Document directory",
       "level": 3,
-      "line": 7539,
+      "line": 7802,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47449,7 +48749,7 @@
       "id": "spec.hosted-launch.members-and-invitations",
       "title": "Members and invitations",
       "level": 3,
-      "line": 7565,
+      "line": 7828,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47768,7 +49068,7 @@
       "id": "spec.hosted-launch.agent-credentials-and-gate-approvals",
       "title": "Agent credentials and gate approvals",
       "level": 3,
-      "line": 7612,
+      "line": 7875,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48110,7 +49410,7 @@
       "id": "spec.hosted-launch.visibility",
       "title": "Visibility",
       "level": 3,
-      "line": 7651,
+      "line": 7914,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48515,7 +49815,7 @@
       "id": "spec.hosted-launch.discussion",
       "title": "Discussion",
       "level": 3,
-      "line": 7723,
+      "line": 7986,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48911,7 +50211,7 @@
       "id": "spec.hosted-launch.links-between-prds",
       "title": "Links between PRDs",
       "level": 3,
-      "line": 7767,
+      "line": 8030,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49145,7 +50445,7 @@
       "id": "spec.hosted-launch.data-sources",
       "title": "Data sources",
       "level": 3,
-      "line": 7790,
+      "line": 8053,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49328,7 +50628,7 @@
       "id": "spec.hosted-launch.workspace-screens",
       "title": "Workspace screens",
       "level": 3,
-      "line": 7815,
+      "line": 8078,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49680,7 +50980,7 @@
       "id": "spec.hosted-launch.route-guard",
       "title": "Who can open a screen",
       "level": 3,
-      "line": 7872,
+      "line": 8135,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49884,7 +51184,7 @@
       "id": "spec.hosted-launch.workspace-settings",
       "title": "Workspace settings",
       "level": 3,
-      "line": 7914,
+      "line": 8177,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50092,7 +51392,7 @@
       "id": "spec.hosted-launch.sharing-dialog",
       "title": "Sharing dialog",
       "level": 3,
-      "line": 7935,
+      "line": 8198,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50292,7 +51592,7 @@
       "id": "spec.hosted-launch.comments-in-the-reader",
       "title": "Comments in the reader",
       "level": 3,
-      "line": 7971,
+      "line": 8234,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50489,7 +51789,7 @@
       "id": "spec.hosted-launch.prd-connect",
       "title": "`prd connect`",
       "level": 3,
-      "line": 8007,
+      "line": 8270,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50919,7 +52219,7 @@
       "id": "spec.hosted-launch.plan-source",
       "title": "Plan source",
       "level": 3,
-      "line": 8049,
+      "line": 8312,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51155,7 +52455,7 @@
       "id": "spec.hosted-launch.billing",
       "title": "Billing",
       "level": 3,
-      "line": 8081,
+      "line": 8344,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51527,7 +52827,7 @@
       "id": "spec.hosted-launch.self-hosting",
       "title": "Self-hosting",
       "level": 3,
-      "line": 8135,
+      "line": 8398,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51916,7 +53216,7 @@
       "id": "spec.hosted-launch.launch-acceptance",
       "title": "Launch acceptance",
       "level": 3,
-      "line": 8194,
+      "line": 8457,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -52066,7 +53366,7 @@
       "id": "spec.hosted-launch.local-development",
       "title": "Local development",
       "level": 3,
-      "line": 8236,
+      "line": 8499,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.local-development.one-declaration",
@@ -52206,7 +53506,7 @@
       "id": "spec.hosted-launch.local-development.one-declaration",
       "title": "One declaration",
       "level": 4,
-      "line": 8261,
+      "line": 8524,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -52466,7 +53766,7 @@
       "id": "spec.hosted-launch.local-development.pnpm-dev-hosted",
       "title": "`pnpm dev:hosted`",
       "level": 4,
-      "line": 8325,
+      "line": 8588,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -52804,7 +54104,7 @@
       "id": "spec.hosted-launch.local-development.sign-in-and-seed-data",
       "title": "Sign-in and seed data",
       "level": 4,
-      "line": 8394,
+      "line": 8657,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -53216,7 +54516,7 @@
       "id": "spec.hosted-launch.local-development.worktrees-and-agents",
       "title": "Worktrees and agents",
       "level": 4,
-      "line": 8469,
+      "line": 8732,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -53450,7 +54750,7 @@
       "id": "spec.hosted-launch.address-name-rules",
       "title": "Address name rules",
       "level": 3,
-      "line": 8510,
+      "line": 8773,
       "parent": "spec.hosted-launch",
       "children": ["spec.hosted-launch.addresses.names"],
       "human": false,
@@ -53543,7 +54843,7 @@
       "id": "spec.hosted-launch.addresses.names",
       "title": "Name rules",
       "level": 4,
-      "line": 8528,
+      "line": 8791,
       "parent": "spec.hosted-launch.address-name-rules",
       "children": [],
       "human": false,
@@ -53795,7 +55095,7 @@
       "id": "spec.hosted-launch.address-name-records",
       "title": "Address name records",
       "level": 3,
-      "line": 8573,
+      "line": 8836,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.name-columns-and-claiming",
@@ -53926,7 +55226,7 @@
       "id": "spec.hosted-launch.addresses.name-columns-and-claiming",
       "title": "Name columns and claiming",
       "level": 4,
-      "line": 8595,
+      "line": 8858,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54205,7 +55505,7 @@
       "id": "spec.hosted-launch.addresses.naming-on-create-and-rename",
       "title": "Naming on create and rename",
       "level": 4,
-      "line": 8630,
+      "line": 8893,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54440,7 +55740,7 @@
       "id": "spec.hosted-launch.addresses.resolving-names",
       "title": "Resolving names",
       "level": 4,
-      "line": 8664,
+      "line": 8927,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54548,7 +55848,7 @@
       "id": "spec.hosted-launch.addresses.rename-settings",
       "title": "Rename settings",
       "level": 4,
-      "line": 8682,
+      "line": 8945,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -54666,7 +55966,7 @@
       "id": "spec.hosted-launch.address-routes-by-name",
       "title": "Address routes by name",
       "level": 3,
-      "line": 8702,
+      "line": 8965,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.route-table",
@@ -54795,7 +56095,7 @@
       "id": "spec.hosted-launch.addresses.route-table",
       "title": "Route table and reading paths",
       "level": 4,
-      "line": 8724,
+      "line": 8987,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -54996,7 +56296,7 @@
       "id": "spec.hosted-launch.addresses.viewer-names",
       "title": "Viewer name resolution and links",
       "level": 4,
-      "line": 8760,
+      "line": 9023,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55171,7 +56471,7 @@
       "id": "spec.hosted-launch.addresses.unavailable-page",
       "title": "Unavailable page",
       "level": 4,
-      "line": 8782,
+      "line": 9045,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55383,7 +56683,7 @@
       "id": "spec.hosted-launch.addresses.connect-by-address",
       "title": "Connect by address",
       "level": 4,
-      "line": 8809,
+      "line": 9072,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -55509,7 +56809,7 @@
       "id": "spec.hosted-launch.whole-plan",
       "title": "Whole plan",
       "level": 3,
-      "line": 8823,
+      "line": 9086,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.whole-plan.bundle",
@@ -55524,7 +56824,7 @@
       "defers": [],
       "context": [],
       "tasks": [],
-      "summary": "Replaces the four-step `prd connect sync` with a single bundle per sync that carries the whole plan from `.prddd/` (revisions, manifest, spec index, judgments, events, notes, trace). The PrdRoom applies it atomically, and the hosted reader shows the plan as `prd serve` does.",
+      "summary": "Replaces the four-step `prd connect sync` with one bundle per sync that carries the whole plan from `.prddd/` (revisions, manifest, spec index, judgments, events, notes, trace). The room applies the bundle atomically so the hosted reader shows the plan as `prd serve` does.",
       "requirements": [
         {
           "id": "spec.hosted-launch.whole-plan#r1",
@@ -55539,22 +56839,22 @@
         {
           "id": "spec.hosted-launch.whole-plan#r3",
           "level": "must",
-          "text": "The PrdRoom must apply a bundle in one turn, all of it or none of it."
+          "text": "The room must apply the bundle in one turn, all of it or none of it."
         },
         {
           "id": "spec.hosted-launch.whole-plan#r4",
           "level": "must",
-          "text": "The hosted reader must show the plan the way `prd serve` shows the checkout."
+          "text": "The hosted reader must show the synced plan the way `prd serve` shows the checkout."
         },
         {
           "id": "spec.hosted-launch.whole-plan#r5",
           "level": "must",
-          "text": "A sync must first get the current revisions and part hashes from the room via the Worker's state call, and build a bundle of only the changed parts."
+          "text": "A sync must first fetch the current revisions and part hashes from the room via GET state, and build the bundle from only the changed parts."
         },
         {
           "id": "spec.hosted-launch.whole-plan#r6",
           "level": "must",
-          "text": "When the bundle is stale, applyBundle must return stale-revision and write nothing."
+          "text": "When the bundle is stale against the room's revisions, applyBundle must return stale-revision and write nothing."
         },
         {
           "id": "spec.hosted-launch.whole-plan#r7",
@@ -55564,24 +56864,24 @@
         {
           "id": "spec.hosted-launch.whole-plan#r8",
           "level": "must",
-          "text": "Until a code-sharing permission exists, an anonymous reader must get the public trace, which keeps only a commit count, so a signed-out reader sees no diff."
+          "text": "Until a public PRD has a code-sharing permission, an anonymous reader must get the public trace, which keeps only a commit count, so a signed-out reader sees no diff."
         },
         {
           "id": "spec.hosted-launch.whole-plan#r9",
           "level": "must",
-          "text": "The bundle must read the manifest, the spec index and the judgments through whatever the CLI loads today, and read through the records loader when it lands without changing the bundle's shape."
+          "text": "The bundle must read the manifest, the spec index and the judgments through whatever the CLI loads today, and read through the records loader once it lands, without the bundle's shape changing."
         }
       ],
       "artifacts": [
         {
-          "description": "CLI command that gets state, builds a bundle of changed parts, posts it, and records hashes in connect.json.",
+          "description": "CLI command that syncs the plan to the hosted copy, now as one bundle per sync.",
           "id": "spec.hosted-launch.whole-plan#command:prd-connect-sync",
           "kind": "command",
           "location": null,
           "name": "prd connect sync"
         },
         {
-          "description": "PrdRoom method that applies a whole bundle in one turn, returning applied or stale-revision with nothing written.",
+          "description": "PrdRoom method that applies a bundle in one turn, returning applied or stale-revision with nothing written.",
           "id": "spec.hosted-launch.whole-plan#function:apply-bundle",
           "kind": "function",
           "location": null,
@@ -55595,36 +56895,43 @@
           "name": "connect.json"
         },
         {
-          "description": "Worker route that is assumed to answer from GitHub with the same patch `prd serve` returns; not planned yet.",
-          "id": "spec.hosted-launch.whole-plan#route:api-commits-sha",
+          "description": "Worker route returning the room's current revisions and part hashes.",
+          "id": "spec.hosted-launch.whole-plan#route:state",
           "kind": "route",
           "location": null,
-          "name": "api/commits/<sha>"
+          "name": "GET state"
         },
         {
-          "description": "One payload of changed plan parts (revisions, manifest, spec index, judgments, events, notes, trace) posted per sync.",
-          "id": "spec.hosted-launch.whole-plan#message:sync-bundle",
-          "kind": "message",
+          "description": "Worker route that takes the bundle and passes it to the room's applyBundle.",
+          "id": "spec.hosted-launch.whole-plan#route:sync",
+          "kind": "route",
           "location": null,
-          "name": "bundle"
+          "name": "POST sync"
+        },
+        {
+          "description": "The room that holds the hosted copy and applies bundles.",
+          "id": "spec.hosted-launch.whole-plan#service:prd-room",
+          "kind": "service",
+          "location": null,
+          "name": "PrdRoom"
         }
       ],
       "tests": [],
       "decisions": [
         {
           "id": "spec.hosted-launch.whole-plan#d1",
-          "text": "Replace the four separate sync steps with one bundle per sync, applied by the room all or nothing.",
+          "text": "Replace the four separate sync steps with a single bundle per sync, applied all or nothing in one room turn.",
           "why": null
         },
         {
           "id": "spec.hosted-launch.whole-plan#d2",
-          "text": "The bundle's shape does not change when the records loader lands; it only reads through that loader.",
-          "why": null
+          "text": "Until the code-sharing permission exists, anonymous readers get only the public trace with a commit count and no diff.",
+          "why": "The code-sharing permission and GitHub-backed `api/commits/<sha>` are not planned yet."
         },
         {
           "id": "spec.hosted-launch.whole-plan#d3",
-          "text": "Until the code-sharing permission exists, anonymous readers get the public trace with only a commit count and no diff.",
-          "why": null
+          "text": "The bundle reads through the CLI's current loading and later through the records loader, with the bundle's shape unchanged.",
+          "why": "The records loader is not planned yet."
         }
       ],
       "writtenFrom": {
@@ -55637,13 +56944,13 @@
           "spec.hosted-launch.plan-source": "aaaa3cdd6056c96de2d36dbf28fecbef3eeb358b0f16ac5fb18c1588b48a445d"
         }
       },
-      "indexedFrom": "d04910a7f349e5c1f4eb934cd853361c0dd87a517dfc2c86d00dfc73ddaf4408"
+      "indexedFrom": "61346c6ed15b4ab639ea045be509fef6d8d4434bc831473a598c400b1be4640f"
     },
     {
       "id": "spec.hosted-launch.whole-plan.bundle",
       "title": "Plan bundle",
       "level": 4,
-      "line": 8862,
+      "line": 9125,
       "parent": "spec.hosted-launch.whole-plan",
       "children": [],
       "human": false,
@@ -55666,7 +56973,7 @@
       "defers": [],
       "context": [],
       "tasks": ["t317"],
-      "summary": "Defines the PlanBundle sent on each sync and the BundleResult returned, with per-part hashes and unchanged-part handling. It also extends connect.json with part hashes and an events prefix hash.",
+      "summary": "Defines the PlanBundle and BundleResult types that one sync sends and returns, with per-part hashes and unchanged-part handling. Extends connect.json with parts and events prefix fields, with backward-compatible decoding.",
       "requirements": [
         {
           "id": "spec.hosted-launch.whole-plan.bundle#r1",
@@ -55696,12 +57003,12 @@
         {
           "id": "spec.hosted-launch.whole-plan.bundle#r6",
           "level": "must-not",
-          "text": "The trace part of a bundle must not hold private fields; it is the shared variant."
+          "text": "The trace part must be the shared variant and must not contain private fields; a bundle whose trace holds a private field must fail to decode."
         }
       ],
       "artifacts": [
         {
-          "description": "Union of the five part names in a bundle.",
+          "description": "Names of the five bundle parts.",
           "id": "spec.hosted-launch.whole-plan.bundle#type:part-name",
           "kind": "type",
           "location": "packages/contract/src/hosted/bundle.ts",
@@ -55709,7 +57016,7 @@
           "values": ["manifest", "specIndex", "judgments", "notes", "trace"]
         },
         {
-          "description": "A hashed part body; body is null when unchanged since the base the client names.",
+          "description": "A hashed part of the plan; body null means unchanged since the base the client names.",
           "fields": [
             {
               "description": "SHA-256 of the body as the contract encodes it.",
@@ -55751,7 +57058,7 @@
               "type": "Array<{ id: EventId; event: Event }>"
             },
             {
-              "description": "The plan parts; null manifest means the repo has no plan; trace is the shared variant with no private fields.",
+              "description": "Plan parts; manifest null means the repo has no plan; trace is the shared variant.",
               "name": "parts",
               "optional": false,
               "type": "{ manifest: Part<Manifest> | null; specIndex: Part<SpecIndex> | null; judgments: Part<Judgments> | null; notes: Part<Array<Note>>; trace: Part<Trace> | null }"
@@ -55778,13 +57085,13 @@
               "type": "number"
             },
             {
-              "description": "Resulting document revisions.",
+              "description": "Resulting revisions.",
               "name": "revisions",
               "optional": false,
               "type": "{ prd: RevisionId; spec: RevisionId | null }"
             },
             {
-              "description": "Counts of events stored and skipped.",
+              "description": "Counts of stored and skipped events.",
               "name": "events",
               "optional": false,
               "type": "{ stored: number; skipped: number }"
@@ -55808,7 +57115,21 @@
           "name": "BundleResult"
         },
         {
-          "description": "Connection file gaining `parts` and `events` (lines, prefix) fields.",
+          "description": "Connection file extended with parts hashes and events prefix info.",
+          "fields": [
+            {
+              "description": "Hash of each part the room holds.",
+              "name": "parts",
+              "optional": false,
+              "type": "Record<PartName, Sha256Hex | null>"
+            },
+            {
+              "description": "Line count and SHA-256 of the first lines lines of events.jsonl.",
+              "name": "events",
+              "optional": false,
+              "type": "{ lines: number; prefix: Sha256Hex }"
+            }
+          ],
           "id": "spec.hosted-launch.whole-plan.bundle#file:connect-json",
           "kind": "file",
           "location": "packages/contract/src/connect.ts",
@@ -55850,13 +57171,13 @@
           "spec.sessions.notes": "ea450eaadd39c90520427c2f45559413f1fcd7a811cfc878a81d7ab9635cf23b"
         }
       },
-      "indexedFrom": "d04910a7f349e5c1f4eb934cd853361c0dd87a517dfc2c86d00dfc73ddaf4408"
+      "indexedFrom": "43203ac97826b01a34da08b389d6007a6bbf99d65942d89d0be0e3459c536ab7"
     },
     {
       "id": "spec.hosted-launch.whole-plan.applying",
       "title": "Applying a bundle",
       "level": 4,
-      "line": 8910,
+      "line": 9173,
       "parent": "spec.hosted-launch.whole-plan",
       "children": [],
       "human": false,
@@ -56168,7 +57489,7 @@
       "id": "spec.hosted-launch.whole-plan.syncing",
       "title": "Syncing the whole plan",
       "level": 4,
-      "line": 8962,
+      "line": 9225,
       "parent": "spec.hosted-launch.whole-plan",
       "children": [],
       "human": false,
@@ -56188,102 +57509,87 @@
       "defers": [],
       "context": [],
       "tasks": ["t320"],
-      "summary": "Makes `prd connect` and `prd connect sync` build one PlanBundle from the merged local files and send it in a single request, replacing the separate document, event and plan steps. It covers bundle construction, the up-to-date case, how `connect.json` is updated, and failure handling.",
+      "summary": "Builds a single PlanBundle (documents, events, manifest, spec, judgments, notes, trace) for `prd connect` and `prd connect sync` and sends it in one request, replacing the separate document, event and plan steps. It covers merging hosted changes, incremental events and parts, up-to-date handling, and recording or preserving `connect.json` on success or failure.",
       "requirements": [
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r1",
           "level": "must",
-          "text": "The first `prd connect` sync and `prd connect sync` must each build one PlanBundle and send it in one request, replacing the document, event and plan steps of `spec.hosted-launch.prd-connect`."
+          "text": "The first sync of `prd connect` and `prd connect sync` must each build one PlanBundle and send it in one request, replacing the document, event and plan steps of spec.hosted-launch.prd-connect; the approvals step stays unchanged and runs after the request succeeds."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r2",
           "level": "must",
-          "text": "The approvals step must stay as it is and run after the sync request succeeds."
+          "text": "The client must fetch `state` and, for each document, compare the hosted revision and the local hash with `connect.json`."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r3",
           "level": "must",
-          "text": "When building the bundle, the client must fetch `state` and compare each document's hosted revision and local hash with `connect.json`."
+          "text": "When both a document and its hosted copy changed, the client must write the conflict copy, print the existing message, exit 1 and send nothing."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r4",
           "level": "must",
-          "text": "When both a document and its hosted copy changed, the client must write the conflict copy, print the existing message, exit 1 and send nothing."
+          "text": "When only the hosted copy of a document changed, the client must write the file, record it, and build the bundle from the merged files."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r5",
           "level": "must",
-          "text": "When only the hosted copy of a document changed, the client must write the file and record it, then continue, so the bundle is built from the merged files."
+          "text": "When the first `lines` lines of `events.jsonl` still hash to `prefix`, the client must send only the lines after them."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r6",
           "level": "must",
-          "text": "When the first `lines` lines of `events.jsonl` still hash to `prefix`, the client must send only the lines after them."
+          "text": "When the events file prefix no longer matches (the file was rewritten), the client must send every line, and the room skips the IDs it already has."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r7",
           "level": "must",
-          "text": "When the first `lines` lines of `events.jsonl` no longer hash to `prefix` (the file was rewritten), the client must send every line; the room skips the IDs it already has."
+          "text": "The client must read `manifest.json`, `spec.json` and `judgments.json` through the contract's decoders, read notes from `prddd.db` through `TraceStore`, and produce the trace from `buildTrace` encoded with its `shared` variant."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r8",
           "level": "must",
-          "text": "The client must read `manifest.json`, `spec.json` and `judgments.json` through the contract's decoders."
+          "text": "A part whose hash equals the hash in `connect.json` must be sent with `body: null`."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r9",
           "level": "must",
-          "text": "The client must read the notes from `prddd.db` through `TraceStore`."
+          "text": "`source.prd` must be the manifest's `source.prd`, or `null` when there is none."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r10",
           "level": "must",
-          "text": "The trace must come from `buildTrace`, encoded with its `shared` variant."
+          "text": "When the bundle has no new document text, no events and no changed part, the client must send nothing and print `Up to date.`"
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r11",
           "level": "must",
-          "text": "A part whose hash equals the hash in `connect.json` must be sent with `body: null`."
+          "text": "When the request is applied, the client must record the returned revisions, part hashes and event `lines` and `prefix` in `connect.json`, written with `replaceFile`."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r12",
           "level": "must",
-          "text": "`source.prd` must be the manifest's `source.prd`, or `null` when there is none."
+          "text": "On a `stale-revision` reply, the client must write the conflict copy, leave `connect.json` unchanged and exit 1."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r13",
           "level": "must",
-          "text": "When the bundle has no new document text, no events and no changed part, the client must send nothing and print `Up to date.`"
+          "text": "On any other failure, the client must leave `connect.json` unchanged so the next sync sends the same parts again."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#r14",
           "level": "must",
-          "text": "When the request is applied, `connect.json` must record the returned revisions, the part hashes and the event `lines` and `prefix`, written with `replaceFile`."
-        },
-        {
-          "id": "spec.hosted-launch.whole-plan.syncing#r15",
-          "level": "must",
-          "text": "On a `stale-revision` reply, the client must write the conflict copy, leave `connect.json` unchanged and exit 1."
-        },
-        {
-          "id": "spec.hosted-launch.whole-plan.syncing#r16",
-          "level": "must",
-          "text": "On any other failure, the client must leave `connect.json` unchanged, so the next sync sends the same parts again."
-        },
-        {
-          "id": "spec.hosted-launch.whole-plan.syncing#r17",
-          "level": "must",
           "text": "The client must print one line per applied sync in the form `synced spec revision 7, 2 events, manifest, judgments, trace`."
         },
         {
-          "id": "spec.hosted-launch.whole-plan.syncing#r18",
+          "id": "spec.hosted-launch.whole-plan.syncing#r15",
           "level": "must",
           "text": "`--watch` must build a bundle each time it runs, using the trace stream's debounce."
         }
       ],
       "artifacts": [
         {
-          "description": "Client code that builds the PlanBundle and syncs it.",
+          "description": "Builds the PlanBundle and performs the whole-plan sync.",
           "id": "spec.hosted-launch.whole-plan.syncing#file:connect-sync-ts",
           "kind": "file",
           "location": "packages/cli/src/connect-sync.ts",
@@ -56297,74 +57603,81 @@
           "name": "packages/cli/src/commands/connect.ts"
         },
         {
-          "description": "Client for the hosted service.",
+          "description": "Client for the hosted Worker requests.",
           "id": "spec.hosted-launch.whole-plan.syncing#file:hosted-client-ts",
           "kind": "file",
           "location": "packages/cli/src/hosted-client.ts",
           "name": "packages/cli/src/hosted-client.ts"
         },
         {
-          "description": "Tests for whole-plan syncing against the hosted Worker.",
+          "description": "Tests for whole-plan sync against the hosted Worker.",
           "id": "spec.hosted-launch.whole-plan.syncing#file:connect-whole-plan-test-ts",
           "kind": "file",
           "location": "packages/cli/test/connect-whole-plan.test.ts",
           "name": "packages/cli/test/connect-whole-plan.test.ts"
         },
         {
-          "description": "Connects the repo to the hosted room and does the first sync of the whole plan.",
+          "description": "Connects the repo and performs the first whole-plan sync.",
           "id": "spec.hosted-launch.whole-plan.syncing#command:prd-connect",
           "kind": "command",
           "location": "packages/cli/src/commands/connect.ts",
           "name": "prd connect"
         },
         {
-          "description": "Builds and sends one PlanBundle in one request.",
+          "description": "Sends one PlanBundle in one request for later syncs.",
           "id": "spec.hosted-launch.whole-plan.syncing#command:prd-connect-sync",
           "kind": "command",
           "location": "packages/cli/src/commands/connect.ts",
           "name": "prd connect sync"
         },
         {
-          "description": "Rebuilds and sends a bundle each time it runs, with the trace stream's debounce.",
+          "description": "Builds a bundle each time it runs, with the trace stream's debounce.",
           "id": "spec.hosted-launch.whole-plan.syncing#flag:watch",
           "kind": "flag",
           "location": null,
           "name": "--watch"
         },
         {
-          "description": "The single payload holding document text, events, plan parts and `source.prd`, sent in one sync request.",
+          "description": "One bundle of document text, events, parts (manifest, spec, judgments, notes, trace) and source.prd sent in one request.",
           "id": "spec.hosted-launch.whole-plan.syncing#type:plan-bundle",
           "kind": "type",
           "location": null,
           "name": "PlanBundle"
         },
         {
-          "description": "Hosted endpoint that receives the PlanBundle.",
+          "description": "Hosted route receiving the whole-plan bundle.",
           "id": "spec.hosted-launch.whole-plan.syncing#route:post-sync",
           "kind": "route",
           "location": null,
           "name": "POST /sync"
         },
         {
-          "description": "Hosted endpoint returning the plan, with `?part=` returning one part.",
+          "description": "Returns the plan or, with `?part=`, one part.",
           "id": "spec.hosted-launch.whole-plan.syncing#route:get-plan",
           "kind": "route",
           "location": null,
           "name": "GET /plan"
         },
         {
-          "description": "Hosted endpoint listing revisions, filtered with `?kind=`.",
+          "description": "Lists revisions by `kind`.",
           "id": "spec.hosted-launch.whole-plan.syncing#route:get-revisions",
           "kind": "route",
           "location": null,
           "name": "GET /revisions"
         },
         {
-          "description": "Local record of returned revisions, part hashes and event `lines` and `prefix`.",
+          "description": "Records revisions, part hashes and event lines and prefix between syncs.",
           "id": "spec.hosted-launch.whole-plan.syncing#file:connect-json",
           "kind": "file",
           "location": null,
           "name": "connect.json"
+        },
+        {
+          "description": "Reply meaning the hosted copy changed between read and write.",
+          "id": "spec.hosted-launch.whole-plan.syncing#status:stale-revision",
+          "kind": "status",
+          "location": null,
+          "name": "stale-revision"
         }
       ],
       "tests": [
@@ -56372,7 +57685,7 @@
           "id": "spec.hosted-launch.whole-plan.syncing#t1",
           "kind": "integration",
           "proves": [],
-          "text": "A first `prd connect` against the hosted Worker with a temporary repo sends the PRD, spec, manifest, spec index, judgments, notes, events and trace in one `POST /sync`, and `GET /plan?part=` returns each part equal to the local file's decoded value."
+          "text": "A first `prd connect` sends the PRD, spec, manifest, spec index, judgments, notes, events and trace in one `POST /sync`, and `GET /plan?part=` returns each part equal to the local file's decoded value."
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#t2",
@@ -56402,23 +57715,23 @@
       "decisions": [
         {
           "id": "spec.hosted-launch.whole-plan.syncing#d1",
-          "text": "Send one request carrying one PlanBundle instead of separate document, event and plan steps; the approvals step is kept separate and runs after the request succeeds.",
+          "text": "Replace the separate document, event and plan steps with one PlanBundle request, keeping the approvals step as it is, running after the request succeeds.",
           "why": null
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#d2",
-          "text": "When events.jsonl was rewritten, send every line and let the room skip IDs it already has, rather than computing a diff.",
+          "text": "When the events file was rewritten, send every line and let the room skip IDs it already has.",
           "why": null
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#d3",
-          "text": "Send unchanged parts with `body: null`, identified by hash equal to `connect.json`'s.",
+          "text": "Send unchanged parts with `body: null` by comparing their hash to the one in `connect.json`.",
           "why": null
         },
         {
           "id": "spec.hosted-launch.whole-plan.syncing#d4",
           "text": "On failure other than stale-revision, leave `connect.json` unchanged so the next sync resends the same parts.",
-          "why": "So the next sync sends the same parts again."
+          "why": null
         }
       ],
       "writtenFrom": {
@@ -56433,13 +57746,13 @@
           "spec.cli.terminal-view.trace-stream": "d42ff17f5418d27162108d58a0a74f7a84bac52ebfdb8ab32cc419e1b6f8d590"
         }
       },
-      "indexedFrom": "d04910a7f349e5c1f4eb934cd853361c0dd87a517dfc2c86d00dfc73ddaf4408"
+      "indexedFrom": "60f60604e8685d68e1448df8bae8579ac054b143234a0250c636e3ac2b8316f9"
     },
     {
       "id": "spec.hosted-launch.whole-plan.reader",
       "title": "The plan in the hosted reader",
       "level": 4,
-      "line": 9004,
+      "line": 9267,
       "parent": "spec.hosted-launch.whole-plan",
       "children": [],
       "human": false,
@@ -56466,22 +57779,22 @@
       "defers": [],
       "context": [],
       "tasks": ["t321", "t322"],
-      "summary": "Makes the hosted reader show a PRD's whole plan by loading the plan trace from the hosted API and feeding it to the same reader `prd serve` runs. It covers live refetching, code-view permissions for signed-out readers, and tests that the hosted and local traces match.",
+      "summary": "Makes the hosted reader show the whole plan for a PRD with hasPlan: true by fetching the plan trace and feeding it to the same reader `prd serve` runs. It covers live refetch on trace changes, the signed-out diff limits, and tests comparing hosted and local traces.",
       "requirements": [
         {
           "id": "spec.hosted-launch.whole-plan.reader#r1",
           "level": "must",
-          "text": "A hosted PRD whose `DocumentView` has `hasPlan: true` must load `GET /api/documents/:id/plan`."
+          "text": "A hosted PRD whose DocumentView has hasPlan: true must load GET /api/documents/:id/plan."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#r2",
           "level": "must",
-          "text": "The loaded plan trace must be sent to the reader as `SettledLoadTrace`, the same message the local loader sends."
+          "text": "The loaded plan trace must be sent to the reader as SettledLoadTrace, the same message the local loader sends."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#r3",
           "level": "must",
-          "text": "The hosted reader must be the reader `prd serve` runs: the PRD pane with status lines, the spec pane's cards with tasks, stacks, models and reasoning, the detail panel (each task's status, model, events, judgments, statements and commits) and the code view."
+          "text": "The hosted reader must be the same reader `prd serve` runs: PRD pane with status lines, spec pane cards with tasks, stacks, models and reasoning, detail panel (task status, model, events, judgments, statements, commits) and code view."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#r4",
@@ -56501,80 +57814,53 @@
         {
           "id": "spec.hosted-launch.whole-plan.reader#r7",
           "level": "must",
-          "text": "A `trace` room message whose hash differs from the loaded one must refetch the plan."
+          "text": "A `trace` room message with a hash differing from the loaded one must refetch the plan, leaving the view where it is, as a poll under `prd serve` does."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#r8",
           "level": "must",
-          "text": "On a refetch the view must stay where it is, as a poll under `prd serve` leaves it."
+          "text": "A failed plan fetch must show its error above the last good trace."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#r9",
           "level": "must",
-          "text": "A failed plan fetch must show its error above the last good trace."
+          "text": "The code view must request `api/commits/<sha>` for a landed task's commits, as it does locally."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#r10",
           "level": "must",
-          "text": "The code view must request `api/commits/<sha>` for a landed task's commits, as it does locally."
+          "text": "A signed-out reader of a public PRD must see no \"Open in code view\", because the anonymous trace keeps no commits."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#r11",
           "level": "must",
-          "text": "A signed-out reader of a public PRD must see no \"Open in code view\", because the anonymous trace keeps no commits."
+          "text": "For a signed-out reader the detail panel must read `Code is not shared with signed-out readers.`"
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#r12",
           "level": "must",
-          "text": "For a signed-out reader the detail panel must read `Code is not shared with signed-out readers.`"
+          "text": "The spec, tasks and statuses must be visible without the code permission, including to signed-out readers."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#r13",
-          "level": "must",
-          "text": "The spec, tasks and statuses must need no code-sharing permission, so signed-out readers see them."
-        },
-        {
-          "id": "spec.hosted-launch.whole-plan.reader#r14",
           "level": "must",
           "text": "A PRD with no plan must open as the document alone, with the \"Connect implementation\" card."
         }
       ],
       "artifacts": [
         {
-          "description": "Hosted route returning the plan trace of a PRD that has a plan.",
+          "description": "Returns the plan trace for a hosted PRD that has a plan.",
           "id": "spec.hosted-launch.whole-plan.reader#route:get-api-documents-id-plan",
           "kind": "route",
           "location": null,
           "name": "GET /api/documents/:id/plan"
         },
         {
-          "description": "Message that carries a loaded trace to the reader; the local loader sends the same message.",
+          "description": "Message the local loader sends the reader with a trace; the hosted reader receives the plan trace as this message.",
           "id": "spec.hosted-launch.whole-plan.reader#message:settledloadtrace",
           "kind": "message",
           "location": null,
           "name": "SettledLoadTrace"
-        },
-        {
-          "description": "Hosted document view whose `hasPlan` flag decides whether the plan is loaded.",
-          "fields": [
-            {
-              "description": "Whether the PRD has a plan to load.",
-              "name": "hasPlan",
-              "optional": false,
-              "type": "boolean"
-            }
-          ],
-          "id": "spec.hosted-launch.whole-plan.reader#type:documentview",
-          "kind": "type",
-          "location": "apps/viewer/src/hosted/view/documentView.ts",
-          "name": "DocumentView"
-        },
-        {
-          "description": "Room message carrying a trace hash; a hash that differs from the loaded one triggers a refetch.",
-          "id": "spec.hosted-launch.whole-plan.reader#message:trace",
-          "kind": "message",
-          "location": "apps/viewer/src/hosted/live.ts",
-          "name": "trace"
         },
         {
           "description": "Route the code view requests for a landed task's commit diff.",
@@ -56582,6 +57868,13 @@
           "kind": "route",
           "location": null,
           "name": "api/commits/<sha>"
+        },
+        {
+          "description": "Room message carrying a trace hash; a differing hash triggers a plan refetch.",
+          "id": "spec.hosted-launch.whole-plan.reader#message:trace",
+          "kind": "message",
+          "location": null,
+          "name": "trace"
         },
         {
           "description": "Hosted viewer API code.",
@@ -56631,13 +57924,13 @@
           "id": "spec.hosted-launch.whole-plan.reader#t1",
           "kind": "integration",
           "proves": ["prd.launch.whole-plan#v1"],
-          "text": "In the Worker test pool, connect a fixture repo with a manifest, a landed task and a judgment, then sync. Build `prd status --json`'s trace from the checkout and the trace `GET /plan` returns, and find them equal in spec sections and summaries, tasks and statuses, models, commits, events and judgments. Run a Scene on each trace that opens the landed task's code view and find the same `api/commits/<sha>` routes requested in the same order. Answer them with the same patch on both sides and find the same diff mount key."
+          "text": "In the Worker test pool, connect a fixture repo with a manifest, a landed task and a judgment, and sync. Build `prd status --json`'s trace from the checkout and the trace GET /plan returns, and find them equal in spec sections and summaries, tasks and statuses, models, commits, events and judgments. Run a Scene on each trace that opens the landed task's code view and find the same api/commits/<sha> routes requested in the same order. Answer them with the same patch on both sides and find the same diff mount key."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#t2",
           "kind": "scene",
           "proves": [],
-          "text": "A `trace` message with a new hash refetches the plan, and the pinned section and the open detail panel stay."
+          "text": "A `trace` message with a new hash refetches the plan, and the pinned section and open detail panel stay."
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#t3",
@@ -56649,19 +57942,24 @@
           "id": "spec.hosted-launch.whole-plan.reader#t4",
           "kind": "scene",
           "proves": [],
-          "text": "A document with `hasPlan: false` shows the \"Connect implementation\" card and no spec pane."
+          "text": "A document with hasPlan: false shows the \"Connect implementation\" card and no spec pane."
         }
       ],
       "decisions": [
         {
           "id": "spec.hosted-launch.whole-plan.reader#d1",
-          "text": "Reuse the reader `prd serve` runs for hosted plans and write no hosted-only plan view.",
+          "text": "Reuse the `prd serve` reader for the hosted plan; no hosted-only plan view is written.",
           "why": null
         },
         {
           "id": "spec.hosted-launch.whole-plan.reader#d2",
-          "text": "The anonymous trace keeps no commits, so signed-out readers get no code view access, while the spec, tasks and statuses stay visible.",
-          "why": "The spec, tasks and statuses need no such permission; only code is withheld."
+          "text": "The anonymous trace keeps no commits, so signed-out readers get no code view; spec, tasks and statuses need no such permission.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.whole-plan.reader#d3",
+          "text": "The PRD pane's markdown stays the current hosted revision while the spec pane reads the trace's spec.",
+          "why": "An edit synced in one bundle then shows in both panes."
         }
       ],
       "writtenFrom": {
@@ -56681,13 +57979,13 @@
           "spec.server": "5a4cc351648b7b9ff56f20b1732d5311bea44cb443d1613b4bac8ceabb3ecabf"
         }
       },
-      "indexedFrom": "d04910a7f349e5c1f4eb934cd853361c0dd87a517dfc2c86d00dfc73ddaf4408"
+      "indexedFrom": "3c74a33596f741f209d048e58c1a0d174422960843d72ae90414ab075ae8a305"
     },
     {
       "id": "spec.refactors",
       "title": "Refactors",
       "level": 2,
-      "line": 9049,
+      "line": 9312,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.refactors.service-factories",
@@ -56720,7 +58018,7 @@
       "id": "spec.refactors.service-factories",
       "title": "Service factories",
       "level": 3,
-      "line": 9051,
+      "line": 9314,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -56900,7 +58198,7 @@
       "id": "spec.refactors.optional-services",
       "title": "Optional services",
       "level": 3,
-      "line": 9071,
+      "line": 9334,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -57074,7 +58372,7 @@
       "id": "spec.refactors.branching-conversations",
       "title": "Branching conversations",
       "level": 3,
-      "line": 9084,
+      "line": 9347,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -57339,7 +58637,7 @@
       "id": "spec.refactors.carrying-context",
       "title": "Carrying context",
       "level": 3,
-      "line": 9097,
+      "line": 9360,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -57487,7 +58785,7 @@
       "id": "spec.refactors.errors-that-render-themselves",
       "title": "Errors that render themselves",
       "level": 3,
-      "line": 9110,
+      "line": 9373,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -57725,7 +59023,7 @@
       "id": "spec.refactors.atomic-writes",
       "title": "Atomic writes",
       "level": 3,
-      "line": 9125,
+      "line": 9388,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -57874,7 +59172,7 @@
       "id": "spec.refactors.variant-schemas",
       "title": "Variant schemas",
       "level": 3,
-      "line": 9163,
+      "line": 9426,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -59131,19 +60429,63 @@
     },
     {
       "id": "t161",
-      "statements": []
+      "statements": [
+        {
+          "draft": false,
+          "id": "prd.docs#v1",
+          "provedBy": []
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v2",
+          "provedBy": []
+        }
+      ]
     },
     {
       "id": "t162",
-      "statements": []
+      "statements": [
+        {
+          "draft": false,
+          "id": "prd.docs#v1",
+          "provedBy": []
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v2",
+          "provedBy": []
+        }
+      ]
     },
     {
       "id": "t163",
-      "statements": []
+      "statements": [
+        {
+          "draft": false,
+          "id": "prd.docs#v1",
+          "provedBy": []
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v2",
+          "provedBy": []
+        }
+      ]
     },
     {
       "id": "t164",
-      "statements": []
+      "statements": [
+        {
+          "draft": false,
+          "id": "prd.docs#v1",
+          "provedBy": []
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v2",
+          "provedBy": []
+        }
+      ]
     },
     {
       "id": "t165",
@@ -61965,6 +63307,245 @@
           "draft": false,
           "id": "prd.launch.whole-plan#v2",
           "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t323",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.address#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.address#v2",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t324",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.address#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.address#v2",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t325",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.address#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.address#v2",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t326",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.address#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.address#v2",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t327",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.address#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.address#v2",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t328",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.address#v1",
+          "provedBy": [
+            "spec.cli.documentation.docs-redirect-route#t1",
+            "spec.cli.documentation.docs-redirect-route#t2"
+          ]
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.address#v2",
+          "provedBy": []
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v1",
+          "provedBy": [
+            "spec.cli.documentation.docs-redirect-route#t1",
+            "spec.cli.documentation.docs-redirect-route#t2"
+          ]
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v2",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t329",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.address#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.address#v2",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t330",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.address#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.address#v2",
+          "provedBy": [
+            "spec.cli.documentation.docs-link-check#t1",
+            "spec.cli.documentation.docs-link-check#t2",
+            "spec.cli.documentation.docs-link-check#t3",
+            "spec.cli.documentation.docs-link-check#t4"
+          ]
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v1",
+          "provedBy": [
+            "spec.cli.documentation.docs-link-check#t3",
+            "spec.cli.documentation.docs-link-check#t4"
+          ]
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v2",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t331",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.source-of-truth#v1",
+          "provedBy": ["spec.cli.documentation.design-notes-move#t1"]
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.source-of-truth#v2",
+          "provedBy": []
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v1",
+          "provedBy": []
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v2",
+          "provedBy": ["spec.cli.documentation.design-notes-move#t1"]
+        }
+      ]
+    },
+    {
+      "id": "t332",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.source-of-truth#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.source-of-truth#v2",
+          "provedBy": [
+            "spec.cli.documentation.page-claims-check#t1",
+            "spec.cli.documentation.page-claims-check#t2",
+            "spec.cli.documentation.page-claims-check#t3",
+            "spec.cli.documentation.page-claims-check#t4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t333",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.source-of-truth#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.source-of-truth#v2",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t334",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.docs.source-of-truth#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.docs.source-of-truth#v2",
+          "provedBy": []
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v1",
+          "provedBy": []
+        },
+        {
+          "draft": false,
+          "id": "prd.docs#v2",
+          "provedBy": ["spec.cli.documentation.hosted-getting-started#t1"]
         }
       ]
     }
