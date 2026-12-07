@@ -1,0 +1,70 @@
+apps/hosted/src/d1/migrations/0018_github_budget.sql
+  s_152e5b7743a51c::t_7eee6bf019bf89 1-3
+apps/hosted/test/fixtures/github/rate-limited.json
+  s_152e5b7743a51c::t_f84a8e21683a9f 1-4
+apps/hosted/test/backup-restore.test.ts
+  s_152e5b7743a51c::t_98092eaeb9a47d 718
+apps/hosted/src/github/client.ts
+  s_152e5b7743a51c::t_ae7b0a584cf444 60
+  s_152e5b7743a51c::t_22af3a10a02aad 51
+  s_152e5b7743a51c::t_f14dc966f3cf86 40-43
+  s_152e5b7743a51c::t_f9a222a2be58ec 32-33
+  s_152e5b7743a51c::t_eebc313589fe47 6
+  s_152e5b7743a51c::t_caf2509346bcb4 1
+  s_152e5b7743a51c::t_a71c8d61167ec4 61-67,69-83,85-86
+apps/hosted/src/github/budget.ts
+  s_152e5b7743a51c::t_661ec98f70381c 37
+  s_152e5b7743a51c::t_1126d4b129ebc9 1-11,13-36,38-43,45-50,56-75,77-84,86-88,91-94,96-98
+  s_152e5b7743a51c::t_4fbeffb87a2775 76
+  s_152e5b7743a51c::t_c35ffb8190b932 95
+  s_152e5b7743a51c::t_a64c05a71e2a07 51-55
+  s_152e5b7743a51c::t_842b1e0cc96c37 85
+  s_152e5b7743a51c::t_fa42194447ae6b 89-90
+  s_152e5b7743a51c::t_673a1cafdf68f9 12
+  s_152e5b7743a51c::t_21185e573f3fb7 44
+apps/hosted/test/fixtures/github/forbidden.json
+  s_152e5b7743a51c::t_ac0ca1c2ec6cb2 1-4
+apps/hosted/test/fixtures/github/secondary-limit.json
+  s_152e5b7743a51c::t_94dd39a50d5c8f 1-4
+apps/hosted/test/github-client.test.ts
+  s_152e5b7743a51c::t_290e133ed3339f 3
+  s_152e5b7743a51c::t_4c1a3b8206aaf9 24-26,28
+  s_152e5b7743a51c::t_0ee2a82bc59540 194-207,209-233,236,245-251,254-255,259-269,274-276,279-282,308-325,328-329,332-333,336-337,339-350,352-357,360-364,367-379,386-389,422-431,433-440,443-445
+  s_152e5b7743a51c::t_5c7d18e5925d89 68-70,72-73
+  s_152e5b7743a51c::t_cff9679e2540f4 237-238,240-242
+  s_152e5b7743a51c::t_3932e5d4106949 256
+  s_152e5b7743a51c::t_a9af3935a5eb65 42,234-235,243-244,252-253,257-258,270-273,277-278,326-327,330-331,334-335,358-359,365-366,380-385,441-442
+  s_152e5b7743a51c::t_a87a55bc766127 115-116
+  s_152e5b7743a51c::t_af4981632d3938 43
+  s_152e5b7743a51c::t_e8b2d74409120c 8
+  s_152e5b7743a51c::t_f1341d5d4254d9 16
+  s_152e5b7743a51c::t_ff4567d6dbdc6c 390-421
+  s_152e5b7743a51c::t_c9852144b5ef2d 11,13
+  s_152e5b7743a51c::t_1a9cca524ab4da 283-304,306-307
+  s_152e5b7743a51c::t_8e82be595f0a84 208
+  s_81d3b818d5fdee::t_0b62e17914463c 71,239,305,338,351,432
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e2c4b50375d1477cea5e0016d748b24b1085a327",
+  "prompts": {},
+  "sessions": {
+    "s_152e5b7743a51c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e3a99bef-6659-4fab-9ced-cfe6786ceb03",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    },
+    "s_81d3b818d5fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50d335ac-3737-4b5f-a56d-beb3800d495a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
