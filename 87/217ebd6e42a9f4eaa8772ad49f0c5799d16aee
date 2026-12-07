@@ -1,0 +1,19 @@
+apps/viewer/src/demo-trace.json
+  s_81d3b818d5fdee::t_7b4e85e4f0978c 369,3906
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87217ebd6e42a9f4eaa8772ad49f0c5799d16aee",
+  "prompts": {},
+  "sessions": {
+    "s_81d3b818d5fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50d335ac-3737-4b5f-a56d-beb3800d495a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
