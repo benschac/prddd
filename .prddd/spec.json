@@ -7309,7 +7309,7 @@
       "id": "spec.planning.prd-plan",
       "title": "`prd plan`",
       "level": 3,
-      "line": 2565,
+      "line": 2664,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -7617,7 +7617,7 @@
       "id": "spec.planning.again",
       "title": "Planning again",
       "level": 3,
-      "line": 2596,
+      "line": 2695,
       "parent": "spec.planning",
       "children": ["spec.planning.again.cosmetic-edits", "spec.planning.again.mapping-items"],
       "human": false,
@@ -7832,7 +7832,7 @@
       "id": "spec.planning.again.cosmetic-edits",
       "title": "Cosmetic PRD edits",
       "level": 4,
-      "line": 2619,
+      "line": 2718,
       "parent": "spec.planning.again",
       "children": [],
       "human": false,
@@ -8001,7 +8001,7 @@
       "id": "spec.planning.again.mapping-items",
       "title": "Mapping new items",
       "level": 4,
-      "line": 2637,
+      "line": 2736,
       "parent": "spec.planning.again",
       "children": [],
       "human": false,
@@ -8193,7 +8193,7 @@
       "id": "spec.planning.stack-diagram",
       "title": "Stack diagram",
       "level": 3,
-      "line": 2661,
+      "line": 2760,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -8402,7 +8402,7 @@
       "id": "spec.planning.dry-run",
       "title": "Dry runs",
       "level": 3,
-      "line": 2678,
+      "line": 2777,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -8569,7 +8569,7 @@
       "id": "spec.planning.done-when",
       "title": "Done when",
       "level": 3,
-      "line": 2690,
+      "line": 2789,
       "parent": "spec.planning",
       "children": [
         "spec.planning.done-when.statements",
@@ -8658,7 +8658,7 @@
       "id": "spec.planning.done-when.statements",
       "title": "Statements",
       "level": 4,
-      "line": 2704,
+      "line": 2803,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -8897,7 +8897,7 @@
       "id": "spec.planning.done-when.asking-the-person",
       "title": "Asking the person",
       "level": 4,
-      "line": 2739,
+      "line": 2838,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9128,7 +9128,7 @@
       "id": "spec.planning.done-when.judging-drafts",
       "title": "Judging drafts",
       "level": 4,
-      "line": 2785,
+      "line": 2884,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9306,7 +9306,7 @@
       "id": "spec.planning.done-when.tracing-statements",
       "title": "Tracing statements",
       "level": 4,
-      "line": 2808,
+      "line": 2907,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9557,7 +9557,7 @@
       "id": "spec.planning.done-when.statements-in-briefs-and-reviews",
       "title": "Statements in briefs and reviews",
       "level": 4,
-      "line": 2842,
+      "line": 2941,
       "parent": "spec.planning.done-when",
       "children": [],
       "human": false,
@@ -9722,7 +9722,7 @@
       "id": "spec.planning.task-categories",
       "title": "Task categories",
       "level": 3,
-      "line": 2870,
+      "line": 2969,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -9941,7 +9941,7 @@
       "id": "spec.planning.conflict-scores",
       "title": "Conflict scores",
       "level": 3,
-      "line": 2896,
+      "line": 2995,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -10206,7 +10206,7 @@
       "id": "spec.planning.conflict-ordering",
       "title": "Conflict ordering",
       "level": 3,
-      "line": 2938,
+      "line": 3037,
       "parent": "spec.planning",
       "children": [],
       "human": false,
@@ -10687,7 +10687,7 @@
       "id": "spec.planning.planning-a-part",
       "title": "Planning a part",
       "level": 3,
-      "line": 2999,
+      "line": 3098,
       "parent": "spec.planning",
       "children": ["spec.planning.planning-a-part.index"],
       "human": false,
@@ -11106,7 +11106,7 @@
       "id": "spec.planning.planning-a-part.index",
       "title": "Reading the index in a part run",
       "level": 4,
-      "line": 3077,
+      "line": 3176,
       "parent": "spec.planning.planning-a-part",
       "children": [],
       "human": false,
@@ -11273,7 +11273,7 @@
       "id": "spec.planning.telemetry",
       "title": "Run telemetry",
       "level": 3,
-      "line": 3105,
+      "line": 3204,
       "parent": "spec.planning",
       "children": [
         "spec.planning.telemetry.cli-usage",
@@ -11321,7 +11321,7 @@
       "id": "spec.planning.telemetry.cli-usage",
       "title": "Usage from the agent CLI",
       "level": 4,
-      "line": 3112,
+      "line": 3211,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -11581,7 +11581,7 @@
       "id": "spec.planning.telemetry.run-folder",
       "title": "The run folder",
       "level": 4,
-      "line": 3125,
+      "line": 3224,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -11933,7 +11933,7 @@
       "id": "spec.planning.telemetry.breakdown",
       "title": "Waits, judging and the breakdown",
       "level": 4,
-      "line": 3156,
+      "line": 3255,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -12029,7 +12029,7 @@
       "id": "spec.planning.telemetry.otlp",
       "title": "OpenTelemetry export",
       "level": 4,
-      "line": 3169,
+      "line": 3268,
       "parent": "spec.planning.telemetry",
       "children": [],
       "human": false,
@@ -12183,7 +12183,7 @@
       "id": "spec.lint",
       "title": "Lint",
       "level": 2,
-      "line": 3182,
+      "line": 3281,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -12591,7 +12591,7 @@
       "id": "spec.judging",
       "title": "Judging",
       "level": 2,
-      "line": 3212,
+      "line": 3311,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.judging.questions",
@@ -12659,7 +12659,7 @@
       "id": "spec.judging.questions",
       "title": "Questions",
       "level": 3,
-      "line": 3218,
+      "line": 3317,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -12830,7 +12830,7 @@
       "id": "spec.judging.verdicts",
       "title": "Verdicts",
       "level": 3,
-      "line": 3247,
+      "line": 3346,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13040,7 +13040,7 @@
       "id": "spec.judging.judge-service",
       "title": "Judge service",
       "level": 3,
-      "line": 3266,
+      "line": 3365,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13255,7 +13255,7 @@
       "id": "spec.judging.checkpoints",
       "title": "Checkpoints",
       "level": 3,
-      "line": 3277,
+      "line": 3376,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13488,7 +13488,7 @@
       "id": "spec.judging.prd-judge",
       "title": "`prd judge`",
       "level": 3,
-      "line": 3299,
+      "line": 3398,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13614,7 +13614,7 @@
       "id": "spec.judging.asking-during-planning",
       "title": "Asking during planning",
       "level": 3,
-      "line": 3313,
+      "line": 3412,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -13796,7 +13796,7 @@
       "id": "spec.judging.model-catalog",
       "title": "Model catalog",
       "level": 3,
-      "line": 3339,
+      "line": 3438,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -14311,7 +14311,7 @@
       "id": "spec.judging.openai-decisions",
       "title": "OpenAI Decisions",
       "level": 3,
-      "line": 3425,
+      "line": 3524,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -14640,7 +14640,7 @@
       "id": "spec.judging.comparing-decision-providers",
       "title": "Comparing decision providers",
       "level": 3,
-      "line": 3473,
+      "line": 3572,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -14920,7 +14920,7 @@
       "id": "spec.judging.cloudflare-ai-gateway",
       "title": "Cloudflare AI Gateway",
       "level": 3,
-      "line": 3507,
+      "line": 3606,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -15223,7 +15223,7 @@
       "id": "spec.judging.routing-from-history",
       "title": "Routing from history",
       "level": 3,
-      "line": 3554,
+      "line": 3653,
       "parent": "spec.judging",
       "children": [],
       "human": false,
@@ -15491,7 +15491,7 @@
       "id": "spec.judging.labels",
       "title": "Labels",
       "level": 3,
-      "line": 3612,
+      "line": 3711,
       "parent": "spec.judging",
       "children": [
         "spec.judging.labels.example-store",
@@ -15647,7 +15647,7 @@
       "id": "spec.judging.labels.example-store",
       "title": "Example store",
       "level": 4,
-      "line": 3647,
+      "line": 3746,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16097,7 +16097,7 @@
       "id": "spec.judging.labels.prd-label",
       "title": "`prd label`",
       "level": 4,
-      "line": 3727,
+      "line": 3826,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16340,7 +16340,7 @@
       "id": "spec.judging.labels.outcome-labels",
       "title": "Outcome labels",
       "level": 4,
-      "line": 3774,
+      "line": 3873,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16538,7 +16538,7 @@
       "id": "spec.judging.labels.export",
       "title": "Export",
       "level": 4,
-      "line": 3811,
+      "line": 3910,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16817,7 +16817,7 @@
       "id": "spec.judging.labels.review-hints",
       "title": "Review hints",
       "level": 4,
-      "line": 3853,
+      "line": 3952,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -16945,7 +16945,7 @@
       "id": "spec.judging.labels.judge-stats",
       "title": "Judge stats",
       "level": 4,
-      "line": 3868,
+      "line": 3967,
       "parent": "spec.judging.labels",
       "children": [],
       "human": false,
@@ -17182,7 +17182,7 @@
       "id": "spec.judging.side-questions",
       "title": "Side questions",
       "level": 3,
-      "line": 3919,
+      "line": 4018,
       "parent": "spec.judging",
       "children": [
         "spec.judging.side-questions.declaring",
@@ -17264,7 +17264,7 @@
       "id": "spec.judging.side-questions.declaring",
       "title": "Declaring side questions",
       "level": 4,
-      "line": 3935,
+      "line": 4034,
       "parent": "spec.judging.side-questions",
       "children": [],
       "human": false,
@@ -17475,7 +17475,7 @@
       "id": "spec.judging.side-questions.recording",
       "title": "Recording side answers",
       "level": 4,
-      "line": 3970,
+      "line": 4069,
       "parent": "spec.judging.side-questions",
       "children": [],
       "human": false,
@@ -17729,7 +17729,7 @@
       "id": "spec.status",
       "title": "Status",
       "level": 2,
-      "line": 4005,
+      "line": 4104,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.status.task-machine",
@@ -17767,7 +17767,7 @@
       "id": "spec.status.task-machine",
       "title": "Task machine",
       "level": 3,
-      "line": 4007,
+      "line": 4106,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -17874,7 +17874,7 @@
       "id": "spec.status.derivation",
       "title": "Derivation",
       "level": 3,
-      "line": 4015,
+      "line": 4114,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18136,7 +18136,7 @@
       "id": "spec.status.section-rollup",
       "title": "Section rollup",
       "level": 3,
-      "line": 4036,
+      "line": 4135,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18241,7 +18241,7 @@
       "id": "spec.status.prd-status-and-prd-approve",
       "title": "`prd status` and `prd approve`",
       "level": 3,
-      "line": 4052,
+      "line": 4151,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18405,7 +18405,7 @@
       "id": "spec.status.trailer-check",
       "title": "Trailer check",
       "level": 3,
-      "line": 4064,
+      "line": 4163,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18533,7 +18533,7 @@
       "id": "spec.status.attempts",
       "title": "Attempts",
       "level": 3,
-      "line": 4072,
+      "line": 4171,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -18838,7 +18838,7 @@
       "id": "spec.status.outcome-metrics",
       "title": "Outcome metrics",
       "level": 3,
-      "line": 4111,
+      "line": 4210,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19108,7 +19108,7 @@
       "id": "spec.status.prd-stats",
       "title": "`prd stats`",
       "level": 3,
-      "line": 4153,
+      "line": 4252,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19298,7 +19298,7 @@
       "id": "spec.status.relation-index",
       "title": "Relation index",
       "level": 3,
-      "line": 4194,
+      "line": 4293,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19534,7 +19534,7 @@
       "id": "spec.status.section-links",
       "title": "Section links",
       "level": 3,
-      "line": 4242,
+      "line": 4341,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19698,7 +19698,7 @@
       "id": "spec.status.answers-from-the-index",
       "title": "Answers from the index",
       "level": 3,
-      "line": 4262,
+      "line": 4361,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -19948,7 +19948,7 @@
       "id": "spec.status.conflict-record",
       "title": "Conflict record",
       "level": 3,
-      "line": 4282,
+      "line": 4381,
       "parent": "spec.status",
       "children": [],
       "human": false,
@@ -20059,7 +20059,7 @@
       "id": "spec.sessions",
       "title": "Sessions",
       "level": 2,
-      "line": 4312,
+      "line": 4411,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.sessions.trace-store",
@@ -20093,7 +20093,7 @@
       "id": "spec.sessions.trace-store",
       "title": "Trace store",
       "level": 3,
-      "line": 4314,
+      "line": 4413,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -20312,7 +20312,7 @@
       "id": "spec.sessions.redaction",
       "title": "Redaction",
       "level": 3,
-      "line": 4345,
+      "line": 4444,
       "parent": "spec.sessions",
       "children": [],
       "human": true,
@@ -20517,7 +20517,7 @@
       "id": "spec.sessions.prd-session",
       "title": "`prd session`",
       "level": 3,
-      "line": 4365,
+      "line": 4464,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -20606,7 +20606,7 @@
       "id": "spec.sessions.reading",
       "title": "Reading a session",
       "level": 3,
-      "line": 4375,
+      "line": 4474,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -20755,7 +20755,7 @@
       "id": "spec.sessions.usage-records",
       "title": "Usage records",
       "level": 3,
-      "line": 4400,
+      "line": 4499,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -21231,7 +21231,7 @@
       "id": "spec.sessions.api-equivalent-cost",
       "title": "API-equivalent cost",
       "level": 3,
-      "line": 4462,
+      "line": 4561,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -21473,7 +21473,7 @@
       "id": "spec.sessions.subscription-allowance",
       "title": "Subscription allowance",
       "level": 3,
-      "line": 4488,
+      "line": 4587,
       "parent": "spec.sessions",
       "children": [],
       "human": false,
@@ -21761,7 +21761,7 @@
       "id": "spec.sessions.notes",
       "title": "Notes",
       "level": 3,
-      "line": 4539,
+      "line": 4638,
       "parent": "spec.sessions",
       "children": ["spec.sessions.notes.labels"],
       "human": false,
@@ -22031,7 +22031,7 @@
       "id": "spec.sessions.notes.labels",
       "title": "Note labels",
       "level": 4,
-      "line": 4578,
+      "line": 4677,
       "parent": "spec.sessions.notes",
       "children": [],
       "human": false,
@@ -22225,7 +22225,7 @@
       "id": "spec.orchestrator-adapter",
       "title": "Orchestrator adapter",
       "level": 2,
-      "line": 4592,
+      "line": 4691,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.orchestrator-adapter.attempts-and-verification",
@@ -22449,7 +22449,7 @@
       "id": "spec.orchestrator-adapter.attempts-and-verification",
       "title": "Attempts and verification",
       "level": 3,
-      "line": 4610,
+      "line": 4709,
       "parent": "spec.orchestrator-adapter",
       "children": [],
       "human": false,
@@ -22788,7 +22788,7 @@
       "id": "spec.orchestrator-adapter.conflict-aware-running",
       "title": "Conflict-aware running",
       "level": 3,
-      "line": 4634,
+      "line": 4733,
       "parent": "spec.orchestrator-adapter",
       "children": [],
       "human": false,
@@ -23155,7 +23155,7 @@
       "id": "spec.cli",
       "title": "CLI",
       "level": 2,
-      "line": 4693,
+      "line": 4792,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.cli.prd-link",
@@ -23300,7 +23300,7 @@
       "id": "spec.cli.prd-link",
       "title": "`prd link`",
       "level": 3,
-      "line": 4702,
+      "line": 4801,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -23569,7 +23569,7 @@
       "id": "spec.cli.documentation",
       "title": "Documentation",
       "level": 3,
-      "line": 4754,
+      "line": 4853,
       "parent": "spec.cli",
       "children": [
         "spec.cli.documentation.reference-from-code",
@@ -23646,7 +23646,7 @@
       "id": "spec.cli.documentation.reference-from-code",
       "title": "Reference from code",
       "level": 4,
-      "line": 4760,
+      "line": 4859,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -23817,7 +23817,7 @@
       "id": "spec.cli.documentation.docs-site",
       "title": "Docs site",
       "level": 4,
-      "line": 4780,
+      "line": 4879,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24016,7 +24016,7 @@
       "id": "spec.cli.documentation.pages",
       "title": "Pages",
       "level": 4,
-      "line": 4803,
+      "line": 4902,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24124,7 +24124,7 @@
       "id": "spec.cli.documentation.the-viewer-on-a-page",
       "title": "The viewer on a page",
       "level": 4,
-      "line": 4825,
+      "line": 4924,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24229,7 +24229,7 @@
       "id": "spec.cli.documentation.docs-origin",
       "title": "Docs origin",
       "level": 4,
-      "line": 4840,
+      "line": 4939,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24386,7 +24386,7 @@
       "id": "spec.cli.documentation.legacy-docs-redirects",
       "title": "Legacy docs redirects",
       "level": 4,
-      "line": 4863,
+      "line": 4962,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24521,7 +24521,7 @@
       "id": "spec.cli.documentation.docs-site-serving",
       "title": "Docs site serving",
       "level": 4,
-      "line": 4888,
+      "line": 4987,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24693,7 +24693,7 @@
       "id": "spec.cli.documentation.docs-redirect-route",
       "title": "Docs redirect route",
       "level": 4,
-      "line": 4905,
+      "line": 5004,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24828,7 +24828,7 @@
       "id": "spec.cli.documentation.docs-link-moves",
       "title": "Docs link moves",
       "level": 4,
-      "line": 4924,
+      "line": 5023,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -24922,7 +24922,7 @@
       "id": "spec.cli.documentation.docs-link-check",
       "title": "Docs link check",
       "level": 4,
-      "line": 4939,
+      "line": 5038,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -25088,7 +25088,7 @@
       "id": "spec.cli.documentation.design-notes-move",
       "title": "Design notes move",
       "level": 4,
-      "line": 4960,
+      "line": 5059,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -25243,7 +25243,7 @@
       "id": "spec.cli.documentation.page-claims-check",
       "title": "Page claims check",
       "level": 4,
-      "line": 4984,
+      "line": 5083,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -25348,7 +25348,7 @@
       "id": "spec.cli.documentation.page-update-rule",
       "title": "Page update rule",
       "level": 4,
-      "line": 5007,
+      "line": 5106,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -25438,7 +25438,7 @@
       "id": "spec.cli.documentation.hosted-getting-started",
       "title": "Hosted getting started",
       "level": 4,
-      "line": 5022,
+      "line": 5121,
       "parent": "spec.cli.documentation",
       "children": [],
       "human": false,
@@ -25519,7 +25519,7 @@
       "id": "spec.cli.agent-access",
       "title": "Agent access",
       "level": 3,
-      "line": 5034,
+      "line": 5133,
       "parent": "spec.cli",
       "children": [
         "spec.cli.agent-access.operations",
@@ -25667,7 +25667,7 @@
       "id": "spec.cli.agent-access.operations",
       "title": "Operations",
       "level": 4,
-      "line": 5048,
+      "line": 5147,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -26173,7 +26173,7 @@
       "id": "spec.cli.agent-access.review-checkpoints",
       "title": "Review checkpoints",
       "level": 4,
-      "line": 5114,
+      "line": 5213,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -26663,7 +26663,7 @@
       "id": "spec.cli.agent-access.mcp-server",
       "title": "MCP server",
       "level": 4,
-      "line": 5204,
+      "line": 5303,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -26999,7 +26999,7 @@
       "id": "spec.cli.agent-access.more-tools",
       "title": "More tools",
       "level": 4,
-      "line": 5262,
+      "line": 5361,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -27350,7 +27350,7 @@
       "id": "spec.cli.agent-access.agent-guide",
       "title": "Agent guide",
       "level": 4,
-      "line": 5296,
+      "line": 5395,
       "parent": "spec.cli.agent-access",
       "children": [],
       "human": false,
@@ -27558,7 +27558,7 @@
       "id": "spec.cli.terminal-view",
       "title": "Terminal view",
       "level": 3,
-      "line": 5326,
+      "line": 5425,
       "parent": "spec.cli",
       "children": [
         "spec.cli.terminal-view.rendering-library",
@@ -27766,7 +27766,7 @@
       "id": "spec.cli.terminal-view.rendering-library",
       "title": "Rendering library",
       "level": 4,
-      "line": 5363,
+      "line": 5462,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -28111,7 +28111,7 @@
       "id": "spec.cli.terminal-view.shared-derivations",
       "title": "Shared derivations",
       "level": 4,
-      "line": 5407,
+      "line": 5506,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -28286,7 +28286,7 @@
       "id": "spec.cli.terminal-view.trace-stream",
       "title": "Trace stream",
       "level": 4,
-      "line": 5428,
+      "line": 5527,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -28520,7 +28520,7 @@
       "id": "spec.cli.terminal-view.model-update-and-view",
       "title": "Model, update and view",
       "level": 4,
-      "line": 5456,
+      "line": 5555,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -28882,7 +28882,7 @@
       "id": "spec.cli.terminal-view.keys",
       "title": "Keys",
       "level": 4,
-      "line": 5504,
+      "line": 5603,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -29108,7 +29108,7 @@
       "id": "spec.cli.terminal-view.prd-watch",
       "title": "`prd watch`",
       "level": 4,
-      "line": 5543,
+      "line": 5642,
       "parent": "spec.cli.terminal-view",
       "children": [],
       "human": false,
@@ -29318,7 +29318,7 @@
       "id": "spec.cli.prd-doctor",
       "title": "`prd doctor`",
       "level": 3,
-      "line": 5591,
+      "line": 5690,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -29677,7 +29677,7 @@
       "id": "spec.cli.agent-files",
       "title": "Agent files",
       "level": 3,
-      "line": 5659,
+      "line": 5758,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -30073,7 +30073,7 @@
       "id": "spec.cli.prd-brief",
       "title": "`prd brief`",
       "level": 3,
-      "line": 5721,
+      "line": 5820,
       "parent": "spec.cli",
       "children": [],
       "human": false,
@@ -30460,7 +30460,7 @@
       "id": "spec.patch-routes",
       "title": "Patch routes",
       "level": 2,
-      "line": 5795,
+      "line": 5894,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -30626,7 +30626,7 @@
       "id": "spec.server",
       "title": "Server",
       "level": 2,
-      "line": 5815,
+      "line": 5914,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -30828,7 +30828,7 @@
       "id": "spec.viewer",
       "title": "Viewer",
       "level": 2,
-      "line": 5837,
+      "line": 5936,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.viewer.model-and-messages",
@@ -30883,7 +30883,7 @@
       "id": "spec.viewer.model-and-messages",
       "title": "Model and messages",
       "level": 3,
-      "line": 5839,
+      "line": 5938,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31056,7 +31056,7 @@
       "id": "spec.viewer.markdown-rendering",
       "title": "Markdown rendering",
       "level": 3,
-      "line": 5855,
+      "line": 5954,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31222,7 +31222,7 @@
       "id": "spec.viewer.design-system",
       "title": "Design system",
       "level": 3,
-      "line": 5864,
+      "line": 5963,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -31907,7 +31907,7 @@
       "id": "spec.viewer.reader",
       "title": "Reader",
       "level": 3,
-      "line": 5964,
+      "line": 6063,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -32444,7 +32444,7 @@
       "id": "spec.viewer.spec-cards",
       "title": "Spec cards",
       "level": 3,
-      "line": 6016,
+      "line": 6115,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -32730,7 +32730,7 @@
       "id": "spec.viewer.fuzzy-matching",
       "title": "Fuzzy matching",
       "level": 3,
-      "line": 6043,
+      "line": 6142,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -32902,7 +32902,7 @@
       "id": "spec.viewer.search-interaction",
       "title": "Search controls and chain highlighting",
       "level": 3,
-      "line": 6062,
+      "line": 6161,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -33157,7 +33157,7 @@
       "id": "spec.viewer.prose-search",
       "title": "Prose search and inline highlights",
       "level": 3,
-      "line": 6084,
+      "line": 6183,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -33365,7 +33365,7 @@
       "id": "spec.viewer.curves",
       "title": "Curves",
       "level": 3,
-      "line": 6106,
+      "line": 6205,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -33671,7 +33671,7 @@
       "id": "spec.viewer.stacks",
       "title": "Stacks",
       "level": 3,
-      "line": 6133,
+      "line": 6232,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.stacks.boxes",
@@ -33974,7 +33974,7 @@
       "id": "spec.viewer.stacks.boxes",
       "title": "Boxes, forks and finished trunks",
       "level": 4,
-      "line": 6173,
+      "line": 6272,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -34351,7 +34351,7 @@
       "id": "spec.viewer.stacks.box-view",
       "title": "Drawing a box",
       "level": 4,
-      "line": 6215,
+      "line": 6314,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -34611,7 +34611,7 @@
       "id": "spec.viewer.stacks.arrows",
       "title": "Parent arrows",
       "level": 4,
-      "line": 6239,
+      "line": 6338,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -34847,7 +34847,7 @@
       "id": "spec.viewer.stacks.dependencies",
       "title": "Dependency arrows",
       "level": 4,
-      "line": 6263,
+      "line": 6362,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -35106,7 +35106,7 @@
       "id": "spec.viewer.stacks.focus",
       "title": "Focusing a task's chain",
       "level": 4,
-      "line": 6288,
+      "line": 6387,
       "parent": "spec.viewer.stacks",
       "children": [],
       "human": false,
@@ -35328,7 +35328,7 @@
       "id": "spec.viewer.models",
       "title": "Models and reasoning",
       "level": 3,
-      "line": 6356,
+      "line": 6455,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35553,7 +35553,7 @@
       "id": "spec.viewer.panes",
       "title": "Panes",
       "level": 3,
-      "line": 6376,
+      "line": 6475,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -35852,7 +35852,7 @@
       "id": "spec.viewer.presence",
       "title": "Presence in the reader",
       "level": 3,
-      "line": 6397,
+      "line": 6496,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36024,7 +36024,7 @@
       "id": "spec.viewer.detail-panel",
       "title": "Detail panel",
       "level": 3,
-      "line": 6412,
+      "line": 6511,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36314,7 +36314,7 @@
       "id": "spec.viewer.code-view",
       "title": "Code view",
       "level": 3,
-      "line": 6446,
+      "line": 6545,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36662,7 +36662,7 @@
       "id": "spec.viewer.diff-view",
       "title": "Diff view",
       "level": 3,
-      "line": 6470,
+      "line": 6569,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -36975,7 +36975,7 @@
       "id": "spec.viewer.session-view",
       "title": "Session pane",
       "level": 3,
-      "line": 6496,
+      "line": 6595,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -37135,7 +37135,7 @@
       "id": "spec.viewer.attribution",
       "title": "Hunks and turns",
       "level": 3,
-      "line": 6512,
+      "line": 6611,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -37298,7 +37298,7 @@
       "id": "spec.viewer.detail-code",
       "title": "Code in the detail panel",
       "level": 3,
-      "line": 6532,
+      "line": 6631,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -37518,7 +37518,7 @@
       "id": "spec.viewer.canvas-removal",
       "title": "Replacing the canvas",
       "level": 3,
-      "line": 6546,
+      "line": 6645,
       "parent": "spec.viewer",
       "children": [],
       "human": true,
@@ -37803,7 +37803,7 @@
       "id": "spec.viewer.demo-data",
       "title": "Demo data",
       "level": 3,
-      "line": 6567,
+      "line": 6666,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -37929,7 +37929,7 @@
       "id": "spec.viewer.deep-links",
       "title": "Deep links",
       "level": 3,
-      "line": 6581,
+      "line": 6680,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.deep-links.resolving-a-link",
@@ -38010,7 +38010,7 @@
       "id": "spec.viewer.deep-links.resolving-a-link",
       "title": "Resolving a link",
       "level": 4,
-      "line": 6593,
+      "line": 6692,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -38395,7 +38395,7 @@
       "id": "spec.viewer.deep-links.opening-a-link",
       "title": "Opening a link",
       "level": 4,
-      "line": 6650,
+      "line": 6749,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -38821,7 +38821,7 @@
       "id": "spec.viewer.deep-links.copying-a-link",
       "title": "Copying a link",
       "level": 4,
-      "line": 6736,
+      "line": 6835,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -39178,7 +39178,7 @@
       "id": "spec.viewer.deep-links.statement-links",
       "title": "Statement links",
       "level": 4,
-      "line": 6777,
+      "line": 6876,
       "parent": "spec.viewer.deep-links",
       "children": [],
       "human": false,
@@ -39487,7 +39487,7 @@
       "id": "spec.viewer.list-items",
       "title": "List items",
       "level": 3,
-      "line": 6820,
+      "line": 6919,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39741,7 +39741,7 @@
       "id": "spec.viewer.cost-on-the-graph",
       "title": "Cost on the graph",
       "level": 3,
-      "line": 6846,
+      "line": 6945,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -39979,7 +39979,7 @@
       "id": "spec.viewer.attempts-in-the-detail-panel",
       "title": "Attempts in the detail panel",
       "level": 3,
-      "line": 6884,
+      "line": 6983,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -40119,7 +40119,7 @@
       "id": "spec.viewer.what-depends-on-what",
       "title": "What depends on what",
       "level": 3,
-      "line": 6906,
+      "line": 7005,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -40355,7 +40355,7 @@
       "id": "spec.viewer.command-menu",
       "title": "Command menu",
       "level": 3,
-      "line": 6930,
+      "line": 7029,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -40839,7 +40839,7 @@
       "id": "spec.viewer.notes",
       "title": "Notes",
       "level": 3,
-      "line": 7009,
+      "line": 7108,
       "parent": "spec.viewer",
       "children": [],
       "human": false,
@@ -41069,7 +41069,7 @@
       "id": "spec.viewer.effect-ui",
       "title": "Effect UI",
       "level": 3,
-      "line": 7044,
+      "line": 7143,
       "parent": "spec.viewer",
       "children": [
         "spec.viewer.effect-ui.effect-upgrade",
@@ -41256,7 +41256,7 @@
       "id": "spec.viewer.effect-ui.effect-upgrade",
       "title": "Effect 4.1.6",
       "level": 4,
-      "line": 7062,
+      "line": 7161,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41416,7 +41416,7 @@
       "id": "spec.viewer.effect-ui.spike",
       "title": "Spike",
       "level": 4,
-      "line": 7073,
+      "line": 7172,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": true,
@@ -41633,7 +41633,7 @@
       "id": "spec.viewer.effect-ui.host",
       "title": "The host",
       "level": 4,
-      "line": 7097,
+      "line": 7196,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -41879,7 +41879,7 @@
       "id": "spec.viewer.effect-ui.scene-tests",
       "title": "Scene tests",
       "level": 4,
-      "line": 7115,
+      "line": 7214,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -42014,7 +42014,7 @@
       "id": "spec.viewer.effect-ui.views",
       "title": "Views",
       "level": 4,
-      "line": 7127,
+      "line": 7226,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -42184,7 +42184,7 @@
       "id": "spec.viewer.effect-ui.foldkit-removal",
       "title": "Removing Foldkit",
       "level": 4,
-      "line": 7147,
+      "line": 7246,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -42429,7 +42429,7 @@
       "id": "spec.viewer.effect-ui.components",
       "title": "Components",
       "level": 4,
-      "line": 7165,
+      "line": 7264,
       "parent": "spec.viewer.effect-ui",
       "children": [],
       "human": false,
@@ -42598,7 +42598,7 @@
       "id": "spec.testing",
       "title": "Testing",
       "level": 2,
-      "line": 7179,
+      "line": 7278,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.testing.model-based",
@@ -42644,7 +42644,7 @@
       "id": "spec.testing.model-based",
       "title": "Model-based tests",
       "level": 3,
-      "line": 7183,
+      "line": 7282,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -42898,7 +42898,7 @@
       "id": "spec.testing.presence-model",
       "title": "Presence against the room machine",
       "level": 3,
-      "line": 7203,
+      "line": 7302,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -43086,7 +43086,7 @@
       "id": "spec.testing.viewer-models",
       "title": "Reader interactions against models",
       "level": 3,
-      "line": 7219,
+      "line": 7318,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -43422,7 +43422,7 @@
       "id": "spec.testing.derivation-model",
       "title": "Derivation against a model of its inputs",
       "level": 3,
-      "line": 7249,
+      "line": 7348,
       "parent": "spec.testing",
       "children": [],
       "human": false,
@@ -43686,7 +43686,7 @@
       "id": "spec.acceptance",
       "title": "Acceptance",
       "level": 2,
-      "line": 7267,
+      "line": 7366,
       "parent": "spec.prddd-mvp-spec",
       "children": [],
       "human": false,
@@ -44091,7 +44091,7 @@
       "id": "spec.hosted-launch",
       "title": "Hosted launch",
       "level": 2,
-      "line": 7293,
+      "line": 7392,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.hosted-launch.hosted-contract",
@@ -44123,7 +44123,12 @@
         "spec.hosted-launch.address-name-rules",
         "spec.hosted-launch.address-name-records",
         "spec.hosted-launch.address-routes-by-name",
-        "spec.hosted-launch.whole-plan"
+        "spec.hosted-launch.whole-plan",
+        "spec.hosted-launch.public-code-from-github.trace-facts",
+        "spec.hosted-launch.github-client",
+        "spec.hosted-launch.code-sharing",
+        "spec.hosted-launch.patch-route",
+        "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app"
       ],
       "human": false,
       "implements": ["prd.launch"],
@@ -44332,7 +44337,7 @@
       "id": "spec.hosted-launch.hosted-contract",
       "title": "Hosted contract",
       "level": 3,
-      "line": 7331,
+      "line": 7430,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -45752,7 +45757,7 @@
       "id": "spec.hosted-launch.policy",
       "title": "Policy",
       "level": 3,
-      "line": 7488,
+      "line": 7587,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46083,7 +46088,7 @@
       "id": "spec.hosted-launch.worker-and-storage",
       "title": "Worker and storage",
       "level": 3,
-      "line": 7553,
+      "line": 7652,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -46902,7 +46907,7 @@
       "id": "spec.hosted-launch.accounts-and-workspaces",
       "title": "Accounts and workspaces",
       "level": 3,
-      "line": 7596,
+      "line": 7695,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47181,7 +47186,7 @@
       "id": "spec.hosted-launch.cloudflare-sign-in",
       "title": "Cloudflare sign-in",
       "level": 3,
-      "line": 7628,
+      "line": 7727,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47359,7 +47364,7 @@
       "id": "spec.hosted-launch.entitlements",
       "title": "Entitlements",
       "level": 3,
-      "line": 7652,
+      "line": 7751,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -47697,7 +47702,7 @@
       "id": "spec.hosted-launch.room",
       "title": "Room",
       "level": 3,
-      "line": 7685,
+      "line": 7784,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48147,7 +48152,7 @@
       "id": "spec.hosted-launch.revisions",
       "title": "Revisions",
       "level": 3,
-      "line": 7754,
+      "line": 7853,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48493,7 +48498,7 @@
       "id": "spec.hosted-launch.document-directory",
       "title": "Document directory",
       "level": 3,
-      "line": 7802,
+      "line": 7901,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -48749,7 +48754,7 @@
       "id": "spec.hosted-launch.members-and-invitations",
       "title": "Members and invitations",
       "level": 3,
-      "line": 7828,
+      "line": 7927,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49068,7 +49073,7 @@
       "id": "spec.hosted-launch.agent-credentials-and-gate-approvals",
       "title": "Agent credentials and gate approvals",
       "level": 3,
-      "line": 7875,
+      "line": 7974,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49410,7 +49415,7 @@
       "id": "spec.hosted-launch.visibility",
       "title": "Visibility",
       "level": 3,
-      "line": 7914,
+      "line": 8013,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -49815,7 +49820,7 @@
       "id": "spec.hosted-launch.discussion",
       "title": "Discussion",
       "level": 3,
-      "line": 7986,
+      "line": 8085,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50211,7 +50216,7 @@
       "id": "spec.hosted-launch.links-between-prds",
       "title": "Links between PRDs",
       "level": 3,
-      "line": 8030,
+      "line": 8129,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50445,7 +50450,7 @@
       "id": "spec.hosted-launch.data-sources",
       "title": "Data sources",
       "level": 3,
-      "line": 8053,
+      "line": 8152,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50628,7 +50633,7 @@
       "id": "spec.hosted-launch.workspace-screens",
       "title": "Workspace screens",
       "level": 3,
-      "line": 8078,
+      "line": 8177,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -50980,7 +50985,7 @@
       "id": "spec.hosted-launch.route-guard",
       "title": "Who can open a screen",
       "level": 3,
-      "line": 8135,
+      "line": 8234,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51184,7 +51189,7 @@
       "id": "spec.hosted-launch.workspace-settings",
       "title": "Workspace settings",
       "level": 3,
-      "line": 8177,
+      "line": 8276,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51392,7 +51397,7 @@
       "id": "spec.hosted-launch.sharing-dialog",
       "title": "Sharing dialog",
       "level": 3,
-      "line": 8198,
+      "line": 8297,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51592,7 +51597,7 @@
       "id": "spec.hosted-launch.comments-in-the-reader",
       "title": "Comments in the reader",
       "level": 3,
-      "line": 8234,
+      "line": 8333,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -51789,7 +51794,7 @@
       "id": "spec.hosted-launch.prd-connect",
       "title": "`prd connect`",
       "level": 3,
-      "line": 8270,
+      "line": 8369,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -52219,7 +52224,7 @@
       "id": "spec.hosted-launch.plan-source",
       "title": "Plan source",
       "level": 3,
-      "line": 8312,
+      "line": 8411,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -52455,7 +52460,7 @@
       "id": "spec.hosted-launch.billing",
       "title": "Billing",
       "level": 3,
-      "line": 8344,
+      "line": 8443,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -52827,7 +52832,7 @@
       "id": "spec.hosted-launch.self-hosting",
       "title": "Self-hosting",
       "level": 3,
-      "line": 8398,
+      "line": 8497,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -53216,7 +53221,7 @@
       "id": "spec.hosted-launch.launch-acceptance",
       "title": "Launch acceptance",
       "level": 3,
-      "line": 8457,
+      "line": 8556,
       "parent": "spec.hosted-launch",
       "children": [],
       "human": false,
@@ -53366,7 +53371,7 @@
       "id": "spec.hosted-launch.local-development",
       "title": "Local development",
       "level": 3,
-      "line": 8499,
+      "line": 8598,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.local-development.one-declaration",
@@ -53506,7 +53511,7 @@
       "id": "spec.hosted-launch.local-development.one-declaration",
       "title": "One declaration",
       "level": 4,
-      "line": 8524,
+      "line": 8623,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -53766,7 +53771,7 @@
       "id": "spec.hosted-launch.local-development.pnpm-dev-hosted",
       "title": "`pnpm dev:hosted`",
       "level": 4,
-      "line": 8588,
+      "line": 8687,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -54104,7 +54109,7 @@
       "id": "spec.hosted-launch.local-development.sign-in-and-seed-data",
       "title": "Sign-in and seed data",
       "level": 4,
-      "line": 8657,
+      "line": 8756,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -54516,7 +54521,7 @@
       "id": "spec.hosted-launch.local-development.worktrees-and-agents",
       "title": "Worktrees and agents",
       "level": 4,
-      "line": 8732,
+      "line": 8831,
       "parent": "spec.hosted-launch.local-development",
       "children": [],
       "human": false,
@@ -54750,7 +54755,7 @@
       "id": "spec.hosted-launch.address-name-rules",
       "title": "Address name rules",
       "level": 3,
-      "line": 8773,
+      "line": 8872,
       "parent": "spec.hosted-launch",
       "children": ["spec.hosted-launch.addresses.names"],
       "human": false,
@@ -54843,7 +54848,7 @@
       "id": "spec.hosted-launch.addresses.names",
       "title": "Name rules",
       "level": 4,
-      "line": 8791,
+      "line": 8890,
       "parent": "spec.hosted-launch.address-name-rules",
       "children": [],
       "human": false,
@@ -55095,7 +55100,7 @@
       "id": "spec.hosted-launch.address-name-records",
       "title": "Address name records",
       "level": 3,
-      "line": 8836,
+      "line": 8935,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.name-columns-and-claiming",
@@ -55226,7 +55231,7 @@
       "id": "spec.hosted-launch.addresses.name-columns-and-claiming",
       "title": "Name columns and claiming",
       "level": 4,
-      "line": 8858,
+      "line": 8957,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -55505,7 +55510,7 @@
       "id": "spec.hosted-launch.addresses.naming-on-create-and-rename",
       "title": "Naming on create and rename",
       "level": 4,
-      "line": 8893,
+      "line": 8992,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -55740,7 +55745,7 @@
       "id": "spec.hosted-launch.addresses.resolving-names",
       "title": "Resolving names",
       "level": 4,
-      "line": 8927,
+      "line": 9026,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -55848,7 +55853,7 @@
       "id": "spec.hosted-launch.addresses.rename-settings",
       "title": "Rename settings",
       "level": 4,
-      "line": 8945,
+      "line": 9044,
       "parent": "spec.hosted-launch.address-name-records",
       "children": [],
       "human": false,
@@ -55966,7 +55971,7 @@
       "id": "spec.hosted-launch.address-routes-by-name",
       "title": "Address routes by name",
       "level": 3,
-      "line": 8965,
+      "line": 9064,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.addresses.route-table",
@@ -56095,7 +56100,7 @@
       "id": "spec.hosted-launch.addresses.route-table",
       "title": "Route table and reading paths",
       "level": 4,
-      "line": 8987,
+      "line": 9086,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -56296,7 +56301,7 @@
       "id": "spec.hosted-launch.addresses.viewer-names",
       "title": "Viewer name resolution and links",
       "level": 4,
-      "line": 9023,
+      "line": 9122,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -56471,7 +56476,7 @@
       "id": "spec.hosted-launch.addresses.unavailable-page",
       "title": "Unavailable page",
       "level": 4,
-      "line": 9045,
+      "line": 9144,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -56683,7 +56688,7 @@
       "id": "spec.hosted-launch.addresses.connect-by-address",
       "title": "Connect by address",
       "level": 4,
-      "line": 9072,
+      "line": 9171,
       "parent": "spec.hosted-launch.address-routes-by-name",
       "children": [],
       "human": false,
@@ -56809,7 +56814,7 @@
       "id": "spec.hosted-launch.whole-plan",
       "title": "Whole plan",
       "level": 3,
-      "line": 9086,
+      "line": 9185,
       "parent": "spec.hosted-launch",
       "children": [
         "spec.hosted-launch.whole-plan.bundle",
@@ -56950,7 +56955,7 @@
       "id": "spec.hosted-launch.whole-plan.bundle",
       "title": "Plan bundle",
       "level": 4,
-      "line": 9125,
+      "line": 9224,
       "parent": "spec.hosted-launch.whole-plan",
       "children": [],
       "human": false,
@@ -57177,7 +57182,7 @@
       "id": "spec.hosted-launch.whole-plan.applying",
       "title": "Applying a bundle",
       "level": 4,
-      "line": 9173,
+      "line": 9272,
       "parent": "spec.hosted-launch.whole-plan",
       "children": [],
       "human": false,
@@ -57489,7 +57494,7 @@
       "id": "spec.hosted-launch.whole-plan.syncing",
       "title": "Syncing the whole plan",
       "level": 4,
-      "line": 9225,
+      "line": 9324,
       "parent": "spec.hosted-launch.whole-plan",
       "children": [],
       "human": false,
@@ -57752,7 +57757,7 @@
       "id": "spec.hosted-launch.whole-plan.reader",
       "title": "The plan in the hosted reader",
       "level": 4,
-      "line": 9267,
+      "line": 9366,
       "parent": "spec.hosted-launch.whole-plan",
       "children": [],
       "human": false,
@@ -57982,10 +57987,2517 @@
       "indexedFrom": "3c74a33596f741f209d048e58c1a0d174422960843d72ae90414ab075ae8a305"
     },
     {
+      "id": "spec.hosted-launch.public-code-from-github.trace-facts",
+      "title": "Trace facts",
+      "level": 3,
+      "line": 9411,
+      "parent": "spec.hosted-launch",
+      "children": ["spec.hosted-launch.public-code-from-github.repository-in-the-trace"],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [],
+      "dependsOn": [],
+      "defers": [],
+      "context": [],
+      "tasks": [],
+      "summary": "Defines how trace facts (which GitHub repository a plan's commits live in, and which commits were pushed) are recorded in and read from D1, so the hosted Worker knows what it may ask GitHub for. Non-GitHub hosts are recorded as unsupported.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#r1",
+          "level": "must",
+          "text": "The trace must record which GitHub repository a plan's commits are in."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#r2",
+          "level": "must",
+          "text": "The trace must record which of a plan's commits were pushed."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#r3",
+          "level": "must",
+          "text": "The Worker must read the trace facts from D1 to decide what it may ask GitHub for."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#r4",
+          "level": "must",
+          "text": "The repository must be taken from the document's connection."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#r5",
+          "level": "must",
+          "text": "A connection to a git host other than GitHub must be recorded as such, so that it is reported as unsupported and the code view shows a pane saying so."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#r6",
+          "level": "must",
+          "text": "Reading the facts for a trace with pushed and unpushed commits must return only the pushed commits."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#r7",
+          "level": "must-not",
+          "text": "This section's code must not call GitHub or decide who may see code."
+        }
+      ],
+      "artifacts": [],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#t1",
+          "kind": "example",
+          "proves": [],
+          "text": "A trace with pushed and unpushed commits gives only the pushed ones."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "A connection to a non-GitHub host is reported as unsupported."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#d1",
+          "text": "GitHub is the only git host read this way; a connection to any other host is recorded as such and the code view shows a pane that says so.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.trace-facts#d2",
+          "text": "The GitHub calls, the sharing rule and the route are left out of this section.",
+          "why": "GitHub calls are covered in spec.hosted-launch.github-client; this section only records and reads facts."
+        }
+      ],
+      "writtenFrom": {
+        "body": "a758073a2db62a6c7bd884bdd3c8897c6f43458994e143a10bf99e0424eb4dc5",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {}
+      },
+      "indexedFrom": "a758073a2db62a6c7bd884bdd3c8897c6f43458994e143a10bf99e0424eb4dc5"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace",
+      "title": "Repository in the trace",
+      "level": 4,
+      "line": 9423,
+      "parent": "spec.hosted-launch.public-code-from-github.trace-facts",
+      "children": [],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [
+        "packages/core/src/github-remote.ts",
+        "packages/core/test/github-remote.test.ts",
+        "packages/contract/src/trace.ts",
+        "packages/contract/schema/",
+        "packages/cli/src/git.ts",
+        "packages/cli/src/git-live.ts",
+        "packages/cli/src/api.ts",
+        "packages/cli/test/trace-repository.test.ts"
+      ],
+      "dependsOn": [
+        "spec.contract.trace",
+        "spec.status.prd-status-and-prd-approve",
+        "spec.server",
+        "spec.refactors.variant-schemas"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t339", "t340"],
+      "summary": "Adds the GitHub repository and per-commit pushed state to the trace, read from the checkout so serve, status --json and connect sync all carry them. Includes a pure githubRepoOf parser, Git.remoteUrl and Git.pushed, and gating of repository in the public variant.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r1",
+          "level": "must",
+          "text": "githubRepoOf(url) must be pure and return { owner, repo } for https://github.com/<owner>/<repo> (with or without .git and a trailing /), git@github.com:<owner>/<repo>.git, and ssh://git@github.com/<owner>/<repo>.git."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r2",
+          "level": "must",
+          "text": "githubRepoOf must return null for any other host and for a URL with credentials in it."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r3",
+          "level": "must-not",
+          "text": "Credentials in a remote URL must never be kept."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r4",
+          "level": "must",
+          "text": "The trace must carry repository: { host: \"github\", owner, repo } | { host: \"other\" } | null, where null means no origin remote."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r5",
+          "level": "must",
+          "text": "Each TraceCommit must carry pushed: boolean | null, true when a remote-tracking ref contains the commit, and null when the checkout has no remote."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r6",
+          "level": "must",
+          "text": "Git.remoteUrl() must run `git remote get-url origin`, and the trace builder must pass the result through githubRepoOf."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r7",
+          "level": "must",
+          "text": "A remote that is not GitHub must be recorded as { host: \"other\" } with no URL, so the trace never carries a remote that githubRepoOf refused."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r8",
+          "level": "must",
+          "text": "Git.pushed(shas) must run `git rev-list --remotes` once and return the given commits that it lists."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r9",
+          "level": "must",
+          "text": "In the public variant, repository must be in the trace only while the document's code is shared; otherwise it must be omitted so a private repository's name cannot reach a public reader."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r10",
+          "level": "must",
+          "text": "A trace written before this change must decode with repository: null and pushed: null."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r11",
+          "level": "must",
+          "text": "The JSON Schema files must be generated again to include the new fields."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#r12",
+          "level": "must",
+          "text": "The repository and pushed data must be read from the checkout when the trace is built, so prd serve, prd status --json and prd connect sync carry them alike."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Pure parser that returns { owner, repo } for accepted GitHub remote URLs, else null.",
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#function:github-repo-of",
+          "kind": "function",
+          "location": "packages/core/src/github-remote.ts",
+          "name": "githubRepoOf",
+          "signature": "githubRepoOf(url: string): { owner: string; repo: string } | null"
+        },
+        {
+          "description": "Runs `git remote get-url origin` to get the origin remote URL.",
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#function:git-remote-url",
+          "kind": "function",
+          "location": "packages/cli/src/git.ts",
+          "name": "Git.remoteUrl",
+          "signature": "Git.remoteUrl()"
+        },
+        {
+          "description": "Runs `git rev-list --remotes` once and returns the given commits that it lists.",
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#function:git-pushed",
+          "kind": "function",
+          "location": "packages/cli/src/git.ts",
+          "name": "Git.pushed",
+          "signature": "Git.pushed(shas)"
+        },
+        {
+          "description": "Trace gains a repository field.",
+          "fields": [
+            {
+              "description": "The origin repository; null when there is no origin remote.",
+              "name": "repository",
+              "optional": false,
+              "type": "{ host: \"github\"; owner: string; repo: string } | { host: \"other\" } | null"
+            }
+          ],
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#type:trace",
+          "kind": "type",
+          "location": "packages/contract/src/trace.ts",
+          "name": "Trace"
+        },
+        {
+          "description": "TraceCommit gains a pushed field.",
+          "fields": [
+            {
+              "description": "True when a remote-tracking ref contains the commit; null when the checkout has no remote.",
+              "name": "pushed",
+              "optional": false,
+              "type": "boolean | null"
+            }
+          ],
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#type:trace-commit",
+          "kind": "type",
+          "location": "packages/contract/src/trace.ts",
+          "name": "TraceCommit"
+        },
+        {
+          "description": "Generated JSON Schema files, regenerated for the new trace fields.",
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#file:json-schema",
+          "kind": "file",
+          "location": "packages/contract/schema/",
+          "name": "JSON Schema files"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#t1",
+          "kind": "property",
+          "proves": [],
+          "text": "githubRepoOf of each accepted form of a generated owner and repo gives them back; a URL on any other host gives null."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "https://ada:token@github.com/a/b gives null."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#t3",
+          "kind": "integration",
+          "proves": [],
+          "text": "In a temporary repository with a GitHub origin, one commit pushed to a fake remote and one not, `prd status --json` holds the repository and pushed: true and pushed: false on the two commits."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#t4",
+          "kind": "integration",
+          "proves": [],
+          "text": "With no remote, repository is null and every pushed is null."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#d1",
+          "text": "A non-GitHub remote is recorded as { host: \"other\" } with no URL.",
+          "why": "So the trace never carries a remote that githubRepoOf refused."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#d2",
+          "text": "In the public variant, repository is included only while the document's code is shared.",
+          "why": "Otherwise the name of a private repository could reach a public reader."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.repository-in-the-trace#d3",
+          "text": "Repository and pushed state are read from the checkout when the trace is built, not by a separate path.",
+          "why": "So prd serve, prd status --json and prd connect sync carry them alike."
+        }
+      ],
+      "writtenFrom": {
+        "body": "051a833a5f2eb35508d5a3011169654cd2b00a4b1aa5a0b34a75f0d24681f96b",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.contract.trace": "0aac832f147eade727cec658249da6fc345c430ee72a4023bb9e0698ff8c3f49",
+          "spec.status.prd-status-and-prd-approve": "6d9912e2dc9841d9c65e90090b70b81442e39d606d72cb66b3df4601f7652f31",
+          "spec.server": "5a4cc351648b7b9ff56f20b1732d5311bea44cb443d1613b4bac8ceabb3ecabf",
+          "spec.refactors.variant-schemas": "4041aa6e7449f86fa10f8da1537707a4fe6a06c03623123bdfade5f537999d14"
+        }
+      },
+      "indexedFrom": "051a833a5f2eb35508d5a3011169654cd2b00a4b1aa5a0b34a75f0d24681f96b"
+    },
+    {
+      "id": "spec.hosted-launch.github-client",
+      "title": "GitHub client",
+      "level": 3,
+      "line": 9462,
+      "parent": "spec.hosted-launch",
+      "children": [
+        "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility",
+        "spec.hosted-launch.public-code-from-github.github-client-rate-budget",
+        "spec.hosted-launch.public-code-from-github.github-client-patch"
+      ],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [],
+      "dependsOn": ["spec.hosted-launch.public-code-from-github.trace-facts"],
+      "defers": [],
+      "context": [],
+      "tasks": [],
+      "summary": "A GitHub client in the Worker that authenticates with prddd's OAuth app credentials, shares one D1-kept rate budget, checks repository visibility with a five-minute freshness window, and fetches a commit and diff formatted as the same patch text `prd serve` gives.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.github-client#r1",
+          "level": "must",
+          "text": "A reader must need no GitHub App, GitHub account, sign-in or token to use the client."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r2",
+          "level": "must",
+          "text": "The Worker must call GitHub server-side with prddd's OAuth app credentials."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r3",
+          "level": "must-not",
+          "text": "The OAuth app credentials must never reach the browser."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r4",
+          "level": "must",
+          "text": "One rate budget must be shared by all requests and kept in D1."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r5",
+          "level": "must",
+          "text": "The rate budget must be read before each GitHub call."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r6",
+          "level": "must",
+          "text": "The visibility check must call `GET /repos/owner/repo` and obtain the repository id and whether it is private."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r7",
+          "level": "must",
+          "text": "The Worker must store the visibility and `checked_at` in D1."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r8",
+          "level": "must",
+          "text": "A stored visibility older than five minutes must be checked again before use."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r9",
+          "level": "must",
+          "text": "The patch must be obtained by GET of the commit JSON and the diff, giving a commit and a unified diff."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r10",
+          "level": "must",
+          "text": "The client must format the commit and diff into the same patch text that `prd serve` gives for the same commit."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r11",
+          "level": "must",
+          "text": "The client must report visibility and the patch, leaving decisions about them to its callers."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#r12",
+          "level": "must",
+          "text": "An exhausted rate budget must be reported as a state, not as an error."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Client in the Worker handling authentication, the shared rate budget, the visibility check and the patch.",
+          "id": "spec.hosted-launch.github-client#service:github-client",
+          "kind": "service",
+          "location": null,
+          "name": "GitHub client"
+        },
+        {
+          "description": "GitHub endpoint returning the repository id and whether it is private.",
+          "id": "spec.hosted-launch.github-client#route:get-repos-owner-repo",
+          "kind": "route",
+          "location": null,
+          "name": "GET /repos/owner/repo"
+        },
+        {
+          "description": "D1-kept rate budget shared by all requests, read before each GitHub call.",
+          "id": "spec.hosted-launch.github-client#table:rate-budget",
+          "kind": "table",
+          "location": null,
+          "name": "rate budget"
+        },
+        {
+          "description": "D1 storage of each repository's visibility and `checked_at`.",
+          "fields": [
+            {
+              "description": "Whether the repository is private or public.",
+              "name": "visibility",
+              "optional": false,
+              "type": "string"
+            },
+            {
+              "description": "When the visibility was last checked.",
+              "name": "checked_at",
+              "optional": false,
+              "type": "timestamp"
+            }
+          ],
+          "id": "spec.hosted-launch.github-client#table:visibility",
+          "kind": "table",
+          "location": null,
+          "name": "visibility"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.github-client#t1",
+          "kind": "example",
+          "proves": [],
+          "text": "With a stubbed GitHub, the client gives a patch equal to the one `prd serve` gives for the same commit."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "A visibility younger than five minutes is not fetched again."
+        },
+        {
+          "id": "spec.hosted-launch.github-client#t3",
+          "kind": "example",
+          "proves": [],
+          "text": "An exhausted rate budget is reported as a state, not as an error."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.github-client#d1",
+          "text": "Readers are served with prddd's OAuth app credentials server-side, not a GitHub App, account, sign-in or token.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.github-client#d2",
+          "text": "One rate budget is shared by all requests and kept in D1.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.github-client#d3",
+          "text": "The cache, the route and the decision about who may see code are left out of the client; callers decide what to do with visibility and the patch.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "aa81b69225f021430a7d7b509ff86cd75f0555f6f765e2a9110d80ce31f546ce",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.trace-facts": "b9eb7a005ae61c749076f19c772067046286e7a738195bb06335d39cf2225e3f"
+        }
+      },
+      "indexedFrom": "aa81b69225f021430a7d7b509ff86cd75f0555f6f765e2a9110d80ce31f546ce"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility",
+      "title": "GitHub client credentials and visibility",
+      "level": 4,
+      "line": 9478,
+      "parent": "spec.hosted-launch.github-client",
+      "children": [],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [
+        "apps/hosted/src/github/client.ts",
+        "apps/hosted/src/github/visibility.ts",
+        "apps/hosted/src/d1/migrations/",
+        "apps/hosted/src/config.ts",
+        "apps/hosted/alchemy.run.ts"
+      ],
+      "dependsOn": [
+        "spec.hosted-launch.worker-and-storage",
+        "spec.hosted-launch.self-hosting",
+        "spec.hosted-launch.accounts-and-workspaces"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t335"],
+      "summary": "Builds the `GitHubCode` Effect service that makes authenticated requests to the GitHub API using the OAuth app's client credentials, and a `visibility.ts` module that caches in D1 whether a repository is public.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r1",
+          "level": "must",
+          "text": "Every request GitHubCode makes to https://api.github.com carries Authorization: Basic <base64 of client ID:client secret>, an Accept header for the request's media type, X-GitHub-Api-Version, and User-Agent: prddd."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r2",
+          "level": "must-not",
+          "text": "The User-Agent must not name any person or workspace."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r3",
+          "level": "must",
+          "text": "The client ID and secret are the GitHub OAuth app's credentials that config.ts already decodes for GitHub sign-in, supplied as Alchemy config bindings the owner manages."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r4",
+          "level": "must-not",
+          "text": "Neither the client ID nor the client secret may be in the repo."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r5",
+          "level": "must",
+          "text": "The client secret is held as Redacted from the moment it is decoded."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r6",
+          "level": "must-not",
+          "text": "The Authorization header is built inside the request function and must never be stored, logged or returned."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r7",
+          "level": "must",
+          "text": "Any request or response the client logs is logged without its headers."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r8",
+          "level": "must",
+          "text": "With no GitHub OAuth app configured, GitHubCode answers every call with NotConfigured."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r9",
+          "level": "must-not",
+          "text": "The Worker must never send an unauthenticated request to GitHub."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r10",
+          "level": "must",
+          "text": "The local stack has no GitHub OAuth app, and its code pane says code from GitHub is not configured."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r11",
+          "level": "must",
+          "text": "visibility.ts stores what GitHub last said about a repository in a new D1 table github_repos."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r12",
+          "level": "must",
+          "text": "repoOf(owner, repo) returns the stored row when its checked_at is at most five minutes old."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r13",
+          "level": "must",
+          "text": "When the stored row is missing or older than five minutes, repoOf asks GET /repos/{owner}/{repo} and stores the answer."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r14",
+          "level": "must",
+          "text": "A 200 response with private: false is recorded as public, with GitHub's numeric id."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r15",
+          "level": "must",
+          "text": "A 200 response with private: true, and a 404 response, are both recorded as not public."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#r16",
+          "level": "must",
+          "text": "All GitHub requests go through the request function defined in this section, so the rate budget section can hook into it."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Effect service that makes authenticated requests to the GitHub API and answers NotConfigured when no OAuth app is configured.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#service:github-code",
+          "kind": "service",
+          "location": "apps/hosted/src/github/client.ts",
+          "name": "GitHubCode"
+        },
+        {
+          "description": "Answer GitHubCode gives to every call when no GitHub OAuth app is configured.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#status:not-configured",
+          "kind": "status",
+          "location": "apps/hosted/src/github/client.ts",
+          "name": "NotConfigured"
+        },
+        {
+          "description": "Returns the cached github_repos row if at most five minutes old, otherwise asks GitHub for the repository and stores the answer.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#function:repo-of",
+          "kind": "function",
+          "location": "apps/hosted/src/github/visibility.ts",
+          "name": "repoOf",
+          "signature": "repoOf(owner, repo)"
+        },
+        {
+          "description": "D1 table holding what GitHub last said about a repository.",
+          "fields": [
+            {
+              "description": "Repository owner; part of the primary key.",
+              "name": "owner",
+              "optional": false,
+              "type": "text"
+            },
+            {
+              "description": "Repository name; part of the primary key.",
+              "name": "repo",
+              "optional": false,
+              "type": "text"
+            },
+            {
+              "description": "GitHub's numeric repository id; keys the patch cache.",
+              "name": "repo_id",
+              "optional": true,
+              "type": "integer"
+            },
+            {
+              "description": "Whether the repository is public.",
+              "name": "public",
+              "optional": false,
+              "type": "integer"
+            },
+            {
+              "description": "When GitHub was last asked.",
+              "name": "checked_at",
+              "optional": false,
+              "type": "text"
+            }
+          ],
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#table:github-repos",
+          "kind": "table",
+          "location": "apps/hosted/src/d1/migrations/",
+          "name": "github_repos"
+        },
+        {
+          "description": "Holds the GitHubCode service and the request function.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#file:client-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/github/client.ts",
+          "name": "client.ts"
+        },
+        {
+          "description": "Holds repository visibility lookup and caching.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#file:visibility-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/github/visibility.ts",
+          "name": "visibility.ts"
+        },
+        {
+          "description": "Tests for the client and visibility, using a stub HttpClient and fixtures in apps/hosted/test/fixtures/github/.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#file:github-client-test-ts",
+          "kind": "file",
+          "location": "apps/hosted/test/github-client.test.ts",
+          "name": "github-client.test.ts"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#t1",
+          "kind": "example",
+          "proves": [],
+          "text": "Against a stub HttpClient answering from recorded fixtures, a repository's visibility is asked once within five minutes and asked again after five minutes."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "With no OAuth app configured, every GitHubCode call is NotConfigured and the stub HttpClient records no request."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#d1",
+          "text": "A GitHub 404 is treated the same as a private repository (not public).",
+          "why": "GitHub answers 404 for a private repository it will not show, so the two are the same answer."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#d2",
+          "text": "The patch cache is keyed by GitHub's numeric repository ID rather than owner/repo.",
+          "why": "A renamed repository keeps its cached patches."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#d3",
+          "text": "The rate budget and the patch are left out of this section; requests go through the request function defined here, which the rate budget section hooks into.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility#d4",
+          "text": "With no OAuth app configured, the client answers NotConfigured rather than falling back to unauthenticated requests.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "433b11b0a1a019651bd332066240040c06a89aadfa20f784f1f3abca2ca74bd6",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.worker-and-storage": "66e3a9ff884357371992369cf15853230eaed60d8e62b44db5a50111c7f71f9f",
+          "spec.hosted-launch.self-hosting": "d4e402053a59fc89d167c14e36c8aaeb2f70be25d9e9308adb58e10463aec224",
+          "spec.hosted-launch.accounts-and-workspaces": "ae8f126af8e46f80af74699d82c1e2da81bdf941d761fbb133f766a7f2aa723d"
+        }
+      },
+      "indexedFrom": "433b11b0a1a019651bd332066240040c06a89aadfa20f784f1f3abca2ca74bd6"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget",
+      "title": "GitHub client rate budget",
+      "level": 4,
+      "line": 9513,
+      "parent": "spec.hosted-launch.github-client",
+      "children": [],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": ["apps/hosted/src/github/budget.ts"],
+      "dependsOn": [
+        "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t336"],
+      "summary": "Adds a shared GitHub rate budget, stored in one D1 row, that wraps the client's request function. It fails calls with RateLimited while the budget is exhausted, and it sets the wait from GitHub's rate-limit responses.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#r1",
+          "level": "must",
+          "text": "Before each request, if `until` in the github_budget row is in the future, the call must fail with `RateLimited { until }` and GitHub must not be asked."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#r2",
+          "level": "must",
+          "text": "A response with `x-ratelimit-remaining: 0` must set `until` to the value of `x-ratelimit-reset`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#r3",
+          "level": "must",
+          "text": "A `403` or `429` response with `retry-after` must set `until` to now plus those seconds."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#r4",
+          "level": "must",
+          "text": "A `403` or `429` that GitHub marks as a secondary limit, with neither `x-ratelimit-remaining: 0` nor `retry-after`, must set `until` to now plus 60 seconds."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#r5",
+          "level": "must-not",
+          "text": "The client must never retry a rate-limited request itself."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#r6",
+          "level": "must",
+          "text": "The budget must wrap the request function in `client.ts`, so every call the client makes, visibility checks and patches alike, passes through it."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#r7",
+          "level": "must",
+          "text": "The budget row must be shared by every Worker, and it must be created by a D1 migration under `apps/hosted/src/d1/migrations/`."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Keeps the shared rate budget row and wraps the client's request function.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#file:budget-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/github/budget.ts",
+          "name": "budget.ts"
+        },
+        {
+          "description": "One-row D1 table holding the time until which GitHub calls are refused, shared by every Worker.",
+          "fields": [
+            {
+              "description": "Row identifier; the table holds one row.",
+              "name": "id",
+              "optional": false,
+              "type": "integer primary key"
+            },
+            {
+              "description": "Time until which requests fail with RateLimited.",
+              "name": "until",
+              "optional": false,
+              "type": "text"
+            }
+          ],
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#table:github-budget",
+          "kind": "table",
+          "location": "apps/hosted/src/d1/migrations/",
+          "name": "github_budget"
+        },
+        {
+          "description": "The failure returned when the budget is exhausted, carrying `until`.",
+          "fields": [
+            {
+              "description": "When the rate limit ends.",
+              "name": "until",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#type:ratelimited",
+          "kind": "type",
+          "location": null,
+          "name": "RateLimited"
+        },
+        {
+          "description": "Test file for the client, using the stub HttpClient and fixtures.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#file:github-client-test-ts",
+          "kind": "file",
+          "location": "apps/hosted/test/github-client.test.ts",
+          "name": "github-client.test.ts"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#t1",
+          "kind": "example",
+          "proves": [],
+          "text": "A `403` with `x-ratelimit-remaining: 0` sets the budget, and the next call is `RateLimited` with no request sent."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "A secondary limit with `retry-after: 30` waits 30 seconds."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#d1",
+          "text": "A secondary limit with neither header waits 60 seconds.",
+          "why": "It is the wait GitHub's docs ask for."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#d2",
+          "text": "The client never retries a rate-limited request itself.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#d3",
+          "text": "The budget wraps the request function in `client.ts` so all calls pass through it.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-rate-budget#d4",
+          "text": "This section leaves out the patch and its result types.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "0eaa6b61cec31ba402411f37421e789304069f35a2474de261aad46a8e3fe5b0",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility": "433b11b0a1a019651bd332066240040c06a89aadfa20f784f1f3abca2ca74bd6"
+        }
+      },
+      "indexedFrom": "0eaa6b61cec31ba402411f37421e789304069f35a2474de261aad46a8e3fe5b0"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.github-client-patch",
+      "title": "GitHub client patch",
+      "level": 4,
+      "line": 9537,
+      "parent": "spec.hosted-launch.github-client",
+      "children": [],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [
+        "apps/hosted/src/github/show-patch.ts",
+        "apps/hosted/test/github-client.test.ts",
+        "apps/hosted/test/fixtures/github/"
+      ],
+      "dependsOn": [
+        "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility",
+        "spec.hosted-launch.public-code-from-github.github-client-rate-budget"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t341"],
+      "summary": "Adds `patchOf(owner, repo, sha)` to `GitHubCode`. It fetches a commit's JSON and its unified diff from GitHub and returns a typed result. The pure `showPatchOf` renders them as `git show --patch` output.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r1",
+          "level": "must",
+          "text": "`patchOf(owner, repo, sha)` must request `GET /repos/{owner}/{repo}/commits/{sha}` as JSON to get the parents, author, dates, message and changed files."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r2",
+          "level": "must",
+          "text": "`patchOf` must read the commit's files through GitHub's pagination, up to the 3000 files GitHub lists."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r3",
+          "level": "must",
+          "text": "`patchOf` must make a second request to the same path with `Accept: application/vnd.github.diff` to get the unified diff."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r4",
+          "level": "must",
+          "text": "`showPatchOf(commit, diff)` must be pure."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r5",
+          "level": "must",
+          "text": "`showPatchOf` must write the header `git show --patch` writes (`commit`, `Merge:` for a merge, `Author:`, `Date:` in git's default format, the indented message) and then the diff."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r6",
+          "level": "must",
+          "text": "The text from `showPatchOf` must match what `spec.patch-routes` returns for the same commit, so the code view parses both one way."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r7",
+          "level": "must",
+          "text": "`patchOf` must return `Complete` when both requests answered and the diff names every file the commit lists."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r8",
+          "level": "must",
+          "text": "`patchOf` must return `Truncated` when the diff names fewer files than the commit lists, or GitHub's file list was cut."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r9",
+          "level": "must",
+          "text": "`patchOf` must return `Oversized` when GitHub refuses the diff as too large (`406` or `422` naming the size)."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r10",
+          "level": "must",
+          "text": "`patchOf` must return `Missing` on a `404` or `422` for the commit, meaning GitHub does not have it."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r11",
+          "level": "must",
+          "text": "`patchOf` must return `RateLimited` with `until` when the rate budget is spent."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r12",
+          "level": "must",
+          "text": "`patchOf` must return `Unavailable` with GitHub's status for any other failure."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r13",
+          "level": "must-not",
+          "text": "The client must not keep the body of a failed answer in an `Unavailable` result."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#r14",
+          "level": "must-not",
+          "text": "No result, response given back by the client or log line, across all cases of this section and the two sections it depends on (rate limits and failures included), may hold the client secret or the base64 header built from it."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Method added to `GitHubCode` that fetches a commit's JSON and diff from GitHub and returns a typed result.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#function:patch-of",
+          "kind": "function",
+          "location": "apps/hosted/src/github/show-patch.ts",
+          "name": "patchOf",
+          "signature": "patchOf(owner, repo, sha)"
+        },
+        {
+          "description": "Pure function that writes the `git show --patch` header followed by the diff.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#function:show-patch-of",
+          "kind": "function",
+          "location": "apps/hosted/src/github/show-patch.ts",
+          "name": "showPatchOf",
+          "signature": "showPatchOf(commit, diff)"
+        },
+        {
+          "description": "The result of `patchOf`: one of the six outcomes. `RateLimited` carries `until` and `Unavailable` carries GitHub's status.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#type:patch-of-result",
+          "kind": "type",
+          "location": null,
+          "name": "patchOf result",
+          "values": ["Complete", "Truncated", "Oversized", "Missing", "RateLimited", "Unavailable"]
+        },
+        {
+          "description": "Tests for the GitHub client, using a stub `HttpClient` and fixtures.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#file:github-client-test",
+          "kind": "file",
+          "location": "apps/hosted/test/github-client.test.ts",
+          "name": "apps/hosted/test/github-client.test.ts"
+        },
+        {
+          "description": "Fixture responses from GitHub used by the client tests.",
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#file:github-fixtures",
+          "kind": "file",
+          "location": "apps/hosted/test/fixtures/github/",
+          "name": "apps/hosted/test/fixtures/github/"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#t1",
+          "kind": "example",
+          "proves": [],
+          "text": "`showPatchOf` of a fixture commit equals `git show --patch` of the same commit in a temporary repository, byte for byte."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "`showPatchOf` of a fixture merge commit also matches `git show --patch` byte for byte."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#t3",
+          "kind": "example",
+          "proves": [],
+          "text": "A diff that names fewer files than the commit lists gives `Truncated`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#t4",
+          "kind": "example",
+          "proves": [],
+          "text": "A `422` too-large answer gives `Oversized`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#t5",
+          "kind": "example",
+          "proves": [],
+          "text": "A `404` gives `Missing`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#t6",
+          "kind": "check",
+          "proves": ["prd.code-view.github#v5"],
+          "text": "Across a run through all the cases of this section and the two sections it depends on (rate limits and failures included), every result, every response the client gives back and every log line holds neither the client secret nor the base64 header built from it."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#d1",
+          "text": "`patchOf` makes two requests, JSON for commit metadata and files and the diff media type for the unified diff.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#d2",
+          "text": "`showPatchOf` copies the `git show --patch` header format so its text matches `spec.patch-routes` output for the same commit.",
+          "why": "The code view parses both one way."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.github-client-patch#d3",
+          "text": "The client keeps no body of GitHub's answer in an `Unavailable` result, only the status.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "9c0188af316eeb6708d9bb162c7742274c959c8ae0fed0a9a7466ce7c017f035",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility": "433b11b0a1a019651bd332066240040c06a89aadfa20f784f1f3abca2ca74bd6",
+          "spec.hosted-launch.public-code-from-github.github-client-rate-budget": "0eaa6b61cec31ba402411f37421e789304069f35a2474de261aad46a8e3fe5b0"
+        }
+      },
+      "indexedFrom": "9c0188af316eeb6708d9bb162c7742274c959c8ae0fed0a9a7466ce7c017f035"
+    },
+    {
+      "id": "spec.hosted-launch.code-sharing",
+      "title": "Code sharing",
+      "level": 3,
+      "line": 9567,
+      "parent": "spec.hosted-launch",
+      "children": ["spec.hosted-launch.public-code-from-github.code-sharing"],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [],
+      "dependsOn": ["spec.hosted-launch.public-code-from-github.trace-facts"],
+      "defers": [],
+      "context": [],
+      "tasks": [],
+      "summary": "Gates who may see code in the hosted view using an interim per-document code-sharing flag, a public-repository check, and the public trace's commit list. It stands in for the PRD's code-sharing permission until that is planned.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.code-sharing#r1",
+          "level": "must",
+          "text": "Code is shown only when the code-sharing flag is on, the repository is public, and the commit is one the public trace lists."
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#r2",
+          "level": "must-not",
+          "text": "A commit that is not in the public trace's commits is never fetched."
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#r3",
+          "level": "must",
+          "text": "The code-sharing flag is stored per document and is read by the Worker."
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#r4",
+          "level": "must-not",
+          "text": "Sessions are not read through this code-sharing mechanism."
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#r5",
+          "level": "must",
+          "text": "The hosted session pane says that sessions are not shown this way."
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#r6",
+          "level": "must",
+          "text": "With the flag off, no commit is allowed."
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#r7",
+          "level": "must",
+          "text": "A private repository is refused whatever the flag says."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Interim per-document flag, read by the Worker, that stands in for the PRD's code-sharing permission. Defined in spec.hosted-launch.public-code-from-github.code-sharing.",
+          "id": "spec.hosted-launch.code-sharing#config-key:code-sharing",
+          "kind": "config-key",
+          "location": null,
+          "name": "code-sharing",
+          "values": ["on", "off"]
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.code-sharing#t1",
+          "kind": "example",
+          "proves": [],
+          "text": "With the flag off, no commit is allowed."
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "With the flag on, only commits in the public trace are allowed."
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#t3",
+          "kind": "example",
+          "proves": [],
+          "text": "A private repository is refused whatever the flag says."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.code-sharing#d1",
+          "text": "Use the interim code-sharing flag in place of the PRD's code-sharing permission until prd.v2-multiplayer-on-cloudflare.code-and-sessions defines it.",
+          "why": "That permission is defined by an assumed section that is not planned yet."
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#d2",
+          "text": "The real permission model is left out; the assumed section will define it and it will replace the flag.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.code-sharing#d3",
+          "text": "Sessions are not read through the code-sharing flag, and the hosted session pane says so.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "3a3605c03e3b3e38e538ff60b7ec80fef2f53862a77ae7122afa36541138ed21",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.trace-facts": "b9eb7a005ae61c749076f19c772067046286e7a738195bb06335d39cf2225e3f"
+        }
+      },
+      "indexedFrom": "3a3605c03e3b3e38e538ff60b7ec80fef2f53862a77ae7122afa36541138ed21"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.code-sharing",
+      "title": "Code sharing",
+      "level": 4,
+      "line": 9582,
+      "parent": "spec.hosted-launch.code-sharing",
+      "children": [],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [
+        "apps/hosted/src/d1/migrations/",
+        "apps/hosted/src/http/connection.ts",
+        "apps/hosted/src/code-access.ts",
+        "apps/hosted/src/public-trace.ts",
+        "packages/contract/src/trace.ts",
+        "packages/contract/src/hosted/api.ts",
+        "packages/cli/src/commands/connect.ts",
+        "apps/hosted/test/code-sharing.test.ts"
+      ],
+      "dependsOn": [
+        "spec.hosted-launch.policy",
+        "spec.hosted-launch.visibility",
+        "spec.hosted-launch.prd-connect",
+        "spec.hosted-launch.whole-plan.applying",
+        "spec.hosted-launch.public-code-from-github.repository-in-the-trace"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t337", "t342", "t343"],
+      "summary": "Adds a per-connection share_code flag, managed via a PATCH route and CLI flags, and a pure codeAccessOf function deciding who may see code. The public trace keeps commits and repository only while the flag is on.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r1",
+          "level": "must",
+          "text": "A new migration must add `share_code integer not null default 0` to the `connections` table."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r2",
+          "level": "must",
+          "text": "`PATCH /api/documents/:id/connection` must accept `{ shareCode: boolean }` and require `document.manage`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r3",
+          "level": "must",
+          "text": "`prd connect --share-code` and `--no-share-code` must call the connection PATCH route with the person's session."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r4",
+          "level": "must",
+          "text": "`codeAccessOf(decision, connection)` must be pure."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r5",
+          "level": "must",
+          "text": "A person whose access is at least `read` without the public floor may see the code."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r6",
+          "level": "must",
+          "text": "The anonymous reader, and anyone whose only access is the public floor, may see the code only while `share_code` is on."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r7",
+          "level": "must-not",
+          "text": "An agent must not be allowed to see code."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r8",
+          "level": "must",
+          "text": "Turning the flag off must take effect at the next request."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r9",
+          "level": "must",
+          "text": "While `shareCode` is on, `publicTraceOf(trace, { shareCode })` must keep each task's `commits` with `session: null`, and the trace's `repository`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r10",
+          "level": "must",
+          "text": "While `shareCode` is off, `publicTraceOf` must keep the commit count only."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r11",
+          "level": "must-not",
+          "text": "`publicTraceOf` must leave out sessions, files outside a commit's own list, worktrees and `path:` gate reasons, whether the flag is on or off."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#r12",
+          "level": "must",
+          "text": "The `public` variant of `trace.ts` must hold `commits`, and the hosted plan route must pass the flag to `publicTraceOf`."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "New column on `connections` holding the code-sharing flag; stands in for the code-sharing permission until it is planned.",
+          "fields": [
+            {
+              "description": "Whether signed-out and public-floor readers may see a public PRD's code.",
+              "name": "share_code",
+              "optional": false,
+              "type": "integer not null default 0"
+            }
+          ],
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#schema:share-code",
+          "kind": "schema",
+          "location": "apps/hosted/src/d1/migrations/",
+          "name": "share_code"
+        },
+        {
+          "description": "Sets the share-code flag from `{ shareCode: boolean }`; needs `document.manage`.",
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#route:patch-api-documents-id-connection",
+          "kind": "route",
+          "location": "apps/hosted/src/http/connection.ts",
+          "name": "PATCH /api/documents/:id/connection"
+        },
+        {
+          "description": "`prd connect` flag that turns code sharing on via the PATCH route.",
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#flag:share-code",
+          "kind": "flag",
+          "location": "packages/cli/src/commands/connect.ts",
+          "name": "--share-code"
+        },
+        {
+          "description": "`prd connect` flag that turns code sharing off via the PATCH route.",
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#flag:no-share-code",
+          "kind": "flag",
+          "location": "packages/cli/src/commands/connect.ts",
+          "name": "--no-share-code"
+        },
+        {
+          "description": "Pure function deciding whether a reader may see code from the access decision and the connection.",
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#function:code-access-of",
+          "kind": "function",
+          "location": "apps/hosted/src/code-access.ts",
+          "name": "codeAccessOf",
+          "signature": "codeAccessOf(decision, connection)"
+        },
+        {
+          "description": "Produces the public trace, keeping commits and repository only while shareCode is on.",
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#function:public-trace-of",
+          "kind": "function",
+          "location": "apps/hosted/src/public-trace.ts",
+          "name": "publicTraceOf",
+          "signature": "publicTraceOf(trace, { shareCode })"
+        },
+        {
+          "description": "The `public` variant of the trace type, which holds `commits`.",
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#type:public-trace-variant",
+          "kind": "type",
+          "location": "packages/contract/src/trace.ts",
+          "name": "public variant of trace"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#t1",
+          "kind": "property",
+          "proves": [],
+          "text": "Over generated facts, `codeAccessOf` never allows an agent, never allows anonymous while the flag is off, and allows anonymous on a public document while it is on."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#t2",
+          "kind": "example",
+          "proves": [],
+          "text": "A manager can set the flag; a member without `manage` gets `403`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#t3",
+          "kind": "example",
+          "proves": [],
+          "text": "With the flag off, an anonymous `GET /plan` holds commit counts and no commits; with it on, it holds each commit with `session: null` and the repository."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#d1",
+          "text": "Until the code-sharing permission is planned, a single flag on the connection stands in for it, in the smallest form that lets a public PRD's signed-out readers see its public code when its manager says so.",
+          "why": "Code is a permission apart from the PRD, and the full permission is not yet planned."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-sharing#d2",
+          "text": "A patch already in a browser cannot be taken back when the flag is turned off.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "1ca828bf01e3554ba575c14861e91415177d85dc93eacdcc112a1676d2e4c0bf",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.policy": "2c1b73a12ac9d158f8e6c43e3c4f5e3100ecd4d024cc2447295c7d3b0b45cf29",
+          "spec.hosted-launch.visibility": "a12de985d652e04c285940e1831c000ec80e098fcf3009d712cd128176ce01e0",
+          "spec.hosted-launch.prd-connect": "ee9d0f345ce8c1a4f9c2cab7c2bef65b70f72bc59f4045c89a88b7b65dd4edc6",
+          "spec.hosted-launch.whole-plan.applying": "d04910a7f349e5c1f4eb934cd853361c0dd87a517dfc2c86d00dfc73ddaf4408",
+          "spec.hosted-launch.public-code-from-github.repository-in-the-trace": "051a833a5f2eb35508d5a3011169654cd2b00a4b1aa5a0b34a75f0d24681f96b"
+        }
+      },
+      "indexedFrom": "1ca828bf01e3554ba575c14861e91415177d85dc93eacdcc112a1676d2e4c0bf"
+    },
+    {
+      "id": "spec.hosted-launch.patch-route",
+      "title": "Patch route",
+      "level": 3,
+      "line": 9606,
+      "parent": "spec.hosted-launch",
+      "children": ["spec.hosted-launch.public-code-from-github.patch-route"],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [],
+      "dependsOn": [
+        "spec.hosted-launch.public-code-from-github.trace-facts",
+        "spec.hosted-launch.github-client",
+        "spec.hosted-launch.public-code-from-github.code-sharing"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": [],
+      "summary": "Builds the Worker's hosted patch route, which serves per-commit patches for a document's connected GitHub repository, with an R2 cache and a Prddd-Patch state header, matching the patches `prd serve` gives.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.patch-route#r1",
+          "level": "must",
+          "text": "The Worker must answer the code view's patch requests with the same patches `prd serve` gives for the same commits."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#r2",
+          "level": "must",
+          "text": "The Worker must serve a single per-commit patch route, scoped to the document as `/api/documents/<id>/commits/<sha>`, taking the repository from the document's connection."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#r3",
+          "level": "must-not",
+          "text": "The Worker must not serve a range route such as `diffs/<base>/<head>`."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#r4",
+          "level": "must",
+          "text": "The formatted patch must be cached in R2 under the key `github/repoId/sha`, together with its state."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#r5",
+          "level": "must",
+          "text": "The response must be the patch text with a `Prddd-Patch` state header."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#r6",
+          "level": "must",
+          "text": "On a request the Worker must read the document's facts, connection, repo visibility and rate budget from D1."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#r7",
+          "level": "must",
+          "text": "When the stored repo visibility is older than five minutes, the Worker must fetch `GET /repos/owner/repo` from GitHub for the repo id and private flag, and store the visibility and checked_at in D1."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#r8",
+          "level": "must",
+          "text": "On an R2 cache hit the Worker must return the cached patch without calling GitHub for the commit."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#r9",
+          "level": "must",
+          "text": "On a cache miss the Worker must fetch the commit JSON and unified diff from GitHub, put the formatted patch and its state in R2, and return the patch."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#r10",
+          "level": "must",
+          "text": "A commit that is not allowed, a private repository, a non-GitHub host and an exhausted rate budget must each give their own `Prddd-Patch` state."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Worker route returning the formatted patch text for one commit of the document's connected repository, with a Prddd-Patch state header.",
+          "id": "spec.hosted-launch.patch-route#route:api-documents-id-commits-sha",
+          "kind": "route",
+          "location": null,
+          "name": "/api/documents/<id>/commits/<sha>",
+          "signature": "GET /api/documents/:id/commits/:sha"
+        },
+        {
+          "description": "Response header carrying the patch state: distinct states for a commit that is not allowed, a private repository, a non-GitHub host and an exhausted rate budget, besides the normal one.",
+          "id": "spec.hosted-launch.patch-route#message:prddd-patch",
+          "kind": "message",
+          "location": null,
+          "name": "Prddd-Patch"
+        },
+        {
+          "description": "R2 cache storing the formatted patch and its state under `github/repoId/sha`.",
+          "id": "spec.hosted-launch.patch-route#service:r2-patch-cache",
+          "kind": "service",
+          "location": null,
+          "name": "R2 cache"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.patch-route#t1",
+          "kind": "check",
+          "proves": [],
+          "text": "A cache hit makes no GitHub call."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#t2",
+          "kind": "check",
+          "proves": [],
+          "text": "A cache miss fetches the patch from GitHub, stores it in the cache and returns it."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#t3",
+          "kind": "check",
+          "proves": [],
+          "text": "A commit that is not allowed gives its own Prddd-Patch state."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#t4",
+          "kind": "check",
+          "proves": [],
+          "text": "A private repository gives its own Prddd-Patch state."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#t5",
+          "kind": "check",
+          "proves": [],
+          "text": "A non-GitHub host gives its own Prddd-Patch state."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#t6",
+          "kind": "check",
+          "proves": [],
+          "text": "An exhausted rate budget gives its own Prddd-Patch state."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.patch-route#d1",
+          "text": "Serve only the single per-commit route, as the local server does, and add no `diffs/<base>/<head>` range route; a task's whole diff is its own commits' patches, one request each.",
+          "why": "It follows the spec (spec.patch-routes) rather than adding a route that nothing would request."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#d2",
+          "text": "Scope the hosted route to the document, `/api/documents/<id>/commits/<sha>`.",
+          "why": "The repository comes from the document's connection."
+        },
+        {
+          "id": "spec.hosted-launch.patch-route#d3",
+          "text": "Leave the display of the states to the code view.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "0fc1d85231e5fce93fb400e24545e96caff2f17221779fa01eab1b089ccaf7aa",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.trace-facts": "b9eb7a005ae61c749076f19c772067046286e7a738195bb06335d39cf2225e3f",
+          "spec.hosted-launch.public-code-from-github.code-sharing": "1ca828bf01e3554ba575c14861e91415177d85dc93eacdcc112a1676d2e4c0bf"
+        }
+      },
+      "indexedFrom": "0fc1d85231e5fce93fb400e24545e96caff2f17221779fa01eab1b089ccaf7aa"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.patch-route",
+      "title": "Patch route",
+      "level": 4,
+      "line": 9646,
+      "parent": "spec.hosted-launch.patch-route",
+      "children": [],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [
+        "apps/hosted/src/http/patches.ts",
+        "apps/hosted/src/http/pulls.ts",
+        "apps/hosted/src/github/cache.ts",
+        "packages/contract/src/hosted/api.ts",
+        "packages/contract/src/hosted/patch.ts",
+        "apps/hosted/src/worker.ts",
+        "apps/hosted/test/patches.test.ts"
+      ],
+      "dependsOn": [
+        "spec.hosted-launch.github-client",
+        "spec.hosted-launch.public-code-from-github.code-sharing",
+        "spec.patch-routes",
+        "spec.hosted-launch.worker-and-storage",
+        "spec.hosted-launch.room"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t338", "t344", "t345", "t346", "t347"],
+      "summary": "Builds the hosted route GET /api/documents/:id/commits/:sha that serves a GitHub commit patch for public code, with ordered access checks, an R2 patch cache, a header-and-status state table, and a companion pull-request lookup route.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r1",
+          "level": "must",
+          "text": "The route GET /api/documents/:id/commits/:sha must answer what GET /api/commits/:sha answers under `prd serve`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r2",
+          "level": "must",
+          "text": "The route must decode the SHA through `Sha` and answer 400 when it is bad."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r3",
+          "level": "must",
+          "text": "The route must load facts and decide `document.read`, and a denial must answer the 404 every denied read gets."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r4",
+          "level": "must",
+          "text": "The route must apply `codeAccessOf`, and a denial for a reader with read access must answer 403 with `Prddd-Patch: not-shared`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r5",
+          "level": "must",
+          "text": "The commit must be in the room's latest trace snapshot; a SHA that is not must answer 404 not-found, so the route never fetches an arbitrary commit of the repository."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r6",
+          "level": "must",
+          "text": "The route must read the connection's remote with `githubRepoOf`, and none must answer 501 with `Prddd-Patch: not-github`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r7",
+          "level": "must",
+          "text": "The route must check `repoOf` before every read, and a repository that is not public must answer 409 with `Prddd-Patch: not-public` and a body saying the code is no longer public."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r8",
+          "level": "must",
+          "text": "The route must read the cache; on a miss it must call `patchOf` and store a `Complete` or `Truncated` result."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r9",
+          "level": "must",
+          "text": "The cache must store a patch in R2 at `patches/github/<repo id>/<sha>` with its state in the object's metadata."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r10",
+          "level": "must-not",
+          "text": "A stored patch must never be refreshed, because a commit's patch never changes."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r11",
+          "level": "must-not",
+          "text": "Private patches must never be cached, because the route never fetches one."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r12",
+          "level": "must",
+          "text": "The route's responses must carry `Cache-Control: no-store`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r13",
+          "level": "must",
+          "text": "Every answer must be `text/plain` and carry a `Prddd-Patch` header, with the status and body given by the state table."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r14",
+          "level": "must",
+          "text": "A rate-limited answer must be 503 with body `GitHub's rate limit is spent.` and a `Retry-After` header."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r15",
+          "level": "must",
+          "text": "`patch.ts` in the hosted contract must declare the `Prddd-Patch` header's values so the viewer reads them through a schema."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r16",
+          "level": "must-not",
+          "text": "The local route must send no `Prddd-Patch` header, which the viewer reads as `complete`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r17",
+          "level": "must",
+          "text": "GET /api/documents/:id/pulls/:task must return `{ url: string } | null` for the task's branch."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r18",
+          "level": "must",
+          "text": "The pulls route must ask GitHub `GET /repos/{owner}/{repo}/pulls?head=<owner>:<branch>&state=all` at most once per five minutes per branch and keep the answer in D1."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r19",
+          "level": "must",
+          "text": "The pulls route must follow the same steps 2, 3, 5 and 6 and the same rate-limit budget as the patch route."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#r20",
+          "level": "must",
+          "text": "When the budget is spent, the pulls route must answer `null` with `Retry-After`."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Hosted route returning a GitHub commit's patch as text/plain with a Prddd-Patch state header.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#route:get-api-documents-id-commits-sha",
+          "kind": "route",
+          "location": "apps/hosted/src/http/patches.ts",
+          "name": "GET /api/documents/:id/commits/:sha"
+        },
+        {
+          "description": "Returns { url: string } | null for the pull request of the task's branch, cached in D1 for five minutes.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#route:get-api-documents-id-pulls-task",
+          "kind": "route",
+          "location": "apps/hosted/src/http/pulls.ts",
+          "name": "GET /api/documents/:id/pulls/:task"
+        },
+        {
+          "description": "Stores patches in R2 at patches/github/<repo id>/<sha> with state in object metadata.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#file:cache-ts",
+          "kind": "file",
+          "location": "apps/hosted/src/github/cache.ts",
+          "name": "cache.ts"
+        },
+        {
+          "description": "Hosted contract declaring the Prddd-Patch header's values as a schema for the viewer.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#file:patch-ts",
+          "kind": "file",
+          "location": "packages/contract/src/hosted/patch.ts",
+          "name": "patch.ts"
+        },
+        {
+          "description": "Response header naming the state of a patch answer; statuses are 200, 200, 413, 404, 503, 502, 409, 403, 501, 501 respectively.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#status:prddd-patch",
+          "kind": "status",
+          "location": "packages/contract/src/hosted/patch.ts",
+          "name": "Prddd-Patch",
+          "values": [
+            "complete",
+            "truncated",
+            "oversized",
+            "missing",
+            "rate-limited",
+            "unavailable",
+            "not-public",
+            "not-shared",
+            "not-github",
+            "not-configured"
+          ]
+        },
+        {
+          "description": "Schema through which the route decodes the SHA.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#type:sha",
+          "kind": "type",
+          "location": null,
+          "name": "Sha"
+        },
+        {
+          "description": "Decides whether the PRD shares its code with the reader.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#function:codeaccessof",
+          "kind": "function",
+          "location": null,
+          "name": "codeAccessOf"
+        },
+        {
+          "description": "Reads the connection's GitHub remote.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#function:githubrepoof",
+          "kind": "function",
+          "location": null,
+          "name": "githubRepoOf"
+        },
+        {
+          "description": "Checks the repository's visibility on GitHub.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#function:repoof",
+          "kind": "function",
+          "location": null,
+          "name": "repoOf"
+        },
+        {
+          "description": "Fetches a commit's patch from GitHub, returning Complete, Truncated or another state.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#function:patchof",
+          "kind": "function",
+          "location": null,
+          "name": "patchOf"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#t1",
+          "kind": "integration",
+          "proves": ["prd.code-view.github#v1"],
+          "text": "Signed out, on the seeded public PRD prddd/prddd with code sharing on and a public repository, opening a landed task's commit answers 200 complete with the patch after two requests to GitHub; opening it again answers the same bytes and the stub records only the visibility check made after five minutes, never the commit or diff again."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#t2",
+          "kind": "integration",
+          "proves": ["prd.code-view.github#v3"],
+          "text": "A spent budget answers 503 rate-limited with Retry-After and sends nothing to GitHub."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#t3",
+          "kind": "integration",
+          "proves": ["prd.code-view.github#v4"],
+          "text": "A commit GitHub answers 404 for is 404 missing, and a truncated one is 200 truncated."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#t4",
+          "kind": "integration",
+          "proves": [],
+          "text": "After the stub answers the repository as private, a cached patch is refused with 409 not-public."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#t5",
+          "kind": "integration",
+          "proves": [],
+          "text": "A SHA outside the trace is 404 and reaches no stub."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#t6",
+          "kind": "integration",
+          "proves": [],
+          "text": "An anonymous request with code sharing off is 403 not-shared; on a private PRD it is the plain 404."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#d1",
+          "text": "A SHA not in the room's latest trace snapshot is 404 not-found.",
+          "why": "So the route never fetches an arbitrary commit of the repository."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#d2",
+          "text": "A stored patch is never refreshed.",
+          "why": "A commit's patch never changes."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#d3",
+          "text": "The visibility check (step 6) runs before every read, including cache reads.",
+          "why": "So a cached patch of a repository that went private is never served to a new reader."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#d4",
+          "text": "Private patches are never cached.",
+          "why": "The route never fetches one."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#d5",
+          "text": "The route's responses carry Cache-Control: no-store.",
+          "why": "So no shared cache holds a patch past a visibility change."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-route#d6",
+          "text": "The local route sends no Prddd-Patch header, and the viewer reads its absence as complete.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "3ddceef676550135a245dcd6ce87cdd574394f35846e468feabf25a6562be103",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.code-sharing": "1ca828bf01e3554ba575c14861e91415177d85dc93eacdcc112a1676d2e4c0bf",
+          "spec.patch-routes": "250d695ecf7ec27923a5a3679aa853e7e4f61973802be86d702cb5406c7cecff",
+          "spec.hosted-launch.worker-and-storage": "66e3a9ff884357371992369cf15853230eaed60d8e62b44db5a50111c7f71f9f",
+          "spec.hosted-launch.room": "62e9544cdf4d2abbc2c8c0aab257a3009dfb6263850e06a7f7fda60db78f5678"
+        }
+      },
+      "indexedFrom": "3ddceef676550135a245dcd6ce87cdd574394f35846e468feabf25a6562be103"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app",
+      "title": "Code view on the hosted app",
+      "level": 3,
+      "line": 9693,
+      "parent": "spec.hosted-launch",
+      "children": [
+        "spec.hosted-launch.public-code-from-github.patch-requests-and-results",
+        "spec.hosted-launch.public-code-from-github.patch-states-in-the-views",
+        "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions"
+      ],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [],
+      "dependsOn": ["spec.hosted-launch.public-code-from-github.patch-route"],
+      "defers": [],
+      "context": [],
+      "tasks": [],
+      "summary": "Builds the code view on the hosted app (prddd.com), which shows a task's diff from its commits' patches, a pane for each Prddd-Patch state, and links to GitHub and the pull request.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#r1",
+          "level": "must",
+          "text": "The code view must build its requests the same way under `prd serve` and on `prddd.com`, with the viewer putting a base before the same path."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#r2",
+          "level": "must",
+          "text": "A task's diff must be made of its own commits' patches, fetched with one request for each commit."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#r3",
+          "level": "must",
+          "text": "The view must show a pane for each Prddd-Patch state: code not shared, private repository, a host other than GitHub, and rate limit reached."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#r4",
+          "level": "must",
+          "text": "Each commit and the task must link to GitHub."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#r5",
+          "level": "must",
+          "text": "The task must link to its pull request."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#r6",
+          "level": "must",
+          "text": "The hosted session pane must say that sessions are not read this way."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#r7",
+          "level": "must-not",
+          "text": "This section must not change the Worker route or read sessions."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "The Worker patch route this view depends on and requests per commit; not changed here.",
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#route:patch-route",
+          "kind": "route",
+          "location": null,
+          "name": "patch-route"
+        },
+        {
+          "description": "The patch state the view shows a pane for.",
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#status:prddd-patch",
+          "kind": "status",
+          "location": null,
+          "name": "Prddd-Patch",
+          "values": [
+            "code not shared",
+            "private repository",
+            "a host other than GitHub",
+            "rate limit reached"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#t1",
+          "kind": "integration",
+          "proves": [],
+          "text": "Against the seeded workspace `prddd` with public PRD `prddd`, the view shows a task's diff from its commits' patches."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#t2",
+          "kind": "integration",
+          "proves": [],
+          "text": "Against the seeded workspace, each Prddd-Patch state shows its pane."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#t3",
+          "kind": "integration",
+          "proves": [],
+          "text": "Against the seeded workspace, the links point to GitHub and the pull request."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#d1",
+          "text": "The viewer puts a base before the same path, so one request-building path serves both `prd serve` and `prddd.com`.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#d2",
+          "text": "A task's diff is its own commits' patches, one request each.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#d3",
+          "text": "Any change to the Worker route and reading sessions are left out.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app#d4",
+          "text": "Tests use a seeded workspace `prddd` with a public PRD `prddd`, assuming `prd.launch.home-prd` (not yet planned) puts prddd's own PRD at `prddd.com/prddd/prddd`.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "257ba325754912af5013b5e8eeff0313f6afefa379389c4db2a9a25acf36ed52",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.patch-route": "459e8c12aa0e94fedbd4f8efbb3b1038ef2f81ece1dd8aa045a468acbf015feb"
+        }
+      },
+      "indexedFrom": "257ba325754912af5013b5e8eeff0313f6afefa379389c4db2a9a25acf36ed52"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results",
+      "title": "Patch requests and results",
+      "level": 4,
+      "line": 9708,
+      "parent": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app",
+      "children": [],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [
+        "apps/viewer/src/source.ts",
+        "apps/viewer/src/patch-result.ts",
+        "apps/viewer/src/hosted/api.ts",
+        "apps/viewer/test/patch-result.test.ts"
+      ],
+      "dependsOn": [
+        "spec.hosted-launch.public-code-from-github.patch-route",
+        "spec.hosted-launch.public-code-from-github.repository-in-the-trace",
+        "spec.hosted-launch.data-sources",
+        "spec.hosted-launch.whole-plan.reader",
+        "spec.viewer.code-view",
+        "spec.viewer.diff-view",
+        "spec.viewer.detail-code",
+        "spec.viewer.session-view",
+        "spec.viewer.deep-links.resolving-a-link"
+      ],
+      "defers": [],
+      "context": [],
+      "tasks": ["t348"],
+      "summary": "Defines how the viewer requests patches (via a source-dependent base URL) and maps each route response to a typed PatchResult state, which ReceivedPatch carries and the hosted client uses.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#r1",
+          "level": "must",
+          "text": "`patchPathsOf` must still list `/api/commits/<sha>` paths, and the model must still key patches by that path."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#r2",
+          "level": "must",
+          "text": "`patchUrlOf(source, path)` must put the source's base in front of the path: no base for `local`, and `/api/documents/<id>` for `hosted`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#r3",
+          "level": "must",
+          "text": "Link resolution, the diff mount's key and attribution must remain unchanged."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#r4",
+          "level": "must",
+          "text": "`patchResultOf(response)` must be pure and derive a PatchResult from the `Prddd-Patch` header, the `Retry-After` header and the body."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#r5",
+          "level": "must",
+          "text": "`ReceivedPatch` must carry a `PatchResult`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#r6",
+          "level": "must",
+          "text": "The hosted client in `hosted/api.ts` must request patches through `patchUrlOf`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#r7",
+          "level": "must-not",
+          "text": "The model must not keep a rate-limited result, so the next selection asks again."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Lists the `/api/commits/<sha>` patch paths; unchanged.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#function:patch-paths-of",
+          "kind": "function",
+          "location": null,
+          "name": "patchPathsOf"
+        },
+        {
+          "description": "Puts the source's base in front of a patch path: none for local, /api/documents/<id> for hosted.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#function:patch-url-of",
+          "kind": "function",
+          "location": "apps/viewer/src/source.ts",
+          "name": "patchUrlOf",
+          "signature": "patchUrlOf(source, path)"
+        },
+        {
+          "description": "Pure function mapping a patch response (Prddd-Patch, Retry-After, body) to a PatchResult.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#function:patch-result-of",
+          "kind": "function",
+          "location": "apps/viewer/src/patch-result.ts",
+          "name": "patchResultOf",
+          "signature": "patchResultOf(response)"
+        },
+        {
+          "description": "Tagged union of the possible outcomes of a patch request.",
+          "fields": [
+            {
+              "description": "Full patch text.",
+              "name": "Complete",
+              "optional": false,
+              "type": "{ _tag: \"Complete\"; text: string }"
+            },
+            {
+              "description": "Truncated patch text.",
+              "name": "Truncated",
+              "optional": false,
+              "type": "{ _tag: \"Truncated\"; text: string }"
+            },
+            {
+              "description": "Patch refused for a stated reason.",
+              "name": "Refused",
+              "optional": false,
+              "type": "{ _tag: \"Refused\"; state: \"oversized\" | \"missing\" | \"not-public\" | \"not-shared\" | \"not-github\" | \"not-configured\"; message: string }"
+            },
+            {
+              "description": "Rate limited; retry at the given time.",
+              "name": "RateLimited",
+              "optional": false,
+              "type": "{ _tag: \"RateLimited\"; retryAt: DateTime.Utc }"
+            },
+            {
+              "description": "Patch unavailable.",
+              "name": "Unavailable",
+              "optional": false,
+              "type": "{ _tag: \"Unavailable\"; message: string }"
+            }
+          ],
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#type:patch-result",
+          "kind": "type",
+          "location": "apps/viewer/src/patch-result.ts",
+          "name": "PatchResult"
+        },
+        {
+          "description": "Model event/value that carries a PatchResult.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#type:received-patch",
+          "kind": "type",
+          "location": null,
+          "name": "ReceivedPatch"
+        },
+        {
+          "description": "Property tests for patchResultOf.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#file:patch-result-test",
+          "kind": "file",
+          "location": "apps/viewer/test/patch-result.test.ts",
+          "name": "patch-result.test.ts"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#t1",
+          "kind": "property",
+          "proves": [],
+          "text": "Every response the route can give maps to exactly one PatchResult."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#t2",
+          "kind": "property",
+          "proves": [],
+          "text": "A `200` response without the `Prddd-Patch` header is `Complete`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#t3",
+          "kind": "property",
+          "proves": [],
+          "text": "A truncated result is never `Complete`."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#d1",
+          "text": "Patches stay keyed by the `/api/commits/<sha>` path; only the URL gets a source-dependent base.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#d2",
+          "text": "The model keeps no rate-limited result, so the next selection asks again.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-requests-and-results#d3",
+          "text": "This section leaves out how results are drawn, GitHub links, the pull request and sessions.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "083f1924cd08c690d79d6e5c36ddbf53f6a20ff03569890c31c6ef4d6c41a518",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.patch-route": "459e8c12aa0e94fedbd4f8efbb3b1038ef2f81ece1dd8aa045a468acbf015feb",
+          "spec.hosted-launch.public-code-from-github.repository-in-the-trace": "051a833a5f2eb35508d5a3011169654cd2b00a4b1aa5a0b34a75f0d24681f96b",
+          "spec.hosted-launch.data-sources": "c8fbd5e9e52243b27d2891ecebe01317d0318dd2fdd8250a4dc4fd734878f68f",
+          "spec.hosted-launch.whole-plan.reader": "3c74a33596f741f209d048e58c1a0d174422960843d72ae90414ab075ae8a305",
+          "spec.viewer.code-view": "cf83f9bd6fb308809d7f2c7be12709a37f6d75fbf90922d63c2bb62890b86e6f",
+          "spec.viewer.diff-view": "5f809e79e5a13f1616a8367aedebe17f5644aa6cf77fa530d3e9f03544869f69",
+          "spec.viewer.detail-code": "6470780e6a84d43ad3b2b3de18be053e5bfae26155b4facace790c0a09eb13f3",
+          "spec.viewer.session-view": "4c3c2b28eb048e7dfe9f656f0c34bd985fa4f1400afb573f073725a715bc06e2",
+          "spec.viewer.deep-links.resolving-a-link": "063fe633cb9ae16c045ea2f3da30609e959684fd3974f0360d6a816c9e072712"
+        }
+      },
+      "indexedFrom": "083f1924cd08c690d79d6e5c36ddbf53f6a20ff03569890c31c6ef4d6c41a518"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views",
+      "title": "Patch states in the views",
+      "level": 4,
+      "line": 9735,
+      "parent": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app",
+      "children": [],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [
+        "apps/viewer/src/codeView.ts",
+        "apps/viewer/src/update.ts",
+        "apps/viewer/src/view/codeView.ts",
+        "apps/viewer/src/view/detailView.ts"
+      ],
+      "dependsOn": ["spec.hosted-launch.public-code-from-github.patch-requests-and-results"],
+      "defers": [],
+      "context": [],
+      "tasks": ["t349"],
+      "summary": "The code view and detail panel draw each PatchResult state: complete, truncated, refused, missing, not pushed and rate-limited. They show the matching banners and messages, and update.ts returns patch-unavailable for links into commits that did not load.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r1",
+          "level": "must",
+          "text": "A commit whose trace entry has pushed: false must not be requested, and must be shown as NotPushed in the view."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r2",
+          "level": "must",
+          "text": "A complete patch must be drawn as it is today."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r3",
+          "level": "must",
+          "text": "A truncated patch must be drawn under the banner `Incomplete: GitHub sent only part of this commit's diff.`, and the tree must mark its commit `incomplete`."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r4",
+          "level": "must",
+          "text": "A whole task with one truncated commit must show the Incomplete banner over that commit's files."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r5",
+          "level": "must",
+          "text": "A refused, missing or not-pushed commit must draw no diff, and its place in the tree and the pane must say why: `Missing: GitHub does not have this commit.`, `Not pushed`, or the route's message."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r6",
+          "level": "must",
+          "text": "A whole task must show the commits that loaded and list the others by short SHA and reason above them, so the diff is never drawn as complete."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r7",
+          "level": "must",
+          "text": "A rate-limited patch must say `Code from GitHub is temporarily unavailable. Try again after 14:32.`, with the time in the reader's time zone, and offer \"Try again\"."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r8",
+          "level": "must",
+          "text": "The model must keep no rate-limited result, so the next selection asks again."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r9",
+          "level": "must",
+          "text": "A resolving link whose file is in a commit that did not load must give `patch-unavailable` with that message."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r10",
+          "level": "must",
+          "text": "update.ts must handle the patch-unavailable result and the patch results arriving."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#r11",
+          "level": "must-not",
+          "text": "This section must not cover GitHub links, the pull request or sessions."
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Code view model file touched by this section.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#file:apps-viewer-src-codeview-ts",
+          "kind": "file",
+          "location": "apps/viewer/src/codeView.ts",
+          "name": "apps/viewer/src/codeView.ts"
+        },
+        {
+          "description": "Update handler for patch results arriving and patch-unavailable link results.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#file:apps-viewer-src-update-ts",
+          "kind": "file",
+          "location": "apps/viewer/src/update.ts",
+          "name": "apps/viewer/src/update.ts"
+        },
+        {
+          "description": "Code view that draws each PatchResult.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#file:apps-viewer-src-view-codeview-ts",
+          "kind": "file",
+          "location": "apps/viewer/src/view/codeView.ts",
+          "name": "apps/viewer/src/view/codeView.ts"
+        },
+        {
+          "description": "Detail panel that draws each PatchResult.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#file:apps-viewer-src-view-detailview-ts",
+          "kind": "file",
+          "location": "apps/viewer/src/view/detailView.ts",
+          "name": "apps/viewer/src/view/detailView.ts"
+        },
+        {
+          "description": "Scene test file for these tests, shared with the next section.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#file:github-code-scene-test-ts",
+          "kind": "file",
+          "location": "apps/viewer/test/hosted/github-code.scene.test.ts",
+          "name": "apps/viewer/test/hosted/github-code.scene.test.ts"
+        },
+        {
+          "description": "Result of a patch request, drawn by the views. States named: complete, truncated, refused, missing, rate-limited.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#type:patch-result",
+          "kind": "type",
+          "location": null,
+          "name": "PatchResult",
+          "values": ["complete", "truncated", "refused", "missing", "rate-limited"]
+        },
+        {
+          "description": "View state for a commit whose trace entry has pushed: false; it is not requested.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#status:not-pushed",
+          "kind": "status",
+          "location": null,
+          "name": "NotPushed"
+        },
+        {
+          "description": "Result of resolving a link whose file is in a commit that did not load.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#status:patch-unavailable",
+          "kind": "status",
+          "location": null,
+          "name": "patch-unavailable"
+        },
+        {
+          "description": "Route the code view requests for each commit's diff.",
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#route:commits",
+          "kind": "route",
+          "location": null,
+          "name": "/api/documents/<id>/commits/<sha>"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#t1",
+          "kind": "scene",
+          "proves": ["prd.code-view.github#v1"],
+          "text": "Signed out on the seeded public PRD, opening a task requests /api/documents/<id>/commits/<sha> for each commit and draws the diff; closing and opening it again makes no second request."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#t2",
+          "kind": "scene",
+          "proves": ["prd.code-view.github#v3"],
+          "text": "A rate-limited answer shows `temporarily unavailable` and the time to try again, and no empty diff mount."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#t3",
+          "kind": "scene",
+          "proves": ["prd.code-view.github#v4"],
+          "text": "A missing answer shows `Missing` with no diff, and a truncated one shows the `Incomplete` banner over its files."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#t4",
+          "kind": "scene",
+          "proves": [],
+          "text": "A commit with pushed: false shows `Not pushed`, with no request and no GitHub link."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#d1",
+          "text": "The model keeps no rate-limited result, so the next selection asks again.",
+          "why": null
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#d2",
+          "text": "A whole task with failed commits shows the loaded commits and lists the others by short SHA and reason above them, rather than drawing the diff as complete.",
+          "why": "So the diff is never drawn as complete."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.patch-states-in-the-views#d3",
+          "text": "This section leaves out GitHub links, the pull request and sessions.",
+          "why": null
+        }
+      ],
+      "writtenFrom": {
+        "body": "099de041bf6a9aa44cdab0e23bca637b869b0ffe1d0cd0cff30152eaedb834ce",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.patch-requests-and-results": "083f1924cd08c690d79d6e5c36ddbf53f6a20ff03569890c31c6ef4d6c41a518"
+        }
+      },
+      "indexedFrom": "099de041bf6a9aa44cdab0e23bca637b869b0ffe1d0cd0cff30152eaedb834ce"
+    },
+    {
+      "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions",
+      "title": "Links to GitHub, pull request and sessions",
+      "level": 4,
+      "line": 9760,
+      "parent": "spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app",
+      "children": [],
+      "human": false,
+      "implements": ["prd.code-view.github"],
+      "files": [
+        "apps/viewer/src/github-links.ts",
+        "apps/viewer/src/view/diffView.ts",
+        "apps/viewer/src/view/sessionView.ts",
+        "apps/viewer/test/github-links.test.ts",
+        "apps/viewer/test/hosted/github-code.scene.test.ts"
+      ],
+      "dependsOn": ["spec.hosted-launch.public-code-from-github.patch-states-in-the-views"],
+      "defers": [],
+      "context": [],
+      "tasks": ["t350", "t351", "t352"],
+      "summary": "Adds GitHub links to file headers and hunk marks in the diff view via a pure function, shows a \"Pull request\" link on the hosted app, and replaces the session pane on the hosted source with a not-read message.",
+      "requirements": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r1",
+          "level": "must",
+          "text": "With a GitHub repository in the trace, a file's header links to https://github.com/<owner>/<repo>/blob/<sha>/<path>."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r2",
+          "level": "must",
+          "text": "For a deleted file, the file header links to the first parent's blob instead."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r3",
+          "level": "must",
+          "text": "A hunk's mark links to the same blob with #L<start>-L<end> on its new side."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r4",
+          "level": "must",
+          "text": "For a hunk that only removes lines, the hunk's mark links to the first parent's blob."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r5",
+          "level": "must-not",
+          "text": "A not-pushed commit has no GitHub link."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r6",
+          "level": "must",
+          "text": "githubLinksOf is pure."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r7",
+          "level": "must",
+          "text": "The diff mount in view/diffView.ts draws the GitHub links as it draws the turn marks, from a data-github attribute."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r8",
+          "level": "must",
+          "text": "On the hosted app, the task detail and the code view's top bar ask pulls/<task> once per task and show \"Pull request\" when it answers a URL."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r9",
+          "level": "must-not",
+          "text": "Under prd serve, no pull request request is made."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r10",
+          "level": "must-not",
+          "text": "On the hosted source no session is fetched."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#r11",
+          "level": "must",
+          "text": "On the hosted source, the session pane and the detail panel's session part say `Sessions are not read on this site.`"
+        }
+      ],
+      "artifacts": [
+        {
+          "description": "Pure function computing GitHub links for a file, hunk and commit given a repository.",
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#function:github-links-of",
+          "kind": "function",
+          "location": "apps/viewer/src/github-links.ts",
+          "name": "githubLinksOf",
+          "signature": "githubLinksOf(repository, file, hunk, commit)"
+        },
+        {
+          "description": "Diff mount that draws GitHub links from a data-github attribute.",
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#file:view-diff-view-ts",
+          "kind": "file",
+          "location": "apps/viewer/src/view/diffView.ts",
+          "name": "view/diffView.ts"
+        },
+        {
+          "description": "Session pane, which shows a not-read message on the hosted source.",
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#file:view-session-view-ts",
+          "kind": "file",
+          "location": "apps/viewer/src/view/sessionView.ts",
+          "name": "view/sessionView.ts"
+        },
+        {
+          "description": "Hosted-app request that answers a pull request URL for a task.",
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#route:pulls-task",
+          "kind": "route",
+          "location": null,
+          "name": "pulls/<task>"
+        }
+      ],
+      "tests": [
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#t1",
+          "kind": "property",
+          "proves": [],
+          "text": "In github-links.test.ts: a hunk's link names its commit's SHA and lines inside the hunk; a removal-only hunk names the first parent."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#t2",
+          "kind": "scene",
+          "proves": ["prd.code-view.github#v2"],
+          "text": "In github-code.scene.test.ts: a hunk's GitHub link opens https://github.com/prddd/prddd/blob/<sha>/<path>#L<start>-L<end> for the commit the diff shows."
+        },
+        {
+          "id": "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#t3",
+          "kind": "check",
+          "proves": [],
+          "text": "The session pane on the hosted source shows its message and requests nothing."
+        }
+      ],
+      "decisions": [],
+      "writtenFrom": {
+        "body": "e8411dfe1852df0113d7720f07e7f9e8c961a5990e23e3bff40be1f71b0c4227",
+        "prd": {
+          "prd.code-view.github": "37549f120332b7279c11e46177378c971aae4930079b107bb16beda3e34183e5"
+        },
+        "spec": {
+          "spec.hosted-launch.public-code-from-github.patch-states-in-the-views": "099de041bf6a9aa44cdab0e23bca637b869b0ffe1d0cd0cff30152eaedb834ce"
+        }
+      },
+      "indexedFrom": "e8411dfe1852df0113d7720f07e7f9e8c961a5990e23e3bff40be1f71b0c4227"
+    },
+    {
       "id": "spec.refactors",
       "title": "Refactors",
       "level": 2,
-      "line": 9312,
+      "line": 9784,
       "parent": "spec.prddd-mvp-spec",
       "children": [
         "spec.refactors.service-factories",
@@ -58018,7 +60530,7 @@
       "id": "spec.refactors.service-factories",
       "title": "Service factories",
       "level": 3,
-      "line": 9314,
+      "line": 9786,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -58198,7 +60710,7 @@
       "id": "spec.refactors.optional-services",
       "title": "Optional services",
       "level": 3,
-      "line": 9334,
+      "line": 9806,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -58372,7 +60884,7 @@
       "id": "spec.refactors.branching-conversations",
       "title": "Branching conversations",
       "level": 3,
-      "line": 9347,
+      "line": 9819,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -58637,7 +61149,7 @@
       "id": "spec.refactors.carrying-context",
       "title": "Carrying context",
       "level": 3,
-      "line": 9360,
+      "line": 9832,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -58785,7 +61297,7 @@
       "id": "spec.refactors.errors-that-render-themselves",
       "title": "Errors that render themselves",
       "level": 3,
-      "line": 9373,
+      "line": 9845,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -59023,7 +61535,7 @@
       "id": "spec.refactors.atomic-writes",
       "title": "Atomic writes",
       "level": 3,
-      "line": 9388,
+      "line": 9860,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -59172,7 +61684,7 @@
       "id": "spec.refactors.variant-schemas",
       "title": "Variant schemas",
       "level": 3,
-      "line": 9426,
+      "line": 9898,
       "parent": "spec.refactors",
       "children": [],
       "human": false,
@@ -63546,6 +66058,552 @@
           "draft": false,
           "id": "prd.docs#v2",
           "provedBy": ["spec.cli.documentation.hosted-getting-started#t1"]
+        }
+      ]
+    },
+    {
+      "id": "t335",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t336",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t337",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t338",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t1"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t2"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t3"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t339",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t340",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t341",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.github-client-patch#t6"]
+        }
+      ]
+    },
+    {
+      "id": "t342",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t343",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t344",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t1"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t2"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t3"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t345",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t1"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t2"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t3"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t346",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t1"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t2"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t3"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t347",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t1"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t2"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-route#t3"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t348",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t349",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-states-in-the-views#t1"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-states-in-the-views#t2"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": ["spec.hosted-launch.public-code-from-github.patch-states-in-the-views#t3"]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t350",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": [
+            "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#t2"
+          ]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t351",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": [
+            "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#t2"
+          ]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
+        }
+      ]
+    },
+    {
+      "id": "t352",
+      "statements": [
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v1",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v2",
+          "provedBy": [
+            "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions#t2"
+          ]
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v3",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v4",
+          "provedBy": []
+        },
+        {
+          "draft": true,
+          "id": "prd.code-view.github#v5",
+          "provedBy": []
         }
       ]
     }

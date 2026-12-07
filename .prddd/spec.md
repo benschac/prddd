@@ -1929,6 +1929,63 @@ flowchart BT
     direction BT
     t334["t334 · 334-say-on-the-hosted-getting-started-page-that-a-local-prd-is-imported-before-connecting<br/>Say on the hosted getting-started page that a local PRD is imported before connecting<br/>wt-96"]
   end
+  subgraph s187["Stack 187 · hosted-launch"]
+    direction BT
+    t335["t335 · 335-add-the-githubcode-client-with-oauth-app-credentials-and-the-visibility-check · GATE<br/>Add the GitHubCode client with OAuth app credentials and the visibility check<br/>wt-98"]
+    t336["t336 · 336-share-one-github-rate-budget-across-every-worker-request · GATE<br/>Share one GitHub rate budget across every Worker request<br/>wt-98"]
+    t341["t341 · 341-fetch-a-commit-from-github-and-format-it-as-git-show-patch<br/>Fetch a commit from GitHub and format it as git show --patch<br/>wt-98"]
+    t344["t344 · 344-declare-the-patch-states-and-the-r2-patch-cache<br/>Declare the patch states and the R2 patch cache<br/>wt-98"]
+  end
+  subgraph s188["Stack 188 · hosted-launch"]
+    direction BT
+    t337["t337 · 337-add-the-code-sharing-flag-with-codeaccessof-and-the-connection-route · GATE<br/>Add the code-sharing flag with codeAccessOf and the connection route<br/>wt-57"]
+  end
+  subgraph s189["Stack 189 · hosted-launch"]
+    direction BT
+    t338["t338 · 338-add-the-d1-migration-for-cached-pull-request-answers · GATE<br/>Add the D1 migration for cached pull request answers<br/>wt-99"]
+  end
+  subgraph s190["Stack 190 · hosted-launch"]
+    direction BT
+    t339["t339 · 339-parse-github-remotes-and-add-the-repository-and-pushed-fields-to-the-trace<br/>Parse GitHub remotes and add the repository and pushed fields to the Trace<br/>wt-100"]
+  end
+  subgraph s191["Stack 191 · hosted-launch"]
+    direction BT
+    t340["t340 · 340-read-the-origin-remote-and-pushed-commits-into-the-trace<br/>Read the origin remote and pushed commits into the trace<br/>wt-100"]
+  end
+  subgraph s192["Stack 192 · hosted-launch"]
+    direction BT
+    t342["t342 · 342-add-commits-and-repository-to-the-public-trace-variant<br/>Add commits and repository to the public trace variant<br/>wt-60"]
+  end
+  subgraph s193["Stack 193 · hosted-launch"]
+    direction BT
+    t343["t343 · 343-pass-the-share-code-flag-from-the-plan-route-and-test-code-sharing<br/>Pass the share-code flag from the plan route and test code sharing<br/>wt-60"]
+  end
+  subgraph s194["Stack 194 · hosted-launch"]
+    direction BT
+    t345["t345 · 345-serve-the-commit-patch-route-with-its-gates-and-states<br/>Serve the commit patch route with its gates and states<br/>wt-98"]
+  end
+  subgraph s195["Stack 195 · hosted-launch"]
+    direction BT
+    t346["t346 · 346-add-the-pull-request-handler-and-its-contract<br/>Add the pull request handler and its contract<br/>wt-98"]
+    t347["t347 · 347-route-pull-requests-in-the-worker-and-test-them<br/>Route pull requests in the worker and test them<br/>wt-98"]
+  end
+  subgraph s196["Stack 196 · hosted-launch"]
+    direction BT
+    t348["t348 · 348-request-patches-through-the-source-base-and-read-them-into-patchresults<br/>Request patches through the source base and read them into PatchResults<br/>wt-101"]
+  end
+  subgraph s197["Stack 197 · hosted-launch"]
+    direction BT
+    t349["t349 · 349-draw-truncated-refused-rate-limited-and-unpushed-patches-in-the-code-view-and-detail-panel<br/>Draw truncated, refused, rate-limited and unpushed patches in the code view and detail panel<br/>wt-101"]
+    t350["t350 · 350-link-diff-files-and-hunks-to-the-same-lines-on-github<br/>Link diff files and hunks to the same lines on GitHub<br/>wt-101"]
+  end
+  subgraph s198["Stack 198 · hosted-launch"]
+    direction BT
+    t351["t351 · 351-ask-for-a-task-s-pull-request-on-the-hosted-app-and-link-it-in-the-code-view<br/>Ask for a task's pull request on the hosted app and link it in the code view<br/>wt-98"]
+  end
+  subgraph s199["Stack 199 · hosted-launch"]
+    direction BT
+    t352["t352 · 352-show-the-pull-request-link-in-the-task-detail-and-say-sessions-are-not-read-on-the-hosted-site<br/>Show the pull request link in the task detail and say sessions are not read on the hosted site<br/>wt-98"]
+  end
   main --> t1
   main --> t2
   t1 --> t3
@@ -2549,10 +2606,52 @@ flowchart BT
   t331 --> t333
   t233 -.-> t334
   t332 -.-> t334
+  t194 -.-> t335
+  t197 -.-> t335
+  t230 -.-> t335
+  t335 --> t336
+  t196 -.-> t337
+  t198 -.-> t337
+  t227 -.-> t337
+  main --> t338
+  t10 -.-> t339
+  t156 -.-> t339
+  t21 -.-> t340
+  t34 -.-> t340
+  t339 -.-> t340
+  t336 --> t341
+  t209 -.-> t342
+  t339 -.-> t342
+  t319 -.-> t343
+  t337 -.-> t343
+  t342 -.-> t343
+  t341 --> t344
+  t318 -.-> t345
+  t337 -.-> t345
+  t344 -.-> t345
+  t338 -.-> t346
+  t344 -.-> t346
+  t345 -.-> t346
+  t346 --> t347
+  t216 -.-> t348
+  t321 -.-> t348
+  t344 -.-> t348
+  t345 -.-> t348
+  t94 -.-> t349
+  t120 -.-> t349
+  t339 -.-> t349
+  t348 -.-> t349
+  t349 --> t350
+  t338 -.-> t351
+  t346 -.-> t351
+  t347 -.-> t351
+  t349 -.-> t351
+  t98 -.-> t352
+  t351 -.-> t352
   class t1,t3,t20,t31,t32,t58,t60,t62,t80,t105,t111,t112,t116,t118,t120,t121,t122,t138,t139,t140,t142,t144,t145,t148,t149,t150,t152,t154,t155,t158,t171,t175,t176,t179,t196,t198,t199,t200,t201,t203,t205,t206,t207,t208,t209,t212,t228,t231,t237,t238,t246,t247,t248,t249,t253,t257,t258,t281,t299,t306,t307,t318,t320 opus
-  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316,t317,t319,t321,t322,t323,t324,t325,t326,t327,t328,t330,t331,t332,t334 sonnet
+  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316,t317,t319,t321,t322,t323,t324,t325,t326,t327,t328,t330,t331,t332,t334,t335,t336,t337,t338,t339,t340,t341,t342,t343,t344,t345,t346,t347,t348,t349,t350,t351,t352 sonnet
   class t11,t24,t27,t44,t56,t66,t102,t107,t210,t329,t333 haiku
-  class t1,t2,t3,t81,t97,t126,t144,t147,t153,t155,t162,t175,t176,t194,t195,t200,t202,t205,t206,t214,t232,t237,t259,t276,t286,t287,t288,t289,t297,t309,t318 gate
+  class t1,t2,t3,t81,t97,t126,t144,t147,t153,t155,t162,t175,t176,t194,t195,t200,t202,t205,t206,t214,t232,t237,t259,t276,t286,t287,t288,t289,t297,t309,t318,t335,t336,t337,t338 gate
   classDef opus fill:#7c3aed,color:#ffffff,stroke:#4c1d95
   classDef sonnet fill:#2563eb,color:#ffffff,stroke:#1e3a8a
   classDef haiku fill:#facc15,color:#111111,stroke:#a16207
@@ -9308,6 +9407,379 @@ Tests:
   - A `trace` message with a new hash refetches, and the pinned section and the open detail panel stay.
   - A signed-out reader of a public PRD sees the stacks and statuses and no "Open in code view".
   - A document with `hasPlan: false` shows the "Connect implementation" card and no spec pane.
+
+### Trace facts {#spec.hosted-launch.public-code-from-github.trace-facts}
+
+- Implements: `prd.code-view.github`
+
+The trace says which GitHub repository a plan's commits are in, and which commits were pushed. The Worker reads these facts from D1 to decide what it may ask GitHub for. This section defines how the facts are recorded and read. It does not call GitHub and does not decide who may see code.
+
+Where prddd runs without a checkout, the hosted Worker reads a public repository's code from GitHub's REST API, and it needs these facts to know which repository and which commits to read. The document's connection names the repository. GitHub is the only git host read this way, so a connection to any other host is recorded as such and the code view shows a pane that says so.
+
+Left out: the GitHub calls (see `spec.hosted-launch.github-client`), the sharing rule, and the route.
+
+Tests: a trace with pushed and unpushed commits gives only the pushed ones. A connection to a non-GitHub host is reported as unsupported.
+
+#### Repository in the trace {#spec.hosted-launch.public-code-from-github.repository-in-the-trace}
+
+- Implements: `prd.code-view.github`
+- Files: `packages/core/src/github-remote.ts`, `packages/core/test/github-remote.test.ts`, `packages/contract/src/trace.ts`, `packages/contract/schema/`, `packages/cli/src/git.ts`, `packages/cli/src/git-live.ts`, `packages/cli/src/api.ts`, `packages/cli/test/trace-repository.test.ts`
+- Depends on: `spec.contract.trace`, `spec.status.prd-status-and-prd-approve`, `spec.server`, `spec.refactors.variant-schemas`
+
+The hosted Worker needs to know which GitHub repository holds a plan's commits. The code view needs to know which commits were pushed. Both are read from the checkout when the trace is built, so `prd serve`, `prd status --json` and `prd connect sync` carry them alike.
+
+`githubRepoOf(url)` in `packages/core/src/github-remote.ts` is pure. It returns `{ owner, repo }` for these remotes:
+
+- `https://github.com/<owner>/<repo>`, with or without `.git` and a trailing `/`;
+- `git@github.com:<owner>/<repo>.git`;
+- `ssh://git@github.com/<owner>/<repo>.git`.
+
+Any other host, and a URL with credentials in it, give `null`. Credentials in a remote URL are never kept.
+
+The trace gains:
+
+```ts
+Trace += {
+  repository: { host: "github"; owner: string; repo: string } | { host: "other" } | null // null: no origin remote
+}
+TraceCommit += {
+  pushed: boolean | null // a remote-tracking ref contains the commit; null when the checkout has no remote
+}
+```
+
+- `Git.remoteUrl()` runs `git remote get-url origin`. The trace builder passes it through `githubRepoOf`. A remote that is not GitHub is `{ host: "other" }`, with no URL, so the trace never carries a remote that `githubRepoOf` refused.
+- `Git.pushed(shas)` runs `git rev-list --remotes` once and returns the given commits that it lists.
+- In the `public` variant, `repository` is in the trace only while the document's code is shared (see `spec.hosted-launch.public-code-from-github.code-sharing`). Otherwise the name of a private repository could reach a public reader.
+- A trace written before this change decodes with `repository: null` and `pushed: null`. The JSON Schema files are generated again.
+
+Tests:
+
+- Properties: `githubRepoOf` of each accepted form of a generated owner and repo gives them back; a URL on any other host gives `null`.
+- `https://ada:token@github.com/a/b` gives `null`.
+- In a temporary repository with a GitHub origin and one commit pushed to a fake remote and one not, `prd status --json` holds the repository and `pushed: true` and `pushed: false` on the two commits.
+- With no remote, `repository` is `null` and every `pushed` is `null`.
+
+### GitHub client {#spec.hosted-launch.github-client}
+
+- Implements: `prd.code-view.github`
+- Depends on: `spec.hosted-launch.public-code-from-github.trace-facts`
+
+A GitHub client in the Worker: authentication, the shared rate budget, the visibility check and the patch.
+
+- **Authentication.** A reader needs no GitHub App, no GitHub account, no sign-in and no token. The Worker calls GitHub with prddd's OAuth app credentials, server-side, and these never reach the browser.
+- **Rate budget.** One budget is shared by all requests. It is kept in D1 and read before each call.
+- **Visibility check.** `GET /repos/owner/repo` returns the repository id and whether it is private. The Worker stores the visibility and `checked_at` in D1. A stored visibility older than five minutes is checked again before use.
+- **Patch.** `GET` of the commit JSON and the diff gives a commit and a unified diff. The client formats them into the same patch text that `prd serve` gives for the same commit.
+
+Left out: the cache, the route, and the decision about who may see code. The client reports visibility and the patch, and its callers decide what to do with them.
+
+Tests: a stubbed GitHub gives a patch equal to the one `prd serve` gives for the same commit. A visibility younger than five minutes is not fetched again. An exhausted rate budget is reported as a state, not as an error.
+
+#### GitHub client credentials and visibility {#spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility}
+
+- Implements: `prd.code-view.github`
+- Files: `apps/hosted/src/github/client.ts`, `apps/hosted/src/github/visibility.ts`, `apps/hosted/src/d1/migrations/`, `apps/hosted/src/config.ts`, `apps/hosted/alchemy.run.ts`
+- Depends on: `spec.hosted-launch.worker-and-storage`, `spec.hosted-launch.self-hosting`, `spec.hosted-launch.accounts-and-workspaces`
+
+`GitHubCode` is an Effect service in `client.ts`. Every request it makes to `https://api.github.com` carries `Authorization: Basic <base64 of client ID:client secret>`, `Accept` for the media type of the request, `X-GitHub-Api-Version` and `User-Agent: prddd`. The User-Agent names no person or workspace.
+
+Credentials:
+
+- The client ID and secret are the GitHub OAuth app's, the ones `config.ts` already decodes for GitHub sign-in. They are Alchemy config bindings the owner manages, and neither is in the repo.
+- The secret is held as `Redacted` from the moment it is decoded. The `Authorization` header is built inside the request function and never stored, logged or returned. A request or response the client logs is logged without its headers.
+- With no GitHub OAuth app configured, `GitHubCode` answers every call with `NotConfigured`, and the Worker never sends an unauthenticated request. The local stack has none, so its code pane says code from GitHub is not configured.
+
+Visibility. `visibility.ts` keeps, in a new D1 table, what GitHub last said about a repository:
+
+```sql
+create table github_repos (owner text not null, repo text not null, repo_id integer, public integer not null,
+  checked_at text not null, primary key (owner, repo));
+```
+
+`repoOf(owner, repo)` returns the row when `checked_at` is at most five minutes old. Otherwise it asks `GET /repos/{owner}/{repo}` and stores the answer:
+
+- `200` with `private: false` is public, with GitHub's numeric `id`.
+- `200` with `private: true`, and `404`, are not public. GitHub answers `404` for a private repository it will not show, so the two are the same answer.
+
+The numeric ID keys the patch cache, so a repository that is renamed keeps its cached patches.
+
+This section leaves out the rate budget and the patch. Requests go through the request function defined here; the rate budget section hooks into it.
+
+Tests are in `apps/hosted/test/github-client.test.ts` with fixtures in `apps/hosted/test/fixtures/github/`, which the later sections add to. They run against a stub `HttpClient` that answers from recorded fixtures and records each request:
+
+- A repository's visibility is asked once within five minutes and again after.
+- With no OAuth app configured, every call is `NotConfigured` and no request is sent.
+
+#### GitHub client rate budget {#spec.hosted-launch.public-code-from-github.github-client-rate-budget}
+
+- Implements: `prd.code-view.github`
+- Files: `apps/hosted/src/github/budget.ts`
+- Depends on: `spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility`
+
+The rate budget. `budget.ts` keeps one row, `github_budget(id integer primary key, until text)`, shared by every Worker, in a D1 migration under `apps/hosted/src/d1/migrations/`:
+
+- Before each request, a `until` in the future fails the call with `RateLimited { until }`, and GitHub is not asked.
+- A response with `x-ratelimit-remaining: 0` sets `until` to `x-ratelimit-reset`.
+- A `403` or `429` with `retry-after` sets `until` to now plus those seconds.
+- A `403` or `429` that GitHub marks as a secondary limit with neither header sets `until` to now plus 60 seconds, the wait GitHub's docs ask for.
+
+The client never retries a rate-limited request itself.
+
+The budget wraps the request function in `client.ts`, so every call the client makes, visibility checks and patches alike, passes through it.
+
+This section leaves out the patch and its result types.
+
+Tests, in `apps/hosted/test/github-client.test.ts`, use the same stub `HttpClient` and fixtures:
+
+- A `403` with `x-ratelimit-remaining: 0` sets the budget, and the next call is `RateLimited` with no request sent.
+- A secondary limit with `retry-after: 30` waits 30 seconds.
+
+#### GitHub client patch {#spec.hosted-launch.public-code-from-github.github-client-patch}
+
+- Implements: `prd.code-view.github`
+- Files: `apps/hosted/src/github/show-patch.ts`, `apps/hosted/test/github-client.test.ts`, `apps/hosted/test/fixtures/github/`
+- Depends on: `spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility`, `spec.hosted-launch.public-code-from-github.github-client-rate-budget`
+
+The patch. `patchOf(owner, repo, sha)` is added to `GitHubCode` and makes two requests:
+
+1. `GET /repos/{owner}/{repo}/commits/{sha}`, as JSON, for the parents, the author, the dates, the message and the changed files. The files are read through GitHub's pagination, up to the 3000 it lists.
+2. The same path with `Accept: application/vnd.github.diff`, for the unified diff.
+
+`showPatchOf(commit, diff)` in `show-patch.ts` is pure. It writes the header `git show --patch` writes (`commit`, `Merge:` for a merge, `Author:`, `Date:` in git's default format, the indented message) and then the diff. So the text matches what `spec.patch-routes` returns for the same commit, and the code view parses both one way.
+
+`patchOf` returns:
+
+| Result        | When                                                                            |
+| ------------- | ------------------------------------------------------------------------------- |
+| `Complete`    | Both answered, and the diff names every file the commit lists                   |
+| `Truncated`   | The diff names fewer files than the commit lists, or GitHub's list was cut      |
+| `Oversized`   | GitHub refused the diff as too large (`406` or `422` naming the size)           |
+| `Missing`     | `404` or `422` for the commit: GitHub does not have it                          |
+| `RateLimited` | The budget is spent, with `until`                                               |
+| `Unavailable` | Any other failure, with GitHub's status; the client keeps no body of the answer |
+
+Tests, in `apps/hosted/test/github-client.test.ts`, use the same stub `HttpClient` and fixtures in `fixtures/github/`:
+
+- `showPatchOf` of a fixture commit equals `git show --patch` of the same commit in a temporary repository, byte for byte. A merge commit matches too.
+- A diff that names fewer files than the commit is `Truncated`; a `422` too-large is `Oversized`; a `404` is `Missing`.
+- Every result, every response the client gives back and every log line of a run through all the cases of this section and the two sections it depends on, rate limits and failures included, holds neither the client secret nor the base64 header built from it. (proves prd.code-view.github#v5)
+
+### Code sharing {#spec.hosted-launch.code-sharing}
+
+- Implements: `prd.code-view.github`
+- Depends on: `spec.hosted-launch.public-code-from-github.trace-facts`
+
+Who may see code: an interim code-sharing flag, and the public trace's commits.
+
+Assumes: `prd.v2-multiplayer-on-cloudflare.code-and-sessions` defines the PRD's code-sharing permission; not planned yet. Until it is, the flag in `spec.hosted-launch.public-code-from-github.code-sharing` stands in for it.
+
+The flag is stored per document and is read by the Worker. Code is shown only when the flag is on, the repository is public, and the commit is one the public trace lists. A commit that is not in the public trace's commits is never fetched. Sessions are not read this way, and the hosted session pane says so.
+
+Left out: the real permission model, which the assumed section will define and which replaces the flag.
+
+Tests: with the flag off, no commit is allowed. With the flag on, only commits in the public trace are allowed. A private repository is refused whatever the flag says.
+
+#### Code sharing {#spec.hosted-launch.public-code-from-github.code-sharing}
+
+- Implements: `prd.code-view.github`
+- Files: `apps/hosted/src/d1/migrations/`, `apps/hosted/src/http/connection.ts`, `apps/hosted/src/code-access.ts`, `apps/hosted/src/public-trace.ts`, `packages/contract/src/trace.ts`, `packages/contract/src/hosted/api.ts`, `packages/cli/src/commands/connect.ts`, `apps/hosted/test/code-sharing.test.ts`
+- Depends on: `spec.hosted-launch.policy`, `spec.hosted-launch.visibility`, `spec.hosted-launch.prd-connect`, `spec.hosted-launch.whole-plan.applying`, `spec.hosted-launch.public-code-from-github.repository-in-the-trace`
+
+Code is a permission apart from the PRD. Until the code-sharing permission of `prd.v2-multiplayer-on-cloudflare.code-and-sessions` is planned, one flag on the connection stands in for it. I chose the smallest form that lets a public PRD's signed-out readers see its public code when its manager says so, and no one else's.
+
+- A new migration adds `share_code integer not null default 0` to `connections`.
+- `PATCH /api/documents/:id/connection` takes `{ shareCode: boolean }` and needs `document.manage`. `prd connect --share-code` and `--no-share-code` call it with the person's session.
+- `codeAccessOf(decision, connection)` in `code-access.ts` is pure:
+  - A person whose access is at least `read` without the public floor may see the code.
+  - The anonymous reader, and anyone whose only access is the public floor, may see it only while `share_code` is on.
+  - An agent never needs code and may not see it.
+- Turning the flag off takes effect at the next request. A patch already in a browser cannot be taken back.
+
+The public trace. `publicTraceOf(trace, { shareCode })` keeps, while `shareCode` is on, each task's `commits` with `session: null`, and the trace's `repository`. While it is off, it keeps the commit count only, as before. Sessions, files outside a commit's own list, worktrees and `path:` gate reasons are left out either way. The `public` variant of `trace.ts` holds `commits` for this, and the hosted plan route passes the flag (see `spec.hosted-launch.whole-plan.applying`).
+
+Tests:
+
+- Properties over generated facts: `codeAccessOf` never allows an agent; never allows anonymous while the flag is off; allows anonymous on a public document while it is on.
+- A manager sets the flag; a member without `manage` gets `403`.
+- With the flag off, an anonymous `GET /plan` holds commit counts and no commits; with it on, it holds each commit with `session: null` and the repository.
+
+### Patch route {#spec.hosted-launch.patch-route}
+
+- Implements: `prd.code-view.github`
+- Depends on: `spec.hosted-launch.public-code-from-github.trace-facts`, `spec.hosted-launch.github-client`, `spec.hosted-launch.public-code-from-github.code-sharing`
+
+The Worker's patch route, its cache and its states. It answers the code view's patch requests with the patches `prd serve` gives for the same commits.
+
+- The local server answers only `api/commits/<sha>`. A task's whole diff is its own commits' patches, one request each (see `spec.patch-routes`), and there is no range route. The Worker serves the same single route. I chose to follow the spec over adding a `diffs/<base>/<head>` route that nothing would request.
+- On the hosted app the route is scoped to the document, `/api/documents/<id>/commits/<sha>`, because the repository comes from the document's connection.
+- The formatted patch is cached in R2 under `github/repoId/sha`, together with its state. The response is the patch text with a `Prddd-Patch` state header.
+
+This diagram shows one patch request on the hosted app:
+
+```mermaid
+sequenceDiagram
+  participant V as Code view
+  participant W as Worker
+  participant D as D1
+  participant C as R2 cache
+  participant G as GitHub API
+  V->>W: GET /api/documents/:id/commits/:sha
+  W->>D: facts, connection, repo visibility, rate budget
+  alt visibility older than five minutes
+    W->>G: GET /repos/owner/repo
+    G-->>W: id and private
+    W->>D: store visibility and checked_at
+  end
+  W->>C: get github/repoId/sha
+  alt cache miss
+    W->>G: GET commit JSON and diff
+    G-->>W: commit and unified diff
+    W->>C: put formatted patch and its state
+  end
+  W-->>V: patch text with Prddd-Patch state
+```
+
+Left out: a range route, and the display of the states, which belongs to the code view.
+
+Tests: a cache hit makes no GitHub call. A miss fetches, stores and returns the patch. A commit that is not allowed, a private repository, a non-GitHub host and an exhausted rate budget each give their own `Prddd-Patch` state.
+
+#### Patch route {#spec.hosted-launch.public-code-from-github.patch-route}
+
+- Implements: `prd.code-view.github`
+- Files: `apps/hosted/src/http/patches.ts`, `apps/hosted/src/http/pulls.ts`, `apps/hosted/src/github/cache.ts`, `packages/contract/src/hosted/api.ts`, `packages/contract/src/hosted/patch.ts`, `apps/hosted/src/worker.ts`, `apps/hosted/test/patches.test.ts`
+- Depends on: `spec.hosted-launch.github-client`, `spec.hosted-launch.public-code-from-github.code-sharing`, `spec.patch-routes`, `spec.hosted-launch.worker-and-storage`, `spec.hosted-launch.room`
+
+`GET /api/documents/:id/commits/:sha` answers what `GET /api/commits/:sha` answers under `prd serve`. In order:
+
+1. Decode the SHA through `Sha`; a bad one is `400`.
+2. Load facts and decide `document.read`. A denial is the `404` every denied read gets.
+3. Apply `codeAccessOf`. A denial with read access is `403` with `Prddd-Patch: not-shared`.
+4. The commit must be in the room's latest trace snapshot. A SHA that is not is `404 not-found`, so the route never fetches an arbitrary commit of the repository.
+5. Read the connection's remote with `githubRepoOf`. None is `501` with `Prddd-Patch: not-github`.
+6. `repoOf`. Not public is `409` with `Prddd-Patch: not-public`, and the body says the code is no longer public.
+7. Read the cache. On a miss, `patchOf`, and store a `Complete` or `Truncated` result.
+8. Answer with the state below.
+
+The cache. `cache.ts` stores a patch in R2 at `patches/github/<repo id>/<sha>`, with its state in the object's metadata. A commit's patch never changes, so a stored patch is never refreshed. Step 6 runs before every read, so a cached patch of a repository that went private is never served to a new reader. Private patches are never cached, because this route never fetches one. The route's own responses carry `Cache-Control: no-store`, so no shared cache holds one past a visibility change.
+
+States. Every answer is `text/plain` and carries `Prddd-Patch`:
+
+| `Prddd-Patch`    | Status | Body                                                   |
+| ---------------- | ------ | ------------------------------------------------------ |
+| `complete`       | `200`  | The patch                                              |
+| `truncated`      | `200`  | The patch as far as GitHub gave it                     |
+| `oversized`      | `413`  | `GitHub would not send this commit's diff: too large.` |
+| `missing`        | `404`  | `GitHub does not have this commit.`                    |
+| `rate-limited`   | `503`  | `GitHub's rate limit is spent.`, with `Retry-After`    |
+| `unavailable`    | `502`  | `GitHub did not answer (<status>).`                    |
+| `not-public`     | `409`  | `This repository's code is no longer public.`          |
+| `not-shared`     | `403`  | `This PRD does not share its code.`                    |
+| `not-github`     | `501`  | `Code is read only from GitHub.`                       |
+| `not-configured` | `501`  | `Code from GitHub is not configured here.`             |
+
+`patch.ts` in the hosted contract declares the header's values, so the viewer reads them through a schema. The local route sends no header, which the viewer reads as `complete`.
+
+Pull requests. `GET /api/documents/:id/pulls/:task` returns `{ url: string } | null` for the task's branch. It asks `GET /repos/{owner}/{repo}/pulls?head=<owner>:<branch>&state=all` once per five minutes per branch, keeps the answer in D1, and follows the same steps 2, 3, 5 and 6 and the same budget. A spent budget answers `null` with `Retry-After`.
+
+Tests in the Workers pool, with the stub GitHub of the client's tests:
+
+- Signed out, on the seeded public PRD `prddd/prddd` with code sharing on and a public repository, opening a landed task's commit answers `200` `complete` with the patch, after two requests to GitHub. Opening it again answers the same bytes, and the stub records only the visibility check made after five minutes, never the commit or the diff again. (proves prd.code-view.github#v1)
+- A spent budget answers `503` `rate-limited` with `Retry-After` and sends nothing to GitHub. (proves prd.code-view.github#v3)
+- A commit GitHub answers `404` for is `404` `missing`, and a truncated one is `200` `truncated`. (proves prd.code-view.github#v4)
+- After the stub answers the repository as private, a cached patch is refused with `409` `not-public`.
+- A SHA outside the trace is `404` and reaches no stub.
+- An anonymous request with code sharing off is `403` `not-shared`; on a private PRD it is the plain `404`.
+
+### Code view on the hosted app {#spec.hosted-launch.public-code-from-github.code-view-on-the-hosted-app}
+
+- Implements: `prd.code-view.github`
+- Depends on: `spec.hosted-launch.public-code-from-github.patch-route`
+
+The code view on the hosted app: states, labels, links to GitHub and the pull request.
+
+The viewer puts a base before the same path, so the code view builds its requests the same way under `prd serve` and on `prddd.com`. A task's diff is its own commits' patches, one request each. The view shows a pane for each `Prddd-Patch` state: code not shared, private repository, a host other than GitHub, and rate limit reached. Each commit and the task link to GitHub, and the task links to its pull request. The hosted session pane says that sessions are not read this way.
+
+Assumes: `prd.launch.home-prd` puts prddd's own PRD at `prddd.com/prddd/prddd` and syncs it from CI; not planned yet. The tests use a seeded workspace `prddd` with a public PRD `prddd`.
+
+Left out: any change to the Worker route, and reading sessions.
+
+Tests: against the seeded workspace, the view shows a task's diff from its commits' patches, each state shows its pane, and the links point to GitHub and the pull request.
+
+#### Patch requests and results {#spec.hosted-launch.public-code-from-github.patch-requests-and-results}
+
+- Implements: `prd.code-view.github`
+- Files: `apps/viewer/src/source.ts`, `apps/viewer/src/patch-result.ts`, `apps/viewer/src/hosted/api.ts`, `apps/viewer/test/patch-result.test.ts`
+- Depends on: `spec.hosted-launch.public-code-from-github.patch-route`, `spec.hosted-launch.public-code-from-github.repository-in-the-trace`, `spec.hosted-launch.data-sources`, `spec.hosted-launch.whole-plan.reader`, `spec.viewer.code-view`, `spec.viewer.diff-view`, `spec.viewer.detail-code`, `spec.viewer.session-view`, `spec.viewer.deep-links.resolving-a-link`
+
+Requests. `patchPathsOf` still lists `/api/commits/<sha>`, and the model still keys patches by that path. `patchUrlOf(source, path)` in `source.ts` puts the base in front: none for `local`, `/api/documents/<id>` for `hosted`. Link resolution, the diff mount's key and attribution are unchanged.
+
+States. `patchResultOf(response)` in `patch-result.ts` is pure and reads `Prddd-Patch`, `Retry-After` and the body:
+
+```ts
+PatchResult =
+  | { _tag: "Complete"; text: string }
+  | { _tag: "Truncated"; text: string }
+  | { _tag: "Refused"; state: "oversized" | "missing" | "not-public" | "not-shared" | "not-github" | "not-configured"; message: string }
+  | { _tag: "RateLimited"; retryAt: DateTime.Utc }
+  | { _tag: "Unavailable"; message: string }
+```
+
+`ReceivedPatch` carries a `PatchResult`. The hosted client in `hosted/api.ts` requests patches through `patchUrlOf`. The model keeps no rate-limited result, so the next selection asks again.
+
+This section leaves out how results are drawn, GitHub links, the pull request and sessions.
+
+Tests:
+
+- Properties in `patch-result.test.ts`: every response the route can give maps to one result; a `200` without the header is `Complete`; a `truncated` result is never `Complete`.
+
+#### Patch states in the views {#spec.hosted-launch.public-code-from-github.patch-states-in-the-views}
+
+- Implements: `prd.code-view.github`
+- Files: `apps/viewer/src/codeView.ts`, `apps/viewer/src/update.ts`, `apps/viewer/src/view/codeView.ts`, `apps/viewer/src/view/detailView.ts`
+- Depends on: `spec.hosted-launch.public-code-from-github.patch-requests-and-results`
+
+The code view and the detail panel draw each `PatchResult`. A commit whose trace entry has `pushed: false` is not requested; it is `NotPushed` in the view.
+
+- A complete patch draws as today.
+- A truncated patch draws under a banner, `Incomplete: GitHub sent only part of this commit's diff.`, and the tree marks its commit `incomplete`. A whole task with one truncated commit shows the banner over that commit's files.
+- A refused, missing or not-pushed commit draws no diff. Its place in the tree and the pane says why: `Missing: GitHub does not have this commit.`, `Not pushed`, or the route's message. A whole task shows the commits that loaded and lists the others by short SHA and reason above them, so the diff is never drawn as complete.
+- A rate-limited patch says `Code from GitHub is temporarily unavailable. Try again after 14:32.`, in the reader's time zone, with "Try again". The next selection asks again, since the model keeps no rate-limited result.
+- A resolving link whose file is in a commit that did not load gives `patch-unavailable` with that message (see `spec.viewer.deep-links.resolving-a-link`). `update.ts` handles this and the patch results arriving.
+
+This section leaves out GitHub links, the pull request and sessions.
+
+Tests, in a Scene on the seeded public PRD, signed out:
+
+- Opening a task: the code view requests `/api/documents/<id>/commits/<sha>` for each commit and draws the diff. Closing and opening it again makes no second request. (proves prd.code-view.github#v1)
+- A `rate-limited` answer shows `temporarily unavailable` and the time to try again, and no empty diff mount. (proves prd.code-view.github#v3)
+- A `missing` answer shows `Missing` with no diff, and a `truncated` one shows the `Incomplete` banner over its files. (proves prd.code-view.github#v4)
+- A commit with `pushed: false` shows `Not pushed`, no request and no GitHub link.
+
+These Scenes live in `apps/viewer/test/hosted/github-code.scene.test.ts`, which the next section shares for its own scenes.
+
+#### Links to GitHub, pull request and sessions {#spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions}
+
+- Implements: `prd.code-view.github`
+- Files: `apps/viewer/src/github-links.ts`, `apps/viewer/src/view/diffView.ts`, `apps/viewer/src/view/sessionView.ts`, `apps/viewer/test/github-links.test.ts`, `apps/viewer/test/hosted/github-code.scene.test.ts`
+- Depends on: `spec.hosted-launch.public-code-from-github.patch-states-in-the-views`
+
+Links to GitHub. `githubLinksOf(repository, file, hunk, commit)` in `github-links.ts` is pure. With a GitHub `repository` in the trace:
+
+- A file's header links to `https://github.com/<owner>/<repo>/blob/<sha>/<path>`, or to the first parent's blob for a deleted file.
+- A hunk's mark links to the same blob with `#L<start>-L<end>` on its new side, or on the first parent's blob for a hunk that only removes lines.
+- A not-pushed commit has no GitHub link.
+
+The diff mount in `view/diffView.ts` draws these links as it draws the turn marks, from a `data-github` attribute.
+
+The pull request. The task detail and the code view's top bar ask `pulls/<task>` once per task on the hosted app and show "Pull request" when it answers a URL. Under `prd serve` no request is made.
+
+Sessions. On the hosted source no session is fetched. The session pane (`view/sessionView.ts`) and the detail panel's session part say `Sessions are not read on this site.`
+
+Tests:
+
+- Properties in `github-links.test.ts`: a hunk's link names its commit's SHA and lines inside the hunk; a removal-only hunk names the first parent.
+- A Scene in `github-code.scene.test.ts`: a hunk's GitHub link opens `https://github.com/prddd/prddd/blob/<sha>/<path>#L<start>-L<end>` for the commit the diff shows. (proves prd.code-view.github#v2)
+- The session pane on the hosted source shows its message and requests nothing.
 
 ## Refactors {#spec.refactors}
 
