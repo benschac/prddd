@@ -103,13 +103,14 @@ Other sessions work in the same repository at the same time.
   branch is committed. Do not open a pull request with `gh pr create`. When
   `gt submit` refuses, stop and ask the owner; do not touch `main`.
 - One commit per branch, one branch per pull request. A fix after review is a
-  new `gt create` branch on top, not an amend. Never amend a commit you did
-  not make: `git log origin/main..HEAD` shows only yours.
+  new `gt create` branch on top, not an amend. Never amend a commit from
+  another branch: `git log <parent branch>..HEAD` shows your branch's own.
 - Do not run `gt sync` or `gt move`: they restack other sessions' branches,
   and `gt sync --force` resets local `main`. Do not use `git stash`: every
-  worktree shares it. Keep work aside with `git diff > <file>`.
+  worktree shares it. Set work aside in a commit on your own branch.
 - Restack by rebasing (`gt restack`), never by merging `main` or a parent
-  into a branch. `pnpm land` refuses a stack with a merge commit.
+  into a branch, then submit the stack again: `pnpm land` reads the pushed
+  heads. It refuses a stack with a merge commit.
 - `prd` reads `.prddd/` from the main checkout even when it runs in a
   worktree.
 
