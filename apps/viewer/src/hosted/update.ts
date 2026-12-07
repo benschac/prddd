@@ -38,7 +38,7 @@ import { discussionFollowed, discussionUpdated } from "./discussionUpdate.ts";
 import { docLinksFollowed, docLinksUpdated } from "./docLinksUpdate.ts";
 import { isOpenAt } from "./guard.ts";
 import { planSourceFollowed, planSourceUpdated } from "./planSource.ts";
-import { HostedRoute, pathOfRoute, routeOfUrl, workspaceOf, workspaceRoute } from "./route.ts";
+import { HostedRoute, pathOfRoute, routeAt, workspaceOf, workspaceRoute } from "./route.ts";
 import { settingsEntered, settingsUpdated } from "./settingsUpdate.ts";
 import { Dialog, SharingMessage, shutSharing } from "./sharing.ts";
 import { sharingUpdated } from "./sharingUpdate.ts";
@@ -338,7 +338,7 @@ const linkClicked = (model: Model, hosted: HostedModel, request: UrlRequest): Re
   UrlRequest.match(request, {
     External: ({ href }) => ({ commands: [LoadUrl.make({ href })], model }),
     Internal: ({ url }) =>
-      Option.match(routeOfUrl(url), {
+      Option.match(routeAt(url, hosted.maybeHome), {
         onNone: () => ({ commands: [LoadUrl.make({ href: hrefOfUrl(url) })], model }),
         onSome: (route) => opened(model, hosted, Option.some(route), "push"),
       }),
@@ -687,7 +687,9 @@ export const hostedUpdate = (model: Model, hosted: HostedModel, message: Message
 const hostedStep = (model: Model, hosted: HostedModel, message: Message): Return =>
   Match.value(message).pipe(
     Match.tag("Hosted", ({ message: fact }) => factUpdated(model, hosted, fact)),
-    Match.tag("ChangedUrl", ({ url }) => addressChanged(model, hosted, routeOfUrl(url))),
+    Match.tag("ChangedUrl", ({ url }) =>
+      addressChanged(model, hosted, routeAt(url, hosted.maybeHome)),
+    ),
     Match.tag("ClickedLink", ({ request }) => linkClicked(model, hosted, request)),
     // Escape shuts the sharing dialog while it is open, and the switcher otherwise.
     Match.tag("PressedEscape", () =>

@@ -184,6 +184,7 @@ const gettingDocuments = (document: string): HostedModel => ({
     maybeSeq: Option.none(),
   }),
   maybeCallbackError: Option.none(),
+  maybeHome: Option.none(),
   maybeLast: Option.none(),
   maybeRoute: Option.none(),
   planSource: NO_PLAN_SOURCE,

@@ -9,7 +9,7 @@ import { Account, type HostedModel } from "./hosted/model.ts";
 import { NO_DISCUSSION } from "./hosted/discussion.ts";
 import { NO_DOC_LINKS } from "./hosted/docLinks.ts";
 import { NO_PLAN_SOURCE } from "./hosted/plan.ts";
-import { HostedRoute, callbackErrorOf, routeOfUrl } from "./hosted/route.ts";
+import { HostedRoute, callbackErrorOf, homeRouteOf, routeAt } from "./hosted/route.ts";
 import { NO_BILLING } from "./hosted/billing.ts";
 import { NO_SETTINGS } from "./hosted/settings.ts";
 import { NO_SHARING } from "./hosted/sharing.ts";
@@ -24,34 +24,41 @@ import { NO_SEARCH } from "./search.ts";
 import type { Return } from "./update.ts";
 import { type Url } from "./url.ts";
 
-/** The hosted build at an address: nobody known yet, on the screen the address names. */
-export const hostedAt = (url?: Url): HostedModel => ({
-  account: Account.Checking(),
-  discussion: NO_DISCUSSION,
-  docLinks: NO_DOC_LINKS,
-  documents: NO_DOCUMENTS,
-  editor: NO_EDITOR,
-  history: NO_HISTORY,
-  live: NO_LIVE,
-  maybeCallbackError: Option.flatMap(Option.fromUndefinedOr(url), callbackErrorOf),
-  maybeLast: Option.none(),
-  maybeRoute: Option.match(Option.fromUndefinedOr(url), {
-    onNone: () => Option.some(HostedRoute.Home()),
-    onSome: routeOfUrl,
-  }),
-  planSource: NO_PLAN_SOURCE,
-  billing: NO_BILLING,
-  settings: NO_SETTINGS,
-  sharing: NO_SHARING,
-});
+/**
+ * The hosted build at an address: nobody known yet, on the screen the address names. `home` is the
+ * page's home marker, which makes `/` that PRD's reader.
+ */
+export const hostedAt = (url?: Url, home?: string): HostedModel => {
+  const maybeHome = Option.flatMap(Option.fromUndefinedOr(home), homeRouteOf);
+  return {
+    account: Account.Checking(),
+    discussion: NO_DISCUSSION,
+    docLinks: NO_DOC_LINKS,
+    documents: NO_DOCUMENTS,
+    editor: NO_EDITOR,
+    history: NO_HISTORY,
+    live: NO_LIVE,
+    maybeCallbackError: Option.flatMap(Option.fromUndefinedOr(url), callbackErrorOf),
+    maybeLast: Option.none(),
+    maybeHome,
+    maybeRoute: Option.match(Option.fromUndefinedOr(url), {
+      onNone: () => Option.some(HostedRoute.Home()),
+      onSome: (address) => routeAt(address, maybeHome),
+    }),
+    planSource: NO_PLAN_SOURCE,
+    billing: NO_BILLING,
+    settings: NO_SETTINGS,
+    sharing: NO_SHARING,
+  };
+};
 
 /**
  * The viewer as it starts at an address. A link in the address waits for the first trace, which
  * opens it; a path that is not a link opens nothing, under the notice that says why. With no address, as in a test, it starts at `/`.
  * The hosted build has no trace to open a link in: it asks who is signed in, and its address is a
- * route (`hosted/route.ts`).
+ * route (`hosted/route.ts`), and `home` is the PRD its `/` shows.
  */
-export const init = (url?: Url): Return => {
+export const init = (url?: Url, home?: string): Return => {
   const source = currentSource();
   const isHosted = source.kind === "hosted";
   const opened = Option.match(Option.fromUndefinedOr(url), {
@@ -88,7 +95,7 @@ export const init = (url?: Url): Return => {
         },
       ),
       maybeHovered: Option.none(),
-      maybeHosted: isHosted ? Option.some(hostedAt(url)) : Option.none(),
+      maybeHosted: isHosted ? Option.some(hostedAt(url, home)) : Option.none(),
       maybeMeasuredWires: Option.none(),
       patches: {},
       sessions: {},

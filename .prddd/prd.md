@@ -77,11 +77,11 @@ Done when:
 
 This follows workspace names and addresses and is left for later.
 
-- prddd is built with prddd, and its own PRD is where that shows: an ordinary public PRD in the `prddd` team workspace, at `prddd.com/prddd/prddd`. Nothing about it is special-cased. The one thing particular to it is that a signed-out visitor to `prddd.com` lands on it, so the front page is the product in use on itself. On every push to this repository's `main`, CI runs `prd connect sync`, as any team's CI could, so its text, plan and task statuses match `main` with no manual step.
+- prddd is built with prddd, and its own PRD is where that shows: an ordinary public PRD in the `prddd` team workspace, at `prddd.com/prddd/prddd`. Nothing about it is special-cased. The one thing particular to it is that a signed-out visitor to `prddd.com` reads it at `prddd.com` itself, with no redirect, so the front page is the product in use on itself. On every push to this repository's `main`, CI runs `prd connect sync`, as any team's CI could, so its text, plan and task statuses match `main` with no manual step.
 - There is no separate demo. The viewer's demo build, which showed the same PRD from files bundled at build time, retires when the hosted app takes `prddd.com`, and `www.prddd.com` redirects to `prddd.com`. Docs pages that show the viewer embed the hosted reader on a public PRD. Until the hosted app reads code from GitHub (see `prd.code-view.github`), a reader of prddd's PRD sees its plan and statuses without code.
   Done when:
 
-- Signed out, opening `prddd.com` shows prddd's own PRD at `prddd.com/prddd/prddd`, and after a push to `main` lands a task, reloading it shows that task landed without anyone syncing by hand. {#prd.launch.home-prd#v1}
+- Signed out, opening `prddd.com` shows prddd's own PRD with the address still `prddd.com`, and after a push to `main` lands a task, reloading it shows that task landed without anyone syncing by hand. {#prd.launch.home-prd#v1}
 
 ### The whole plan on the hosted PRD {#prd.launch.whole-plan}
 

@@ -2,18 +2,67 @@ import { env } from "cloudflare:workers";
 import { it, expect } from "@effect/vitest";
 import { Effect, Option, Schema, Struct } from "effect";
 
-import { homeOf } from "../src/config.ts";
-import { address, migrate, origin, send, signIn, webOver } from "./hosted-fixture.ts";
+import { Document } from "@prddd/contract/hosted";
 
-// `/` with PRDDD_HOME set sends a signed-out visitor there (prd.launch.home-prd). The pool's own
+import { homeOf } from "../src/config.ts";
+import { homeMeta } from "../src/http/home.ts";
+import {
+  address,
+  answerOf,
+  migrate,
+  origin,
+  post,
+  send,
+  signIn,
+  webOver,
+} from "./hosted-fixture.ts";
+
+// `/` with PRDDD_HOME set shows a signed-out visitor the home (prd.launch.home-prd). The pool's own
 // bindings set no home, so the other tests' `/` stays the viewer's page.
-const home = "/w/w_home/d/doc_home-prddd";
+const home = "/explore";
+const handlerFor = (path: string) => webOver(Struct.assign(env, { PRDDD_HOME: path })).handler;
 const withHome = webOver(Struct.assign(env, { PRDDD_HOME: home }));
 const get = (path: string, headers: Record<string, string> = {}) =>
   Effect.promise(() => withHome.handler(new Request(`${origin}${path}`, { headers })));
 const page = "the fixture viewer page";
 
-it.effect("a signed-out visitor to / is sent to the home, and is never served a cached copy", () =>
+it.effect(
+  "a signed-out visitor's / is the home PRD's own page, at /, marked for the viewer and never cached",
+  () =>
+    Effect.gen(function* () {
+      yield* migrate;
+      const owner = yield* signIn(address("home-prd"));
+      const created = yield* post(
+        `/api/workspaces/${owner.workspaceId}/documents`,
+        { clientId: "home", markdown: "# Home\n\nThe PRD the front page shows.\n", title: "Home" },
+        owner.cookie,
+      ).pipe(Effect.flatMap(answerOf(Document)));
+      const id = created.body.id;
+      const publicBody = yield* Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown))({
+        acknowledged: true,
+        visibility: "public",
+      }).pipe(Effect.orDie);
+      yield* Effect.promise(() =>
+        withHome.handler(
+          new Request(`${origin}/api/documents/${id}/visibility`, {
+            body: publicBody,
+            headers: { "content-type": "application/json", cookie: owner.cookie, origin },
+            method: "PATCH",
+          }),
+        ),
+      );
+      const path = `/w/${owner.workspaceId}/d/${id}-home`;
+      const response = yield* Effect.promise(() => handlerFor(path)(new Request(`${origin}/`)));
+      expect(response.status).toBe(200);
+      expect(response.headers.get("location")).toBeNull();
+      expect(response.headers.get("cache-control")).toBe("no-store");
+      const body = yield* Effect.promise(() => response.text());
+      expect(body).toContain(homeMeta(path));
+      expect(body).toContain("The PRD the front page shows.");
+    }),
+);
+
+it.effect("a home that is not a PRD's address is a redirect, never served a cached copy", () =>
   Effect.gen(function* () {
     yield* migrate;
     const response = yield* get("/");

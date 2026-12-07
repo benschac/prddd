@@ -116,6 +116,8 @@ export const HostedModel = Schema.Struct({
   maybeCallbackError: Schema.Option(Schema.String),
   /** The workspace the person opened last, which `/` goes back to: what the browser kept, then each one they open. */
   maybeLast: Schema.Option(Schema.String),
+  /** The reader `/` shows a signed-out visitor, as the page's home marker names it (`routeAt`). */
+  maybeHome: Schema.Option(HostedRoute),
   maybeRoute: Schema.Option(HostedRoute),
   /** The plan's source revision and approvals for the PRD the reader shows (`planSource.ts`). */
   planSource: PlanSource,

@@ -17,10 +17,18 @@ const root = Option.getOrThrowWith(
   () => new Error("The page has no #root to mount the viewer in"),
 );
 
+// The hosted `/` a signed-out visitor is served names the PRD it shows (`apps/hosted/src/http/home.ts`).
+const maybeHome = Option.flatMap(
+  Option.fromNullOr(document.querySelector('meta[name="prddd-home"]')),
+  (meta) => Option.fromNullOr(meta.getAttribute("content")),
+);
+
 // The viewer mounts for as long as the Layer is built. It owns the address, so it opens at the
 // page's URL and needs no Router; its subscriptions listen to this page.
 Layer.launch(
-  BrowserHost.mount(Viewer, { maybeUrl: urlFromString(window.location.href) }, root).pipe(
-    Layer.provide(Layer.succeed(InPage, true)),
-  ),
+  BrowserHost.mount(
+    Viewer,
+    { maybeUrl: urlFromString(window.location.href), maybeHome },
+    root,
+  ).pipe(Layer.provide(Layer.succeed(InPage, true))),
 ).pipe(Effect.runFork);

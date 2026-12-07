@@ -36,6 +36,22 @@ export const routeOfUrl = (url: Url): Option.Option<HostedRoute> =>
   HostedRoute.parse(hrefOfUrl(url));
 
 /**
+ * The reader a page's home marker names (`<meta name="prddd-home">`, which the Worker writes on the
+ * `/` it serves a signed-out visitor); none for a marker that is not a PRD's reader address.
+ */
+export const homeRouteOf = (path: string): Option.Option<HostedRoute> =>
+  Option.filter(HostedRoute.parse(path), HostedRoute.guards.Reader);
+
+/** The route an address names, where `/` is the home's reader when the page has one. */
+export const routeAt = (
+  url: Url,
+  maybeHome: Option.Option<HostedRoute>,
+): Option.Option<HostedRoute> =>
+  Option.map(routeOfUrl(url), (route) =>
+    HostedRoute.guards.Home(route) ? Option.getOrElse(maybeHome, () => route) : route,
+  );
+
+/**
  * What Better Auth reports when it sends the browser back after a sign-in that did not work: the
  * `error` in the address, such as `INVALID_TOKEN` for an email link that was used or has expired.
  */
