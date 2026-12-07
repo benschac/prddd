@@ -130,11 +130,13 @@ it.effect("asks about a repository once within five minutes and again after", ()
     yield* fresh;
     const stub = stubGitHub(answers);
     yield* Effect.gen(function* () {
-      const first = yield* repoOf("octocat", "hello-world");
+      const first = yield* repoOf("octocat", "Hello-World");
       expect(first.public).toBe(true);
       expect(first.repoId).toEqual(Option.some(1296269));
+      const [asked] = yield* Ref.get(stub.sent);
+      expect(asked?.url).toBe("https://api.github.com/repos/octocat/hello-world");
       yield* TestClock.adjust("299 seconds");
-      yield* repoOf("octocat", "Hello-World");
+      yield* repoOf("octocat", "hello-world");
       const within = yield* Ref.get(stub.sent);
       expect(within).toHaveLength(1);
       yield* TestClock.adjust("2 seconds");
