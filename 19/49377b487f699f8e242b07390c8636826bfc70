@@ -1,0 +1,21 @@
+apps/hosted/test/github-client.test.ts
+  s_152e5b7743a51c::t_36ad31d31a741b 139
+  s_152e5b7743a51c::t_40774c00dcbc98 133
+  s_152e5b7743a51c::t_76d85e023794db 136-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1949377b487f699f8e242b07390c8636826bfc70",
+  "prompts": {},
+  "sessions": {
+    "s_152e5b7743a51c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e3a99bef-6659-4fab-9ced-cfe6786ceb03",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
