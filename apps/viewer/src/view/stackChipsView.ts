@@ -297,6 +297,7 @@ const stackView = (
   maybeLinkFocus: Option.Option<Focus>,
   maybeCopiedLink: Option.Option<string>,
   notes: Notes,
+  canCopyLink: boolean,
 ) => {
   const { stack } = box;
   // A link focused this box, by its stack or by its finished trunk. The box is outlined either
@@ -381,7 +382,7 @@ const stackView = (
         ),
       ),
       h.div.class("label").attr("data-stack-label", "").children(`${stack.number}`),
-      stackCopyView(h, box, maybeCopiedLink),
+      canCopyLink && stackCopyView(h, box, maybeCopiedLink),
     );
 };
 
@@ -464,6 +465,8 @@ export const stackChipsView = (
   maybeCopiedLink: Option.Option<string>,
   maybeTaskChain: Option.Option<TaskChain> = Option.none(),
   notes: Notes = NO_NOTES,
+  /** Whether a link opens what it names here: the hosted app's addresses do not open a step yet. */
+  canCopyLink = true,
 ) => {
   const current = currentTasksOf(trace, maybeCurrent);
   const maybeChain = hoverChainOf(trace, maybeHovered);
@@ -511,6 +514,7 @@ export const stackChipsView = (
                     maybeLinkFocus,
                     maybeCopiedLink,
                     notes,
+                    canCopyLink,
                   ),
                 ),
               ),

@@ -1,7 +1,8 @@
 import { SectionId, type PrdSectionId, type Trace, type TraceTask } from "@prddd/contract";
 import type { Html } from "@effect/ui/html";
-import { Array, Option, String } from "effect";
+import { Array, Match, Option, String } from "effect";
 
+import { LOCAL_CODE, commitCountOf, type CodeAccess } from "../codeAccess.ts";
 import { styleText } from "../effect-ui/attributes.ts";
 import { disclosureView } from "../effect-ui/controls.ts";
 import { Message } from "../message.ts";
@@ -48,8 +49,18 @@ const tasksCellView = (h: Html.H<Message>, tasks: ReadonlyArray<TraceTask>) =>
         ),
   });
 
-/** A task's evidence: a button per commit that opens it in the code view, or why there is none. */
-const taskEvidenceView = (h: Html.H<Message>, task: TraceTask) =>
+/** A commit listed where it cannot be opened: its short SHA and subject. */
+const commitTextView = (h: Html.H<Message>, commit: TraceTask["commits"][number]) =>
+  h.li
+    .attr("data-ledger-commit", commit.sha)
+    .children(tagView(h, "sha", String.slice(0, 8)(commit.sha)), h.span.children(commit.subject));
+
+/**
+ * A task's evidence: a button per commit that opens it in the code view, or why there is none.
+ * Where there is no code to open the commits are listed, or counted when the plan carries only
+ * their count.
+ */
+const taskEvidenceView = (h: Html.H<Message>, task: TraceTask, code: CodeAccess) =>
   h.li.class("ledger-evidence-task").children(
     h.button
       .attr("type", "button")
@@ -59,32 +70,49 @@ const taskEvidenceView = (h: Html.H<Message>, task: TraceTask) =>
       .children(tagView(h, "task", task.id), h.span.children(task.title)),
     Array.match(task.commits, {
       onEmpty: () =>
-        h.p.class("ledger-none").children(`No commit yet: ${statusWordOf(task.status)}.`),
-      onNonEmpty: (commits) =>
-        h.ul.class("ledger-commits").children(
-          Array.map(commits, (commit) =>
-            h.li.children(
-              h.button
-                .attr("type", "button")
-                .class("ledger-link")
-                .attr("data-ledger-commit", commit.sha)
-                .attr("aria-label", `Open commit ${String.slice(0, 8)(commit.sha)} of ${task.id}`)
-                .on(
-                  "click",
-                  Message.ClickedOpenCode({ id: task.id, maybeSha: Option.some(commit.sha) }),
-                )
-                .children(
-                  tagView(h, "sha", String.slice(0, 8)(commit.sha)),
-                  h.span.children(commit.subject),
-                ),
-            ),
+        Match.value(commitCountOf(code.counted, task)).pipe(
+          Match.when(0, () =>
+            h.p.class("ledger-none").children(`No commit yet: ${statusWordOf(task.status)}.`),
+          ),
+          Match.orElse((count) =>
+            h.p
+              .class("ledger-none")
+              .attr("data-ledger-commit-count", `${count}`)
+              .children(`${count} ${count === 1 ? "commit" : "commits"}`),
           ),
         ),
+      onNonEmpty: (commits) =>
+        code.isCodeAvailable
+          ? h.ul.class("ledger-commits").children(
+              Array.map(commits, (commit) =>
+                h.li.children(
+                  h.button
+                    .attr("type", "button")
+                    .class("ledger-link")
+                    .attr("data-ledger-commit", commit.sha)
+                    .attr(
+                      "aria-label",
+                      `Open commit ${String.slice(0, 8)(commit.sha)} of ${task.id}`,
+                    )
+                    .on(
+                      "click",
+                      Message.ClickedOpenCode({ id: task.id, maybeSha: Option.some(commit.sha) }),
+                    )
+                    .children(
+                      tagView(h, "sha", String.slice(0, 8)(commit.sha)),
+                      h.span.children(commit.subject),
+                    ),
+                ),
+              ),
+            )
+          : h.ul
+              .class("ledger-commits")
+              .children(Array.map(commits, (commit) => commitTextView(h, commit))),
     }),
   );
 
 /** An open row's detail: the requirement its work implements, the spec's summary and the commits. */
-const rowDetailView = (h: Html.H<Message>, trace: Trace, row: LedgerRow) =>
+const rowDetailView = (h: Html.H<Message>, trace: Trace, row: LedgerRow, code: CodeAccess) =>
   h.div.class("ledger-detail-body").children(
     h.section.children(
       labelView(h, "Source requirement"),
@@ -119,13 +147,19 @@ const rowDetailView = (h: Html.H<Message>, trace: Trace, row: LedgerRow) =>
         onNonEmpty: (tasks) =>
           h.ul
             .class("ledger-evidence")
-            .children(Array.map(tasks, (task) => taskEvidenceView(h, task))),
+            .children(Array.map(tasks, (task) => taskEvidenceView(h, task, code))),
       }),
     ),
   );
 
 /** A row and, while it is open, the row under it with its detail. */
-const rowView = (h: Html.H<Message>, trace: Trace, row: LedgerRow, isOpen: boolean) =>
+const rowView = (
+  h: Html.H<Message>,
+  trace: Trace,
+  row: LedgerRow,
+  isOpen: boolean,
+  code: CodeAccess,
+) =>
   disclosureView(h, {
     id: `ledger-${row.key}`,
     isOpen,
@@ -154,7 +188,7 @@ const rowView = (h: Html.H<Message>, trace: Trace, row: LedgerRow, isOpen: boole
         ),
       isOpen &&
         panel(h.tr.class("ledger-detail").attr("data-ledger-detail", row.key)).children(
-          h.td.attr("colspan", "4").children(rowDetailView(h, trace, row)),
+          h.td.attr("colspan", "4").children(rowDetailView(h, trace, row, code)),
         ),
     ],
   });
@@ -182,6 +216,7 @@ const sectionLedgerView = (
   id: PrdSectionId,
   filter: LedgerFilter,
   maybeRow: Option.Option<string>,
+  code: CodeAccess,
 ) => {
   const ledger = ledgerOf(trace, id);
   const rows = filteredRows(ledger.rows, filter);
@@ -246,7 +281,7 @@ const sectionLedgerView = (
                 ],
                 onNonEmpty: (shown) =>
                   Array.flatMap(shown, (row) =>
-                    rowView(h, trace, row, Option.contains(maybeRow, row.key)),
+                    rowView(h, trace, row, Option.contains(maybeRow, row.key), code),
                   ),
               }),
             ),
@@ -267,6 +302,7 @@ export const ledgerView = (
   maybeCurrent: Option.Option<PrdSectionId>,
   filter: LedgerFilter,
   maybeRow: Option.Option<string>,
+  code: CodeAccess = LOCAL_CODE,
 ) =>
   h.section
     .class("ledger")
@@ -277,6 +313,6 @@ export const ledgerView = (
         onNone: () => [
           h.p.class("ledger-empty").children("Choose a section to see its implementation work."),
         ],
-        onSome: (id) => sectionLedgerView(h, trace, id, filter, maybeRow),
+        onSome: (id) => sectionLedgerView(h, trace, id, filter, maybeRow, code),
       }),
     );

@@ -1,7 +1,12 @@
 import { slugOfTitle } from "@prddd/core/document-title";
 import type { Section, Trace, TraceSection, TraceTask } from "@prddd/contract";
-import { Slug, TaskUsage } from "@prddd/contract";
-import type { PublicTask, PublicTrace, SharedTrace } from "@prddd/contract/hosted";
+import { Slug, StatusEvent, TaskUsage } from "@prddd/contract";
+import {
+  PublicEvent,
+  type PublicTask,
+  type PublicTrace,
+  type SharedTrace,
+} from "@prddd/contract/hosted";
 import { assignSectionIds } from "@prddd/core/section-ids";
 import { sectionsOf } from "@prddd/core/sections";
 import { Array, Option, Schema, String, Struct, pipe } from "effect";
@@ -88,13 +93,20 @@ const sharedTaskOf = (task: (typeof SharedTrace.Type)["tasks"][number]): TraceTa
  * A public task as the reader's task. Its commits are a count, and its files, worktree, events and
  * statements are not sent, so each is empty: the reader shows none of them, and no code.
  */
+/**
+ * A public event as the trace holds one: what it permits, decoded as an event that names no actor,
+ * which the schema reads as the orchestrator's. The reader of a public plan shows no actor.
+ */
+const statusEventOf = (event: PublicEvent): Option.Option<StatusEvent> =>
+  Schema.decodeOption(StatusEvent)(Schema.encodeSync(PublicEvent)(event));
+
 const publicTaskOf = (task: PublicTask): TraceTask => ({
   attempts: [],
   branch: task.branch,
   canStart: false,
   commits: [],
   dependsOn: task.dependsOn,
-  events: [],
+  events: Array.getSomes(Array.map(task.events, statusEventOf)),
   files: [],
   gate: task.gate,
   humanGate: task.humanGate,

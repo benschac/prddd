@@ -1,6 +1,6 @@
 import type { Trace } from "@prddd/contract";
 import type { Html } from "@effect/ui/html";
-import { Array, String } from "effect";
+import { Array, Option, String } from "effect";
 
 import { switchView } from "../effect-ui/controls.ts";
 import { styleText } from "../effect-ui/attributes.ts";
@@ -92,7 +92,8 @@ export const topBarView = (h: Html.H<Message>, trace: Trace, model: Model, prese
     .children(
       brandView(h),
       h.span.attr("data-feature", "").children(trace.feature),
-      searchView(h, model.search),
+      // The hosted build draws no command menu for the search to open yet.
+      Option.isNone(model.maybeHosted) && searchView(h, model.search),
       layoutControlsView(h, model.layout),
       model.layout === "stacks" &&
         switchView(h, {

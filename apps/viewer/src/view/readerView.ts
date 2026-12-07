@@ -20,6 +20,8 @@ import { NO_RESOLVED, type DocLinkTarget } from "../hosted/docLinks.ts";
 import { NO_DISCUSSION_VIEW, type DiscussionView } from "../hosted/discussion.ts";
 import { isCommentNode, planNodeOf } from "../detail.ts";
 import { NO_APPROVALS, approvalsViewOf } from "../hosted/view/planSourceView.ts";
+import { codeAccessOf } from "../hosted/planSource.ts";
+import type { CodeAccess } from "../codeAccess.ts";
 import { detailView } from "./detailView.ts";
 import { evidenceView } from "./evidenceView.ts";
 import { ledgerView } from "./ledgerView.ts";
@@ -206,7 +208,7 @@ const prdOnlyReaderView = (
         model.patches,
         model.sessions,
         model.diffStyle,
-        { maybeCopied: Option.none(), trailPaths: [] },
+        { canCopyLink: false, maybeCopied: Option.none(), trailPaths: [] },
         undefined,
         model.isCostOpen,
         notesFor(trace, model),
@@ -253,6 +255,7 @@ const readingView = (
   model: Model,
   maybeCurrent: Option.Option<PrdSectionId>,
   prdPane: View.Content<Message>,
+  code: CodeAccess,
 ) => {
   const isLedger = model.layout === "ledger";
   return h.div
@@ -266,7 +269,7 @@ const readingView = (
           .attr("data-reading-doc", "")
           .attr("inert", isLedger ? "" : undefined)
           .attr("aria-hidden", isLedger ? "true" : undefined)
-          .children(prdPane, evidenceView(h, trace, maybeCurrent)),
+          .children(prdPane, evidenceView(h, trace, maybeCurrent, code)),
         isLedger &&
           ledgerView(
             h,
@@ -274,6 +277,7 @@ const readingView = (
             maybeCurrent,
             model.reader.ledgerFilter,
             model.reader.maybeLedgerRow,
+            code,
           ),
       ),
     );
@@ -293,6 +297,9 @@ const plannedReaderView = (
   discussion: DiscussionView,
 ) => {
   const copiedLink = copiedLinkOf(model.clipboard);
+  // The hosted build has no source for patches, and its addresses do not open a step yet.
+  const code = codeAccessOf(model);
+  const canCopyLink = Option.isNone(model.maybeHosted);
   const active = activeNodeOf(model.search);
   const results = resultsOf(model.search);
   const previewed = previewedNodeOf(model);
@@ -341,6 +348,7 @@ const plannedReaderView = (
     model.openedNotes,
     discussion.threads,
     discussion.canComment,
+    canCopyLink,
   );
   return h.div
     .class("reader")
@@ -420,6 +428,7 @@ const plannedReaderView = (
                 isSelectionOverLimit,
                 notes,
                 model.openedNotes,
+                canCopyLink,
               ),
               dividerView(h, "spec", model.widths),
               stackChipsView(
@@ -438,6 +447,7 @@ const plannedReaderView = (
                 copiedLink,
                 maybeTaskChain,
                 notes,
+                canCopyLink,
               ),
               dividerView(h, "stacks", model.widths),
               wiresView(
@@ -450,7 +460,7 @@ const plannedReaderView = (
                 maybeTaskChain,
               ),
             )
-        : readingView(h, trace, model, maybeCurrent, prdPane),
+        : readingView(h, trace, model, maybeCurrent, prdPane, code),
       Array.match(model.detail, {
         onEmpty: () => null,
         onNonEmpty: (trail) =>
@@ -463,6 +473,7 @@ const plannedReaderView = (
             model.sessions,
             model.diffStyle,
             {
+              canCopyLink,
               maybeCopied: copiedLink,
               trailPaths: Array.map(trail, (_, index) => pathOfLink(trailLinkOf(model, index))),
             },
@@ -473,8 +484,7 @@ const plannedReaderView = (
             model.isCostOpen,
             notes,
             Option.getOrUndefined(discussion.maybeThreadsOf),
-            // The hosted build has no source for patches or sessions yet.
-            Option.isNone(model.maybeHosted),
+            code,
           ),
       }),
     );
