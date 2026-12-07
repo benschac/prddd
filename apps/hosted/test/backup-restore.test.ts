@@ -715,6 +715,7 @@ const notBackedUp: Record<string, string> = {
   admin_restore_claim: "a restore's own lock",
   admin_restore_runs: "a restore's own runs",
   github_repos: "a cache of what GitHub said about a repository, asked again after five minutes",
+  github_budget: "GitHub's rate limit as last reported, learned again from GitHub's next answer",
   effect_sql_migrations: "the room's record of applied migrations; the room applies its own",
   admin_import: "the room's record of the import that filled it",
   admin_import_rows: "a room import's own staging",
