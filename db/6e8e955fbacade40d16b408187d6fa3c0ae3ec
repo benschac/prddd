@@ -1,0 +1,24 @@
+.prddd/prd.md
+  s_81d3b818d5fdee::t_9253f576bf1079 1516
+  s_81d3b818d5fdee::t_903f76479315d7 1508
+  s_81d3b818d5fdee::t_55c79635f946a0 1518-1521
+  s_81d3b818d5fdee::t_2d7c6053af5131 1517
+apps/viewer/src/demo-trace.json
+  s_81d3b818d5fdee::t_9594b70baf529a 353,2063,2079,2095,2111,2127,2143,2159,2175,2191,2207,2223,2239,2255,2271,2287,2303,2319,2335,2351,2367,2383,2399,2415,2431,2447,2463,2479,2495,2511,2527,2543,2559,2575,2591,2607,2753,3829-3846,3851,3860,3869,3878,3887,3896,3905,3914,3923,3932,3941,3950,3959,3968,3977,29717,29853,29976,30080
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "db6e8e955fbacade40d16b408187d6fa3c0ae3ec",
+  "prompts": {},
+  "sessions": {
+    "s_81d3b818d5fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50d335ac-3737-4b5f-a56d-beb3800d495a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
