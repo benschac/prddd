@@ -1,0 +1,23 @@
+apps/hosted/src/config.ts
+  s_81d3b818d5fdee::t_eae1f3ee34c96d 78
+apps/hosted/src/http/home.ts
+  s_81d3b818d5fdee::t_5129ead89bc28d 1-2,14-17,26-27,33-34,40
+apps/hosted/test/home.test.ts
+  s_81d3b818d5fdee::t_0023fe32622025 26-38,45-46,73-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ac36f25bd0939ab8f5776e4d092251d8a141b8e7",
+  "prompts": {},
+  "sessions": {
+    "s_81d3b818d5fdee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "50d335ac-3737-4b5f-a56d-beb3800d495a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
