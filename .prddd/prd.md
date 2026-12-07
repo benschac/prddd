@@ -1517,7 +1517,7 @@ This section is written ahead of its spec on purpose. It is the first section `p
 
 Done when:
 
-- Opening `prddd.com/docs/hosted-getting-started/` lands on `docs.prddd.com/hosted-getting-started/`, and no CLI message, hosted screen, agent file or file in this repository links to `prddd.com/docs`. {#prd.docs#v1}
+- A request to `https://prddd.com/docs/hosted-getting-started/` returns an HTTP redirect whose `Location` is `https://docs.prddd.com/hosted-getting-started/`, and no CLI message, hosted screen, agent file or file in this repository links to `prddd.com/docs`. {#prd.docs#v1}
 - Each design note that was under `docs/` is a page on `docs.prddd.com`, and the hosted getting-started page says that `prd connect` connects a repository that already has `.prddd/prd.md` only after that PRD is imported into the hosted workspace. {#prd.docs#v2}
 
 ## Implementation in Effect {#prd.implementation-in-effect}
