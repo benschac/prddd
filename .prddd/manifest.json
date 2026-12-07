@@ -3,7 +3,7 @@
   "feature": "prddd-mvp",
   "baseBranch": "main",
   "source": {
-    "prd": "529060dd0aa94157b1cd3f12b58bbf70f3c89ddcf1b3f47e7f744344d1901eca"
+    "prd": "4921a33484bf5d07cfaaeb6b2cfd355c8ba3b3b0e3f1808072c8151612100ad7"
   },
   "tasks": [
     {
@@ -7610,6 +7610,403 @@
         "reasons": []
       },
       "category": "docs"
+    },
+    {
+      "id": "t335",
+      "title": "Add the GitHubCode client with OAuth app credentials and the visibility check",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": [
+        "spec.hosted-launch.public-code-from-github.github-client-credentials-and-visibility"
+      ],
+      "files": [
+        "apps/hosted/src/github/client.ts",
+        "apps/hosted/src/github/visibility.ts",
+        "apps/hosted/src/d1/migrations/",
+        "apps/hosted/src/config.ts",
+        "apps/hosted/alchemy.run.ts",
+        "apps/hosted/test/github-client.test.ts",
+        "apps/hosted/test/fixtures/github/"
+      ],
+      "branch": "prddd-mvp/335-add-the-githubcode-client-with-oauth-app-credentials-and-the-visibility-check",
+      "parent": null,
+      "dependsOn": ["t194", "t197", "t230"],
+      "worktree": "wt-98",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": true,
+        "reasons": ["path:**/migrations/**"]
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t336",
+      "title": "Share one GitHub rate budget across every Worker request",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.github-client-rate-budget"],
+      "files": [
+        "apps/hosted/src/github/budget.ts",
+        "apps/hosted/src/github/client.ts",
+        "apps/hosted/src/d1/migrations/",
+        "apps/hosted/test/github-client.test.ts",
+        "apps/hosted/test/fixtures/github/"
+      ],
+      "branch": "prddd-mvp/336-share-one-github-rate-budget-across-every-worker-request",
+      "parent": "t335",
+      "dependsOn": ["t335"],
+      "worktree": "wt-98",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["path:**/migrations/**"]
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t337",
+      "title": "Add the code-sharing flag with codeAccessOf and the connection route",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.code-sharing"],
+      "files": [
+        "apps/hosted/src/d1/migrations/",
+        "apps/hosted/src/http/connection.ts",
+        "apps/hosted/src/code-access.ts",
+        "packages/contract/src/hosted/api.ts",
+        "packages/cli/src/commands/connect.ts",
+        "apps/hosted/test/code-sharing.test.ts"
+      ],
+      "branch": "prddd-mvp/337-add-the-code-sharing-flag-with-codeaccessof-and-the-connection-route",
+      "parent": null,
+      "dependsOn": ["t196", "t198", "t227"],
+      "worktree": "wt-57",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["path:**/migrations/**"]
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t338",
+      "title": "Add the D1 migration for cached pull request answers",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.patch-route"],
+      "files": ["apps/hosted/src/d1/migrations/"],
+      "branch": "prddd-mvp/338-add-the-d1-migration-for-cached-pull-request-answers",
+      "parent": null,
+      "dependsOn": [],
+      "worktree": "wt-99",
+      "model": "sonnet",
+      "reasoning": "low",
+      "humanGate": {
+        "required": true,
+        "reasons": ["path:**/migrations/**"]
+      },
+      "category": "schema"
+    },
+    {
+      "id": "t339",
+      "title": "Parse GitHub remotes and add the repository and pushed fields to the Trace",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.repository-in-the-trace"],
+      "files": [
+        "packages/core/src/github-remote.ts",
+        "packages/core/test/github-remote.test.ts",
+        "packages/contract/src/trace.ts",
+        "packages/contract/schema/"
+      ],
+      "branch": "prddd-mvp/339-parse-github-remotes-and-add-the-repository-and-pushed-fields-to-the-trace",
+      "parent": null,
+      "dependsOn": ["t10", "t156"],
+      "worktree": "wt-100",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "schema"
+    },
+    {
+      "id": "t340",
+      "title": "Read the origin remote and pushed commits into the trace",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.repository-in-the-trace"],
+      "files": [
+        "packages/cli/src/git.ts",
+        "packages/cli/src/git-live.ts",
+        "packages/cli/src/api.ts",
+        "packages/cli/test/trace-repository.test.ts"
+      ],
+      "branch": "prddd-mvp/340-read-the-origin-remote-and-pushed-commits-into-the-trace",
+      "parent": null,
+      "dependsOn": ["t21", "t34", "t339"],
+      "worktree": "wt-100",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t341",
+      "title": "Fetch a commit from GitHub and format it as git show --patch",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.github-client-patch"],
+      "files": [
+        "apps/hosted/src/github/show-patch.ts",
+        "apps/hosted/src/github/client.ts",
+        "apps/hosted/test/github-client.test.ts",
+        "apps/hosted/test/fixtures/github/"
+      ],
+      "branch": "prddd-mvp/341-fetch-a-commit-from-github-and-format-it-as-git-show-patch",
+      "parent": "t336",
+      "dependsOn": ["t336"],
+      "worktree": "wt-98",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t342",
+      "title": "Add commits and repository to the public trace variant",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.code-sharing"],
+      "files": ["packages/contract/src/trace.ts", "apps/hosted/src/public-trace.ts"],
+      "branch": "prddd-mvp/342-add-commits-and-repository-to-the-public-trace-variant",
+      "parent": null,
+      "dependsOn": ["t209", "t339"],
+      "worktree": "wt-60",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t343",
+      "title": "Pass the share-code flag from the plan route and test code sharing",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.code-sharing"],
+      "files": ["apps/hosted/src/http/plan.ts", "apps/hosted/test/code-sharing.test.ts"],
+      "branch": "prddd-mvp/343-pass-the-share-code-flag-from-the-plan-route-and-test-code-sharing",
+      "parent": null,
+      "dependsOn": ["t319", "t337", "t342"],
+      "worktree": "wt-60",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t344",
+      "title": "Declare the patch states and the R2 patch cache",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.patch-route"],
+      "files": [
+        "packages/contract/src/hosted/patch.ts",
+        "packages/contract/src/hosted/api.ts",
+        "apps/hosted/src/github/cache.ts"
+      ],
+      "branch": "prddd-mvp/344-declare-the-patch-states-and-the-r2-patch-cache",
+      "parent": "t341",
+      "dependsOn": ["t341"],
+      "worktree": "wt-98",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t345",
+      "title": "Serve the commit patch route with its gates and states",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.patch-route"],
+      "files": [
+        "apps/hosted/src/http/patches.ts",
+        "apps/hosted/src/worker.ts",
+        "apps/hosted/test/patches.test.ts"
+      ],
+      "branch": "prddd-mvp/345-serve-the-commit-patch-route-with-its-gates-and-states",
+      "parent": null,
+      "dependsOn": ["t318", "t337", "t344"],
+      "worktree": "wt-98",
+      "model": "sonnet",
+      "reasoning": "xhigh",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t346",
+      "title": "Add the pull request handler and its contract",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.patch-route"],
+      "files": ["apps/hosted/src/http/pulls.ts", "packages/contract/src/hosted/api.ts"],
+      "branch": "prddd-mvp/346-add-the-pull-request-handler-and-its-contract",
+      "parent": null,
+      "dependsOn": ["t338", "t344", "t345"],
+      "worktree": "wt-98",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t347",
+      "title": "Route pull requests in the worker and test them",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.patch-route"],
+      "files": ["apps/hosted/src/worker.ts", "apps/hosted/test/patches.test.ts"],
+      "branch": "prddd-mvp/347-route-pull-requests-in-the-worker-and-test-them",
+      "parent": "t346",
+      "dependsOn": ["t346"],
+      "worktree": "wt-98",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t348",
+      "title": "Request patches through the source base and read them into PatchResults",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.patch-requests-and-results"],
+      "files": [
+        "apps/viewer/src/source.ts",
+        "apps/viewer/src/patch-result.ts",
+        "apps/viewer/src/hosted/api.ts",
+        "apps/viewer/test/patch-result.test.ts"
+      ],
+      "branch": "prddd-mvp/348-request-patches-through-the-source-base-and-read-them-into-patchresults",
+      "parent": null,
+      "dependsOn": ["t216", "t321", "t344", "t345"],
+      "worktree": "wt-101",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t349",
+      "title": "Draw truncated, refused, rate-limited and unpushed patches in the code view and detail panel",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": ["spec.hosted-launch.public-code-from-github.patch-states-in-the-views"],
+      "files": [
+        "apps/viewer/src/codeView.ts",
+        "apps/viewer/src/update.ts",
+        "apps/viewer/src/view/codeView.ts",
+        "apps/viewer/src/view/detailView.ts",
+        "apps/viewer/test/hosted/github-code.scene.test.ts"
+      ],
+      "branch": "prddd-mvp/349-draw-truncated-refused-rate-limited-and-unpushed-patches-in-the-code-view-and-detail-panel",
+      "parent": null,
+      "dependsOn": ["t94", "t120", "t339", "t348"],
+      "worktree": "wt-101",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t350",
+      "title": "Link diff files and hunks to the same lines on GitHub",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": [
+        "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions"
+      ],
+      "files": [
+        "apps/viewer/src/github-links.ts",
+        "apps/viewer/src/view/diffView.ts",
+        "apps/viewer/test/github-links.test.ts",
+        "apps/viewer/test/hosted/github-code.scene.test.ts"
+      ],
+      "branch": "prddd-mvp/350-link-diff-files-and-hunks-to-the-same-lines-on-github",
+      "parent": "t349",
+      "dependsOn": ["t349"],
+      "worktree": "wt-101",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t351",
+      "title": "Ask for a task's pull request on the hosted app and link it in the code view",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": [
+        "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions"
+      ],
+      "files": [
+        "apps/viewer/src/hosted/api.ts",
+        "apps/viewer/src/update.ts",
+        "apps/viewer/src/view/codeView.ts",
+        "apps/viewer/test/hosted/github-code.scene.test.ts"
+      ],
+      "branch": "prddd-mvp/351-ask-for-a-task-s-pull-request-on-the-hosted-app-and-link-it-in-the-code-view",
+      "parent": null,
+      "dependsOn": ["t338", "t346", "t347", "t349"],
+      "worktree": "wt-98",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t352",
+      "title": "Show the pull request link in the task detail and say sessions are not read on the hosted site",
+      "prdSections": ["prd.code-view.github"],
+      "specSections": [
+        "spec.hosted-launch.public-code-from-github.links-to-github-pull-request-and-sessions"
+      ],
+      "files": ["apps/viewer/src/view/sessionView.ts", "apps/viewer/src/view/detailView.ts"],
+      "branch": "prddd-mvp/352-show-the-pull-request-link-in-the-task-detail-and-say-sessions-are-not-read-on-the-hosted-site",
+      "parent": null,
+      "dependsOn": ["t98", "t351"],
+      "worktree": "wt-98",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "ui"
     }
   ]
 }
