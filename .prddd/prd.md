@@ -97,7 +97,8 @@ Done when:
 ### Private code from a teammate's checkout {#prd.launch.private-code}
 
 - A hosted PRD connected to a private repository shows its diffs from a checkout that already has them. While a teammate runs `prd connect sync --watch` in a checkout of that repository, the room asks that process for a commit's patch when a reader opens a diff, and the process answers with the same patch `prd serve` would show. The reader needs no checkout, no GitHub account and no GitHub App, and prddd needs no access to the repository.
-- The room asks only for a reader the PRD's code-sharing permission allows, and refuses anyone else before asking. A teammate can turn answering off in `.prddd/config.json`, and then their process sends no code.
+- The room asks only for a reader the PRD's code-sharing permission allows, and refuses anyone else before asking.
+- A teammate decides whether their own process answers with `connect.answerCode` in `.prddd/config.json`, a boolean that defaults to `true` when the field or the `connect` object is absent. With `false`, the process answers every code request with a refusal and sends no patch. The process reads the setting again for each request, so a change takes effect without a restart. A value that is not a boolean fails to decode like any other config field: `prd connect sync --watch` exits with an error that names `connect.answerCode`, before it answers any request, so a mistyped setting never sends code.
 - With no connected checkout online, or none that has the commit, the diff pane says the code is not available right now and that it comes from a teammate's running `prd connect`, and shows no diff. A partial patch is labelled, never shown as complete.
 - prddd never stores private code. A relayed patch passes through the room's Worker to the reader's browser and is written to no storage, no cache and no log, and the response is sent `Cache-Control: no-store`.
 - A team does not have to take that on trust:
@@ -112,6 +113,7 @@ Done when:
 - With no connected checkout online, the same diff pane says the code is not available right now and that it comes from a teammate's running `prd connect`, and shows no diff. {#prd.launch.private-code#v2}
 - After a private diff has been shown, the room's Durable Object storage, R2, D1, the Cache API and the Worker's logs hold no line of it, and its response carried `Cache-Control: no-store`. {#prd.launch.private-code#v3}
 - The "What prddd stores" page on `docs.prddd.com` lists what the hosted service holds for a private repository and links to the code that relays a patch and to the test of `prd.launch.private-code#v3`. {#prd.launch.private-code#v4}
+- With `connect.answerCode: false` in the only connected checkout's `.prddd/config.json`, a reader opening a private diff gets the pane of `prd.launch.private-code#v2` and the process sends no patch; setting it back to `true` while the process runs serves the next request. With `"connect": { "answerCode": "no" }`, `prd connect sync --watch` exits naming `connect.answerCode` and sends no code. {#prd.launch.private-code#v6}
 - Pasting the page's prompt into Claude Code or Codex in an empty directory has the agent clone prddd, run the test of `prd.launch.private-code#v3`, and report where a relayed patch goes, naming the files and lines it read. {#prd.launch.private-code#v5}
 
 ### Members, guests and agents {#prd.launch.membership}
