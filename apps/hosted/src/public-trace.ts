@@ -1,62 +1,17 @@
-import type { SharedTrace } from "@prddd/contract/hosted";
-import { StatusEvent, HumanGate, Trace, TraceTask, type GateReason } from "@prddd/contract";
+import {
+  PublicGateReason,
+  PublicTrace,
+  type PublicGate,
+  type SharedTrace,
+} from "@prddd/contract/hosted";
+import type { GateReason, HumanGate, Trace } from "@prddd/contract";
 import { Array, Effect, Schema, Struct } from "effect";
 
 // What an anonymous reader of a public PRD may see of its plan (`spec.hosted-launch.visibility`).
-// Each schema below is an allow-list: `publicTraceOf` encodes through them, and encoding drops every
-// key a schema does not declare, so a field added to the trace later stays private until it is
-// listed here. Code, agent transcripts and repository access are never part of a public PRD.
+// `PublicTrace`, in the contract, is the allow-list: `publicTraceOf` encodes through it, and
+// encoding drops every key it does not declare.
 
-const task = TraceTask.fields;
-
-/** The one gate reason that names no file: a `path:` reason would publish a path in the repository. */
-const PublicGateReason = Schema.Literal("tag:human");
 const isPublicGateReason = Schema.is(PublicGateReason);
-
-/** A gate as a public reader sees it: whether it waits for a human, without its `path:` reasons. */
-export const PublicGate = Schema.Struct({
-  reasons: Schema.Array(PublicGateReason),
-  required: HumanGate.fields.required,
-});
-export type PublicGate = typeof PublicGate.Type;
-
-/** A task's event without its `detail`, and without its `actor`, which can name a person. */
-export const PublicEvent = Schema.Struct({
-  model: StatusEvent.fields.model,
-  reasoning: StatusEvent.fields.reasoning,
-  status: StatusEvent.fields.status,
-  taskId: StatusEvent.fields.taskId,
-  ts: StatusEvent.fields.ts,
-});
-export type PublicEvent = typeof PublicEvent.Type;
-
-/**
- * A task with its status, model and reasoning, and its place in the stacks (`branch`, `parent`).
- * Its commits are only a count, so their sessions stay out with them; its files and worktree are
- * left out.
- */
-export const PublicTask = Schema.Struct({
-  branch: task.branch,
-  /** How many commits the task has; the commits themselves are not public. */
-  commitCount: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
-  events: Schema.Array(PublicEvent),
-  gate: PublicGate,
-  humanGate: PublicGate,
-  id: task.id,
-  model: task.model,
-  parent: task.parent,
-  reasoning: task.reasoning,
-  status: task.status,
-  title: task.title,
-});
-export type PublicTask = typeof PublicTask.Type;
-
-/** A plan's trace as anonymous readers of a public PRD get it: the spec and the tasks. */
-export const PublicTrace = Schema.Struct({
-  spec: Trace.fields.spec,
-  tasks: Schema.Array(PublicTask),
-});
-export type PublicTrace = typeof PublicTrace.Type;
 
 const publicGateOf = (gate: HumanGate): PublicGate => ({
   reasons: Array.filter(gate.reasons, (reason: GateReason) => isPublicGateReason(reason)),

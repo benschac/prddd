@@ -1,16 +1,18 @@
+import type { Trace } from "@prddd/contract";
 import type { DocumentView } from "@prddd/contract/hosted";
 import { Command, UiStruct } from "@effect/ui";
 import { Array, Effect, Option, Record, Result, Schema } from "effect";
 import { FetchHttpClient } from "effect/http";
 
 import { hostedMessage } from "../message.ts";
-import type { Model } from "../model.ts";
+import { TraceData, loadedTraceOf, type Model } from "../model.ts";
 import type { Return } from "../update.ts";
-import { fetchApprovals, fetchPlanRecord, fetchRevisions } from "./api.ts";
+import { fetchApprovals, fetchPlan, fetchRevisions } from "./api.ts";
 import { Opened } from "./directory.ts";
 import { HostedMessage } from "./message.ts";
 import type { HostedModel } from "./model.ts";
-import { PlanSource, PlanSourceMessage } from "./plan.ts";
+import { PlanSnapshot, PlanSource, PlanSourceMessage } from "./plan.ts";
+import { planTraceOf } from "./prdTrace.ts";
 
 // WHICH PRD REVISION A PLAN WAS MADE FROM (spec.hosted-launch.plan-source)
 //
@@ -36,17 +38,18 @@ export const LoadPlanSource = Command.make(
       {
         approvals: Effect.orElseSucceed(fetchApprovals(document), () => []),
         prds: Effect.orElseSucceed(fetchRevisions(document, "prd"), () => []),
-        record: fetchPlanRecord(document),
+        plan: fetchPlan(document),
         specs: Effect.orElseSucceed(fetchRevisions(document, "spec"), () => []),
       },
       { concurrency: "unbounded" },
     ).pipe(
-      Effect.map(({ approvals, prds, record, specs }) => ({
+      Effect.map(({ approvals, plan, prds, specs }) => ({
         approvals,
+        maybeSnapshot: plan.maybeSnapshot,
         numbers: Record.fromEntries(
           Array.map(Array.appendAll(prds, specs), (revision) => [revision.id, revision.number]),
         ),
-        record,
+        record: plan.record,
       })),
       Effect.result,
       Effect.map((result) =>
@@ -83,9 +86,12 @@ const plannedOf = (hosted: HostedModel): Option.Option<DocumentView> =>
 /**
  * After any update: the plan's facts are asked for when the reader shows a PRD that has a plan and
  * none are held for it, and dropped when it shows no such PRD. It reads the Model the update made,
- * so the screens that open a PRD do not call it.
+ * so the screens that open a PRD do not call it. The planned reader's trace follows them.
  */
 export const planSourceFollowed = (returned: Return): Return =>
+  readerTraceFollowed(factsFollowed(returned));
+
+const factsFollowed = (returned: Return): Return =>
   Option.match(returned.model.maybeHosted, {
     onNone: () => returned,
     onSome: (hosted) =>
@@ -153,4 +159,63 @@ export const planSourceUpdated = (
             }),
           }
         : { model },
+  });
+
+// THE PLANNED READER'S TRACE
+//
+// A shortcut ahead of `spec.hosted-launch.whole-plan.reader`: the trace the reader's update and
+// view read is `Model.trace`, as under `prd serve`. It holds the plan of the PRD the reader shows,
+// once its snapshot has arrived, and is `Loading` otherwise, so the reader draws that PRD alone.
+
+/** The PRD the reader shows with the snapshot of its plan, once both are here. */
+const snapshotShownOf = (hosted: HostedModel) =>
+  Option.flatMap(Option.liftPredicate(hosted.documents.opened, Opened.guards.Shown), (shown) =>
+    Option.map(
+      Option.flatMap(
+        Option.filter(
+          Option.liftPredicate(hosted.planSource, PlanSource.guards.Shown),
+          ({ document }) => document === shown.view.id,
+        ),
+        ({ facts }) => facts.maybeSnapshot,
+      ),
+      (snapshot) => ({ shown, snapshot }),
+    ),
+  );
+
+/** The text the planned trace's PRD has: the snapshot's own when it is the hosted PRD's, else the hosted PRD as shown. */
+const prdTextOf = (snapshot: PlanSnapshot, markdown: string, shown: Trace): string =>
+  PlanSnapshot.guards.Shared(snapshot) && snapshot.trace.prd.markdown === markdown
+    ? markdown
+    : shown.prd.markdown;
+
+/**
+ * The trace to hold: none while no plan is here, and the plan once it is. A trace built for the
+ * same snapshot and PRD text is kept, so the reader is not drawn again for an update that changed
+ * neither.
+ */
+const readerTraceOf = (model: Model, hosted: HostedModel): TraceData =>
+  Option.match(snapshotShownOf(hosted), {
+    onNone: () => (TraceData.guards.Loading(model.trace) ? model.trace : TraceData.Loading()),
+    onSome: ({ shown, snapshot }) =>
+      Option.exists(
+        loadedTraceOf(model.trace),
+        (held) =>
+          held.spec === snapshot.trace.spec &&
+          held.prd.markdown === prdTextOf(snapshot, shown.view.markdown, shown.trace),
+      )
+        ? model.trace
+        : TraceData.Success({ data: planTraceOf(shown.trace, shown.view.markdown, snapshot) }),
+  });
+
+const readerTraceFollowed = (returned: Return): Return =>
+  Option.match(returned.model.maybeHosted, {
+    onNone: () => returned,
+    onSome: (hosted) => {
+      const trace = readerTraceOf(returned.model, hosted);
+      return trace === returned.model.trace
+        ? returned
+        : UiStruct.evolve(returned, {
+            model: (model) => UiStruct.evolve(model, { trace: () => trace }),
+          });
+    },
   });

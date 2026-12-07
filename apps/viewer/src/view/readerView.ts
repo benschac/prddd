@@ -124,7 +124,7 @@ export const readerView = (
 ) =>
   Match.value(layout).pipe(
     Match.tagsExhaustive({
-      Planned: () => plannedReaderView(h, trace, model, presence),
+      Planned: () => plannedReaderView(h, trace, model, presence, docLinks, footer, discussion),
       PrdOnly: ({ maybeCard }) =>
         prdOnlyReaderView(h, trace, model, maybeCard, docLinks, footer, discussion),
     }),
@@ -279,7 +279,19 @@ const readingView = (
     );
 };
 
-const plannedReaderView = (h: Html.H<Message>, trace: Trace, model: Model, presence: string) => {
+/**
+ * The planned reader. The hosted build gives it the PRD's links, its backlinks under the PRD and its
+ * comment threads, as it gives the PRD alone; `prd serve` gives none of them.
+ */
+const plannedReaderView = (
+  h: Html.H<Message>,
+  trace: Trace,
+  model: Model,
+  presence: string,
+  docLinks: Readonly<Record<string, DocLinkTarget>>,
+  footer: View.Children<Message, never>,
+  discussion: DiscussionView,
+) => {
   const copiedLink = copiedLinkOf(model.clipboard);
   const active = activeNodeOf(model.search);
   const results = resultsOf(model.search);
@@ -323,10 +335,12 @@ const plannedReaderView = (h: Html.H<Message>, trace: Trace, model: Model, prese
     heldOf(trace, model),
     model.reader.maybeLinksOpen,
     model.reader.isLinksTransitive,
-    NO_RESOLVED,
-    [],
+    docLinks,
+    footer,
     notes,
     model.openedNotes,
+    discussion.threads,
+    discussion.canComment,
   );
   return h.div
     .class("reader")
@@ -458,6 +472,9 @@ const plannedReaderView = (h: Html.H<Message>, trace: Trace, model: Model, prese
             }),
             model.isCostOpen,
             notes,
+            Option.getOrUndefined(discussion.maybeThreadsOf),
+            // The hosted build has no source for patches or sessions yet.
+            Option.isNone(model.maybeHosted),
           ),
       }),
     );

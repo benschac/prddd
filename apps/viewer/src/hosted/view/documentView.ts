@@ -3,8 +3,8 @@ import type { Html } from "@effect/ui/html";
 import { Option, Predicate } from "effect";
 
 import { hostedMessage, type Message } from "../../message.ts";
-import type { Model } from "../../model.ts";
-import { readerView } from "../../view/readerView.ts";
+import { loadedTraceOf, type Model } from "../../model.ts";
+import { PLANNED, readerView, type ReaderLayout } from "../../view/readerView.ts";
 import { NOT_AVAILABLE, Opened } from "../directory.ts";
 import { readerRoute } from "../documents.ts";
 import { isOpenAt } from "../guard.ts";
@@ -74,8 +74,9 @@ const notAvailableView = (h: Html.H<Message>) =>
     );
 
 /**
- * A PRD in the reader. The hosted build never has a plan to show, so the reader draws the PRD
- * alone, with the card that says how to connect an implementation. A visitor with no account
+ * A PRD in the reader. A PRD whose plan has arrived is drawn as `prd serve` draws a checkout: the
+ * PRD, the spec and the stacks (the model's trace is that plan, see `planSource.ts`). Any other is
+ * drawn alone, with the card that says how to connect an implementation. A visitor with no account
  * reads a public PRD without that card, and is told `Not available` of any other.
  */
 export const documentScreenView = (h: Html.H<Message>, model: Model, hosted: HostedModel) => {
@@ -98,8 +99,25 @@ export const documentScreenView = (h: Html.H<Message>, model: Model, hosted: Hos
         ? h.section.class("hosted-screen").children(loading)
         : h.section.class("hosted-screen").attr("data-screen", "reader").children(loading);
     },
-    Shown: ({ trace, view }) =>
-      h.section
+    Shown: ({ trace: prdOnly, view }) => {
+      const maybePlanned = loadedTraceOf(model.trace);
+      const trace = Option.getOrElse(maybePlanned, () => prdOnly);
+      // The PRD alone; a visitor has nothing to connect, so no card.
+      const layout: ReaderLayout = Option.isSome(maybePlanned)
+        ? PLANNED
+        : {
+            _tag: "PrdOnly",
+            maybeCard: isVisitor
+              ? Option.none()
+              : Option.some(
+                  connectCardView(
+                    h,
+                    `${originOf()}${pathOfRoute(readerRoute(view.workspaceId, view))}`,
+                    hosted.documents.isConnectCopied,
+                  ),
+                ),
+          };
+      return h.section
         .class("hosted-screen")
         .attr("data-screen", "reader")
         .children(
@@ -112,26 +130,15 @@ export const documentScreenView = (h: Html.H<Message>, model: Model, hosted: Hos
             trace,
             model,
             "",
-            // The PRD alone; a visitor has nothing to connect, so no card.
-            {
-              _tag: "PrdOnly",
-              maybeCard: isVisitor
-                ? Option.none()
-                : Option.some(
-                    connectCardView(
-                      h,
-                      `${originOf()}${pathOfRoute(readerRoute(view.workspaceId, view))}`,
-                      hosted.documents.isConnectCopied,
-                    ),
-                  ),
-            },
+            layout,
             resolvedLinksOf(hosted),
             backlinksView(h, hosted),
             discussionViewOf(h, hosted, trace, view),
           ),
           // After the reader, so the dialog opening does not move the PRD pane, which would mount it again.
           sharingDialogView(h, hosted.sharing),
-        ),
+        );
+    },
     Unavailable: () => notAvailableView(h),
   });
 };

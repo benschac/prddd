@@ -37,6 +37,7 @@ import { Backlink, ResolvedLink } from "./docLinks.ts";
 import { CheckoutBody, PAID_PLAN, RedirectReply } from "./billing.ts";
 import { SaveFailure } from "./editorModel.ts";
 import { RoomState } from "./liveModel.ts";
+import { planSnapshotOf } from "./plan.ts";
 import { Identity, Provider, type Way } from "./model.ts";
 import {
   AgentsReply,
@@ -334,18 +335,19 @@ export const importMarkdown = Effect.fn("importMarkdown")(function* (
 
 // PLAN SOURCE
 
-const PlanReply = Schema.Struct({ record: PlanViewRecord });
+const PlanReply = Schema.Struct({ record: PlanViewRecord, snapshot: Schema.Unknown });
 
 const ApprovalsReply = Schema.Struct({ approvals: Schema.Array(GateApproval) });
 
 /**
  * `GET /api/documents/:id/plan`: the latest plan record, which says which PRD revision the plan was
- * made from (`spec.hosted-launch.plan-source`). The reply also holds the latest snapshot, which
- * this screen does not read, so it is not decoded.
+ * made from (`spec.hosted-launch.plan-source`), and the latest snapshot: the whole shared trace
+ * for a reader who may see the PRD's history, its public form for anyone else. A snapshot that is
+ * neither is none, and the reader draws the PRD alone.
  */
-export const fetchPlanRecord = (id: string) =>
+export const fetchPlan = (id: string) =>
   answeredAs(PlanReply)(HttpClientRequest.get(`/api/documents/${id}/plan`)).pipe(
-    Effect.map(({ record }) => record),
+    Effect.map(({ record, snapshot }) => ({ maybeSnapshot: planSnapshotOf(snapshot), record })),
   );
 
 /** `GET /api/documents/:id/state`: the latest approvals the room holds, the one part of its state this screen reads. */

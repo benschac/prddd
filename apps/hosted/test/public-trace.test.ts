@@ -1,8 +1,9 @@
 import { SessionId, Sha, Trace, TraceDocument, type TraceTask } from "@prddd/contract";
 import { expect, it } from "@effect/vitest";
+import { PublicTrace } from "@prddd/contract/hosted";
 import { Array, DateTime, Effect, Schema, String, Struct } from "effect";
 
-import { PublicTrace, publicTraceOf } from "../src/public-trace.ts";
+import { publicTraceOf } from "../src/public-trace.ts";
 
 // Marks planted in every private place of a generated trace. Generated text does not contain them,
 // so finding one anywhere in the public form means a private value got through.
@@ -53,7 +54,18 @@ const planted = (trace: Trace): Trace =>
   });
 
 /** The task fields the public form keeps as they are. */
-const KEPT = ["branch", "id", "model", "parent", "reasoning", "status", "title"] as const;
+const KEPT = [
+  "branch",
+  "dependsOn",
+  "id",
+  "model",
+  "parent",
+  "prdSections",
+  "reasoning",
+  "specSections",
+  "status",
+  "title",
+] as const;
 
 const jsonText = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -69,13 +81,15 @@ it.effect.prop(
 );
 
 it.effect.prop(
-  "the public form keeps the spec, each task's status, model, reasoning and stack, its commit count and whether it is gated",
+  "the public form keeps the spec, the section statuses, each task's status, model, reasoning, stack and sections, its commit count and whether it is gated",
   [Trace],
   ([trace]) =>
     Effect.gen(function* () {
       const shown = yield* publicTraceOf(trace);
       const spec = yield* Schema.encodeEffect(TraceDocument)(trace.spec);
       expect(shown.spec).toStrictEqual(spec);
+      const sections = yield* Schema.encodeEffect(Trace.fields.sections)(trace.sections);
+      expect([shown.feature, shown.sections]).toStrictEqual([trace.feature, sections]);
       expect(
         Array.map(shown.tasks, (task) => [
           Struct.pick(task, KEPT),
