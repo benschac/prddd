@@ -17,7 +17,6 @@ import {
   Option,
   Order,
   Path,
-  Predicate,
   Record,
   Runtime,
   Schema,
@@ -111,13 +110,10 @@ const indexXStateDocs = Effect.fn("indexXStateDocs")(function* ({ check }: { che
     .readFileString(path.join(repo, OWNER, "package.json"))
     .pipe(Effect.flatMap(decodeManifest));
   const workspaceYaml = yield* fs.readFileString(path.join(repo, "pnpm-workspace.yaml"));
-  const { catalog } = yield* Effect.try({
-    try: () => Yaml.parse(workspaceYaml),
-    catch: (cause) =>
-      new WorkspaceUnreadable({
-        reason: Predicate.isError(cause) ? cause.message : "unknown error",
-      }),
-  }).pipe(Effect.flatMap(decodeWorkspace));
+  const { catalog } = yield* Effect.fromResult(Yaml.parse(workspaceYaml)).pipe(
+    Effect.mapError((error) => new WorkspaceUnreadable({ reason: error.message })),
+    Effect.flatMap(decodeWorkspace),
+  );
 
   // The version the owning workspace pins, through the workspace catalog when it says "catalog:".
   const pinOf = (name: string) =>

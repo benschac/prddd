@@ -14,8 +14,8 @@
   },
   "dependencies": {
     "@alchemy.run/better-auth": "2.0.0-beta.87",
-    "@effect/sql-d1": "4.1.6",
-    "@effect/sql-sqlite-do": "4.1.6",
+    "@effect/sql-d1": "4.2.1",
+    "@effect/sql-sqlite-do": "4.2.1",
     "@prddd/contract": "workspace:*",
     "@prddd/core": "workspace:*",
     "@prddd/viewer": "workspace:*",

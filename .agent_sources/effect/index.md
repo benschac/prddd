@@ -12,31 +12,31 @@ Read [the source guide](../README.md) before applying examples.
 
 | Package | Version | Modules | Exports | Declarations |
 | --- | --- | ---: | ---: | --- |
-| effect | 4.1.6 | 436 | 9572 | `node_modules/effect/dist` |
-| @effect/ai-anthropic | 4.1.6 | 8 | 1817 | `packages/cli/node_modules/@effect/ai-anthropic/dist` |
-| @effect/ai-openai | 4.1.6 | 12 | 7304 | `packages/cli/node_modules/@effect/ai-openai/dist` |
-| @effect/ai-openai-compat | 4.1.6 | 6 | 64 | `packages/cli/node_modules/@effect/ai-openai-compat/dist` |
-| @effect/ai-openrouter | 4.1.6 | 8 | 4915 | `packages/cli/node_modules/@effect/ai-openrouter/dist` |
-| @effect/ai-typesafe | 4.1.6 | 4 | 27 | `packages/cli/node_modules/@effect/ai-typesafe/dist` |
-| @effect/docgen | 4.1.5 | 8 | 45 | `packages/contract/node_modules/@effect/docgen/dist` |
-| @effect/platform-browser | 4.1.6 | 17 | 95 | `apps/viewer/node_modules/@effect/platform-browser/dist` |
-| @effect/platform-node | 4.1.6 | 30 | 69 | `node_modules/@effect/platform-node/dist` |
-| @effect/sql-d1 | 4.1.6 | 1 | 8 | `apps/hosted/node_modules/@effect/sql-d1/dist` |
-| @effect/sql-sqlite-do | 4.1.6 | 2 | 10 | `apps/hosted/node_modules/@effect/sql-sqlite-do/dist` |
-| @effect/sql-sqlite-node | 4.1.6 | 2 | 11 | `packages/cli/node_modules/@effect/sql-sqlite-node/dist` |
-| @effect/ui | 0.0.0 | 48 | 858 | `apps/docs/node_modules/@effect/ui/dist` |
-| @effect/ui-devtools | 0.0.0 | 5 | 28 | `apps/viewer/node_modules/@effect/ui-devtools/dist` |
-| @effect/ui-kit | 0.0.0 | 48 | 441 | `apps/viewer/node_modules/@effect/ui-kit/dist` |
-| @effect/ui-opentui | 0.0.0 | 7 | 92 | `packages/cli/node_modules/@effect/ui-opentui/dist` |
-| @effect/vitest | 4.1.6 | 1 | 21 | `apps/docs/node_modules/@effect/vitest/dist` |
+| effect | 4.2.1 | 559 | 11329 | `node_modules/effect/dist` |
+| @effect/ai-anthropic | 4.2.1 | 8 | 1821 | `packages/cli/node_modules/@effect/ai-anthropic/dist` |
+| @effect/ai-openai | 4.2.1 | 13 | 7321 | `packages/cli/node_modules/@effect/ai-openai/dist` |
+| @effect/ai-openai-compat | 4.2.1 | 6 | 64 | `packages/cli/node_modules/@effect/ai-openai-compat/dist` |
+| @effect/ai-openrouter | 4.2.1 | 9 | 4920 | `packages/cli/node_modules/@effect/ai-openrouter/dist` |
+| @effect/ai-typesafe | 4.2.1 | 4 | 27 | `packages/cli/node_modules/@effect/ai-typesafe/dist` |
+| @effect/docgen | 4.2.1 | 8 | 45 | `packages/contract/node_modules/@effect/docgen/dist` |
+| @effect/platform-browser | 4.2.1 | 17 | 95 | `apps/viewer/node_modules/@effect/platform-browser/dist` |
+| @effect/platform-node | 4.2.1 | 30 | 69 | `node_modules/@effect/platform-node/dist` |
+| @effect/sql-d1 | 4.2.1 | 1 | 8 | `apps/hosted/node_modules/@effect/sql-d1/dist` |
+| @effect/sql-sqlite-do | 4.2.1 | 2 | 10 | `apps/hosted/node_modules/@effect/sql-sqlite-do/dist` |
+| @effect/sql-sqlite-node | 4.2.1 | 2 | 11 | `packages/cli/node_modules/@effect/sql-sqlite-node/dist` |
+| @effect/ui | 0.0.0 | 56 | 1033 | `apps/docs/node_modules/@effect/ui/dist` |
+| @effect/ui-devtools | 0.0.0 | 5 | 31 | `apps/viewer/node_modules/@effect/ui-devtools/dist` |
+| @effect/ui-kit | 0.0.0 | 55 | 499 | `apps/viewer/node_modules/@effect/ui-kit/dist` |
+| @effect/ui-opentui | 0.0.0 | 8 | 109 | `packages/cli/node_modules/@effect/ui-opentui/dist` |
+| @effect/vitest | 4.2.1 | 1 | 21 | `apps/docs/node_modules/@effect/vitest/dist` |
 
-## effect@4.1.6
+## effect@4.2.1
 
 Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/effect/AGENTS.md`, `node_modules/effect/ai-docs`, `node_modules/effect/README.md`.
 
 | Module | Exports | Lines | Summary |
 | --- | ---: | ---: | --- |
-| effect/Arbitrary | 33 | 808 | Derives, samples, and checks generated values from Effect Schema. |
+| effect/Arbitrary | 33 | 822 | Derives, samples, and checks generated values from Effect Schema. |
 | effect/Array | 135 | 9661 | Works with JavaScript arrays, readonly arrays, and non-empty arrays. |
 | effect/BigDecimal | 45 | 2616 | Decimal numbers and arithmetic for cases where JavaScript `number` rounding is not precise enough. |
 | effect/BigInt | 37 | 1883 | Works with JavaScript `bigint` values. |
@@ -45,7 +45,7 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/ByteSize | 56 | 758 | Represents exact, non-negative, integral byte counts. |
 | effect/Bytes | 3 | 79 | Joins and compares byte sequences stored in `Uint8Array` values. |
 | effect/Cache | 17 | 2390 | Caches values loaded by an Effect lookup function. |
-| effect/Cause | 75 | 2030 | Records the full reason an `Effect` failed. |
+| effect/Cause | 75 | 2033 | Records the full reason an `Effect` failed. |
 | effect/Channel | 156 | 7897 | Provides low-level building blocks for streaming data through Effect. |
 | effect/ChannelSchema | 6 | 251 | Schema adapters for `Channel` boundaries. |
 | effect/Chunk | 81 | 5051 | Stores many values in an immutable ordered collection. |
@@ -55,48 +55,50 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/Config | 36 | 1674 | Descriptions of configuration values that can be read from a `ConfigProvider`. |
 | effect/ConfigProvider | 21 | 1234 | Data sources used by `Config` to load raw configuration values. |
 | effect/Console | 21 | 718 | Wraps console operations in Effect. |
-| effect/Context | 29 | 1745 | Stores Effect services in typed maps. |
+| effect/Context | 31 | 1810 | Stores Effect services in typed maps. |
 | effect/Cron | 15 | 760 | Utilities for recurring calendar schedules written as cron expressions or explicit field constraints. |
 | effect/Data | 7 | 804 | Defines helpers for small immutable data models. |
 | effect/DateTime | 96 | 4508 | Works with absolute instants, UTC date-times, zoned date-times, and time zones. |
 | effect/Deferred | 23 | 1720 | One-time coordination cells for Effect programs. |
 | effect/Differ | 1 | 34 | Interfaces for describing changes to a value as patches. |
 | effect/Duration | 60 | 1984 | Represents immutable spans of time. |
-| effect/Effect | 243 | 23150 | Describes workflows that run only when executed by the Effect runtime. |
+| effect/Effect | 244 | 23214 | Describes workflows that run only when executed by the Effect runtime. |
 | effect/Effectable | 3 | 109 | Low-level helpers for making custom values behave like Effects. |
 | effect/Equal | 8 | 329 | Compares values with Effect's structural equality rules. |
 | effect/Equivalence | 16 | 1011 | Defines reusable equality functions for values of the same type. |
 | effect/ErrorReporter | 17 | 519 | Reports Effect failures to external code. |
 | effect/ExecutionPlan | 14 | 379 | Describes ordered fallback steps for running effects or streams. |
 | effect/Exit | 30 | 1295 | Represents the result of an Effect computation as a plain value. |
-| effect/Fiber | 12 | 852 | Operations for handles returned by forking effects. |
+| effect/Fiber | 12 | 861 | Operations for handles returned by forking effects. |
+| effect/FiberDiagnostics | 18 | 593 | Tracks live fibers, their parents and waits, lifecycle events, and defects from fibers that ended without an observed waiter. |
 | effect/FiberHandle | 15 | 847 | Manages at most one fiber inside a scope. |
 | effect/FiberMap | 19 | 1346 | Manages fibers by key inside a scope. |
 | effect/FiberSet | 14 | 773 | Manages many fibers together inside one scope. |
-| effect/FileSystem | 16 | 945 | Defines the portable file system service for Effect programs. |
-| effect/Filter | 29 | 1083 | Defines composable checks that can also transform values. |
+| effect/FileSystem | 16 | 961 | Defines the portable file system service for Effect programs. |
+| effect/Filter | 30 | 1165 | Defines composable checks that can also transform values. |
 | effect/Formatter | 3 | 163 | Formats JavaScript values into readable strings. |
 | effect/Function | 52 | 904 | Provides small helpers for defining and reusing TypeScript functions. |
 | effect/Glob | 4 | 165 | Matches `/`-separated paths without accessing the file system, using the same pattern syntax as `FileSystem.glob`. |
 | effect/Graph | 136 | 7227 | Models relationships between indexed nodes and edges. |
 | effect/HKT | 4 | 220 | Provides type-level helpers for generic code over container-like types. |
-| effect/Hash | 12 | 440 | Computes Effect hash values and defines the interface for objects that want to provide their own hash implementation. |
+| effect/Hash | 12 | 442 | Computes Effect hash values and defines the interface for objects that want to provide their own hash implementation. |
 | effect/HashMap | 40 | 2350 | Stores key/value entries in an immutable hash map. |
 | effect/HashRing | 9 | 387 | Assigns string inputs to nodes with weighted consistent hashing. |
 | effect/HashSet | 20 | 1075 | Stores unique values in an immutable hash set. |
+| effect/IgnoreFile | 3 | 141 | Parses `.gitignore` and `.dockerignore` files into a `PathFilter`, which matches root-relative paths without accessing the file system. |
 | effect/Inspectable | 7 | 279 | Controls how values appear in logs and debugging output. |
 | effect/Iterable | 50 | 4655 | Works with JavaScript values that implement `[Symbol.iterator]`. |
 | effect/JsonPatch | 4 | 210 | The `JsonPatch` module computes and applies deterministic patch documents for JSON values. |
 | effect/JsonPointer | 4 | 144 | Helpers for escaping JSON Pointer path segments and converting JSON Pointer URI fragments. |
-| effect/JsonSchema | 16 | 539 | Helpers for normalizing and converting JSON Schema and OpenAPI schema documents. |
-| effect/Latch | 10 | 413 | Reusable synchronization primitives for coordinating fibers. |
-| effect/Layer | 54 | 4346 | Builds and wires services for Effect applications. |
+| effect/JsonSchema | 19 | 602 | Helpers for normalizing and converting JSON Schema and OpenAPI schema documents. |
+| effect/Latch | 11 | 426 | Reusable synchronization primitives for coordinating fibers. |
+| effect/Layer | 54 | 4364 | Builds and wires services for Effect applications. |
 | effect/LayerMap | 6 | 410 | Caches scoped services selected by key and built from layers. |
 | effect/LayerRef | 4 | 259 | Creates refreshable references to a single layer-built service context. |
 | effect/LogLevel | 11 | 646 | Log-level types and helpers used by Effect logging. |
 | effect/Logger | 25 | 930 | Defines loggers and log-event data for Effect programs. |
 | effect/ManagedRuntime | 4 | 280 | Runs many effects against services built once from a `Layer`. |
-| effect/Match | 47 | 2557 | Builds pattern matchers for TypeScript values. |
+| effect/Match | 48 | 2623 | Builds pattern matchers for TypeScript values. |
 | effect/Metric | 48 | 3690 | Records and reads measurements from Effect programs. |
 | effect/MutableHashMap | 17 | 1130 | Stores key/value entries in a mutable hash map. |
 | effect/MutableHashSet | 10 | 583 | Stores unique values in a mutable hash set. |
@@ -109,14 +111,15 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/Option | 66 | 4415 | Models a value that may be present or absent. |
 | effect/Order | 24 | 1036 | Defines comparison functions for ordered values. |
 | effect/Ordering | 4 | 212 | The standard result of comparing two values. |
-| effect/PartitionedSemaphore | 13 | 590 | The `PartitionedSemaphore` module provides a semaphore for limiting concurrency across a shared permit pool while keeping waiters grouped by partition key. |
+| effect/PartitionedSemaphore | 14 | 603 | The `PartitionedSemaphore` module provides a semaphore for limiting concurrency across a shared permit pool while keeping waiters grouped by partition key. |
 | effect/Path | 6 | 308 | Provides path operations through the Effect environment. |
+| effect/PathFilter | 18 | 880 | Decides which `/`-separated, root-relative paths to keep with an ordered list of exclusion and inclusion rules, without accessing the file system. |
 | effect/Pipeable | 6 | 176 | The `Pipeable` module defines the shared interface and implementation helpers for values that support Effect-style method chaining with `.pipe(...)`. |
 | effect/PlatformError | 7 | 229 | Normalized errors for platform APIs. |
-| effect/Pool | 15 | 581 | Shares scoped resources across fibers. |
-| effect/Predicate | 52 | 2750 | Defines runtime checks for values. |
+| effect/Pool | 15 | 591 | Shares scoped resources across fibers. |
+| effect/Predicate | 52 | 2762 | Defines runtime checks for values. |
 | effect/PrimaryKey | 4 | 123 | The `PrimaryKey` module defines a small protocol for values that can expose a stable, string-based identifier. |
-| effect/PubSub | 35 | 1951 | Broadcasts values from publishers to many subscribers. |
+| effect/PubSub | 36 | 1968 | Broadcasts values from publishers to many subscribers. |
 | effect/Pull | 15 | 425 | Models one low-level pull step for stream-like consumers. |
 | effect/Queue | 44 | 2203 | Passes values asynchronously between fibers. |
 | effect/Random | 10 | 349 | Provides pseudo-random generation through an Effect service. |
@@ -137,7 +140,7 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/Runtime | 10 | 412 | Helpers for turning an `Effect` program into a host application's main entry point. |
 | effect/Schedule | 38 | 1458 | Describes policies for retrying, repeating, and pacing Effect programs. |
 | effect/Scheduler | 6 | 204 | Controls how runnable Effect fiber tasks are dispatched. |
-| effect/Schema | 705 | 13601 | Describes data shapes and how unknown input becomes trusted values. |
+| effect/Schema | 705 | 13606 | Describes data shapes and how unknown input becomes trusted values. |
 | effect/SchemaAST | 104 | 1854 | Represents Effect schemas as runtime trees. |
 | effect/SchemaGetter | 62 | 1883 | Builds one-way conversions used by schemas. |
 | effect/SchemaIssue | 33 | 830 | Describes problems found while decoding, encoding, or checking data with schemas. |
@@ -149,14 +152,15 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/ScopedRef | 6 | 173 | Stores a current value together with the scope that owns it. |
 | effect/SemVer | 40 | 1196 | Immutable [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) values with strict parsing, canonical formatting, spec precedence ordering, and version bumps. |
 | effect/SemVerRange | 21 | 559 | npm-style version ranges over `SemVer` values. |
-| effect/Semaphore | 12 | 892 | Limits how many effects can use a shared resource at the same time. |
+| effect/Semaphore | 14 | 934 | Limits how many effects can use a shared resource at the same time. |
 | effect/Sink | 79 | 1917 | Consumes values from a `Stream` and produces one final result. |
 | effect/StandardSchema | 6 | 126 | Type definitions from the Standard Schema specification. |
 | effect/Stdio | 6 | 152 | Service contract for command-line arguments and standard input, output, and error output. |
 | effect/Stream | 247 | 17350 | Describes effectful sources that emit values over time. |
-| effect/String | 66 | 1709 | Works with TypeScript `string` values. |
+| effect/String | 67 | 2331 | Works with TypeScript `string` values. |
 | effect/Struct | 23 | 1657 | Works with plain TypeScript objects, also called structs. |
 | effect/SubscriptionRef | 26 | 1950 | Stores mutable state and publishes changes as a stream. |
+| effect/Supervisor | 4 | 281 | Observes the lifecycles of fibers: when each one starts, blocks, unblocks and ends, and what a blocked fiber waits on. |
 | effect/Symbol | 1 | 31 | The `Symbol` module contains the runtime predicate for JavaScript primitive `symbol` values. |
 | effect/SynchronizedRef | 24 | 1137 | Stores mutable state whose updates run one at a time. |
 | effect/Take | 2 | 43 | The `Take` module provides the stored representation of one pull result from a stream-like producer. |
@@ -173,7 +177,7 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/TxPubSub | 19 | 732 | Broadcasts values to subscribers inside Effect transactions. |
 | effect/TxQueue | 38 | 1469 | Transactional queues whose state changes participate in Effect transactions. |
 | effect/TxReentrantLock | 17 | 593 | Coordinates shared access inside transactions with read and write locks. |
-| effect/TxRef | 7 | 437 | Transactional references for coordinating mutable state with Effect transactions. |
+| effect/TxRef | 8 | 450 | Transactional references for coordinating mutable state with Effect transactions. |
 | effect/TxSemaphore | 14 | 1074 | Coordinates access to limited resources inside transactions. |
 | effect/TxSubscriptionRef | 12 | 775 | Stores transactional state and publishes committed changes. |
 | effect/Types | 35 | 1204 | Provides compile-time utility types for TypeScript. |
@@ -192,12 +196,12 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/ai/EmbeddingModel | 12 | 220 | Defines the provider-neutral service for text embeddings. |
 | effect/ai/IdGenerator | 6 | 263 | Provides identifier generation for AI features. |
 | effect/ai/LanguageModel | 24 | 755 | Defines the shared service for language model providers. |
-| effect/ai/McpClient | 15 | 441 | Connects to MCP servers with scoped Effect clients. |
-| effect/ai/McpClientError | 15 | 254 | Errors produced by `McpClient` operations and transports. |
+| effect/ai/McpClient | 17 | 505 | Connects to MCP servers with scoped Effect clients. |
+| effect/ai/McpClientError | 16 | 296 | Errors produced by `McpClient` operations and transports. |
 | effect/ai/McpProtocol | 18 | 216 | Defines the MCP protocol implementations that an `McpServer` can support. |
-| effect/ai/McpSchema | 177 | 4678 | Defines schemas for Model Context Protocol messages. |
-| effect/ai/McpServer | 40 | 1519 | Builds Model Context Protocol (MCP) servers with Effect. |
-| effect/ai/McpTest | 2 | 130 | In-memory test client for `McpServer` registrations. |
+| effect/ai/McpSchema | 181 | 4754 | Defines schemas for Model Context Protocol messages. |
+| effect/ai/McpServer | 44 | 1650 | Builds Model Context Protocol (MCP) servers with Effect. |
+| effect/ai/McpTest | 2 | 308 | In-memory test client for `McpServer` registrations. |
 | effect/ai/Model | 4 | 112 | Wraps an AI model layer with provider and model metadata. |
 | effect/ai/OpenAiStructuredOutput | 1 | 61 | Adapts Effect schemas for OpenAI structured output. |
 | effect/ai/Prompt | 99 | 2058 | Defines prompts sent to AI language models. |
@@ -206,8 +210,9 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/ai/Skill | 6 | 172 | Standalone Agent Skill value and schema for local agents and MCP servers. |
 | effect/ai/Telemetry | 17 | 576 | Adds OpenTelemetry GenAI attributes to Effect AI spans. |
 | effect/ai/Tokenizer | 3 | 152 | Service for model-specific token counting and prompt truncation. |
-| effect/ai/Tool | 68 | 1776 | Definitions and helpers for tools that AI models can request during a workflow. |
-| effect/ai/Toolkit | 17 | 443 | Groups AI tools together with their handlers. |
+| effect/ai/Tool | 68 | 1778 | Definitions and helpers for tools that AI models can request during a workflow. |
+| effect/ai/Toolkit | 17 | 457 | Groups AI tools together with their handlers. |
+| effect/ai/TranscriptionModel | 19 | 428 | Defines the provider-neutral service for speech-to-text. |
 | effect/ai/WorkloadIdentity | 1 | 111 | Authenticates an `HttpClient` by exchanging workload identity tokens for cached access tokens. |
 | effect/chat/Chat | 3 | 90 | The routed outbound chat service. |
 | effect/chat/ChatAdapter | 12 | 386 | What a chat platform adapter implements. |
@@ -226,7 +231,7 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/cli/CliOutput | 10 | 533 | Formats and presents CLI help, errors, and version information. |
 | effect/cli/Command | 28 | 2993 | Main building block for defining and running Effect-based command-line applications. |
 | effect/cli/CommandSpec | 10 | 287 | The `CommandSpec` module projects one command path of an Effect CLI command tree into plain data for documentation tooling such as reference pages or JSON schemas. |
-| effect/cli/Completions | 8 | 190 | The `Completions` module turns a plain description of an Effect CLI command tree into shell completion scripts for Bash, Zsh, Fish, and PowerShell. |
+| effect/cli/Completions | 8 | 201 | The `Completions` module turns a plain description of an Effect CLI command tree into shell completion scripts for Bash, Zsh, Fish, and PowerShell. |
 | effect/cli/Flag | 40 | 2504 | Defines named options for command-line applications. |
 | effect/cli/GlobalFlag | 14 | 211 | Global flags for Effect CLI command trees. |
 | effect/cli/HelpDoc | 6 | 326 | Structured help documentation model for the unstable CLI package. |
@@ -234,13 +239,13 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/cli/Primitive | 19 | 761 | Parses raw command-line strings into typed values. |
 | effect/cli/Prompt | 44 | 1053 | Builds interactive terminal prompts for CLI applications. |
 | effect/cli/TerminalCapabilities | 3 | 85 | Detection of whether a CLI can color, animate, or prompt. |
-| effect/cluster/ClusterCron | 3 | 112 | Runs recurring cron jobs through cluster sharding. |
+| effect/cluster/ClusterCron | 3 | 97 | Runs recurring cron jobs through cluster sharding. |
 | effect/cluster/ClusterError | 7 | 235 | Defines the structured errors used by the unstable cluster runtime. |
 | effect/cluster/ClusterMetrics | 9 | 250 | Standard metric definitions used by the unstable cluster runtime. |
 | effect/cluster/ClusterSchema | 10 | 189 | The `ClusterSchema` module collects the annotations that add cluster behavior to RPC protocols and entity definitions. |
-| effect/cluster/ClusterWorkflowEngine | 2 | 68 | The cluster workflow engine runs durable workflows on top of cluster sharding and message storage. |
+| effect/cluster/ClusterWorkflowEngine | 2 | 77 | The cluster workflow engine runs durable workflows on top of cluster sharding and message storage. |
 | effect/cluster/DeliverAt | 4 | 54 | The `DeliverAt` module defines the protocol used by cluster message payloads that carry their own scheduled delivery time. |
-| effect/cluster/Entity | 16 | 400 | Defines addressable entity types for Effect Cluster. |
+| effect/cluster/Entity | 16 | 413 | Defines addressable entity types for Effect Cluster. |
 | effect/cluster/EntityAddress | 2 | 91 | The `EntityAddress` module defines the value used to locate an entity within a cluster. |
 | effect/cluster/EntityId | 3 | 52 | The `EntityId` module defines the branded string used to identify one entity instance within an entity type. |
 | effect/cluster/EntityProxy | 4 | 138 | Derives RPC and HTTP API surfaces from clustered entities. |
@@ -280,12 +285,12 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/crypto/Digest | 8 | 143 | Message digests: MD5, SHA-1, SHA-256, SHA-384, and SHA-512. |
 | effect/crypto/Kdf | 14 | 221 | Key derivation: HKDF, PBKDF2, and Argon2id. |
 | effect/crypto/KeyAgreement | 20 | 324 | Key agreement: X25519, and ECDH on P-256, P-384 and P-521. |
-| effect/crypto/KeyFormat | 21 | 341 | Key formats: SPKI, PKCS#8, JWK, and PEM, with import-only PKCS#1 and SEC1. |
+| effect/crypto/KeyFormat | 21 | 346 | Key formats: SPKI, PKCS#8, JWK, and PEM, with import-only PKCS#1 and SEC1. |
 | effect/crypto/KeyWrap | 24 | 390 | Key wrapping: AES-KW (RFC 3394) and RSA-OAEP (RFC 8017). |
 | effect/crypto/Mac | 14 | 278 | Message authentication codes: HMAC with SHA-1, SHA-256, SHA-384, or SHA-512. |
 | effect/crypto/Password | 6 | 162 | Password storage: hash passwords into self-describing PHC strings and verify them later. |
 | effect/crypto/SecureRandom | 8 | 340 | Cryptographically secure randomness: random bytes, uniform integers, shuffles, UUIDv4, UUIDv7, and ULIDs. |
-| effect/crypto/Signature | 30 | 449 | Digital signatures: Ed25519, ECDSA on P-256, P-384 and P-521, RSA-PSS, and RSASSA-PKCS1-v1_5. |
+| effect/crypto/Signature | 34 | 490 | Digital signatures: Ed25519, ECDSA on P-256, P-384 and P-521, RSA-PSS, RSASSA-PKCS1-v1_5, and ML-DSA-44, ML-DSA-65 and ML-DSA-87. |
 | effect/crypto/WebCrypto | 3 | 80 | The WebCrypto `Crypto` object that the `effect/crypto` modules run on. |
 | effect/devtools/DevTools | 3 | 62 | High-level layers for connecting an Effect runtime to the unstable devtools tracer. |
 | effect/devtools/DevToolsClient | 5 | 107 | Low-level devtools client and tracer wiring over the current `Socket`. |
@@ -303,15 +308,15 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/encoding/Ndjson | 15 | 404 | Encodes and decodes newline-delimited JSON streams in Effect channels. |
 | effect/encoding/SchemaBinary | 16 | 408 | A compact binary codec derived from the encoded side of a Schema. |
 | effect/encoding/Sse | 21 | 356 | Parses and renders Server-Sent Events text streams. |
-| effect/encoding/Tar | 13 | 309 | Encodes and decodes tar archives as streams in Effect channels. |
-| effect/encoding/Toml | 1 | 37 | Parses TOML configuration files. |
-| effect/encoding/Xml | 19 | 624 | Decodes and encodes XML 1.0 documents as streams of events in Effect channels. |
-| effect/encoding/Yaml | 1 | 38 | Parses YAML configuration files. |
+| effect/encoding/Tar | 14 | 327 | Encodes and decodes tar archives as streams in Effect channels. |
+| effect/encoding/Toml | 1 | 38 | Parses TOML configuration files. |
+| effect/encoding/Xml | 23 | 734 | Decodes and encodes XML 1.0 documents as streams of events in Effect channels. |
+| effect/encoding/Yaml | 4 | 204 | Parses and prints YAML configuration files. |
 | effect/encoding/Zip | 15 | 413 | Encodes and decodes zip archives as streams in Effect channels. |
 | effect/eventlog/Event | 29 | 326 | Typed event definitions for the unstable event-log system. |
 | effect/eventlog/EventGroup | 11 | 135 | Defines groups of typed events for the unstable event-log system. |
-| effect/eventlog/EventJournal | 21 | 471 | Stores event-log entries and replication state. |
-| effect/eventlog/EventLog | 27 | 752 | Runtime for writing typed events to an event journal. |
+| effect/eventlog/EventJournal | 21 | 488 | Stores event-log entries and replication state. |
+| effect/eventlog/EventLog | 27 | 778 | Runtime for writing typed events to an event journal. |
 | effect/eventlog/EventLogEncryption | 9 | 141 | Cryptographic service for encrypted event-log replication. |
 | effect/eventlog/EventLogMessage | 35 | 652 | Defines protocol messages for event-log remote clients and servers. |
 | effect/eventlog/EventLogRemote | 12 | 420 | Connects a local event log to a remote replica. |
@@ -332,41 +337,42 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/graphql/GraphQLResolver | 4 | 455 | Batch lookups through a GraphQL client method with `RequestResolver`. |
 | effect/http-api/HttpApi | 15 | 358 | Describes an Effect HTTP API as groups of endpoints. |
 | effect/http-api/HttpApiBuilder | 8 | 192 | Builds server routes from declarative `HttpApi` contracts. |
-| effect/http-api/HttpApiClient | 15 | 395 | Builds HTTP clients from `HttpApi` declarations. |
-| effect/http-api/HttpApiEndpoint | 57 | 874 | Defines endpoint declarations used inside an HTTP API group. |
+| effect/http-api/HttpApiClient | 17 | 617 | Builds HTTP clients from `HttpApi` declarations. |
+| effect/http-api/HttpApiClientError | 2 | 74 | Converts transport and decode failures from an `HttpApiClient` call to errors that can be serialized without exposing request or response details. |
+| effect/http-api/HttpApiEndpoint | 57 | 895 | Defines endpoint declarations used inside an HTTP API group. |
 | effect/http-api/HttpApiError | 41 | 589 | Built-in error schemas for common HTTP API failure responses. |
 | effect/http-api/HttpApiGroup | 20 | 289 | Defines named groups of HTTP API endpoints. |
-| effect/http-api/HttpApiMiddleware | 23 | 461 | Declares middleware for schema-driven HTTP APIs. |
+| effect/http-api/HttpApiMiddleware | 24 | 504 | Declares middleware for schema-driven HTTP APIs. |
 | effect/http-api/HttpApiScalar | 4 | 148 | Scalar documentation UI for declarative `HttpApi` contracts. |
 | effect/http-api/HttpApiSchema | 57 | 1081 | Attaches HTTP API metadata to Effect Schema values. |
 | effect/http-api/HttpApiSecurity | 12 | 236 | Defines security scheme declarations for declarative HTTP APIs. |
 | effect/http-api/HttpApiSwagger | 1 | 21 | Swagger documentation UI for declarative `HttpApi` contracts. |
 | effect/http-api/HttpApiTest | 1 | 41 | Tests `HttpApi` implementations through an in-memory generated client. |
 | effect/http-api/OpenApi | 40 | 503 | Generates OpenAPI 3.1 documents from declarative `HttpApi` contracts. |
-| effect/http/Cookies | 33 | 765 | Models HTTP cookies and cookie collections for requests and responses. |
+| effect/http/Cookies | 33 | 844 | Models HTTP cookies and cookie collections for requests and responses. |
 | effect/http/Etag | 7 | 108 | HTTP entity tag values and metadata-based generator layers. |
 | effect/http/FetchHttpClient | 4 | 113 | Fetch-based implementation of the Effect HTTP client service. |
 | effect/http/FindMyWay | 6 | 154 | A radix-tree HTTP router used by the unstable HTTP routing modules. |
 | effect/http/Headers | 37 | 863 | Models HTTP headers for the unstable HTTP client and server modules. |
 | effect/http/HttpBody | 26 | 421 | Describes HTTP request and response bodies before they reach a platform adapter. |
-| effect/http/HttpClient | 49 | 1963 | Provides the service used to run outgoing HTTP requests. |
+| effect/http/HttpClient | 51 | 2265 | Provides the service used to run outgoing HTTP requests. |
 | effect/http/HttpClientError | 12 | 304 | Typed failure model for Effect HTTP client operations. |
 | effect/http/HttpClientRequest | 55 | 1336 | Describes immutable outgoing HTTP client requests. |
 | effect/http/HttpClientResponse | 12 | 374 | Represents responses returned by the Effect HTTP client. |
-| effect/http/HttpEffect | 12 | 223 | Runs Effect HTTP server handlers at platform boundaries. |
+| effect/http/HttpEffect | 12 | 229 | Runs Effect HTTP server handlers at platform boundaries. |
 | effect/http/HttpIncomingMessage | 9 | 107 | Common model for incoming HTTP messages. |
 | effect/http/HttpMethod | 7 | 103 | Defines supported HTTP method names for the unstable HTTP modules. |
-| effect/http/HttpMiddleware | 16 | 385 | Wraps HTTP server apps with request and response behavior. |
+| effect/http/HttpMiddleware | 18 | 489 | Wraps HTTP server apps with request and response behavior. |
 | effect/http/HttpPlatform | 8 | 156 | Platform-specific support for serving files as HTTP server responses. |
-| effect/http/HttpRouter | 33 | 855 | Builds server-side routers for Effect HTTP applications. |
+| effect/http/HttpRouter | 33 | 869 | Builds server-side routers for Effect HTTP applications. |
 | effect/http/HttpServer | 11 | 369 | Service for serving Effect HTTP responses on a concrete HTTP server. |
 | effect/http/HttpServerError | 13 | 259 | Describes failures raised while handling HTTP server requests. |
 | effect/http/HttpServerRequest | 20 | 346 | Provides server-side access to the current incoming HTTP request. |
 | effect/http/HttpServerRespondable | 6 | 75 | Converts supported values into HTTP server responses. |
-| effect/http/HttpServerResponse | 40 | 1080 | Describes immutable responses returned by Effect HTTP handlers. |
+| effect/http/HttpServerResponse | 40 | 1120 | Describes immutable responses returned by Effect HTTP handlers. |
 | effect/http/HttpStaticServer | 2 | 96 | Serves static files for Effect HTTP applications. |
 | effect/http/HttpStatus | 2 | 102 | Named HTTP status codes for the unstable HTTP modules. |
-| effect/http/HttpTraceContext | 6 | 95 | HTTP propagation helpers for Effect tracing context. |
+| effect/http/HttpTraceContext | 11 | 195 | HTTP propagation helpers for trace context and W3C baggage. |
 | effect/http/Mime | 3 | 32 | Standard MIME type lookup. |
 | effect/http/Multipart | 31 | 503 | Parses and persists HTTP `multipart/form-data` request bodies. |
 | effect/http/MultipartParser | 8 | 108 | Low-level parser for HTTP `multipart/form-data` bodies. |
@@ -388,26 +394,26 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/net/IpInterface | 22 | 232 | IPv4 and IPv6 interface addresses that preserve host bits alongside a prefix length. |
 | effect/net/IpNetwork | 30 | 341 | Pure, canonical IPv4 and IPv6 network prefixes using CIDR notation. |
 | effect/net/NetAddress | 130 | 1492 | Pure, platform-neutral values for MAC, IP, internet socket, and Unix path addresses. |
-| effect/observability/Otlp | 4 | 165 | Configures OpenTelemetry Protocol (OTLP) HTTP export for Effect telemetry. |
+| effect/observability/Otlp | 4 | 198 | Configures OpenTelemetry Protocol (OTLP) HTTP export for Effect telemetry. |
 | effect/observability/OtlpExporter | 3 | 152 | Shared batch exporter for OTLP/HTTP observability modules. |
-| effect/observability/OtlpLogger | 4 | 205 | Exports Effect log entries over OTLP/HTTP. |
-| effect/observability/OtlpMetrics | 5 | 404 | Exports Effect metrics over OTLP/HTTP. |
+| effect/observability/OtlpLogger | 4 | 211 | Exports Effect log entries over OTLP/HTTP. |
+| effect/observability/OtlpMetrics | 5 | 410 | Exports Effect metrics over OTLP/HTTP. |
 | effect/observability/OtlpProxy | 4 | 154 | Proxies OTLP HTTP exports from browsers through an application's own HTTP server to an OpenTelemetry Collector or vendor endpoint. |
 | effect/observability/OtlpResource | 12 | 185 | Builds OTLP resource metadata shared by exported telemetry. |
 | effect/observability/OtlpSerialization | 3 | 55 | Serializes OTLP payloads into HTTP request bodies. |
-| effect/observability/OtlpTracer | 6 | 180 | Exports Effect tracing spans over OTLP/HTTP. |
+| effect/observability/OtlpTracer | 6 | 222 | Exports Effect tracing spans over OTLP/HTTP. |
 | effect/observability/PrometheusMetrics | 6 | 151 | Formats Effect metrics for Prometheus. |
 | effect/persistence/CircuitBreaker | 30 | 957 | Keyed circuit breakers for calls to unreliable dependencies. |
 | effect/persistence/KeyValueStore | 15 | 400 | Provides effectful key/value storage for persistence backends. |
 | effect/persistence/Persistable | 15 | 174 | Describes request values whose results can be persisted. |
 | effect/persistence/PersistedCache | 2 | 53 | Combines in-memory caching with durable storage for `Persistable` requests. |
-| effect/persistence/PersistedQueue | 18 | 502 | Stores schema-encoded queue work in persistent storage. |
+| effect/persistence/PersistedQueue | 22 | 595 | Stores schema-encoded queue work in persistent storage. |
 | effect/persistence/Persistence | 17 | 271 | Stores encoded results for `Persistable` requests. |
 | effect/persistence/RateLimiter | 26 | 584 | Coordinates rate limits through shared persistent storage. |
 | effect/persistence/Redis | 8 | 224 | Redis support shared by persistence modules. |
 | effect/persistence/UserDirectories | 7 | 129 | Well-known directories for an application's persisted data. |
-| effect/process/ChildProcess | 26 | 1172 | Describes child processes before they are started. |
-| effect/process/ChildProcessSpawner | 9 | 295 | Service boundary for starting and controlling child processes. |
+| effect/process/ChildProcess | 26 | 1213 | Describes child processes before they are started. |
+| effect/process/ChildProcessSpawner | 10 | 314 | Service boundary for starting and controlling child processes. |
 | effect/process/CommandLine | 9 | 294 | Builds command lines, the single strings that a shell or a Windows program turns back into arguments, and argument lists from templates. |
 | effect/protobuf/ProtobufDescriptor | 24 | 377 | Descriptors of `.proto` files: their messages, enums, extensions and services, resolved from the `FileDescriptorProto`s that protoc, buf, gRPC server reflection and protoc plugins exchange. |
 | effect/protobuf/ProtobufDescriptorProto | 113 | 2083 | Built-in types and descriptors for Google's `google/protobuf/descriptor.proto`. |
@@ -415,28 +421,28 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/protobuf/ProtobufReader | 7 | 350 | Reads the protobuf wire format: tags, varints, fixed-width numbers, and length-delimited data, from a byte array. |
 | effect/protobuf/ProtobufWriter | 4 | 224 | Writes the protobuf wire format: tags, varints, fixed-width numbers, and length-delimited data, into one growing buffer. |
 | effect/reactivity/AsyncResult | 45 | 681 | Represents observable state for asynchronous values. |
-| effect/reactivity/Atom | 80 | 1758 | Reactive state primitives for values managed by an `AtomRegistry`. |
+| effect/reactivity/Atom | 81 | 1785 | Reactive state primitives for values managed by an `AtomRegistry`. |
 | effect/reactivity/AtomHttpApi | 2 | 95 | Connects typed `HttpApi` clients to atoms. |
 | effect/reactivity/AtomRef | 7 | 106 | Mutable reactive references for local, in-memory state. |
-| effect/reactivity/AtomRegistry | 13 | 331 | Stores and runs atoms for one reactive runtime. |
+| effect/reactivity/AtomRegistry | 13 | 345 | Stores and runs atoms for one reactive runtime. |
 | effect/reactivity/AtomRpc | 4 | 106 | Connects typed RPC clients to atoms. |
 | effect/reactivity/Hydration | 5 | 80 | Saves and restores serializable atom state. |
 | effect/reactivity/Reactivity | 12 | 276 | Process-local invalidation for connecting writes to dependent reads. |
 | effect/rpc/OpenRpc | 20 | 384 | Generates OpenRPC 1.3.2 documents for Effect RPC contracts using the canonical JSON codec. |
 | effect/rpc/Rpc | 53 | 792 | Defines schema-backed contracts for individual RPC procedures. |
-| effect/rpc/RpcClient | 15 | 406 | Runs typed RPC calls from the client side. |
+| effect/rpc/RpcClient | 15 | 410 | Runs typed RPC calls from the client side. |
 | effect/rpc/RpcClientError | 2 | 53 | Client-side protocol failures reported by unstable RPC transports. |
 | effect/rpc/RpcGroup | 8 | 176 | Collects typed RPC definitions and server handlers. |
 | effect/rpc/RpcMessage | 34 | 458 | Message envelopes shared by unstable RPC clients, servers, serializers, and transports. |
 | effect/rpc/RpcMiddleware | 20 | 285 | Middleware services for the unstable RPC runtime. |
 | effect/rpc/RpcSchema | 4 | 70 | RPC schema markers and interruption annotations. |
-| effect/rpc/RpcSerialization | 17 | 254 | Serializes RPC protocol messages for transports. |
-| effect/rpc/RpcServer | 20 | 421 | Runs server-side handlers for RPC groups. |
-| effect/rpc/RpcTest | 1 | 30 | In-memory test harness for RPC groups. |
+| effect/rpc/RpcSerialization | 18 | 300 | Serializes RPC protocol messages for transports. |
+| effect/rpc/RpcServer | 21 | 473 | Runs server-side handlers for RPC groups. |
+| effect/rpc/RpcTest | 1 | 32 | In-memory test harness for RPC groups. |
 | effect/rpc/RpcWorker | 5 | 78 | Initial messages for worker-backed RPC protocols. |
 | effect/rpc/Utils | 2 | 25 | Buffers RPC protocol messages until their receive loop starts. |
 | effect/schema/Model | 47 | 742 | Defines schema-backed domain models with separate database and JSON shapes. |
-| effect/schema/SchemaAOTCompiler | 3 | 82 | Generates static JavaScript modules that install Schema decoders in the shared registry. |
+| effect/schema/SchemaAOTCompiler | 3 | 84 | Generates static JavaScript modules that install Schema decoders in the shared registry. |
 | effect/schema/SchemaAOTCompiler/Build | 6 | 112 | Builds self-installing modules from ahead-of-time compiled Schema decoders. |
 | effect/schema/SchemaCompiler | 9 | 206 | Provides the shared registry used by Schema decoder implementations. |
 | effect/schema/SchemaCompiler/runtime | 0 | 2 | Runtime helpers used by generated schema modules. |
@@ -448,23 +454,140 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/socket/SocketServer | 7 | 118 | Service contract for servers that accept socket connections. |
 | effect/sql/Migrator | 9 | 123 | Runs SQL migrations with `SqlClient`. |
 | effect/sql/MigratorFileSystem | 1 | 21 | Loads SQL migrations by reading a directory. |
-| effect/sql/SqlClient | 13 | 485 | Main SQL client service for tagged-template queries. |
-| effect/sql/SqlConnection | 5 | 82 | Low-level SQL connection contract used by driver integrations. |
+| effect/sql/SqlClient | 13 | 530 | Main SQL client service for tagged-template queries. |
+| effect/sql/SqlConnection | 5 | 92 | Low-level SQL connection contract used by driver integrations. |
 | effect/sql/SqlError | 18 | 439 | Defines structured failures for SQL clients and driver integrations. |
 | effect/sql/SqlModel | 2 | 65 | Builds SQL repositories and request resolvers from Effect schema models. |
 | effect/sql/SqlResolver | 6 | 149 | Schema-aware `RequestResolver` helpers for SQL-backed data loading. |
 | effect/sql/SqlSchema | 4 | 101 | Wraps SQL execution callbacks with request encoding and result decoding. |
 | effect/sql/SqlStream | 1 | 21 | Low-level helpers for adapting push-based SQL row sources into Effect streams. |
-| effect/sql/Statement | 48 | 612 | Low-level SQL statement and fragment primitives. |
-| effect/testing/TestClock | 8 | 386 | Controllable `Clock` service for tests. |
+| effect/sql/Statement | 49 | 635 | Low-level SQL statement and fragment primitives. |
+| effect/testing/TestClock | 8 | 395 | Controllable `Clock` service for tests. |
 | effect/testing/TestConsole | 11 | 411 | Provides a test implementation of the Effect `Console` service. |
 | effect/testing/TestSchema | 3 | 634 | Provides helpers for testing Schema behavior. |
+| effect/testing/TestTerminal | 8 | 193 | Provides scripted terminal input and captures displayed text for tests. |
+| effect/ui/Command | 54 | 1958 | Commands are the side effects a component asks the runtime to run. |
+| effect/ui/Component | 127 | 5590 | A component is a value: Schemas for its props, Model, messages and events, plus pure `init`, `update` and `view` functions. |
+| effect/ui/Feature | 7 | 180 | Features are components a parent refers to by service instead of by value, so the implementation can be swapped with a Layer. |
+| effect/ui/Head | 14 | 209 | The host-neutral part of a component's head: the title, title templates, and the fold that turns a tree of entries into one value. |
+| effect/ui/MessageLog | 57 | 1580 | The message log: a development and test hook the runtime calls once per `update` and at every lifecycle step of every instance. |
+| effect/ui/Mount | 19 | 486 | Mounts are the work an element starts with its host node, such as drawing on a canvas or measuring a box. |
+| effect/ui/Query | 56 | 1542 | A keyed data cache. |
+| effect/ui/QueryPersistence | 2 | 50 | Persists `persist: true` query Successes to a `KeyValueStore` and restores them into the next cache so reloads show the last data while refetching, including offline. |
+| effect/ui/Renderer | 31 | 923 | The renderer: mounts a component tree on a `Host` and keeps it in step with each instance's Model. |
+| effect/ui/Route | 16 | 352 | Route definitions: a flat union of routes, each a path template with `params` and `search` Schemas, plus a parser and a printer that agree. |
+| effect/ui/Router | 54 | 1530 | The `Router`: the current URL as a route value, its changes, and the navigation Commands. |
+| effect/ui/RouterStack | 13 | 183 | A screen stack on the Router: each history entry is a screen, and the screens of earlier entries stay mounted under the current one. |
+| effect/ui/Subscription | 10 | 312 | Subscriptions are keyed Streams an instance runs while it asks for them. |
+| effect/ui/UiAtom | 7 | 324 | Shares effect's Atoms with components, as providers of shared state. |
+| effect/ui/UiHttpApi | 10 | 336 | Queries and Commands defined from an `HttpApi` endpoint. |
+| effect/ui/UiRpc | 15 | 361 | Queries and Commands defined from an RPC in an `RpcGroup`. |
+| effect/ui/UiSchema | 3 | 133 | Schemas for UI values that are built often and must stay cheap to build. |
+| effect/ui/UiStruct | 2 | 250 | Functions over plain structs, such as a Model or a struct inside one. |
+| effect/ui/Validation | 19 | 587 | Field validation for forms: Foldkit's rules, with each field's state derived from what the user did instead of stored. |
+| effect/ui/View | 48 | 1227 | Views are values: a tree of element, text and child nodes that a component's `view` returns and a host renders. |
+| effect/ui/Virtualizer | 42 | 820 | The arithmetic behind a virtual list: which items to render as the list scrolls, how much room to leave for the others, and where a scroll request puts the viewport. |
+| effect/ui/html/BrowserHost | 19 | 509 | The browser host for `effect/ui`: mounts a component tree into an element of a real document. |
+| effect/ui/html/BrowserRouter | 3 | 78 | The browser's Router: `window.history` behind the `effect/ui` Router contract, plus link interception, scroll, route-change announcements and focus. |
+| effect/ui/html/Canvas | 36 | 554 | A `<canvas>` drawn from data: the view lists shapes, and the canvas shows them. |
+| effect/ui/html/Html | 68 | 1849 | The HTML element vocabulary for `effect/ui`: element names on `h`, typed events with plain payloads, controlled properties, and refs typed by tag. |
+| effect/ui/html/HtmlCommand | 21 | 382 | The HTML Commands: element ref operations (`focus`, `blur`, `scrollIntoView`, `measure`, `select`, `requestSubmit`, `showPicker`, `waitForAnimations`) and `waitForPaint`. |
+| effect/ui/html/HtmlFiles | 11 | 263 | Pick files, read a `File` or `Blob` with interruption support, and request downloads of files the app creates. |
+| effect/ui/html/HtmlHead | 34 | 508 | The HTML vocabulary's head: meta and link tags, inline styles, JSON-LD blocks, and the `lang`, `dir`, `class` and `data-*` attributes of `<html>` and `<body>`, on top of the host-neutral `Head.title` and `Head.titleTemplate`. |
+| effect/ui/html/HtmlHydrate | 3 | 179 | Hydration: mounts a component tree over the HTML `HtmlServer.renderToHtml` rendered of it, adopting the server's nodes and the Model each instance rendered with. |
+| effect/ui/html/HtmlImages | 3 | 50 | The image loader, for loading an image the page doesn't show yet. |
+| effect/ui/html/HtmlKeyboard | 3 | 126 | Pure keyboard helpers over `Html.KeyPayload`: turn a table of single-key shortcuts into a handler for `HtmlSubscription.onDocument` or an element's `keydown` handler. |
+| effect/ui/html/HtmlMount | 4 | 72 | Mounts that follow one element of the page, as opposed to `HtmlSubscription`'s, which follow the whole page. |
+| effect/ui/html/HtmlScheduler | 3 | 102 | A Scheduler for the browser, which keeps fiber work from holding up the page's rendering and input. |
+| effect/ui/html/HtmlServer | 7 | 279 | Server rendering for `effect/ui`: renders a component tree to HTML that `HtmlHydrate.hydrate` hydrates. |
+| effect/ui/html/HtmlServerHttp | 1 | 113 | Serves a routed `effect/ui` app's pages through `HttpRouter`, with `HtmlServer.renderToHtml` doing the rendering. |
+| effect/ui/html/HtmlServerVite | 3 | 108 | A Vite plugin that renders an `effect/ui` app on the server in `vite dev` and prerenders its pages in `vite build`. |
+| effect/ui/html/HtmlSubscription | 23 | 779 | The Subscriptions to the page, as opposed to one element's events: `onDocument` for a game's arrow keys or a press outside a popup, `shortcuts` for a table of keyboard shortcuts, `keySequences` for one with multi-key rows such as `g` then `l`, `onCustomEvent` for a `CustomEvent` dispatched on the document, `onWindow` for the window's focus, scroll and resize, `onAnimationFrame` for animation, `onMediaQuery` for CSS media queries, `onVisibility` for tab visibility, and `onConnectivity` for network connectivity. |
+| effect/ui/html/Markdown | 48 | 593 | Markdown documents as data, and the fold that renders them with `h`. |
+| effect/ui/html/MarkdownParser | 9 | 182 | Parses Markdown source into a `Markdown.Document`, with no dependencies. |
+| effect/ui/html/MarkdownVite | 5 | 101 | A Vite plugin that compiles imported `.md` files at build time into document modules, so no parser ships to the browser. |
+| effect/ui/html/testing/BrowserCase | 1 | 34 | Mounts a `Case` in a real document, as the workbench page of `DevToolsVite.plugin` does. |
+| effect/ui/html/testing/HtmlLocator | 16 | 331 | Locates elements by ARIA role and accessible name, computed from tags and attributes, so a test finds elements the way assistive technology does. |
+| effect/ui/html/testing/HtmlPlay | 4 | 154 | `Play` with the HTML vocabulary: steps that send what the browser host sends for each user action, and assertions on fields. |
+| effect/ui/html/testing/HtmlScene | 5 | 424 | `Scene` with the HTML vocabulary: steps that send what the browser host sends for each user action, and assertions on fields. |
+| effect/ui/html/testing/Ssr | 3 | 195 | Server rendering tests: render a tree on the server, hydrate it in a fresh document, and check that hydration adopted what the server rendered. |
+| effect/ui/html/testing/TestAnimationFrames | 5 | 99 | A fake `HtmlSubscription.AnimationFrames` for whole-app tests, so a test fires animation frames without a window, in Node too. |
+| effect/ui/html/testing/TestFiles | 7 | 118 | A fake `HtmlFiles.Files` for whole-app tests, so a test decides what the user chooses in each file picker, and inspects download requests, without a document, in Node too. |
+| effect/ui/html/testing/TestGlobalEvents | 7 | 132 | A fake `HtmlSubscription.GlobalEvents` for whole-app tests, so a test fires document and window events without a document, in Node too. |
+| effect/ui/html/testing/TestHtmlHost | 5 | 124 | A test `Html.Host` that tracks focus on `TestHost` and sends focus events. |
+| effect/ui/html/testing/TestImages | 6 | 110 | A fake `HtmlImages.Images` for whole-app tests, so a test decides how each image load settles, without a document, in Node too. |
+| effect/ui/html/testing/TestMediaQueries | 5 | 103 | A fake `HtmlSubscription.MediaQueries` for whole-app tests without a window. |
+| effect/ui/kit/Accordion | 12 | 409 | A set of panels, each under a heading with a button that shows and hides it, such as the questions of a FAQ. |
+| effect/ui/kit/AlertDialog | 4 | 198 | A modal dialog that interrupts the user with something they must answer before going on, such as confirming that a draft is discarded. |
+| effect/ui/kit/Autocomplete | 19 | 933 | An input that suggests completions from a list as the user types, and keeps whatever text the user enters. |
+| effect/ui/kit/Avatar | 6 | 125 | A user's picture with a fallback, such as initials or an icon, while the picture loads or if it fails. |
+| effect/ui/kit/Button | 3 | 159 | A native button that can stay focusable while disabled. |
+| effect/ui/kit/Calendar | 6 | 408 | A controlled calendar for picking a date, showing one month or several consecutive months. |
+| effect/ui/kit/Checkbox | 5 | 281 | A controlled checkbox. |
+| effect/ui/kit/CheckboxGroup | 5 | 238 | Shares one list of ticked values among the checkboxes inside it, and lets a parent checkbox tick or untick all of them. |
+| effect/ui/kit/Collapsible | 8 | 179 | A panel that a button shows and hides, such as a section of settings or the answer to a question. |
+| effect/ui/kit/Combobox | 22 | 1579 | An input that filters a list of options as the user types, and picks one or more of them. |
+| effect/ui/kit/ContextMenu | 5 | 269 | A menu that opens at the pointer on a right click, or after a long press on a touch screen, over an area of the page. |
+| effect/ui/kit/DateField | 5 | 261 | A controlled text input for a calendar date. |
+| effect/ui/kit/DatePicker | 7 | 479 | A headless date input with a popup calendar, built on `DateField` and `Calendar`. |
+| effect/ui/kit/Dialog | 16 | 376 | A popup that opens on top of the page and asks for the user's attention, such as a form, a confirmation or a detail view. |
+| effect/ui/kit/DirectionProvider | 5 | 128 | Tells the components inside it which way the text runs, so a control whose keys follow the reading direction, such as a one-time code field's Left and Right arrows, moves the right way in a right-to-left layout. |
+| effect/ui/kit/Dismissal | 8 | 105 | Lets custom widgets share Dialog's dismissal stack. |
+| effect/ui/kit/Drawer | 16 | 383 | A panel that slides in from an edge of the screen, such as a bottom sheet or a navigation drawer, and is swiped away. |
+| effect/ui/kit/Field | 4 | 362 | Groups a form control, or a group of them, with its label, description and error message, and reports whether the control is invalid, touched or focused on each of them. |
+| effect/ui/kit/Fieldset | 3 | 165 | Groups several fields under one legend, such as a company field and a tax id field under "Billing details", and disables all of them at once. |
+| effect/ui/kit/FileDrop | 7 | 237 | A headless file drop zone and picker trigger with shared `accept`, `multiple` and `maxSize` filtering, drag-over state, and `Picked` / `Rejected` events. |
+| effect/ui/kit/Form | 4 | 102 | A form that moves focus to its first invalid control after a submit, so a keyboard or screen reader user lands on the error without looking for it. |
+| effect/ui/kit/Input | 3 | 145 | A native text input whose value lives in the caller's Model. |
+| effect/ui/kit/ListNavigation | 12 | 179 | Moves an index across a list of items in response to arrow keys, `Home` and `End`, respecting orientation, text direction and looping. |
+| effect/ui/kit/Menu | 26 | 1034 | A button that opens a list of actions, links, checkbox and radio items, and submenus. |
+| effect/ui/kit/Menubar | 3 | 146 | A row of menus, such as File, Edit and View along the top of an editor, that the arrow keys move through as one control. |
+| effect/ui/kit/Meter | 3 | 163 | A meter that shows a measurement within a known range, such as disk usage or a battery level, whose value lives in the consumer's Model. |
+| effect/ui/kit/NavigationLinks | 3 | 168 | A navigation landmark with a list of links, where the link to the page being shown is marked as the current one. |
+| effect/ui/kit/NavigationMenu | 10 | 366 | A navigation landmark whose triggers open panels of links, shown one at a time in a shared popup next to the trigger. |
+| effect/ui/kit/NumberField | 11 | 388 | A controlled input for a number, with stepper buttons and an area to drag across. |
+| effect/ui/kit/OTPField | 13 | 340 | A one-time code field: a row of one-character inputs for a verification code, which move focus as the user types, take a pasted or autofilled code whole, and submit it as one form value. |
+| effect/ui/kit/Popover | 16 | 501 | A popup anchored to a trigger, for content the user asks for and can act on, such as a filter form, a profile card or a list of notifications. |
+| effect/ui/kit/Positioning | 36 | 761 | Places a popup against an anchor element, keeps it inside a boundary, and reports where it ended up. |
+| effect/ui/kit/PreviewCard | 18 | 510 | A card that shows a preview of what a link leads to while the link is hovered or focused with the keyboard. |
+| effect/ui/kit/Progress | 4 | 181 | A progress bar for a task that takes a while, whose value lives in the consumer's Model. |
+| effect/ui/kit/RadioGroup | 8 | 366 | A controlled group of radio buttons. |
+| effect/ui/kit/RangeCalendar | 5 | 310 | A controlled calendar for picking a range of dates, built on `Calendar`, showing one month or several consecutive months. |
+| effect/ui/kit/ScrollArea | 7 | 270 | A native scroll container with custom scrollbars, overflow state, and edge-fade CSS variables. |
+| effect/ui/kit/Select | 15 | 929 | A button that opens a list of options, showing the selected one. |
+| effect/ui/kit/Separator | 3 | 104 | A horizontal or vertical divider between sections of content. |
+| effect/ui/kit/Slider | 5 | 174 | A controlled slider with one thumb or several. |
+| effect/ui/kit/Sortable | 11 | 183 | Tracks pointer drags within and between lists, including lists rendered by separate components. |
+| effect/ui/kit/SortableGroup | 9 | 362 | Headless lists that support moving rows within and between lists by pointer, keyboard or handle taps, including into empty lists. |
+| effect/ui/kit/SortableList | 7 | 374 | A headless list reordered by dragging rows or activating handles. |
+| effect/ui/kit/Swipe | 8 | 127 | Adds swipe-to-dismiss behavior to banners, notifications and list rows. |
+| effect/ui/kit/Switch | 5 | 216 | A control that turns a setting on or off. |
+| effect/ui/kit/Tabs | 12 | 427 | Tabs: a list of tabs, each showing one panel when it is active. |
+| effect/ui/kit/TimeField | 9 | 192 | A controlled time input that formats and parses text for a locale. |
+| effect/ui/kit/Toast | 8 | 321 | A stack of short notifications that the app posts to and that leave on their own after a timeout. |
+| effect/ui/kit/Toaster | 3 | 137 | Toasts from code outside the component tree, such as an Effect service that reports a lost connection or a finished background sync. |
+| effect/ui/kit/Toggle | 3 | 138 | A two-state button that is pressed or not, such as a bold button in a toolbar. |
+| effect/ui/kit/ToggleGroup | 10 | 410 | A row of toggle buttons that share one value: the values of the pressed ones, such as text alignment in a toolbar. |
+| effect/ui/kit/Toolbar | 9 | 220 | A row or column of controls, such as buttons, toggle groups, menus and a search input, that takes one stop in the Tab order and moves focus between its controls with the arrow keys. |
+| effect/ui/kit/Tooltip | 12 | 409 | A popup that shows a short visual label for an element while it's hovered or focused. |
+| effect/ui/kit/Typeahead | 12 | 174 | Matches typed prefixes against enabled items in a labelled list, with repeated-letter cycling. |
+| effect/ui/kit/VirtualGrid | 7 | 788 | A grid that renders only the rows and columns near the visible part of its scroll container, and leaves room for the others so both scrollbars cover the whole grid. |
+| effect/ui/kit/VirtualKeyboard | 10 | 183 | Tells where the software keyboard leaves the page visible, so content fixed to the bottom of the screen can sit above it. |
+| effect/ui/kit/VirtualList | 13 | 698 | A list that renders only the items near the visible part of its scroll container, and leaves room for the others so the scrollbar covers the whole list. |
+| effect/ui/testing/Case | 7 | 183 | A case is one state of a component, written as data: its props, and optionally a Model to start from, messages to send and a Layer to provide. |
+| effect/ui/testing/Locator | 18 | 267 | Locators over a minimal structural tree, so one locator works on a story's view value and on `TestHost`'s rendered tree alike. |
+| effect/ui/testing/Play | 16 | 463 | Play tests mount a component on `TestHost` and drive it as a user does, with the Scene's steps, while the runtime runs: children are real, Commands and Subscriptions run against the Layers the test provides, and the test resolves nothing by hand. |
+| effect/ui/testing/Scene | 10 | 536 | Scene tests drive one component through its rendered view and assert on what it renders: pure, with no runtime, no Layers and no host. |
+| effect/ui/testing/Steps | 13 | 562 | The steps every kind of test shares, and the data they work on. |
+| effect/ui/testing/Story | 24 | 937 | Story tests drive `update` with messages and assert on the Model: pure, with no runtime, no Layers, no host and no view. |
+| effect/ui/testing/TestHost | 32 | 696 | Runtime tests: mount a component tree on a plain-object host, drive it, and wait for it to settle. |
+| effect/ui/testing/TestQuery | 12 | 247 | A test harness for `effect/ui/Query` with controllable host signals, fetch records, read-only entry views, and problem collection. |
 | effect/workers/SharedMemory | 8 | 115 | Typed arrays in shared memory, for passing data to workers without copying. |
 | effect/workers/Transferable | 10 | 135 | Marks encoded worker message fields that should move through `postMessage` as transfer-list entries. |
-| effect/workers/Worker | 9 | 132 | Client-side worker primitives shared by browser, Node, and Bun adapters. |
+| effect/workers/Worker | 10 | 153 | Client-side worker primitives shared by browser, Node, and Bun adapters. |
 | effect/workers/WorkerError | 9 | 123 | Typed error model for worker APIs. |
 | effect/workers/WorkerRunner | 3 | 52 | Worker-side primitives for worker-like runtimes. |
-| effect/workflow/Activity | 8 | 172 | Defines named effects whose results can be stored by a workflow engine. |
+| effect/workflow/Activity | 8 | 292 | Defines named effects whose results can be stored by a workflow engine. |
 | effect/workflow/DurableClock | 4 | 80 | Durable timers for workflow sleeps. |
 | effect/workflow/DurableDeferred | 18 | 458 | Defines named wait points for durable workflow executions. |
 | effect/workflow/DurableQueue | 7 | 157 | Durable workflow queues delegate work to persisted background workers and resume the waiting workflow with the worker result. |
@@ -473,7 +596,7 @@ Declarations: `node_modules/effect/dist/<module>.d.ts`. Guides: `node_modules/ef
 | effect/workflow/WorkflowProxy | 4 | 122 | RPC and HTTP API definitions for workflows. |
 | effect/workflow/WorkflowProxyServer | 3 | 49 | Server-side layers for workflow proxy APIs. |
 
-## @effect/ai-anthropic@4.1.6
+## @effect/ai-anthropic@4.2.1
 
 Declarations: `packages/cli/node_modules/@effect/ai-anthropic/dist/<module>.d.ts`. Guides: `packages/cli/node_modules/@effect/ai-anthropic/AGENTS.md`, `packages/cli/node_modules/@effect/ai-anthropic/ai-docs`, `packages/cli/node_modules/@effect/ai-anthropic/README.md`.
 
@@ -482,32 +605,33 @@ Declarations: `packages/cli/node_modules/@effect/ai-anthropic/dist/<module>.d.ts
 | @effect/ai-anthropic/AnthropicClient | 7 | 231 | The `AnthropicClient` module defines the low-level Effect service for Anthropic's Messages API. |
 | @effect/ai-anthropic/AnthropicConfig | 3 | 98 | The `AnthropicConfig` module lets a workflow temporarily customize the HTTP client used by generated Anthropic requests. |
 | @effect/ai-anthropic/AnthropicError | 2 | 204 | Anthropic error metadata augmentation. |
-| @effect/ai-anthropic/AnthropicLanguageModel | 8 | 939 | The `AnthropicLanguageModel` module provides the Anthropic implementation of Effect AI's `LanguageModel` service. |
+| @effect/ai-anthropic/AnthropicLanguageModel | 8 | 940 | The `AnthropicLanguageModel` module provides the Anthropic implementation of Effect AI's `LanguageModel` service. |
 | @effect/ai-anthropic/AnthropicTelemetry | 5 | 128 | The `AnthropicTelemetry` module defines Anthropic-specific telemetry attributes and a helper for adding them to a tracing span. |
 | @effect/ai-anthropic/AnthropicTool | 111 | 3365 | The `AnthropicTool` module defines Anthropic provider tools and the schemas for their inputs and results. |
 | @effect/ai-anthropic/AnthropicWorkloadIdentity | 3 | 159 | The `AnthropicWorkloadIdentity` module authenticates `AnthropicClient` with [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation). |
-| @effect/ai-anthropic/Generated | 1678 | 48702 |  |
+| @effect/ai-anthropic/Generated | 1682 | 50172 |  |
 
-## @effect/ai-openai@4.1.6
+## @effect/ai-openai@4.2.1
 
 Declarations: `packages/cli/node_modules/@effect/ai-openai/dist/<module>.d.ts`. Guides: `packages/cli/node_modules/@effect/ai-openai/AGENTS.md`, `packages/cli/node_modules/@effect/ai-openai/ai-docs`, `packages/cli/node_modules/@effect/ai-openai/README.md`.
 
 | Module | Exports | Lines | Summary |
 | --- | ---: | ---: | --- |
 | @effect/ai-openai/Generated | 7202 | 146335 |  |
-| @effect/ai-openai/OpenAiClient | 10 | 294 | The `OpenAiClient` module defines the low-level Effect service used by the OpenAI integration for Responses API and embedding requests. |
+| @effect/ai-openai/OpenAiClient | 10 | 302 | The `OpenAiClient` module defines the low-level Effect service used by the OpenAI integration for Responses API and embedding requests. |
 | @effect/ai-openai/OpenAiClientGenerated | 5 | 96 |  |
 | @effect/ai-openai/OpenAiConfig | 3 | 131 | The `OpenAiConfig` module lets a workflow temporarily customize the HTTP client used by `@effect/ai-openai` request helpers. |
 | @effect/ai-openai/OpenAiDecisionModel | 4 | 63 | OpenAI implementation of DecisionModel over the Decisions API. |
 | @effect/ai-openai/OpenAiEmbeddingModel | 6 | 191 | The `OpenAiEmbeddingModel` module provides the OpenAI implementation of Effect AI's `EmbeddingModel` service. |
 | @effect/ai-openai/OpenAiError | 2 | 234 | OpenAI error metadata augmentation. |
 | @effect/ai-openai/OpenAiLanguageModel | 6 | 681 | The `OpenAiLanguageModel` module provides the OpenAI Responses API implementation of Effect AI's `LanguageModel` service. |
-| @effect/ai-openai/OpenAiSchema | 47 | 2909 | The `OpenAiSchema` module defines the request, response, streaming, and embedding schemas used by the handwritten OpenAI client. |
+| @effect/ai-openai/OpenAiSchema | 55 | 3131 | The `OpenAiSchema` module defines the request, response, streaming, and embedding schemas used by the handwritten OpenAI client. |
 | @effect/ai-openai/OpenAiTelemetry | 6 | 152 | The `OpenAiTelemetry` module defines OpenAI-specific telemetry attributes and a helper for adding them to a tracing span. |
 | @effect/ai-openai/OpenAiTool | 10 | 609 | The `OpenAiTool` module defines OpenAI provider tools for Effect AI language model requests. |
+| @effect/ai-openai/OpenAiTranscriptionModel | 9 | 241 | OpenAI implementation of `TranscriptionModel`. |
 | @effect/ai-openai/OpenAiWorkloadIdentity | 3 | 160 | The `OpenAiWorkloadIdentity` module authenticates `OpenAiClient` with [workload identity federation](https://developers.openai.com/api/docs/guides/workload-identity-federation). |
 
-## @effect/ai-openai-compat@4.1.6
+## @effect/ai-openai-compat@4.2.1
 
 Declarations: `packages/cli/node_modules/@effect/ai-openai-compat/dist/<module>.d.ts`. Guides: `packages/cli/node_modules/@effect/ai-openai-compat/AGENTS.md`, `packages/cli/node_modules/@effect/ai-openai-compat/ai-docs`, `packages/cli/node_modules/@effect/ai-openai-compat/README.md`.
 
@@ -520,22 +644,23 @@ Declarations: `packages/cli/node_modules/@effect/ai-openai-compat/dist/<module>.
 | @effect/ai-openai-compat/OpenAiLanguageModel | 5 | 636 | The `OpenAiLanguageModel` module adapts OpenAI-compatible chat completions providers to Effect AI's `LanguageModel` service. |
 | @effect/ai-openai-compat/OpenAiTelemetry | 6 | 158 | The `OpenAiTelemetry` module defines OpenAI-compatible telemetry attributes and a helper for adding them to a tracing span. |
 
-## @effect/ai-openrouter@4.1.6
+## @effect/ai-openrouter@4.2.1
 
 Declarations: `packages/cli/node_modules/@effect/ai-openrouter/dist/<module>.d.ts`. Guides: `packages/cli/node_modules/@effect/ai-openrouter/AGENTS.md`, `packages/cli/node_modules/@effect/ai-openrouter/ai-docs`, `packages/cli/node_modules/@effect/ai-openrouter/README.md`.
 
 | Module | Exports | Lines | Summary |
 | --- | ---: | ---: | --- |
 | @effect/ai-openrouter/Generated | 4882 | 84700 | Generated from OpenRouter's MIT-licensed specification. |
-| @effect/ai-openrouter/OpenRouterClient | 7 | 190 | HTTP client for OpenRouter's chat completions and alpha Decisions APIs, with authentication, site ranking headers, typed errors, and chat streaming. |
+| @effect/ai-openrouter/OpenRouterClient | 7 | 191 | HTTP client for OpenRouter's chat completions and alpha Decisions APIs, with authentication, site ranking headers, typed errors, and chat streaming. |
 | @effect/ai-openrouter/OpenRouterConfig | 3 | 77 | Scoped HTTP client customization for OpenRouter requests. |
 | @effect/ai-openrouter/OpenRouterDecisionModel | 4 | 617 | Decision models backed by OpenRouter's alpha Decisions API. |
 | @effect/ai-openrouter/OpenRouterError | 2 | 217 | OpenRouter error metadata augmentation. |
 | @effect/ai-openrouter/OpenRouterLanguageModel | 7 | 1320 | The `OpenRouterLanguageModel` module provides the OpenRouter implementation of Effect AI's `LanguageModel` service. |
 | @effect/ai-openrouter/OpenRouterSchema | 7 | 346 | Schemas for OpenRouter's alpha Decisions API. |
+| @effect/ai-openrouter/OpenRouterTranscriptionModel | 5 | 637 | OpenRouter implementation of `TranscriptionModel` for recordings. |
 | @effect/ai-openrouter/OpenRouterWorkloadIdentity | 3 | 148 | The `OpenRouterWorkloadIdentity` module authenticates `OpenRouterClient` with [workload identity federation](https://openrouter.ai/docs/guides/overview/auth/workload-identity-federation). |
 
-## @effect/ai-typesafe@4.1.6
+## @effect/ai-typesafe@4.2.1
 
 Declarations: `packages/cli/node_modules/@effect/ai-typesafe/dist/<module>.d.ts`. Guides: `packages/cli/node_modules/@effect/ai-typesafe/AGENTS.md`, `packages/cli/node_modules/@effect/ai-typesafe/ai-docs`, `packages/cli/node_modules/@effect/ai-typesafe/README.md`.
 
@@ -546,7 +671,7 @@ Declarations: `packages/cli/node_modules/@effect/ai-typesafe/dist/<module>.d.ts`
 | @effect/ai-typesafe/TypeSafeDecisionModel | 4 | 59 | TypeSafe's System One implementation of DecisionModel. |
 | @effect/ai-typesafe/TypeSafeSchema | 14 | 273 | Codecs for the TypeSafe System One API. |
 
-## @effect/docgen@4.1.5
+## @effect/docgen@4.2.1
 
 Declarations: `packages/contract/node_modules/@effect/docgen/dist/<module>.d.ts`. Guides: `packages/contract/node_modules/@effect/docgen/AGENTS.md`, `packages/contract/node_modules/@effect/docgen/ai-docs`, `packages/contract/node_modules/@effect/docgen/README.md`.
 
@@ -561,7 +686,7 @@ Declarations: `packages/contract/node_modules/@effect/docgen/dist/<module>.d.ts`
 | @effect/docgen/Printer | 3 | 25 | Renders parsed documentation models as Markdown. |
 | @effect/docgen/bin | 0 | 3 |  |
 
-## @effect/platform-browser@4.1.6
+## @effect/platform-browser@4.2.1
 
 Declarations: `apps/viewer/node_modules/@effect/platform-browser/dist/<module>.d.ts`. Guides: `apps/viewer/node_modules/@effect/platform-browser/AGENTS.md`, `apps/viewer/node_modules/@effect/platform-browser/ai-docs`, `apps/viewer/node_modules/@effect/platform-browser/README.md`.
 
@@ -570,7 +695,7 @@ Declarations: `apps/viewer/node_modules/@effect/platform-browser/dist/<module>.d
 | @effect/platform-browser/BrowserCrypto | 10 | 145 | Browser layers for the `effect/crypto` modules. |
 | @effect/platform-browser/BrowserHttpClient | 5 | 86 | Browser implementations of the Effect `HttpClient`. |
 | @effect/platform-browser/BrowserKeyValueStore | 3 | 50 | Browser-backed `KeyValueStore` layers for client-side Effect programs. |
-| @effect/platform-browser/BrowserPersistence | 2 | 42 | IndexedDB-backed persistence layers for browser Effect programs. |
+| @effect/platform-browser/BrowserPersistence | 2 | 46 | IndexedDB-backed persistence layers for browser Effect programs. |
 | @effect/platform-browser/BrowserRuntime | 1 | 95 | Browser helper for running a root Effect program. |
 | @effect/platform-browser/BrowserSocket | 2 | 52 | Browser WebSocket layers for Effect sockets. |
 | @effect/platform-browser/BrowserStream | 2 | 50 | Browser DOM event streams. |
@@ -585,7 +710,7 @@ Declarations: `apps/viewer/node_modules/@effect/platform-browser/dist/<module>.d
 | @effect/platform-browser/IndexedDbVersion | 7 | 107 | Typed IndexedDB schema version definitions. |
 | @effect/platform-browser/Permissions | 7 | 124 | Effect service for the browser Permissions API. |
 
-## @effect/platform-node@4.1.6
+## @effect/platform-node@4.2.1
 
 Declarations: `node_modules/@effect/platform-node/dist/<module>.d.ts`. Guides: `node_modules/@effect/platform-node/AGENTS.md`, `node_modules/@effect/platform-node/ai-docs`, `node_modules/@effect/platform-node/README.md`.
 
@@ -601,7 +726,7 @@ Declarations: `node_modules/@effect/platform-node/dist/<module>.d.ts`. Guides: `
 | @effect/platform-node/NodeDns | 1 | 51 | The `NodeDns` module provides the Node.js `Dns` service for Effect programs. |
 | @effect/platform-node/NodeFileSystem | 1 | 11 | Node.js `FileSystem` layer for programs that perform real filesystem I/O. |
 | @effect/platform-node/NodeHttpClient | 20 | 303 | Node.js implementations of the Effect `HttpClient`. |
-| @effect/platform-node/NodeHttpIncomingMessage | 1 | 72 | Adapter base for exposing Node `http.IncomingMessage` values as Effect HTTP incoming messages. |
+| @effect/platform-node/NodeHttpIncomingMessage | 1 | 76 | Adapter base for exposing Node `http.IncomingMessage` values as Effect HTTP incoming messages. |
 | @effect/platform-node/NodeHttpPlatform | 2 | 38 | Node.js implementation of the Effect HTTP platform service. |
 | @effect/platform-node/NodeHttpServer | 9 | 230 | Node.js implementation of the Effect `HttpServer`. |
 | @effect/platform-node/NodeHttpServerRequest | 2 | 36 | Accessors for the Node.js objects behind an Effect HTTP server request. |
@@ -618,11 +743,11 @@ Declarations: `node_modules/@effect/platform-node/dist/<module>.d.ts`. Guides: `
 | @effect/platform-node/NodeStream | 0 | 9 | Re-exports `@effect/platform-node-shared/NodeStream`. |
 | @effect/platform-node/NodeTerminal | 2 | 24 | Node.js implementation of the Effect `Terminal` service. |
 | @effect/platform-node/NodeWS | 1 | 21 | Re-exports the `ws` package and provides a WebSocket client layer backed by it. |
-| @effect/platform-node/NodeWorker | 2 | 24 | Parent-side Node.js support for Effect workers. |
+| @effect/platform-node/NodeWorker | 2 | 25 | Parent-side Node.js support for Effect workers. |
 | @effect/platform-node/NodeWorkerRunner | 1 | 13 | Node.js runtime support for workers that serve Effect worker requests. |
 | @effect/platform-node/Undici | 0 | 31 | Re-export of the Undici HTTP client package used by the Node platform. |
 
-## @effect/sql-d1@4.1.6
+## @effect/sql-d1@4.2.1
 
 Declarations: `apps/hosted/node_modules/@effect/sql-d1/dist/<module>.d.ts`. Guides: `apps/hosted/node_modules/@effect/sql-d1/AGENTS.md`, `apps/hosted/node_modules/@effect/sql-d1/ai-docs`, `apps/hosted/node_modules/@effect/sql-d1/README.md`.
 
@@ -630,7 +755,7 @@ Declarations: `apps/hosted/node_modules/@effect/sql-d1/dist/<module>.d.ts`. Guid
 | --- | ---: | ---: | --- |
 | @effect/sql-d1/D1Client | 8 | 125 | Cloudflare D1 client implementation for Effect SQL, backed by a Workers `D1Database` binding. |
 
-## @effect/sql-sqlite-do@4.1.6
+## @effect/sql-sqlite-do@4.2.1
 
 Declarations: `apps/hosted/node_modules/@effect/sql-sqlite-do/dist/<module>.d.ts`. Guides: `apps/hosted/node_modules/@effect/sql-sqlite-do/AGENTS.md`, `apps/hosted/node_modules/@effect/sql-sqlite-do/ai-docs`, `apps/hosted/node_modules/@effect/sql-sqlite-do/README.md`.
 
@@ -639,7 +764,7 @@ Declarations: `apps/hosted/node_modules/@effect/sql-sqlite-do/dist/<module>.d.ts
 | @effect/sql-sqlite-do/SqliteClient | 8 | 107 | Connects Effect SQL to SQLite storage inside Cloudflare Durable Objects. |
 | @effect/sql-sqlite-do/SqliteMigrator | 2 | 60 | Runs database migrations for Durable Object SQLite storage that uses Effect SQL. |
 
-## @effect/sql-sqlite-node@4.1.6
+## @effect/sql-sqlite-node@4.2.1
 
 Declarations: `packages/cli/node_modules/@effect/sql-sqlite-node/dist/<module>.d.ts`. Guides: `packages/cli/node_modules/@effect/sql-sqlite-node/AGENTS.md`, `packages/cli/node_modules/@effect/sql-sqlite-node/ai-docs`, `packages/cli/node_modules/@effect/sql-sqlite-node/README.md`.
 
@@ -654,53 +779,61 @@ Declarations: `apps/docs/node_modules/@effect/ui/dist/<module>.d.ts`. Guides: `a
 
 | Module | Exports | Lines | Summary |
 | --- | ---: | ---: | --- |
-| @effect/ui/Command | 50 | 1616 | Commands are the side effects a component asks the runtime to run. |
-| @effect/ui/Component | 103 | 3840 | A component is a value: Schemas for its props, Model, messages and events, plus pure `init`, `update` and `view` functions. |
+| @effect/ui/Command | 53 | 1895 | Commands are the side effects a component asks the runtime to run. |
+| @effect/ui/Component | 114 | 4305 | A component is a value: Schemas for its props, Model, messages and events, plus pure `init`, `update` and `view` functions. |
 | @effect/ui/Feature | 7 | 180 | Features are components a parent refers to by service instead of by value, so the implementation can be swapped with a Layer. |
 | @effect/ui/Head | 14 | 209 | The host-neutral part of a component's head: the title, title templates, and the fold that turns a tree of entries into one value. |
-| @effect/ui/MessageLog | 56 | 1503 | The message log: a development and test hook the runtime calls once per `update` and at every lifecycle step of every instance. |
-| @effect/ui/Mount | 18 | 402 | Mounts are the work an element starts with its host node, such as drawing on a canvas or measuring a box. |
-| @effect/ui/Query | 46 | 1172 | A keyed data cache. |
-| @effect/ui/Renderer | 21 | 572 | The renderer: mounts a component tree on a `Host` and keeps it in step with each instance's Model. |
-| @effect/ui/Route | 16 | 332 | Route definitions: a flat union of routes, each a path template with `params` and `search` Schemas, plus a parser and a printer that agree. |
-| @effect/ui/Router | 44 | 1048 | The `Router`: the current URL as a route value, its changes, and the navigation Commands. |
-| @effect/ui/Subscription | 10 | 303 | Subscriptions are keyed Streams an instance runs while it asks for them. |
+| @effect/ui/MessageLog | 57 | 1570 | The message log: a development and test hook the runtime calls once per `update` and at every lifecycle step of every instance. |
+| @effect/ui/Mount | 18 | 413 | Mounts are the work an element starts with its host node, such as drawing on a canvas or measuring a box. |
+| @effect/ui/Query | 49 | 1392 | A keyed data cache. |
+| @effect/ui/QueryPersistence | 2 | 50 | Persists `persist: true` query Successes to a `KeyValueStore` and restores them into the next cache so reloads show the last data while refetching, including offline. |
+| @effect/ui/Renderer | 27 | 781 | The renderer: mounts a component tree on a `Host` and keeps it in step with each instance's Model. |
+| @effect/ui/Route | 16 | 351 | Route definitions: a flat union of routes, each a path template with `params` and `search` Schemas, plus a parser and a printer that agree. |
+| @effect/ui/Router | 49 | 1339 | The `Router`: the current URL as a route value, its changes, and the navigation Commands. |
+| @effect/ui/RouterStack | 13 | 175 | A screen stack on the Router: each history entry is a screen, and the screens of earlier entries stay mounted under the current one. |
+| @effect/ui/Subscription | 10 | 312 | Subscriptions are keyed Streams an instance runs while it asks for them. |
+| @effect/ui/UiAtom | 7 | 324 | Shares effect's Atoms with components, as owners of shared state. |
 | @effect/ui/UiSchema | 3 | 133 | Schemas for UI values that are built often and must stay cheap to build. |
 | @effect/ui/UiStruct | 2 | 252 | Functions over plain structs, such as a Model or a struct inside one. |
 | @effect/ui/Validation | 19 | 587 | Field validation for forms: Foldkit's rules, with each field's state derived from what the user did instead of stored. |
-| @effect/ui/View | 48 | 1268 | Views are values: a tree of element, text and child nodes that a component's `view` returns and a host renders. |
-| @effect/ui/html/BrowserHost | 14 | 375 | The browser host for `@effect/ui`: mounts a component tree into an element of a real document. |
-| @effect/ui/html/BrowserRouter | 3 | 69 | The browser's Router: `window.history` behind the `@effect/ui` Router contract, plus link interception, scroll, route-change announcements and focus. |
-| @effect/ui/html/Canvas | 31 | 486 | A `<canvas>` drawn from data: the view lists shapes, and the canvas shows them. |
-| @effect/ui/html/Html | 57 | 1486 | The HTML element vocabulary for `@effect/ui`: element names on `h`, typed events with plain payloads, controlled properties, and refs typed by tag. |
-| @effect/ui/html/HtmlCommand | 21 | 378 | The HTML Commands: element ref operations (`focus`, `blur`, `scrollIntoView`, `measure`, `select`, `requestSubmit`, `showPicker`, `waitForAnimations`) and `waitForPaint`. |
-| @effect/ui/html/HtmlFiles | 10 | 211 | Files the user chooses: a Command that opens the browser's file picker, and reads of a `File` or `Blob` that stop when they're interrupted. |
+| @effect/ui/View | 49 | 1312 | Views are values: a tree of element, text and child nodes that a component's `view` returns and a host renders. |
+| @effect/ui/Virtualizer | 42 | 787 | The arithmetic behind a virtual list: which items to render as the list scrolls, how much room to leave for the others, and where a scroll request puts the viewport. |
+| @effect/ui/html/BrowserHost | 19 | 533 | The browser host for `@effect/ui`: mounts a component tree into an element of a real document. |
+| @effect/ui/html/BrowserRouter | 3 | 76 | The browser's Router: `window.history` behind the `@effect/ui` Router contract, plus link interception, scroll, route-change announcements and focus. |
+| @effect/ui/html/Canvas | 36 | 554 | A `<canvas>` drawn from data: the view lists shapes, and the canvas shows them. |
+| @effect/ui/html/Html | 68 | 1833 | The HTML element vocabulary for `@effect/ui`: element names on `h`, typed events with plain payloads, controlled properties, and refs typed by tag. |
+| @effect/ui/html/HtmlCommand | 21 | 382 | The HTML Commands: element ref operations (`focus`, `blur`, `scrollIntoView`, `measure`, `select`, `requestSubmit`, `showPicker`, `waitForAnimations`) and `waitForPaint`. |
+| @effect/ui/html/HtmlFiles | 11 | 263 | Pick files, read a `File` or `Blob` with interruption support, and request downloads of files the app creates. |
 | @effect/ui/html/HtmlHead | 32 | 504 | The HTML vocabulary's head: meta and link tags, JSON-LD blocks, and the `lang`, `dir`, `class` and `data-*` attributes of `<html>` and `<body>`, on top of the host-neutral `Head.title` and `Head.titleTemplate`. |
-| @effect/ui/html/HtmlHydrate | 2 | 109 | Hydration: mounts a component tree over the HTML `HtmlServer.renderToHtml` rendered of it, adopting the server's nodes and the Model each instance rendered with. |
+| @effect/ui/html/HtmlHydrate | 3 | 179 | Hydration: mounts a component tree over the HTML `HtmlServer.renderToHtml` rendered of it, adopting the server's nodes and the Model each instance rendered with. |
 | @effect/ui/html/HtmlImages | 3 | 50 | The image loader, for loading an image the page doesn't show yet. |
-| @effect/ui/html/HtmlKeyboard | 2 | 102 | Pure keyboard helpers over `Html.KeyPayload`: turn a table of single-key shortcuts into a handler for `HtmlSubscription.onDocument` or an element's `keydown` handler. |
+| @effect/ui/html/HtmlKeyboard | 3 | 126 | Pure keyboard helpers over `Html.KeyPayload`: turn a table of single-key shortcuts into a handler for `HtmlSubscription.onDocument` or an element's `keydown` handler. |
 | @effect/ui/html/HtmlScheduler | 3 | 102 | A Scheduler for the browser, which keeps fiber work from holding up the page's rendering and input. |
-| @effect/ui/html/HtmlServer | 3 | 101 | Server rendering for `@effect/ui`: renders a component tree to HTML that `HtmlHydrate.hydrate` hydrates. |
-| @effect/ui/html/HtmlServerHttp | 1 | 105 | Serves a routed `@effect/ui` app's pages through `HttpRouter`, with `HtmlServer.renderToHtml` doing the rendering. |
-| @effect/ui/html/HtmlSubscription | 17 | 519 | The Subscriptions to the page, as opposed to one element's events: `onDocument` for a game's arrow keys or a press outside a popup, `shortcuts` for a table of keyboard shortcuts, `onCustomEvent` for a `CustomEvent` dispatched on the document, `onWindow` for the window's focus, `onAnimationFrame` for animation, and `onMediaQuery` for CSS media queries. |
+| @effect/ui/html/HtmlServer | 5 | 238 | Server rendering for `@effect/ui`: renders a component tree to HTML that `HtmlHydrate.hydrate` hydrates. |
+| @effect/ui/html/HtmlServerHttp | 1 | 113 | Serves a routed `@effect/ui` app's pages through `HttpRouter`, with `HtmlServer.renderToHtml` doing the rendering. |
+| @effect/ui/html/HtmlServerVite | 3 | 102 | A Vite plugin that renders an `@effect/ui` app on the server in `vite dev` and prerenders its pages in `vite build`. |
+| @effect/ui/html/HtmlSubscription | 22 | 758 | The Subscriptions to the page, as opposed to one element's events: `onDocument` for a game's arrow keys or a press outside a popup, `shortcuts` for a table of keyboard shortcuts, `keySequences` for one with multi-key rows such as `g` then `l`, `onCustomEvent` for a `CustomEvent` dispatched on the document, `onWindow` for the window's focus, `onAnimationFrame` for animation, `onMediaQuery` for CSS media queries, `onVisibility` for tab visibility, and `onConnectivity` for network connectivity. |
 | @effect/ui/html/Markdown | 47 | 557 | Markdown documents as data, and the fold that renders them with `h`. |
 | @effect/ui/html/MarkdownParser | 6 | 98 | Parses Markdown source into a `Markdown.Document`, with no dependencies. |
 | @effect/ui/html/MarkdownVite | 3 | 34 | A Vite plugin that compiles imported `.md` files at build time into document modules, so no parser ships to the browser. |
-| @effect/ui/html/testing/HtmlLocator | 16 | 363 | Locates elements by ARIA role and accessible name, computed from tags and attributes, so a test finds elements the way assistive technology does. |
-| @effect/ui/html/testing/HtmlPlay | 3 | 179 | `Play` with the HTML vocabulary: steps that send what the browser host sends for each user action, and assertions on fields. |
-| @effect/ui/html/testing/HtmlScene | 5 | 357 | `Scene` with the HTML vocabulary: steps that send what the browser host sends for each user action, and assertions on fields. |
-| @effect/ui/html/testing/Ssr | 3 | 129 | Server rendering tests: render a tree on the server, hydrate it in a fresh document, and check that hydration adopted what the server rendered. |
+| @effect/ui/html/testing/BrowserCase | 1 | 34 | Mounts a `Case` in a real document, as the workbench page of `DevToolsVite.plugin` does. |
+| @effect/ui/html/testing/HtmlLocator | 16 | 331 | Locates elements by ARIA role and accessible name, computed from tags and attributes, so a test finds elements the way assistive technology does. |
+| @effect/ui/html/testing/HtmlPlay | 4 | 150 | `Play` with the HTML vocabulary: steps that send what the browser host sends for each user action, and assertions on fields. |
+| @effect/ui/html/testing/HtmlScene | 5 | 409 | `Scene` with the HTML vocabulary: steps that send what the browser host sends for each user action, and assertions on fields. |
+| @effect/ui/html/testing/Ssr | 3 | 137 | Server rendering tests: render a tree on the server, hydrate it in a fresh document, and check that hydration adopted what the server rendered. |
 | @effect/ui/html/testing/TestAnimationFrames | 5 | 99 | A fake `HtmlSubscription.AnimationFrames` for whole-app tests, so a test fires animation frames without a window, in Node too. |
-| @effect/ui/html/testing/TestFiles | 6 | 107 | A fake `HtmlFiles.Files` for whole-app tests, so a test decides what the user chooses in each file picker, without a document, in Node too. |
+| @effect/ui/html/testing/TestFiles | 7 | 118 | A fake `HtmlFiles.Files` for whole-app tests, so a test decides what the user chooses in each file picker, and inspects download requests, without a document, in Node too. |
 | @effect/ui/html/testing/TestGlobalEvents | 7 | 132 | A fake `HtmlSubscription.GlobalEvents` for whole-app tests, so a test fires document and window events without a document, in Node too. |
+| @effect/ui/html/testing/TestHtmlHost | 5 | 110 | A test `Html.Host` that tracks focus on `TestHost` and sends focus events. |
 | @effect/ui/html/testing/TestImages | 6 | 110 | A fake `HtmlImages.Images` for whole-app tests, so a test decides how each image load settles, without a document, in Node too. |
 | @effect/ui/html/testing/TestMediaQueries | 5 | 103 | A fake `HtmlSubscription.MediaQueries` for whole-app tests without a window. |
-| @effect/ui/testing/Locator | 14 | 170 | Locators over a minimal structural tree, so one locator works on a story's view value and on `TestHost`'s rendered tree alike. |
-| @effect/ui/testing/Play | 4 | 156 | Play tests mount a component on `TestHost` and drive it as a user does, with the Scene's steps, while the runtime runs: children are real, Commands and Subscriptions run against the Layers the test provides, and the test resolves nothing by hand. |
-| @effect/ui/testing/Scene | 10 | 495 | Scene tests drive one component through its rendered view and assert on what it renders: pure, with no runtime, no Layers and no host. |
-| @effect/ui/testing/Steps | 10 | 480 | The steps every kind of test shares, and the data they work on. |
-| @effect/ui/testing/Story | 12 | 475 | Story tests drive `update` with messages and assert on the Model: pure, with no runtime, no Layers, no host and no view. |
-| @effect/ui/testing/TestHost | 28 | 581 | Runtime tests: mount a component tree on a plain-object host, drive it, and wait for it to settle. |
+| @effect/ui/testing/Case | 7 | 181 | A case is one state of a component, written as data: its props, and optionally a Model to start from, messages to send and a Layer to provide. |
+| @effect/ui/testing/Locator | 18 | 267 | Locators over a minimal structural tree, so one locator works on a story's view value and on `TestHost`'s rendered tree alike. |
+| @effect/ui/testing/Play | 16 | 442 | Play tests mount a component on `TestHost` and drive it as a user does, with the Scene's steps, while the runtime runs: children are real, Commands and Subscriptions run against the Layers the test provides, and the test resolves nothing by hand. |
+| @effect/ui/testing/Scene | 10 | 519 | Scene tests drive one component through its rendered view and assert on what it renders: pure, with no runtime, no Layers and no host. |
+| @effect/ui/testing/Steps | 10 | 481 | The steps every kind of test shares, and the data they work on. |
+| @effect/ui/testing/Story | 24 | 863 | Story tests drive `update` with messages and assert on the Model: pure, with no runtime, no Layers, no host and no view. |
+| @effect/ui/testing/TestHost | 32 | 698 | Runtime tests: mount a component tree on a plain-object host, drive it, and wait for it to settle. |
 | @effect/ui/testing/TestQuery | 12 | 247 | A test harness for `@effect/ui/Query` with controllable host signals, fetch records, read-only entry views, and problem collection. |
 
 ## @effect/ui-devtools@0.0.0
@@ -709,11 +842,11 @@ Declarations: `apps/viewer/node_modules/@effect/ui-devtools/dist/<module>.d.ts`.
 
 | Module | Exports | Lines | Summary |
 | --- | ---: | ---: | --- |
-| @effect/ui-devtools/DevTools | 3 | 141 | A read-only inspector overlay for an `@effect/ui` app in the browser. |
-| @effect/ui-devtools/DevToolsHeadless | 1 | 55 | Sends an `@effect/ui` app's log to a DevTools server from a host with no DOM, such as an OpenTUI app in a terminal. |
-| @effect/ui-devtools/Inspector | 12 | 404 | The inspector's core: it reads the Wire entries of a message log and keeps what a devtools view asks of them. |
-| @effect/ui-devtools/node/DevToolsServer | 4 | 66 | A local server that lets an agent inspect and control a running `@effect/ui` app over MCP, and shows its sessions on a page. |
-| @effect/ui-devtools/node/DevToolsVite | 8 | 155 | A Vite plugin that runs the DevTools server beside `vite dev`, mounts the DevTools inspector overlay automatically, and preserves compatible component state across Vite reloads. |
+| @effect/ui-devtools/DevTools | 3 | 156 | A read-only inspector overlay for an `@effect/ui` app in the browser. |
+| @effect/ui-devtools/DevToolsHeadless | 2 | 73 | Sends an `@effect/ui` app's log to a DevTools server from a host with no DOM, such as an OpenTUI app in a terminal. |
+| @effect/ui-devtools/Inspector | 13 | 420 | The inspector's core: it reads the Wire entries of a message log and keeps what a devtools view asks of them. |
+| @effect/ui-devtools/node/DevToolsServer | 4 | 72 | A local server that lets an agent inspect and control a running `@effect/ui` app over MCP, and shows its sessions on a page. |
+| @effect/ui-devtools/node/DevToolsVite | 9 | 188 | A Vite plugin that runs the DevTools server beside `vite dev`, mounts the DevTools inspector overlay automatically, and preserves compatible component state across Vite reloads. |
 
 ## @effect/ui-kit@0.0.0
 
@@ -722,53 +855,60 @@ Declarations: `apps/viewer/node_modules/@effect/ui-kit/dist/<module>.d.ts`. Guid
 | Module | Exports | Lines | Summary |
 | --- | ---: | ---: | --- |
 | @effect/ui-kit/Accordion | 12 | 277 | A set of panels, each under a heading with a button that shows and hides it, such as the questions of a FAQ. |
-| @effect/ui-kit/AlertDialog | 4 | 199 | A modal dialog that interrupts the user with something they must answer before going on, such as confirming that a draft is discarded. |
-| @effect/ui-kit/Autocomplete | 19 | 570 | An input that suggests completions from a list as the user types, and keeps whatever text the user enters. |
+| @effect/ui-kit/AlertDialog | 4 | 198 | A modal dialog that interrupts the user with something they must answer before going on, such as confirming that a draft is discarded. |
+| @effect/ui-kit/Autocomplete | 19 | 571 | An input that suggests completions from a list as the user types, and keeps whatever text the user enters. |
 | @effect/ui-kit/Avatar | 6 | 176 | A user's picture with a fallback, such as initials or an icon, while the picture loads or if it fails. |
-| @effect/ui-kit/Button | 3 | 148 | A native button that can stay focusable while disabled. |
-| @effect/ui-kit/Calendar | 6 | 170 | A controlled single-month calendar grid for picking a date. |
+| @effect/ui-kit/Button | 3 | 159 | A native button that can stay focusable while disabled. |
+| @effect/ui-kit/Calendar | 6 | 193 | A controlled calendar for picking a date, showing one month or several consecutive months. |
 | @effect/ui-kit/Checkbox | 5 | 267 | A controlled checkbox. |
-| @effect/ui-kit/CheckboxGroup | 5 | 107 | Shares one list of ticked values among the checkboxes inside it, and lets a parent checkbox tick or untick all of them. |
+| @effect/ui-kit/CheckboxGroup | 5 | 125 | Shares one list of ticked values among the checkboxes inside it, and lets a parent checkbox tick or untick all of them. |
 | @effect/ui-kit/Collapsible | 8 | 150 | A panel that a button shows and hides, such as a section of settings or the answer to a question. |
-| @effect/ui-kit/Combobox | 21 | 696 | An input that filters a list of options as the user types, and picks one or more of them. |
-| @effect/ui-kit/ContextMenu | 5 | 268 | A menu that opens at the pointer on a right click, or after a long press on a touch screen, over an area of the page. |
-| @effect/ui-kit/DateField | 5 | 254 | A controlled text input for a calendar date. |
-| @effect/ui-kit/DatePicker | 7 | 425 | A headless date input with a popup calendar, built on `DateField` and `Calendar`. |
-| @effect/ui-kit/Dialog | 16 | 559 | A popup that opens on top of the page and asks for the user's attention, such as a form, a confirmation or a detail view. |
+| @effect/ui-kit/Combobox | 22 | 1045 | An input that filters a list of options as the user types, and picks one or more of them. |
+| @effect/ui-kit/ContextMenu | 5 | 269 | A menu that opens at the pointer on a right click, or after a long press on a touch screen, over an area of the page. |
+| @effect/ui-kit/DateField | 5 | 113 | A controlled text input for a calendar date. |
+| @effect/ui-kit/DatePicker | 7 | 450 | A headless date input with a popup calendar, built on `DateField` and `Calendar`. |
+| @effect/ui-kit/Dialog | 16 | 593 | A popup that opens on top of the page and asks for the user's attention, such as a form, a confirmation or a detail view. |
 | @effect/ui-kit/DirectionProvider | 5 | 62 | Tells the components inside it which way the text runs, so a control whose keys follow the reading direction, such as a one-time code field's Left and Right arrows, moves the right way in a right-to-left layout. |
+| @effect/ui-kit/Dismissal | 8 | 180 | Lets custom widgets share Dialog's dismissal stack. |
 | @effect/ui-kit/Drawer | 16 | 314 | A panel that slides in from an edge of the screen, such as a bottom sheet or a navigation drawer, and is swiped away. |
 | @effect/ui-kit/Field | 4 | 176 | Groups a form control, or a group of them, with its label, description and error message, and reports whether the control is invalid, touched or focused on each of them. |
 | @effect/ui-kit/Fieldset | 3 | 63 | Groups several fields under one legend, such as a company field and a tax id field under "Billing details", and disables all of them at once. |
-| @effect/ui-kit/FileDrop | 7 | 107 | A headless file drop zone and picker trigger with shared `accept` and `multiple` filtering, drag-over state, and `Picked` / `Rejected` events. |
-| @effect/ui-kit/Form | 3 | 62 | A form that moves focus to its first invalid control after a submit, so a keyboard or screen reader user lands on the error without looking for it. |
+| @effect/ui-kit/FileDrop | 7 | 111 | A headless file drop zone and picker trigger with shared `accept`, `multiple` and `maxSize` filtering, drag-over state, and `Picked` / `Rejected` events. |
+| @effect/ui-kit/Form | 4 | 218 | A form that moves focus to its first invalid control after a submit, so a keyboard or screen reader user lands on the error without looking for it. |
 | @effect/ui-kit/Input | 3 | 145 | A native text input whose value lives in the caller's Model. |
 | @effect/ui-kit/ListNavigation | 12 | 169 | Moves an index across a list of items in response to arrow keys, `Home` and `End`, respecting orientation, text direction and looping. |
-| @effect/ui-kit/Menu | 26 | 754 | A button that opens a list of actions, links, checkbox and radio items, and submenus. |
-| @effect/ui-kit/Menubar | 3 | 96 | A row of menus, such as File, Edit and View along the top of an editor, that the arrow keys move through as one control. |
+| @effect/ui-kit/Menu | 26 | 766 | A button that opens a list of actions, links, checkbox and radio items, and submenus. |
+| @effect/ui-kit/Menubar | 3 | 116 | A row of menus, such as File, Edit and View along the top of an editor, that the arrow keys move through as one control. |
 | @effect/ui-kit/Meter | 3 | 79 | A meter that shows a measurement within a known range, such as disk usage or a battery level, whose value lives in the consumer's Model. |
-| @effect/ui-kit/NavigationMenu | 3 | 68 | A navigation landmark with a list of links, where the link to the page being shown is marked as the current one. |
+| @effect/ui-kit/NavigationLinks | 3 | 68 | A navigation landmark with a list of links, where the link to the page being shown is marked as the current one. |
+| @effect/ui-kit/NavigationMenu | 10 | 286 | A navigation landmark whose triggers open panels of links, shown one at a time in a shared popup next to the trigger. |
 | @effect/ui-kit/NumberField | 11 | 523 | A controlled input for a number, with stepper buttons and an area to drag across. |
 | @effect/ui-kit/OTPField | 13 | 275 | A one-time code field: a row of one-character inputs for a verification code, which move focus as the user types, take a pasted or autofilled code whole, and submit it as one form value. |
-| @effect/ui-kit/Popover | 16 | 401 | A popup anchored to a trigger, for content the user asks for and can act on, such as a filter form, a profile card or a list of notifications. |
-| @effect/ui-kit/Positioning | 36 | 884 | Places a popup against an anchor element, keeps it inside a boundary, and reports where it ended up. |
-| @effect/ui-kit/PreviewCard | 18 | 391 | A card that shows a preview of what a link leads to while the link is hovered or focused with the keyboard. |
+| @effect/ui-kit/Popover | 16 | 405 | A popup anchored to a trigger, for content the user asks for and can act on, such as a filter form, a profile card or a list of notifications. |
+| @effect/ui-kit/Positioning | 36 | 886 | Places a popup against an anchor element, keeps it inside a boundary, and reports where it ended up. |
+| @effect/ui-kit/PreviewCard | 18 | 392 | A card that shows a preview of what a link leads to while the link is hovered or focused with the keyboard. |
 | @effect/ui-kit/Progress | 4 | 96 | A progress bar for a task that takes a while, whose value lives in the consumer's Model. |
-| @effect/ui-kit/RadioGroup | 7 | 168 | A controlled group of radio buttons. |
-| @effect/ui-kit/RangeCalendar | 5 | 138 | A controlled single-month calendar grid for picking a range of dates, built on `Calendar`. |
-| @effect/ui-kit/ScrollArea | 7 | 242 | A native scroll container with custom scrollbars, overflow state, and edge-fade CSS variables. |
-| @effect/ui-kit/Select | 14 | 441 | A button that opens a list of options, showing the selected one. |
+| @effect/ui-kit/RadioGroup | 8 | 393 | A controlled group of radio buttons. |
+| @effect/ui-kit/RangeCalendar | 5 | 157 | A controlled calendar for picking a range of dates, built on `Calendar`, showing one month or several consecutive months. |
+| @effect/ui-kit/ScrollArea | 7 | 241 | A native scroll container with custom scrollbars, overflow state, and edge-fade CSS variables. |
+| @effect/ui-kit/Select | 15 | 912 | A button that opens a list of options, showing the selected one. |
 | @effect/ui-kit/Separator | 3 | 104 | A horizontal or vertical divider between sections of content. |
 | @effect/ui-kit/Slider | 5 | 308 | A controlled slider with one thumb or several. |
+| @effect/ui-kit/SortableList | 7 | 143 | A headless list reordered by dragging rows or activating handles. |
+| @effect/ui-kit/Swipe | 8 | 217 | Adds swipe-to-dismiss behavior to banners, notifications and list rows. |
 | @effect/ui-kit/Switch | 5 | 206 | A control that turns a setting on or off. |
-| @effect/ui-kit/Tabs | 11 | 225 | Tabs: a list of tabs, each showing one panel when it is active. |
-| @effect/ui-kit/Toast | 8 | 211 | A stack of short notifications that the app posts to and that leave on their own after a timeout. |
+| @effect/ui-kit/Tabs | 12 | 476 | Tabs: a list of tabs, each showing one panel when it is active. |
+| @effect/ui-kit/TimeField | 9 | 182 | A controlled time input that formats and parses text for a locale. |
+| @effect/ui-kit/Toast | 8 | 215 | A stack of short notifications that the app posts to and that leave on their own after a timeout. |
+| @effect/ui-kit/Toaster | 3 | 137 | Toasts from code outside the component tree, such as an Effect service that reports a lost connection or a finished background sync. |
 | @effect/ui-kit/Toggle | 3 | 138 | A two-state button that is pressed or not, such as a bold button in a toolbar. |
-| @effect/ui-kit/ToggleGroup | 9 | 167 | A row of toggle buttons that share one value: the values of the pressed ones, such as text alignment in a toolbar. |
-| @effect/ui-kit/Toolbar | 9 | 198 | A row or column of controls, such as buttons, toggle groups, menus and a search input, that takes one stop in the Tab order and moves focus between its controls with the arrow keys. |
+| @effect/ui-kit/ToggleGroup | 10 | 267 | A row of toggle buttons that share one value: the values of the pressed ones, such as text alignment in a toolbar. |
+| @effect/ui-kit/Toolbar | 9 | 202 | A row or column of controls, such as buttons, toggle groups, menus and a search input, that takes one stop in the Tab order and moves focus between its controls with the arrow keys. |
 | @effect/ui-kit/Tooltip | 12 | 340 | A popup that shows a short visual label for an element while it's hovered or focused. |
 | @effect/ui-kit/Typeahead | 12 | 166 | Matches typed prefixes against enabled items in a labelled list, with repeated-letter cycling. |
+| @effect/ui-kit/VirtualGrid | 7 | 483 | A grid that renders only the rows and columns near the visible part of its scroll container, and leaves room for the others so both scrollbars cover the whole grid. |
 | @effect/ui-kit/VirtualKeyboard | 10 | 265 | Tells where the software keyboard leaves the page visible, so content fixed to the bottom of the screen can sit above it. |
-| @effect/ui-kit/VirtualList | 13 | 535 | A list that renders only the items near the visible part of its scroll container, and leaves room for the others so the scrollbar covers the whole list. |
+| @effect/ui-kit/VirtualList | 13 | 526 | A list that renders only the items near the visible part of its scroll container, and leaves room for the others so the scrollbar covers the whole list. |
 
 ## @effect/ui-opentui@0.0.0
 
@@ -776,15 +916,16 @@ Declarations: `packages/cli/node_modules/@effect/ui-opentui/dist/<module>.d.ts`.
 
 | Module | Exports | Lines | Summary |
 | --- | ---: | ---: | --- |
-| @effect/ui-opentui/OpenTui | 42 | 629 | The OpenTUI element vocabulary for `@effect/ui`: terminal tags on `h`, typed plain-data event payloads, controlled properties, the `OpenTui.Host` marker, and refs typed by renderable. |
-| @effect/ui-opentui/OpenTuiCommand | 13 | 135 | Imperative Commands for OpenTUI renderables and the terminal session: `focus`, `blur`, `scrollTo`, `scrollBy`, `measure`, and `quit`. |
-| @effect/ui-opentui/OpenTuiHost | 11 | 136 | The OpenTUI host for `@effect/ui`: mounts a component tree onto an OpenTUI `CliRenderer` (or test renderer), manages controlled input/select/focus state, bridges global terminal events, and owns the renderer's lifecycle. |
+| @effect/ui-opentui/OpenTui | 47 | 656 | The OpenTUI element vocabulary for `@effect/ui`: terminal tags on `h`, typed plain-data event payloads, controlled properties, the `OpenTui.Host` marker, and refs typed by renderable. |
+| @effect/ui-opentui/OpenTuiCommand | 19 | 211 | Imperative Commands for OpenTUI renderables and the terminal session: `focus`, `blur`, `scrollTo`, `scrollBy`, `measure`, `quit`, `writeClipboardText`, `readClipboardText`, and `clearClipboard`. |
+| @effect/ui-opentui/OpenTuiHost | 11 | 151 | The OpenTUI host for `@effect/ui`: mounts a component tree onto an OpenTUI `CliRenderer` (or test renderer), manages controlled input/select/focus state, bridges global terminal events, and owns the renderer's lifecycle. |
 | @effect/ui-opentui/OpenTuiKeyboard | 2 | 49 | Pure keyboard shortcut matcher over `OpenTui.KeyPayload`: turns a table of single-key shortcuts into a handler for `OpenTuiSubscription.onKeyPress` or an element's `keydown` handler. |
-| @effect/ui-opentui/OpenTuiSubscription | 9 | 107 | Global terminal Subscriptions for OpenTUI: `onKeyPress`, `onKeyRelease`, `shortcuts`, `onPaste`, and `onResize`. |
-| @effect/ui-opentui/testing/OpenTuiTest | 4 | 74 | Integration test harness over `@opentui/core/testing`: mounts an `@effect/ui` component on OpenTUI's native test renderer, drives keyboard/mouse/resize input, and captures rendered terminal frames. |
-| @effect/ui-opentui/testing/TestOpenTuiEvents | 11 | 135 | Pure-JS test fakes for `OpenTuiSubscription.GlobalEvents` and `OpenTui.Host`, usable with `TestHost.layer()` without loading OpenTUI's native FFI library. |
+| @effect/ui-opentui/OpenTuiSubscription | 9 | 111 | Global terminal Subscriptions for OpenTUI: `onKeyPress`, `onKeyRelease`, `shortcuts`, `onPaste`, and `onResize`. |
+| @effect/ui-opentui/testing/OpenTuiPlay | 5 | 188 | Interaction tests for OpenTUI components on `TestHost`, without a native renderer. |
+| @effect/ui-opentui/testing/OpenTuiTest | 4 | 77 | Integration test harness over `@opentui/core/testing`: mounts an `@effect/ui` component on OpenTUI's native test renderer, drives keyboard/mouse/resize input, and captures rendered terminal frames. |
+| @effect/ui-opentui/testing/TestOpenTuiEvents | 12 | 147 | Pure-JS test fakes for `OpenTuiSubscription.GlobalEvents` and `OpenTui.Host`, usable with `TestHost.layer()` without loading OpenTUI's native FFI library. |
 
-## @effect/vitest@4.1.6
+## @effect/vitest@4.2.1
 
 Declarations: `apps/docs/node_modules/@effect/vitest/dist/<module>.d.ts`. Guides: `apps/docs/node_modules/@effect/vitest/AGENTS.md`, `apps/docs/node_modules/@effect/vitest/ai-docs`, `apps/docs/node_modules/@effect/vitest/README.md`.
 

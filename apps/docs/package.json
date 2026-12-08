@@ -12,7 +12,7 @@
     "typecheck": "effect-tsgo tsc --noEmit"
   },
   "dependencies": {
-    "@effect/platform-node": "4.1.6",
+    "@effect/platform-node": "4.2.1",
     "@effect/ui": "catalog:effect-ui",
     "@prddd/cli": "workspace:*",
     "@prddd/contract": "workspace:*",

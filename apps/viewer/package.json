@@ -20,7 +20,7 @@
     "typecheck": "effect-tsgo tsc --noEmit"
   },
   "dependencies": {
-    "@effect/platform-browser": "4.1.6",
+    "@effect/platform-browser": "4.2.1",
     "@effect/ui": "catalog:effect-ui",
     "@effect/ui-kit": "catalog:effect-ui",
     "@pierre/diffs": "1.6.4",
@@ -34,7 +34,7 @@
     "pele": "1.13.0"
   },
   "devDependencies": {
-    "@effect/platform-node": "4.1.6",
+    "@effect/platform-node": "4.2.1",
     "@effect/ui-devtools": "catalog:effect-ui",
     "@effect/vitest": "catalog:",
     "@types/mdast": "4.0.4",

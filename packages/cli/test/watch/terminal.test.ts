@@ -426,6 +426,7 @@ const waitingOpener = () => {
             }),
           ),
         ),
+        exitStatus: Effect.never,
         getInputFd: () => Sink.drain,
         getOutputFd: () => Stream.empty,
         isRunning: Effect.succeed(true),
