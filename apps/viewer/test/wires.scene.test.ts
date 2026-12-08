@@ -275,7 +275,7 @@ it.effect(
       const hoveredPath = pathOf(rowKey(example.spec, example.task.id), taskKey(example.task.id));
       const s = yield* viewerScene(reading);
       s.pipe(opened(example.prd, everything))
-        .fire(hoveredRow, "mouseenter")
+        .fire(hoveredRow, "pointerenter")
         .expect(lit)
         .toHaveCount(2)
         .expect(pathOf(`prd:${example.prd}`, specKey(example.spec)))
@@ -304,7 +304,7 @@ it.effect(
         .toHaveAttribute("data-dimmed", false)
         .expect(chip(stranger.id))
         .toHaveAttribute("data-dimmed", "")
-        .fire(hoveredRow, "mouseleave")
+        .fire(hoveredRow, "pointerleave")
         .expect(lit)
         .toHaveCount(0)
         .expect(faint)
@@ -346,7 +346,7 @@ it.effect(
       const card = Option.getOrThrow(Array.head(example.cards.cards));
       const s = yield* viewerScene(reading);
       s.pipe(opened(example.prd, everything))
-        .fire(header(card.section.id), "mouseenter")
+        .fire(header(card.section.id), "pointerenter")
         .expect(pathOf(`prd:${example.prd}`, specKey(card.section.id)))
         .toHaveAttribute("data-lit", "")
         .pipe(
@@ -362,7 +362,7 @@ it.effect(
         .toHaveAttribute("data-dimmed", "")
         .expect(specCard(card.section.id))
         .toHaveAttribute("data-dimmed", false)
-        .fire(header(card.section.id), "mouseleave")
+        .fire(header(card.section.id), "pointerleave")
         .expect(faint)
         .toHaveCount(0);
     }),
@@ -480,7 +480,7 @@ it.effect("hovering rebuilds the cards, which it dims", () =>
   Effect.gen(function* () {
     const s = yield* pinnedReader;
     const cardsBefore = cardNodes(s.view);
-    s.fire(chip(example.task.id), "mouseenter");
+    s.fire(chip(example.task.id), "pointerenter");
     assert.isAbove(Array.length(cardsBefore), 0);
     assert.isFalse(sameNodes(cardsBefore, cardNodes(s.view)));
   }),

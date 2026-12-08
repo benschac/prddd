@@ -415,6 +415,7 @@ it.effect.prop(
 const controls = (latest: Held) => ({
   emit: () => undefined,
   enter: (f: (latest: Held) => void) => f(latest),
+  drawn: () => true,
   fail: () => undefined,
 });
 

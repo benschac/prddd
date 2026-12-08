@@ -81,14 +81,13 @@ it.effect(
 );
 
 /** The elements an Effect UI view gave this key. */
-const keyedBy = (key: string): Locator.Locator => ({
-  all: (root) =>
+const keyedBy = (key: string): Locator.Locator =>
+  Locator.make(`key ${key}`, (root) =>
     Array.filter(
       Locator.elements(root),
       (node) => Predicate.hasProperty(node, "elementKey") && node.elementKey === key,
     ),
-  description: `key ${key}`,
-});
+  );
 
 it.effect("the list is keyed by its patches' route paths, so another patch is a new list", () =>
   Effect.gen(function* () {

@@ -272,10 +272,10 @@ it.effect(
         .expect(chip("t20"))
         .toHaveAttribute("data-dimmed", false)
         // Hovering is the top preview, and leaving it falls back to the search.
-        .fire(chip("t9"), "mouseenter")
+        .fire(chip("t9"), "pointerenter")
         .expect(chip("t20"))
         .toHaveAttribute("data-dimmed", "")
-        .fire(chip("t9"), "mouseleave")
+        .fire(chip("t9"), "pointerleave")
         .expect(chip("t20"))
         .toHaveAttribute("data-dimmed", false)
         .expect(litPaths)

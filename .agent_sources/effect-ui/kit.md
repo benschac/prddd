@@ -128,7 +128,8 @@ persistent notices, the docs site's server-rendered pages and the terminal UI st
 
 ## The pin
 
-The snapshot is `87a704b`. Upstream `main` has since added `Dismissal`, `Swipe`, `NavigationLinks`,
-`SortableList`, `TimeField`, `Toaster` and `VirtualGrid`, and Play can answer a child's mounts
-(`Play.mounted`, Effect-TS/ui#676). Moving the `effect-ui` catalog in `pnpm-workspace.yaml` brings
-them, as [index.md](index.md) describes.
+The snapshot is `9a74c82`. It has `Dismissal`, `Swipe`, `NavigationLinks`, `SortableList`,
+`TimeField`, `Toaster` and `VirtualGrid`, which the table above does not cover yet, Play can answer
+a child's mounts (`Play.mounted`, Effect-TS/ui#676), and `Scene.expectLazyReused` reports the
+`h.lazy` calls a repeat render missed (Effect-TS/ui#420). Moving the `effect-ui` catalog in
+`pnpm-workspace.yaml` moves the clone with it, as [index.md](index.md) describes.

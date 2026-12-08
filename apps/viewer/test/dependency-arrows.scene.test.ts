@@ -85,7 +85,7 @@ const opened = (s: ViewerSteps) =>
   s.pipe(dividersRunning, prdScrolledTo("prd.goal"), stacksScrolled, wiresMeasuredAs(measured));
 
 /** The pointer leaving the chip, or focus leaving it, sends what OnMouseLeave and OnBlur send. */
-const left = (id: string) => (s: ViewerSteps) => s.fire(chip(id), "mouseleave");
+const left = (id: string) => (s: ViewerSteps) => s.fire(chip(id), "pointerleave");
 
 it.effect(
   "with Stack 24 unfolded, hovering t52 draws a dashed arrow to t68 and lights t68; leaving draws none",
@@ -103,7 +103,7 @@ it.effect(
         .toHaveCount(0)
         .expect(chip("t68"))
         .toHaveAttribute("data-faded", "")
-        .fire(chip("t52"), "mouseenter")
+        .fire(chip("t52"), "pointerenter")
         .expect(dependencies)
         .toHaveCount(1)
         .expect(dependency("task:t52", "task:t68"))
@@ -154,7 +154,7 @@ it.effect(
         .toBeAbsent()
         .expect(segment(trunk))
         .toHaveAttribute("data-faded", "")
-        .fire(chip("t68"), "mouseenter")
+        .fire(chip("t68"), "pointerenter")
         .expect(dependencies)
         .toHaveCount(3)
         .expect(dependency("segment:t45", "task:t68"))
@@ -197,7 +197,7 @@ it.effect(
       );
       const s = yield* viewerScene(unfoldedReading);
       s.pipe(opened)
-        .fire(chip("t216"), "mouseenter")
+        .fire(chip("t216"), "pointerenter")
         .expect(chip("t81"))
         .toHaveAttribute("data-lit", "")
         .expect(parent("task:t54", "fork:t81"))
@@ -261,7 +261,7 @@ it.effect(
       s.pipe(opened, opening("t68"))
         .expect(dependencies)
         .toHaveCount(3)
-        .fire(chip("t52"), "mouseenter")
+        .fire(chip("t52"), "pointerenter")
         .expect(dependencies)
         .toHaveCount(1)
         .expect(dependency("task:t52", "task:t68"))
@@ -288,7 +288,7 @@ it.effect(
         .expect(segment("t45"))
         .toHaveAttribute("data-lit", "")
         // OnBlur's handler reads the DOM's Element, which this test environment lacks: the chip's
-        // mouseleave sends the same Message.
+        // pointerleave sends the same Message.
         .pipe(left("t68"))
         .expect(dependencies)
         .toHaveCount(0)
@@ -313,7 +313,7 @@ it.effect("a task with no dependency in another stack draws no arrow when it is 
     s.pipe(opened)
       .expect(chip(alone.id))
       .toExist()
-      .fire(chip(alone.id), "mouseenter")
+      .fire(chip(alone.id), "pointerenter")
       .expect(dependencies)
       .toHaveCount(0)
       .expect(lit)

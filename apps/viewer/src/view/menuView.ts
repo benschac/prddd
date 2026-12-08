@@ -104,7 +104,7 @@ const optionView = (h: Html.H<Message>, result: MenuResult, index: number, isAct
     .attr("data-active", isActive ? "" : undefined)
     .attr("data-current", isActive ? "" : undefined)
     .on("click", Message.ClickedMenuResult({ index }))
-    .on("mouseenter", Message.HoveredMenuResult({ index }))
+    .on("pointerenter", Message.HoveredMenuResult({ index }))
     .children(
       leadView(h, result),
       h.span.attr("data-menu-title", "").children(markedView(h, result.title, result.ranges)),

@@ -252,14 +252,14 @@ it.effect("hovering an annotation lights the item's chain and dims the other car
       .toHaveCount(sectionSpecs)
       .expect(dimmedCards)
       .toHaveCount(0)
-      .fire(annotation(LINT), "mouseenter")
+      .fire(annotation(LINT), "pointerenter")
       .expect(dimmedCards)
       .toHaveCount(sectionSpecs - 1)
       .expect(card(LINT_SPEC))
       .toHaveAttribute("data-dimmed", false)
       .expect(row(LINT_SPEC, "t27"))
       .toHaveAttribute("data-dimmed", false)
-      .fire(annotation(LINT), "mouseleave")
+      .fire(annotation(LINT), "pointerleave")
       .expect(dimmedCards)
       .toHaveCount(0);
   }),
@@ -295,12 +295,12 @@ it.effect("hovering a task row marks the items it builds, and only those", () =>
     s.pipe(pinnedItem(LINT))
       .expect(item(LINT))
       .toHaveAttribute("data-marked", false)
-      .fire(row(LINT_SPEC, "t27"), "mouseenter")
+      .fire(row(LINT_SPEC, "t27"), "pointerenter")
       .expect(item(LINT))
       .toHaveAttribute("data-marked", "")
       .expect(inside(prdPane, data("marked")))
       .toHaveCount(1)
-      .fire(row(LINT_SPEC, "t27"), "mouseleave")
+      .fire(row(LINT_SPEC, "t27"), "pointerleave")
       .expect(item(LINT))
       .toHaveAttribute("data-marked", false);
   }),
@@ -343,7 +343,7 @@ it.effect(
         .expect(inside(prdPane, both(data("section", SECTION), data("marked"))))
         .toExist()
         // Hovering another node, not the item's own tasks, ends the mark.
-        .fire(chip(outsideTask.id), "mouseenter")
+        .fire(chip(outsideTask.id), "pointerenter")
         .expect(inside(prdPane, data("marked")))
         .toHaveCount(0);
     }),
@@ -459,7 +459,7 @@ it.effect("the curve from an item to its card is lit while the item's annotation
       .toExist()
       .expect(pathBetween(`prd:${SECTION}`, `spec:${LINT_SPEC}`))
       .toExist()
-      .fire(annotation(LINT), "mouseenter")
+      .fire(annotation(LINT), "pointerenter")
       .expect(inside(wireLayer, both(tag("path"), data("lit"))))
       .toHaveCount(1)
       .expect(both(pathBetween(`prd:${LINT}`, `spec:${LINT_SPEC}`), data("lit")))

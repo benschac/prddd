@@ -329,6 +329,7 @@ it("a second Escape, once the menu has run a result, clears the search", () => {
 const press = (isMac: boolean, details: Partial<Parameters<ReturnType<typeof menuShortcuts>>[0]>) =>
   menuShortcuts(isMac)({
     alt: false,
+    code: "",
     composing: false,
     ctrl: false,
     defaultPrevented: false,

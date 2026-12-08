@@ -2,8 +2,8 @@
 
 Effect UI (`@effect/ui`, `@effect/ui-kit`) is not on npm. The viewer installs both from the
 pkg.pr.new snapshot of one commit of Effect-TS/ui's `main`, pinned once in
-`pnpm-workspace.yaml`'s `effect-ui` catalog. The commit is `87a704b`
-(`87a704bef41b40de8fa7bced97cae5d69c4233a0`), and `github.com/Effect-TS/ui/` here is a clone of
+`pnpm-workspace.yaml`'s `effect-ui` catalog. The commit is `9a74c82`
+(`9a74c8278e18ceea2ef0aa153d1b78fb69a8694a`), and `github.com/Effect-TS/ui/` here is a clone of
 the same commit. The clone is ignored by git; this index is tracked. Moving to a newer commit
 moves the catalog, the clone and this line together.
 

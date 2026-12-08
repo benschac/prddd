@@ -175,8 +175,8 @@ type ButtonBuilder = Html.Element<
  */
 export const withHover = <B extends ButtonBuilder>(builder: B, node: Node): B =>
   builder
-    .on("mouseenter", Message.HoveredNode({ node }))
-    .on("mouseleave", Message.LeftNode())
+    .on("pointerenter", Message.HoveredNode({ node }))
+    .on("pointerleave", Message.LeftNode())
     .on("focus", Message.HoveredNode({ node }))
     .on("blur", Message.LeftNode());
 

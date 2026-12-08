@@ -115,7 +115,7 @@ it.effect("an arrow is dimmed with its child's chip while another chain is hover
     s.pipe(opened(measuredFor(unfoldedBoxes)))
       .expect(both(arrow("task:t45", "task:t46"), styled("opacity", "0.55")))
       .toExist()
-      .fire(data("task", "t1"), "mouseenter")
+      .fire(data("task", "t1"), "pointerenter")
       .expect(arrow("task:t45", "task:t46"))
       .toHaveAttribute("data-dimmed", "")
       .expect(both(arrow("task:t45", "task:t46"), styled("opacity", "0.15")))
