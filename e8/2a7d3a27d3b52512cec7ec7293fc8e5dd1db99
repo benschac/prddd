@@ -1,0 +1,40 @@
+apps/viewer/src/ui/components.css
+  s_368ad8bb5cc416::t_f75a483ad36781 1877,1888-1901,1904-1905,1907
+  s_368ad8bb5cc416::t_faaf24a6a62007 1902-1903,1906
+  s_784aa1152da006::t_f9c3202f5f238d 1908
+apps/hosted/test/visibility.test.ts
+  s_368ad8bb5cc416::t_9016ac166afa59 86-87
+apps/hosted/src/http/public.ts
+  s_368ad8bb5cc416::t_d83d77100a0861 126-131
+apps/viewer/src/public-article.ts
+  s_368ad8bb5cc416::t_cab50cc8ffd641 26
+  s_368ad8bb5cc416::t_aa03b7e0c8bb42 18-21
+  s_368ad8bb5cc416::t_3fd6c7e0f2de96 36
+apps/viewer/test/public-article.test.ts
+  s_368ad8bb5cc416::t_3041d3a6ee960e 1-15
+  s_368ad8bb5cc416::t_8e3d720faeb1bf 16-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e82a7d3a27d3b52512cec7ec7293fc8e5dd1db99",
+  "prompts": {},
+  "sessions": {
+    "s_368ad8bb5cc416": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f2ab7399-b8a7-478a-aaeb-e9b722e87465",
+        "model": "unknown"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    },
+    "s_784aa1152da006": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5dfc9576-72ed-4b98-891b-c3cd27e50235",
+        "model": "unknown"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
