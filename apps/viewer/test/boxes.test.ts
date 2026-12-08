@@ -77,6 +77,15 @@ const subtreeOf = (box: Box, tasks: ReadonlyArray<BoxTask>, root: TaskId): Reado
 
 const cellOf = (box: Box, task: TaskId) => Option.getOrThrow(Record.get(box.cells, task));
 
+it("gives back the same boxes while the tasks, the unfolded roots and the index are the same", () => {
+  const unfolded = {};
+  const boxes = stackBoxesOf(demoTrace.tasks, unfolded);
+  expect(stackBoxesOf(demoTrace.tasks, unfolded)).toBe(boxes);
+  const reopened = stackBoxesOf(demoTrace.tasks, {});
+  expect(reopened).not.toBe(boxes);
+  expect(reopened).toEqual(boxes);
+});
+
 it.prop(
   "unfolded, every task has a cell in the row stacksOf gave it; folded, exactly the trunk's tasks have none",
   [Plan, Finished],

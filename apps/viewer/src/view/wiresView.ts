@@ -83,9 +83,28 @@ const watchedIn = (body: Element): ReadonlyArray<Element> =>
   );
 
 /**
+ * Moves each wire the page holds to where `measured` puts its ends, in the frame it was measured.
+ * The render that `MeasuredWires` causes runs in a task after that frame is painted, so without
+ * this every curve trails a scrolled pane by a frame. The render then writes the same paths.
+ */
+const redrawWires = (body: Element, measured: Measured): void =>
+  Array.forEach(Array.fromIterable(body.querySelectorAll("[data-wire-layer] path")), (path) =>
+    Option.map(
+      Option.all({
+        source: Option.fromNullOr(path.getAttribute("data-wire-source")),
+        target: Option.fromNullOr(path.getAttribute("data-wire-target")),
+      }),
+      (link) =>
+        Array.forEach(wiresOf([link], measured.boxes, measured.panes), (wire) =>
+          path.setAttribute("d", wire.path),
+        ),
+    ),
+  );
+
+/**
  * Reads the body once it mounts and then whenever it may have changed. Anything that may move a
  * rectangle asks for a look, and the look happens at most once per animation frame; the answer is
- * sent only when it differs from the last one sent. The listeners, the observers and a pending
+ * sent only when it differs from the last one sent, and the wires already drawn move with it. The listeners, the observers and a pending
  * frame are released when the body goes.
  */
 const measureWires = (body: Element, queue: Queue.Queue<WiresMessage, Cause.Done>) =>
@@ -102,6 +121,7 @@ const measureWires = (body: Element, queue: Queue.Queue<WiresMessage, Cause.Done
           onNone: () => undefined,
           onSome: (measured) => {
             MutableRef.set(sent, Option.some(measured));
+            redrawWires(body, measured);
             Queue.offerUnsafe(queue, Message.MeasuredWires({ measured }));
           },
         },

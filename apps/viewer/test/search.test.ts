@@ -107,6 +107,29 @@ it("matches an interior adjacent transposition as a typo", () => {
   expect(result?.matchClass).toBe("typo");
 });
 
+it("a typo is one substitution, insertion, deletion or adjacent swap anywhere in the word", () => {
+  const index = buildIndex([
+    {
+      fields: [{ kind: "prose", maybeOffset: Option.some(0), text: "a zebra crossing" }],
+      node: { id: SectionId.make("spec.words"), kind: "section" },
+    },
+  ]);
+  const classOf = (query: string) =>
+    Option.map(Array.head(search(index, query)), (result) => result.matchClass);
+  Array.forEach(["xebra", "zebrx", "zebbra", "zbra", "crosing", "ezbra", "zebar"], (query) => {
+    expect(classOf(query)).toEqual(Option.some("typo"));
+  });
+  // Two edits from "zebra", with every letter in the text.
+  expect(classOf("zabre")).toEqual(Option.none());
+});
+
+it("the same query over the same trace gives back the results it found", () => {
+  const found = searchTrace(demoTrace, "stack");
+  expect(Array.isReadonlyArrayNonEmpty(found)).toBe(true);
+  expect(searchTrace(demoTrace, "stack")).toBe(found);
+  expect(searchTrace(demoTrace, "stacks")).not.toBe(found);
+});
+
 it("a token shorter than four characters allows no typo", () => {
   expect(titlesOf(["abc"], "acb")).toEqual([]);
   expect(titlesOf(["abc"], "ac")).toEqual(["abc"]);

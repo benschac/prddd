@@ -349,11 +349,34 @@ export const tasksOf = (trace: Trace, section: TraceSection): ReadonlyArray<Trac
 const chainFor = (trace: Trace, prd: PrdSectionId) =>
   chainOf(trace, { id: SectionId.make(prd), kind: "section" });
 
+interface KeptCards {
+  readonly cards: Cards;
+  readonly prd: PrdSectionId;
+  readonly trace: Trace;
+}
+
+/** The last section's cards: the spec pane and the wires both ask for them on every render. */
+const cardsCache = MutableRef.make<Option.Option<KeptCards>>(Option.none());
+
 /**
  * The spec sections in the PRD section's chain, in document order, each with the tasks whose
- * `specSections` name it, in manifest order; and the strays.
+ * `specSections` name it, in manifest order; and the strays. Kept while the trace and the section
+ * are the same.
  */
-export const cardsOf = (trace: Trace, prd: PrdSectionId): Cards => {
+export const cardsOf = (trace: Trace, prd: PrdSectionId): Cards =>
+  Option.match(
+    Option.filter(MutableRef.get(cardsCache), (kept) => kept.trace === trace && kept.prd === prd),
+    {
+      onNone: () => {
+        const cards = cardsBuiltOf(trace, prd);
+        MutableRef.set(cardsCache, Option.some({ cards, prd, trace }));
+        return cards;
+      },
+      onSome: (kept) => kept.cards,
+    },
+  );
+
+const cardsBuiltOf = (trace: Trace, prd: PrdSectionId): Cards => {
   const chain = chainFor(trace, prd);
   const cards = Array.map(
     Array.filter(trace.spec.sections, (section) => HashSet.has(chain.spec, section.id)),

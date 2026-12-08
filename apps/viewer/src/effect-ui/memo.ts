@@ -1,5 +1,5 @@
 import { View } from "@effect/ui";
-import { Array, Function, Option } from "effect";
+import { Array, Equal, Function, Option } from "effect";
 
 /**
  * What a memoised call last built: the function, the arguments it was called with and the node.
@@ -13,6 +13,10 @@ interface Entry {
 // its entries with it. A slot is the function and its first argument, as `h.lazy`'s is.
 const slots = new WeakMap<object, WeakMap<object, Entry>>();
 
+/** The same argument: the same reference, or two Options that hold equal values. */
+const sameArg = (arg: unknown, last: unknown): boolean =>
+  arg === last || (Option.isOption(arg) && Option.isOption(last) && Equal.equals(arg, last));
+
 /**
  * `h.lazy`, where a Scene can see it. `h.lazy` keeps its nodes in the instance's store, and a
  * Scene draws a view without one, so there it builds every time and a test cannot tell that a
@@ -21,8 +25,9 @@ const slots = new WeakMap<object, WeakMap<object, Entry>>();
  * the same ones gives back the node it gave, which the runtime's patch finds unchanged.
  *
  * `fn` is declared at module level, as `(h, first, ...rest)`, and depends only on its arguments.
- * Give it the plain values `h.lazy` would get: an `Option` made fresh for each render never
- * matches. Move to `h.lazy` when a Scene draws with a store.
+ * Give it the plain values `h.lazy` would get. An `Option` is the one exception: the views make
+ * them fresh for each render, so two Options match when they hold equal values. Move to `h.lazy`
+ * when a Scene draws with a store.
  */
 export const memoView = <H, First extends object, Rest extends ReadonlyArray<unknown>, Msg, R>(
   h: H,
@@ -41,7 +46,7 @@ export const memoView = <H, First extends object, Rest extends ReadonlyArray<unk
       Option.fromNullishOr(bySlot.get(fn)),
       (entry) =>
         Array.length(entry.args) === Array.length(args) &&
-        Array.every(args, (arg, index) => arg === entry.args[index]),
+        Array.every(args, (arg, index) => sameArg(arg, entry.args[index])),
     ),
     {
       onNone: () => {

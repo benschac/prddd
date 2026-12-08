@@ -83,13 +83,12 @@ interface Char {
 }
 
 interface IndexedField {
-  readonly chars: ReadonlyArray<Char>;
   /** The values as one string, which the engine searches natively. */
   readonly joined: string;
   readonly kind: FieldKind;
   readonly maybeOffset: Option.Option<number>;
   readonly text: string;
-  /** The lower-cased code points of `chars`, which is all a comparison reads. */
+  /** The lower-cased code points of `text`, each lowered on its own, which is all a comparison reads. */
   readonly values: ReadonlyArray<string>;
   /** The indexes into `values` at which a word starts. */
   readonly wordStarts: ReadonlyArray<number>;
@@ -187,22 +186,25 @@ interface Query {
   readonly tokens: Array.NonEmptyReadonlyArray<Token>;
 }
 
-const valuesOf = (chars: ReadonlyArray<Char>): Values => Array.map(chars, (char) => char.value);
+/**
+ * The text lower-cased one code point at a time, as one string: the values `charsOf` gives, joined.
+ * It makes no object per character, so the index of a long PRD is cheap to build; a result works
+ * out its source ranges from `charsOf` for the one field it shows.
+ */
+const loweredOf = (text: string): string =>
+  Array.join(Array.map(Array.fromIterable(text), String.toLowerCase), "");
+
+/** The code points of lowered text. */
+const valuesOf = (lowered: string): Values => Array.fromIterable(lowered);
 
 /** Normalises every field once, so a query only compares. */
 export const buildIndex = (content: SearchContent): SearchIndex => ({
   content,
   entries: Array.map(content, (entry) => ({
     fields: Array.map(entry.fields, (field) => {
-      const chars = charsOf(field.text);
-      const values = valuesOf(chars);
-      return {
-        ...field,
-        chars,
-        joined: Array.join(values, ""),
-        values,
-        wordStarts: wordStartsOf(values),
-      };
+      const joined = loweredOf(field.text);
+      const values = valuesOf(joined);
+      return { ...field, joined, values, wordStarts: wordStartsOf(values) };
     }),
     key: nodeKeyOf(entry.node),
     node: entry.node,
@@ -241,26 +243,51 @@ export const indexOf = (trace: Trace): SearchIndex =>
     },
   );
 
-const sameValues = (left: Values, right: Values): boolean =>
-  Array.length(left) === Array.length(right) &&
-  Array.every(Array.zip(left, right), ([a, b]) => a === b);
+/**
+ * Whether the token from `tokenFrom` reads the same as the field from `fieldFrom` up to
+ * `fieldEnd`. It reads both in place: the typo scan tries thousands of windows a keystroke.
+ */
+const sameRest = (
+  token: Values,
+  tokenFrom: number,
+  field: Values,
+  fieldFrom: number,
+  fieldEnd: number,
+): boolean => {
+  const size = Array.length(token) - tokenFrom;
+  if (size !== fieldEnd - fieldFrom) return false;
+  // loop: compares by index and stops at the first difference, copying neither side
+  for (let offset = 0; offset < size; offset++) {
+    if (token[tokenFrom + offset] !== field[fieldFrom + offset]) return false;
+  }
+  return true;
+};
 
-/** A single insertion, deletion, substitution or adjacent transposition apart, or equal. */
-const withinOneEdit = (token: Values, window: Values): boolean => {
-  const common = Array.length(Array.takeWhile(Array.zip(token, window), ([a, b]) => a === b));
-  const tokenRest = Array.drop(token, common);
-  const windowRest = Array.drop(window, common);
-  const tokenLength = Array.length(tokenRest);
-  const windowLength = Array.length(windowRest);
-  const swapped = sameValues(Array.take(tokenRest, 2), Array.reverse(Array.take(windowRest, 2)));
+/**
+ * Whether the token and the `size` values of the field from `start` are a single insertion,
+ * deletion, substitution or adjacent transposition apart, or equal.
+ */
+const withinOneEdit = (token: Values, field: Values, start: number, size: number): boolean => {
+  const end = start + size;
+  const tokenLength = Array.length(token);
+  let common = 0;
+  // loop: counts the common start by index and stops at the first difference
+  while (common < tokenLength && common < size && token[common] === field[start + common]) {
+    common++;
+  }
+  const tokenRest = tokenLength - common;
+  const windowRest = size - common;
+  const at = start + common;
+  const isSwapped =
+    tokenRest >= 2 && token[common] === field[at + 1] && token[common + 1] === field[at];
   return (
-    (tokenLength === 0 && windowLength <= 1) ||
-    (windowLength === 0 && tokenLength <= 1) ||
-    (tokenLength === windowLength &&
-      (sameValues(Array.drop(tokenRest, 1), Array.drop(windowRest, 1)) ||
-        (swapped && sameValues(Array.drop(tokenRest, 2), Array.drop(windowRest, 2))))) ||
-    (tokenLength === windowLength + 1 && sameValues(Array.drop(tokenRest, 1), windowRest)) ||
-    (windowLength === tokenLength + 1 && sameValues(tokenRest, Array.drop(windowRest, 1)))
+    (tokenRest === 0 && windowRest <= 1) ||
+    (windowRest === 0 && tokenRest <= 1) ||
+    (tokenRest === windowRest &&
+      (sameRest(token, common + 1, field, at + 1, end) ||
+        (isSwapped && sameRest(token, common + 2, field, at + 2, end)))) ||
+    (tokenRest === windowRest + 1 && sameRest(token, common + 1, field, at, end)) ||
+    (windowRest === tokenRest + 1 && sameRest(token, common, field, at + 1, end))
   );
 };
 
@@ -272,27 +299,25 @@ interface Match {
 const run = (start: number, length: number): ReadonlyArray<number> =>
   Array.makeBy(length, (offset) => start + offset);
 
-/** The `size` values from `start`, or fewer at the end. Unlike dropping first, it copies only the window. */
-const windowAt = (field: Values, start: number, size: number): Values =>
-  Array.getSomes(Array.makeBy(size, (offset) => Array.get(field, start + offset)));
-
-/** Where in the field's values a token sits as a run, from the first start. */
+/**
+ * Where in the field's values a token sits as a run, from the first start: the first window, of
+ * the first size that fits the field and that `accepts` takes. No window is copied.
+ */
 const runOf = (
   field: Values,
   starts: ReadonlyArray<number>,
   matchClass: MatchClass,
   windowSizes: ReadonlyArray<number>,
-  accepts: (window: Values) => boolean,
+  accepts: (start: number, size: number) => boolean,
 ): Option.Option<Match> =>
-  Option.map(
-    Array.findFirst(
-      Array.flatMap(starts, (start) => Array.map(windowSizes, (size) => ({ size, start }))),
-      ({ size, start }) => {
-        const window = windowAt(field, start, size);
-        return Array.length(window) === size && accepts(window);
-      },
+  Array.findFirst(starts, (start) =>
+    Option.map(
+      Array.findFirst(
+        windowSizes,
+        (size) => start + size <= Array.length(field) && accepts(start, size),
+      ),
+      (size): Match => ({ indexes: run(start, size), matchClass }),
     ),
-    ({ size, start }) => ({ indexes: run(start, size), matchClass }),
   );
 
 const subsequenceOf = (field: Values, token: Values): Option.Option<Match> => {
@@ -412,7 +437,7 @@ const matchToken = (
               typoStarts(field, token),
               "typo",
               [size, size - 1, size + 1],
-              (window) => withinOneEdit(token.values, window),
+              (start, window) => withinOneEdit(token.values, field.values, start, window),
             ),
             (match) => wordAround(field.values, match),
           )
@@ -559,7 +584,7 @@ const queryOf = (text: string): Option.Option<Query> =>
   Option.map(
     Array.match(
       Array.map(Array.filter(String.split(String.trim(text), /\s+/), String.isNonEmpty), (token) =>
-        tokenOf(valuesOf(charsOf(token))),
+        tokenOf(valuesOf(loweredOf(token))),
       ),
       { onEmpty: () => Option.none(), onNonEmpty: Option.some },
     ),
@@ -600,7 +625,7 @@ const bestOf = (entry: IndexedEntry, order: number, query: Query): Option.Option
         matchClass: match.matchClass,
         maybeOffset: field.maybeOffset,
         node: entry.node,
-        ranges: rangesOf(field.chars, match.indexes),
+        ranges: rangesOf(charsOf(field.text), match.indexes),
         score: match.score,
         text: field.text,
       },
@@ -624,12 +649,38 @@ export const search = (index: SearchIndex, query: string): ReadonlyArray<SearchR
       ),
   });
 
+interface LastSearch {
+  readonly index: SearchIndex;
+  readonly query: string;
+  readonly results: ReadonlyArray<SearchResult>;
+}
+
+/** The last query over an index and what it found: a keystroke asks the update and the view alike. */
+const lastSearch = MutableRef.make<Option.Option<LastSearch>>(Option.none());
+
 /**
  * The results for a query over a trace, building the index only if the content changed. A blank
  * query matches nothing and builds nothing, so a refresh with no search never touches the prose.
+ * The same query over the same index gives back the results it gave last time.
  */
-export const searchTrace = (trace: Trace, query: string): ReadonlyArray<SearchResult> =>
-  String.isEmpty(String.trim(query)) ? [] : search(indexOf(trace), query);
+export const searchTrace = (trace: Trace, query: string): ReadonlyArray<SearchResult> => {
+  if (String.isEmpty(String.trim(query))) return [];
+  const index = indexOf(trace);
+  return Option.match(
+    Option.filter(
+      MutableRef.get(lastSearch),
+      (last) => last.index === index && last.query === query,
+    ),
+    {
+      onNone: () => {
+        const results = search(index, query);
+        MutableRef.set(lastSearch, Option.some({ index, query, results }));
+        return results;
+      },
+      onSome: (last) => last.results,
+    },
+  );
+};
 
 /** The most text a result's snippet shows, and how much of it comes before the first match. */
 const SNIPPET_LENGTH = 120;
