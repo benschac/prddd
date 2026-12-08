@@ -159,6 +159,7 @@ const stubSockets = () => {
 const presenceControls = {
   emit: () => undefined,
   enter: (f: (latest: Reading) => void) => f({ maybeReading: Option.none() }),
+  drawn: () => true,
   fail: () => undefined,
 };
 

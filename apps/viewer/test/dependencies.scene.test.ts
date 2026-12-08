@@ -353,12 +353,12 @@ it.effect("hovering an entry lights its tasks in the stacks and dims the others"
       .click(linksButton(FUZZY))
       .expect(chip(outside))
       .toHaveAttribute("data-dimmed", false)
-      .fire(entryButton, "mouseenter")
+      .fire(entryButton, "pointerenter")
       .expect(chip(outside))
       .toHaveAttribute("data-dimmed", "")
       .expect(chip(inChain))
       .toHaveAttribute("data-dimmed", false)
-      .fire(entryButton, "mouseleave")
+      .fire(entryButton, "pointerleave")
       .expect(chip(outside))
       .toHaveAttribute("data-dimmed", false);
   }),

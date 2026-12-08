@@ -109,8 +109,8 @@ const taskRowView = (
       "data-dimmed": isTaskDimmed(maybeChain, task.id) ? "" : undefined,
     })
     .on("click", Message.ClickedChip({ id: task.id }))
-    .on("mouseenter", Message.HoveredNode({ node }))
-    .on("mouseleave", Message.LeftNode())
+    .on("pointerenter", Message.HoveredNode({ node }))
+    .on("pointerleave", Message.LeftNode())
     .on("focus", Message.HoveredNode({ node }))
     .on("blur", Message.LeftNode())
     .children(

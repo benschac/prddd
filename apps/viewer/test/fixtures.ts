@@ -183,8 +183,8 @@ export const resolved =
 export const containing = (text: string): RegExp => new RegExp(EffectRegExp.escape(text), "u");
 
 /** The elements whose `class` lists `name`. */
-export const withClass = (name: string): Locator.Locator => ({
-  all: (root) =>
+export const withClass = (name: string): Locator.Locator =>
+  Locator.make(`.${name}`, (root) =>
     Array.filter(Locator.elements(root), (node) =>
       Array.contains(
         String.split(
@@ -194,21 +194,18 @@ export const withClass = (name: string): Locator.Locator => ({
         name,
       ),
     ),
-  description: `.${name}`,
-});
+  );
 
 /** The elements both locators find. */
-export const both = (first: Locator.Locator, second: Locator.Locator): Locator.Locator => ({
-  all: (root) => {
+export const both = (first: Locator.Locator, second: Locator.Locator): Locator.Locator =>
+  Locator.make(`${first.description}${second.description}`, (root) => {
     const matching = second.all(root);
     return Array.filter(first.all(root), (node) => Array.contains(matching, node));
-  },
-  description: `${first.description}${second.description}`,
-});
+  });
 
 /** The elements whose `style` lists `name: value`. */
-export const styled = (name: string, value: string): Locator.Locator => ({
-  all: (root) =>
+export const styled = (name: string, value: string): Locator.Locator =>
+  Locator.make(`[style~="${name}: ${value}"]`, (root) =>
     Array.filter(Locator.elements(root), (node) =>
       Array.contains(
         String.split(
@@ -218,8 +215,7 @@ export const styled = (name: string, value: string): Locator.Locator => ({
         `${name}: ${value}`,
       ),
     ),
-  description: `[style~="${name}: ${value}"]`,
-});
+  );
 
 /** A Message a stream of the viewer delivers. */
 export const sent = (message: Message) => (s: ViewerSteps) => s.subscription("address", message);
@@ -320,33 +316,30 @@ export const detailDividerRunning = (s: ViewerSteps) =>
   s.expectMount(PressDivider({ pane: "detail" }));
 
 /** The elements whose attribute `name` starts with `prefix`. */
-export const attrStartingWith = (name: string, prefix: string): Locator.Locator => ({
-  all: (root) =>
+export const attrStartingWith = (name: string, prefix: string): Locator.Locator =>
+  Locator.make(`[${name}^="${prefix}"]`, (root) =>
     Array.filter(Locator.elements(root), (node) =>
       Option.exists(Option.fromNullishOr(node.attrs?.[name]), (value) =>
         String.startsWith(prefix)(value),
       ),
     ),
-  description: `[${name}^="${prefix}"]`,
-});
+  );
 
 /** The first element `locator` finds: the one of several a check reads. */
-export const first = (locator: Locator.Locator): Locator.Locator => ({
-  all: (root) => Array.take(locator.all(root), 1),
-  description: `first ${locator.description}`,
-});
+export const first = (locator: Locator.Locator): Locator.Locator =>
+  Locator.make(`first ${locator.description}`, (root) => Array.take(locator.all(root), 1));
 
 /** The elements `locator` finds that lack the attribute `name`. */
-export const withoutAttr = (name: string, locator: Locator.Locator): Locator.Locator => ({
-  all: (root) => Array.filter(locator.all(root), (node) => node.attrs?.[name] === undefined),
-  description: `${locator.description}:not([${name}])`,
-});
+export const withoutAttr = (name: string, locator: Locator.Locator): Locator.Locator =>
+  Locator.make(`${locator.description}:not([${name}])`, (root) =>
+    Array.filter(locator.all(root), (node) => node.attrs?.[name] === undefined),
+  );
 
 /** The `index`th element `locator` finds, in document order. */
-export const nth = (locator: Locator.Locator, index: number): Locator.Locator => ({
-  all: (root) => Array.take(Array.drop(locator.all(root), index), 1),
-  description: `${locator.description}[${index}]`,
-});
+export const nth = (locator: Locator.Locator, index: number): Locator.Locator =>
+  Locator.make(`${locator.description}[${index}]`, (root) =>
+    Array.take(Array.drop(locator.all(root), index), 1),
+  );
 
 /** Applies `step` to the cursor once per item, in order. */
 export const forEachStep =

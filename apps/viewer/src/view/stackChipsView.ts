@@ -163,8 +163,8 @@ const chipView = (
       .attr("aria-label", title)
       .on("click", Message.ClickedChip({ id: task.id }))
       // A node is hovered on pointer enter and on focus, and left on pointer leave and on blur.
-      .on("mouseenter", Message.HoveredNode({ node }))
-      .on("mouseleave", Message.LeftNode())
+      .on("pointerenter", Message.HoveredNode({ node }))
+      .on("pointerleave", Message.LeftNode())
       .on("focus", Message.HoveredNode({ node }))
       .on("blur", Message.LeftNode())
       .attr(
