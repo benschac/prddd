@@ -1,0 +1,64 @@
+apps/viewer/src/boxes.ts
+  s_368ad8bb5cc416::t_68b4452230237b 136
+  s_368ad8bb5cc416::t_11d917727be2a1 89-122,125-126,133-135,138-151
+apps/viewer/src/effect-ui/memo.ts
+  s_368ad8bb5cc416::t_ef17a57fd1c3f2 16-17,19
+  s_368ad8bb5cc416::t_b5e41402d60ff9 28-30
+  s_368ad8bb5cc416::t_3607af885c9dd4 2
+  s_368ad8bb5cc416::t_fe09b1d41f43bc 49
+  s_368ad8bb5cc416::t_a29cb36468a98b 18
+packages/core/src/task-order.ts
+  s_368ad8bb5cc416::t_82eb3d95bcca20 2-8,12
+apps/viewer/src/reader.ts
+  s_368ad8bb5cc416::t_357809ccd1e63e 352-360,363-364,366-379
+apps/viewer/test/boxes.test.ts
+  s_368ad8bb5cc416::t_c00bfc1f6f4431 80-88
+apps/viewer/src/view/wiresView.ts
+  s_368ad8bb5cc416::t_396facb98d012d 107
+  s_368ad8bb5cc416::t_f66ebb761a1bfb 124
+  s_368ad8bb5cc416::t_afa454bf9e5ccd 86-103
+  s_368ad8bb5cc416::t_13b1d0e0f54bd6 85
+apps/viewer/test/effect-ui/memo.test.ts
+  s_368ad8bb5cc416::t_aea66f09d42f64 18-20
+  s_368ad8bb5cc416::t_a50fdc8178ee8b 1-17,21-22,25
+  s_368ad8bb5cc416::t_e51e20c547962f 23-24
+apps/viewer/test/search.test.ts
+  s_368ad8bb5cc416::t_1e966f1290132e 110-132
+apps/viewer/src/view/stackChipsView.ts
+  s_368ad8bb5cc416::t_c51e94a8b5db57 428
+  s_368ad8bb5cc416::t_2987b7c03e1186 435-439
+  s_368ad8bb5cc416::t_a567ce3f9679bc 459-522
+  s_368ad8bb5cc416::t_9de94749dcc1b4 399
+  s_368ad8bb5cc416::t_862af47f2d1e09 2
+  s_368ad8bb5cc416::t_e6468224cfd4ea 29
+  s_368ad8bb5cc416::t_5c5a093aebba69 550-552,557,568-583
+  s_368ad8bb5cc416::t_211e93e40d8b8d 20-27
+  s_368ad8bb5cc416::t_a2de79f2b18c05 458
+apps/viewer/src/search.ts
+  s_368ad8bb5cc416::t_b2d9838b5e15ca 628
+  s_368ad8bb5cc416::t_57f772dc84ed95 652-660,664,666-671,673-683
+  s_368ad8bb5cc416::t_e979bef48cd3c6 302-305,311,313-319
+  s_368ad8bb5cc416::t_fccd7ad0f0e36d 440
+  s_368ad8bb5cc416::t_93b1371806d106 189-198,205-207
+  s_368ad8bb5cc416::t_f7c4bb920b9e99 587
+  s_368ad8bb5cc416::t_4bd6c9880a4ce3 246-281,284-290
+  s_368ad8bb5cc416::t_d1e258a05654d8 91
+  s_368ad8bb5cc416::t_8383382fd8d2db 672
+  s_368ad8bb5cc416::t_089fe527ff9baa 282
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "76527bf4b27e90ec672a9bf3f1b95ecc670d214b",
+  "prompts": {},
+  "sessions": {
+    "s_368ad8bb5cc416": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f2ab7399-b8a7-478a-aaeb-e9b722e87465",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
