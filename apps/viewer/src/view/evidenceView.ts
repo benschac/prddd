@@ -3,7 +3,6 @@ import type { Html } from "@effect/ui/html";
 import { Array, Option } from "effect";
 
 import { LOCAL_CODE, commitCountOf, type CodeAccess } from "../codeAccess.ts";
-import { memoView } from "../effect-ui/memo.ts";
 import { Message } from "../message.ts";
 import { cardsOf, countsOf, coverageOf, statusWordOf } from "../reader.ts";
 import { requirementTextOf } from "../reading.ts";
@@ -130,9 +129,16 @@ const evidenceBodyView = (h: Html.H<Message>, trace: Trace, id: PrdSectionId, co
   );
 };
 
+/**
+ * The first argument `h.lazy` keeps the evidence under. It keeps one node for each first argument,
+ * and several slots show the trace, so each has its own.
+ */
+const EVIDENCE_SLOT = { slot: "evidence" } as const;
+
 /** The margin's content, built again only when the trace, the section or what the code allows changes. */
 const evidenceContentView = (
   h: Html.H<Message>,
+  _slot: typeof EVIDENCE_SLOT,
   trace: Trace,
   current: PrdSectionId | undefined,
   isCodeAvailable: boolean,
@@ -163,9 +169,9 @@ export const evidenceView = (
     .attr("data-evidence", "")
     .children(
       labelView(h, "Linked implementation"),
-      memoView(
-        h,
+      h.lazy(
         evidenceContentView,
+        EVIDENCE_SLOT,
         trace,
         Option.getOrUndefined(maybeCurrent),
         code.isCodeAvailable,

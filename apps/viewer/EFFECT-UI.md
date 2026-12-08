@@ -191,17 +191,19 @@ answers it with `s.mounted(X, message)`; a mount nothing acknowledged fails the 
 
 ### Lazy views
 
-`createLazy` and `createKeyedLazy` become `memoView(h, fn, first, ...rest)`
-(`src/effect-ui/memo.ts`), not `h.lazy`. `h.lazy` keeps its nodes in the component instance's
-store, and a Scene draws a view without one, so under a Scene it builds every time and a test
-cannot tell that a hover left a document alone (report 4). `memoView` keeps the last node of each
-slot in the module instead, weakly, on its first argument: the slot is `fn` and `first`, the args
-are compared with `===`, and a call with the same ones gives back the node it gave, which the
-runtime's patch finds unchanged. `fn` is declared at module level as `(h, first, ...rest) => ...`
-and depends only on its arguments, and `first` is an object (the trace, a section), so a keyed lazy
-puts its key first. Pass plain values: an `Option` made fresh for each render never matches. A
-reused node is the same object, so `sameNodes` in the wires scenes still sees the reuse. Move to
-`h.lazy` when a Scene draws with a store.
+`createLazy` and `createKeyedLazy` become `h.lazy(fn, first, ...rest)`. `fn` is declared at
+module level as `(h, first, ...rest) => ...` and depends only on its arguments, which are compared
+with `===`. `h.lazy` keeps one node for each first argument, so the first argument tells slots
+apart: a card puts its section first, and a slot drawn once, such as the PRD body or the stacks'
+levels, puts a module-level constant first (`PRD_BODY_SLOT`), since several of them show the
+trace. Pass plain values: an `Option` made fresh for each render never matches, so a lazy view
+takes `X | undefined` and its caller passes `Option.getOrUndefined`.
+
+A Scene draws without a store, so `h.lazy` builds every time there. `s.expectLazyReused()` draws
+the current state twice through a store and names each call that missed and why. A test that a
+step left a slot alone (a hover, a measurement) builds the models with `update` and draws
+`Viewer.view` through one store, as `wires.scene.test.ts` does, and compares nodes with
+`sameNodes`.
 
 ### Event data
 
@@ -264,9 +266,9 @@ Written up for the owner; nothing has been filed.
    a Scene, or a documented recipe, would keep consumer Scene tests clicking as a person does.
    Answered upstream (Effect-TS/ui#558, #676): a Scene keeps children as leaves, and a parent with
    real children is a `Play` test, which can now answer a child's mounts.
-4. **Effect-TS/ui: asserting `h.lazy` reuse.** Neither `Scene` nor `TestHost` shows whether a
-   render reused a lazy node, so a test that a hover does not rebuild a document has nothing to
-   assert on.
+4. **Effect-TS/ui: asserting `h.lazy` reuse.** Answered upstream (Effect-TS/ui#420):
+   `Scene.expectLazyReused` names each `h.lazy` call that misses at one state. Reuse across a step
+   is still drawn by hand through a `View.LazyStore`, since a Scene does not show its model.
 5. **Effect-TS/ui (small): a CSS selector locator.** `Locator` has `attr`, `tag`, `text` and
    `inside`; `data-*` attribute selectors with a value map onto `attr`, but compound selectors
    need nesting.

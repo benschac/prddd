@@ -26,7 +26,6 @@ import {
   type Trunk,
 } from "../boxes.ts";
 import { styleText } from "../effect-ui/attributes.ts";
-import { memoView } from "../effect-ui/memo.ts";
 import { nodeSearchOf } from "../highlight.ts";
 import { pathOfLink } from "../links.ts";
 import { Message } from "../message.ts";
@@ -421,11 +420,18 @@ const modelLegendView = (h: Html.H<Message>, model: string) =>
     "data-ran": "true",
   });
 
+/**
+ * The first argument `h.lazy` keeps the overview under. It keeps one node for each first argument,
+ * and several slots show the trace, so each has its own.
+ */
+const OVERVIEW_SLOT = { slot: "overview" } as const;
+
 /** Over the diagram, held to the top of the pane: the count and the legend. */
 const overviewView = (
   h: Html.H<Message>,
+  _slot: typeof OVERVIEW_SLOT,
   trace: Trace,
-  maybeCurrent: Option.Option<PrdSectionId>,
+  current: PrdSectionId | undefined,
   isShowingModels: boolean,
 ) =>
   h.div
@@ -435,7 +441,10 @@ const overviewView = (
       h.div
         .class("col-head")
         .children(
-          labelView(h, `Stacks · ${summaryOf(trace, currentTasksOf(trace, maybeCurrent))}`),
+          labelView(
+            h,
+            `Stacks · ${summaryOf(trace, currentTasksOf(trace, Option.fromUndefinedOr(current)))}`,
+          ),
         ),
       h.div
         .class("stacks-legend")
@@ -456,26 +465,40 @@ const overviewView = (
     );
 
 /**
+ * The first argument `h.lazy` keeps the levels under. It keeps one node for each first argument,
+ * and several slots show the trace, so each has its own.
+ */
+const LEVELS_SLOT = { slot: "levels" } as const;
+
+/**
  * The levels of the diagram, highest first, each a row of its stacks: what the stacks pane draws
  * under its arrows. They sit in one box that lays nothing out, so the levels stay the list's own
  * rows, and the box is the one node the memoised call gives back.
  */
 const levelsView = (
   h: Html.H<Message>,
+  _slot: typeof LEVELS_SLOT,
   trace: Trace,
   unfolded: Record.ReadonlyRecord<string, boolean>,
-  maybeCurrent: Option.Option<PrdSectionId>,
+  currentSection: PrdSectionId | undefined,
   isShowingModels: boolean,
-  maybeSelected: Option.Option<Node>,
-  maybeHovered: Option.Option<Node>,
-  maybeFocus: Option.Option<TaskId>,
+  selected: Node | undefined,
+  hovered: Node | undefined,
+  focus: TaskId | undefined,
   results: ReadonlyArray<SearchResult>,
-  maybeActive: Option.Option<Node>,
-  maybeLinkFocus: Option.Option<Focus>,
-  maybeCopiedLink: Option.Option<string>,
+  active: Node | undefined,
+  linkFocus: Focus | undefined,
+  copiedLink: string | undefined,
   notes: Notes,
   canCopyLink: boolean,
 ) => {
+  const maybeCurrent = Option.fromUndefinedOr(currentSection);
+  const maybeSelected = Option.fromUndefinedOr(selected);
+  const maybeHovered = Option.fromUndefinedOr(hovered);
+  const maybeFocus = Option.fromUndefinedOr(focus);
+  const maybeActive = Option.fromUndefinedOr(active);
+  const maybeLinkFocus = Option.fromUndefinedOr(linkFocus);
+  const maybeCopiedLink = Option.fromUndefinedOr(copiedLink);
   const boxes = stackBoxesOf(trace.tasks, unfolded, relationsOf(trace));
   const { lit } = dependencyLinksOf(trace, boxes, maybeFocus);
   const current = currentTasksOf(trace, maybeCurrent);
@@ -554,7 +577,13 @@ export const stackChipsView = (
     const boxes = stackBoxesOf(trace.tasks, unfolded, relationsOf(trace));
     const dependencies = dependencyLinksOf(trace, boxes, maybeFocus);
     return [
-      memoView(h, overviewView, trace, maybeCurrent, isShowingModels),
+      h.lazy(
+        overviewView,
+        OVERVIEW_SLOT,
+        trace,
+        Option.getOrUndefined(maybeCurrent),
+        isShowingModels,
+      ),
       h.div
         .class("stacks-list")
         .attr("data-stacks", "")
@@ -565,20 +594,20 @@ export const stackChipsView = (
             maybeChain,
             dependencies.lit,
           ),
-          memoView(
-            h,
+          h.lazy(
             levelsView,
+            LEVELS_SLOT,
             trace,
             unfolded,
-            maybeCurrent,
+            Option.getOrUndefined(maybeCurrent),
             isShowingModels,
-            maybeSelected,
-            maybeHovered,
-            maybeFocus,
+            Option.getOrUndefined(maybeSelected),
+            Option.getOrUndefined(maybeHovered),
+            Option.getOrUndefined(maybeFocus),
             results,
-            maybeActive,
-            maybeLinkFocus,
-            maybeCopiedLink,
+            Option.getOrUndefined(maybeActive),
+            Option.getOrUndefined(maybeLinkFocus),
+            Option.getOrUndefined(maybeCopiedLink),
             notes,
             canCopyLink,
           ),
