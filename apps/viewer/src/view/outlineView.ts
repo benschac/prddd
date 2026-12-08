@@ -4,7 +4,6 @@ import type { Html } from "@effect/ui/html";
 import { Array, Effect, Option, Predicate, Stream, Number } from "effect";
 
 import { styleText } from "../effect-ui/attributes.ts";
-import { memoView } from "../effect-ui/memo.ts";
 import { Message } from "../message.ts";
 import { statusWordOf } from "../reader.ts";
 import { outlineOf, type OutlineEntry } from "../reading.ts";
@@ -119,9 +118,16 @@ const entryView = (h: Html.H<Message>, entry: OutlineEntry) =>
       .children(h.span.class("outline-title").children(entry.title), entryMetaView(h, entry)),
   );
 
+/**
+ * The first argument `h.lazy` keeps the outline list under. It keeps one node for each first argument,
+ * and several slots show the trace, so each has its own.
+ */
+const OUTLINE_SLOT = { slot: "outline" } as const;
+
 /** The outline's list, built again only when the trace, the current section or the query changes. */
 const outlineListView = (
   h: Html.H<Message>,
+  _slot: typeof OUTLINE_SLOT,
   trace: Trace,
   current: PrdSectionId | undefined,
   query: string,
@@ -159,5 +165,5 @@ export const outlineView = (
         .attr("autocomplete", "off")
         .value(query)
         .on("input", ({ value }) => Message.ChangedOutlineQuery({ query: value })),
-      memoView(h, outlineListView, trace, Option.getOrUndefined(maybeCurrent), query),
+      h.lazy(outlineListView, OUTLINE_SLOT, trace, Option.getOrUndefined(maybeCurrent), query),
     );

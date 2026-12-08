@@ -358,7 +358,7 @@ export const notContaining = (text: string): RegExp =>
 /**
  * Every Element in a rendered view that has the attribute `name` (with `value`, when given), in
  * document order. They are the view's own node objects, so two renders can be compared by
- * identity: `memoView` hands back the node it built last time when a slot's inputs are the same.
+ * identity: `h.lazy` hands back the node it built last time when a slot's inputs are the same.
  */
 export const nodesWithAttr = (
   view: View.Node<unknown, unknown>,

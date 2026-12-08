@@ -13,7 +13,6 @@ import { Array, Option, Predicate, Record, Schema, String } from "effect";
 import { diagramView } from "../diagram.ts";
 import { disclosureView, segmentedView } from "../effect-ui/controls.ts";
 import { styleText } from "../effect-ui/attributes.ts";
-import { memoView } from "../effect-ui/memo.ts";
 import { nodeSearchOf, type NodeSearch } from "../highlight.ts";
 import { linkedMarksOf, sectionPathOf } from "../links.ts";
 import { documentOf, renderSection, type SectionHooks } from "../markdown.ts";
@@ -470,8 +469,7 @@ export const specPaneView = (
               ],
               Array.appendAll(
                 Array.map(cards, ({ section }) =>
-                  memoView(
-                    h,
+                  h.lazy(
                     cardView,
                     section,
                     trace,

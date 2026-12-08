@@ -29,7 +29,6 @@ import {
 import { onAnimationFrame } from "../animation-frame.ts";
 import { diagramView } from "../diagram.ts";
 import { styleText } from "../effect-ui/attributes.ts";
-import { memoView } from "../effect-ui/memo.ts";
 import { linkedMarksOf, pathOfLink, sectionPathOf, type PassageButton } from "../links.ts";
 import { Message } from "../message.ts";
 import {
@@ -824,6 +823,12 @@ const sectionView = (
 };
 
 /**
+ * The first argument `h.lazy` keeps the PRD body under. It keeps one node for each first argument,
+ * and several slots show the trace, so each has its own.
+ */
+const PRD_BODY_SLOT = { slot: "prd-body" } as const;
+
+/**
  * What the PRD pane holds: the document head, then each section as a monospace header with its
  * copyable ID and status line over its prose. The current section's header has `data-current` and
  * `data-wire`, which the curve to its spec cards starts from. What the search matched is marked in
@@ -832,9 +837,10 @@ const sectionView = (
  */
 const prdBodyView = (
   h: Html.H<Message>,
+  _slot: typeof PRD_BODY_SLOT,
   trace: Trace,
   current: PrdSectionId | undefined,
-  maybePinned: Option.Option<PrdSectionId>,
+  pinned: PrdSectionId | undefined,
   isPrdCondensed: boolean,
   prdOpened: Record.ReadonlyRecord<string, boolean>,
   copied: PrdSectionId | undefined,
@@ -842,13 +848,13 @@ const prdBodyView = (
   pinnedPath: string,
   results: ReadonlyArray<SearchResult>,
   active: Node | undefined,
-  maybePassage: Option.Option<typeof PassageStep.Type>,
+  passage: typeof PassageStep.Type | undefined,
   selectedSection: string,
   isSelectionOverLimit: boolean,
   readers: ReadonlyArray<SectionReader>,
   marked: string,
   held: string,
-  maybeLinksOpen: Option.Option<PrdSectionId>,
+  linksOpen: PrdSectionId | undefined,
   isLinksTransitive: boolean,
   docLinks: Readonly<Record<string, DocLinkTarget>>,
   notes: Notes,
@@ -861,6 +867,9 @@ const prdBodyView = (
   const maybeCopied = Option.fromUndefinedOr(copied);
   const maybeCopiedLink = Option.fromUndefinedOr(copiedLink);
   const maybeActive = Option.fromUndefinedOr(active);
+  const maybePinned = Option.fromUndefinedOr(pinned);
+  const maybePassage = Option.fromUndefinedOr(passage);
+  const maybeLinksOpen = Option.fromUndefinedOr(linksOpen);
   const markup: Markup = {
     canComment,
     canCopyLink,
@@ -929,7 +938,7 @@ const prdBodyView = (
 /**
  * The PRD pane: the document as prose, with a status line and a copyable ID on each heading. The
  * pane scrolls on its own and its mount follows the section at its top. The body is one memoised
- * slot (`memoView`): it is rebuilt only when the trace, the current section, the pin, the folded sections, the
+ * slot (`h.lazy`): it is rebuilt only when the trace, the current section, the pin, the folded sections, the
  * copied ID or link, the pinned link, the search, the passage or the room changes, so a
  * measurement or a hover never renders the document again, and a query only matches and marks:
  * the parsed document is shared.
@@ -978,12 +987,12 @@ export const prdPaneView = (
       }),
     )
     .children(
-      memoView(
-        h,
+      h.lazy(
         prdBodyView,
+        PRD_BODY_SLOT,
         trace,
         Option.getOrUndefined(maybeCurrent),
-        maybePinned,
+        Option.getOrUndefined(maybePinned),
         isPrdCondensed,
         prdOpened,
         Option.getOrUndefined(maybeCopied),
@@ -991,13 +1000,13 @@ export const prdPaneView = (
         pinnedPath,
         results,
         Option.getOrUndefined(maybeActive),
-        maybePassage,
+        Option.getOrUndefined(maybePassage),
         selectedSection,
         isSelectionOverLimit,
         readers,
         marked,
         held,
-        maybeLinksOpen,
+        Option.getOrUndefined(maybeLinksOpen),
         isLinksTransitive,
         docLinks,
         notes,

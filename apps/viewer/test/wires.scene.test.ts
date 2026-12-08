@@ -1,4 +1,4 @@
-import { UiStruct } from "@effect/ui";
+import { UiStruct, type View } from "@effect/ui";
 import { PrdSectionId, type TraceTask } from "@prddd/contract";
 import { assert, expect, it } from "@effect/vitest";
 import { vi } from "vitest";
@@ -7,11 +7,12 @@ import { Array, Effect, HashSet, Option, Record, String } from "effect";
 import { demoTrace } from "../src/demo.ts";
 import type { Rect } from "../src/geometry.ts";
 import { Message } from "../src/message.ts";
-import { Screen } from "../src/model.ts";
+import { Viewer } from "../src/app.ts";
+import { Screen, type Model } from "../src/model.ts";
 import { cardsOf, type Cards } from "../src/reader.ts";
 import { queried } from "../src/search.ts";
 import { chainOf } from "../src/trace.ts";
-import { CopySectionId, update } from "../src/update.ts";
+import { update } from "../src/update.ts";
 import { linksOf, rowKey, specKey, taskKey, type Measured, type Panes } from "../src/wires.ts";
 import {
   both,
@@ -22,13 +23,13 @@ import {
   loaded,
   nodesWithAttr,
   prdScrolledTo,
-  resolved,
   sameNodes,
   stacksScrolled,
   styleDeclaring,
   tag,
   unfolded,
   unmeasuredWires,
+  viewerProps,
   viewerScene,
   type ViewerSteps,
   wiresMeasuredAs,
@@ -368,9 +369,10 @@ it.effect(
     }),
 );
 
-// Effect UI has no test API that shows a lazy view was reused. A memoised slot (the PRD body, each
-// spec card) hands back the node of the last render when its inputs are the same, so a slot was
-// reused when the same node object stands in both renders, and rebuilt when it does not.
+// A lazy slot (the PRD body, each spec card) hands back the node of the last draw when its inputs are
+// the same, so a slot was reused when the same node object stands in both draws, and rebuilt when it
+// does not. Each test draws through one store, as the runtime does; `expectLazyReused` checks that
+// no slot misses at one state.
 const prdBodies = (view: ViewerSteps["view"]) => nodesWithAttr(view, "class", "prd-body");
 const cardNodes = (view: ViewerSteps["view"]) => nodesWithAttr(view, "data-spec");
 
@@ -383,22 +385,51 @@ const pinnedReader = Effect.map(viewerScene(pinned), (s) =>
   s.pipe(opened(example.prd, unmeasuredWires)),
 );
 
+/** `model` after each of `messages`, as the runtime's update leaves it. */
+const afterAll = (model: Model, ...messages: ReadonlyArray<Message>): Model =>
+  Array.reduce(messages, model, (each, message) => update(each, message).model);
+
+/** `model` with the reader open at `id`, its mounts answered as `opened` answers them. */
+const openedAt = (model: Model, id: PrdSectionId, measured: Measured) =>
+  afterAll(
+    model,
+    Message.ScrolledPrd({ id }),
+    Message.CompletedScrollStacks({ maybeChartWidth: Option.none() }),
+    Message.MeasuredWires({ measured }),
+  );
+
+/**
+ * Draws the viewer's view of a model as the runtime draws it: `h.lazy` keeps its nodes in one store
+ * from one draw to the next. A Scene draws without a store, so there `h.lazy` builds every time.
+ */
+const drawnThrough = () => {
+  const store: View.LazyStore = { lazy: undefined };
+  return (model: Model) =>
+    Viewer.view(model, viewerProps, undefined, undefined, undefined, undefined, store);
+};
+
+const shifted: Measured = {
+  boxes: Record.map(everything.boxes, (box) => UiStruct.evolve(box, { y: (y) => y + 1 })),
+  panes,
+};
+
 it.effect("a measurement renders the wires again and nothing else", () =>
   Effect.gen(function* () {
-    const s = yield* pinnedReader;
-    const cardsBefore = cardNodes(s.view);
-    const bodiesBefore = prdBodies(s.view);
-    s.pipe(
-      wiresMeasuredAs(everything),
-      wiresMeasuredAs({
-        boxes: Record.map(everything.boxes, (box) => UiStruct.evolve(box, { y: (y) => y + 1 })),
-        panes,
-      }),
+    const start = openedAt(pinned, example.prd, unmeasuredWires);
+    const draw = drawnThrough();
+    const before = draw(start);
+    const after = draw(
+      afterAll(
+        start,
+        Message.MeasuredWires({ measured: everything }),
+        Message.MeasuredWires({ measured: shifted }),
+      ),
     );
-    assert.isAbove(Array.length(cardsBefore), 0);
-    assert.lengthOf(bodiesBefore, 1);
-    assert.isTrue(sameNodes(cardsBefore, cardNodes(s.view)));
-    assert.isTrue(sameNodes(bodiesBefore, prdBodies(s.view)));
+    assert.isAbove(Array.length(cardNodes(before)), 0);
+    assert.lengthOf(prdBodies(before), 1);
+    assert.isTrue(sameNodes(cardNodes(before), cardNodes(after)));
+    assert.isTrue(sameNodes(prdBodies(before), prdBodies(after)));
+    (yield* pinnedReader).pipe(wiresMeasuredAs(everything)).expectLazyReused();
   }),
 );
 
@@ -410,78 +441,79 @@ it.effect(
       const searched = UiStruct.evolve(pinned, {
         search: (search) => queried(search, Option.some(demoTrace), example.prd),
       });
-      const linkPending = update(searched, Message.ClickedCopyLink({ path })).model;
-      const copiedLink = update(
-        linkPending,
+      const copiedLink = afterAll(
+        searched,
+        Message.ClickedCopyLink({ path }),
         Message.CompletedCopyLink({ path, request: 1, isCopied: true }),
-      ).model;
-      const sectionPending = update(searched, Message.ClickedSectionId({ id: example.prd })).model;
-      const copiedSection = update(
-        sectionPending,
+      );
+      const copiedSection = afterAll(
+        searched,
+        Message.ClickedSectionId({ id: example.prd }),
         Message.CompletedCopySectionId({ id: example.prd, request: 1, isCopied: true }),
-      ).model;
+      );
       yield* Effect.forEach([searched, copiedLink, copiedSection], (model) =>
         Effect.gen(function* () {
-          const scene = yield* viewerScene(model);
-          scene.pipe(opened(example.prd, unmeasuredWires));
-          const bodies = prdBodies(scene.view);
-          const cards = cardNodes(scene.view);
-          assert.lengthOf(bodies, 1);
-          assert.isAbove(Array.length(cards), 0);
-          scene.pipe(wiresMeasuredAs(everything));
-          assert.isTrue(sameNodes(bodies, prdBodies(scene.view)));
-          assert.isTrue(sameNodes(cards, cardNodes(scene.view)));
+          const start = openedAt(model, example.prd, unmeasuredWires);
+          const draw = drawnThrough();
+          const before = draw(start);
+          const after = draw(afterAll(start, Message.MeasuredWires({ measured: everything })));
+          assert.lengthOf(prdBodies(before), 1);
+          assert.isAbove(Array.length(cardNodes(before)), 0);
+          assert.isTrue(sameNodes(prdBodies(before), prdBodies(after)));
+          assert.isTrue(sameNodes(cardNodes(before), cardNodes(after)));
+          (yield* viewerScene(model))
+            .pipe(opened(example.prd, unmeasuredWires), wiresMeasuredAs(everything))
+            .expectLazyReused();
         }),
       );
     }),
 );
 
-it.effect(
-  "the PRD body is one lazy slot: it is rebuilt when the copied ID changes, and not by a measurement",
-  () =>
-    Effect.gen(function* () {
-      const bare = Option.getOrThrow(
-        Array.findFirst(
-          demoTrace.prd.sections,
-          (section) =>
-            section.level > 1 &&
-            Array.isReadonlyArrayEmpty(cardsOf(demoTrace, prd(section.id)).cards),
-        ),
-      );
-      const reader = Effect.map(
-        viewerScene(
-          UiStruct.evolve(reading, {
-            reader: (each) =>
-              UiStruct.evolve(each, { maybePinned: () => Option.some(prd(bare.id)) }),
-          }),
-        ),
-        (s) => s.pipe(opened(bare.id, unmeasuredWires)),
-      );
-      const measuring = yield* reader;
-      const bodyBefore = prdBodies(measuring.view);
-      measuring.pipe(wiresMeasuredAs(everything));
-      assert.lengthOf(bodyBefore, 1);
-      assert.isTrue(sameNodes(bodyBefore, prdBodies(measuring.view)));
-      const copying = yield* reader;
-      const bodyBeforeCopy = prdBodies(copying.view);
-      copying
-        .click(data("section-id", bare.id))
-        .pipe(
-          resolved(
-            CopySectionId,
-            Message.CompletedCopySectionId({ id: prd(bare.id), request: 1, isCopied: true }),
-          ),
-        );
-      assert.isFalse(sameNodes(bodyBeforeCopy, prdBodies(copying.view)));
+it("the PRD body is one lazy slot: it is rebuilt when the copied ID changes, and not by a measurement", () => {
+  const bare = Option.getOrThrow(
+    Array.findFirst(
+      demoTrace.prd.sections,
+      (section) =>
+        section.level > 1 && Array.isReadonlyArrayEmpty(cardsOf(demoTrace, prd(section.id)).cards),
+    ),
+  );
+  const start = openedAt(
+    UiStruct.evolve(reading, {
+      reader: (each) => UiStruct.evolve(each, { maybePinned: () => Option.some(prd(bare.id)) }),
     }),
-);
+    prd(bare.id),
+    unmeasuredWires,
+  );
+  const draw = drawnThrough();
+  const before = prdBodies(draw(start));
+  const measured = prdBodies(
+    draw(afterAll(start, Message.MeasuredWires({ measured: everything }))),
+  );
+  const copied = prdBodies(
+    draw(
+      afterAll(
+        start,
+        Message.ClickedSectionId({ id: prd(bare.id) }),
+        Message.CompletedCopySectionId({ id: prd(bare.id), request: 1, isCopied: true }),
+      ),
+    ),
+  );
+  assert.lengthOf(before, 1);
+  assert.isTrue(sameNodes(before, measured));
+  assert.isFalse(sameNodes(measured, copied));
+});
 
-it.effect("hovering rebuilds the cards, which it dims", () =>
+it.effect("hovering rebuilds the cards, which it dims, and leaves the PRD body alone", () =>
   Effect.gen(function* () {
-    const s = yield* pinnedReader;
-    const cardsBefore = cardNodes(s.view);
-    s.fire(chip(example.task.id), "pointerenter");
-    assert.isAbove(Array.length(cardsBefore), 0);
-    assert.isFalse(sameNodes(cardsBefore, cardNodes(s.view)));
+    const start = openedAt(pinned, example.prd, unmeasuredWires);
+    const draw = drawnThrough();
+    const before = draw(start);
+    const after = draw(
+      afterAll(start, Message.HoveredNode({ node: { id: example.task.id, kind: "task" } })),
+    );
+    assert.isAbove(Array.length(cardNodes(before)), 0);
+    assert.isFalse(sameNodes(cardNodes(before), cardNodes(after)));
+    assert.isTrue(sameNodes(prdBodies(before), prdBodies(after)));
+    (yield* pinnedReader).fire(chip(example.task.id), "pointerenter").expectLazyReused();
   }),
 );
