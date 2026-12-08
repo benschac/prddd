@@ -1,0 +1,40 @@
+apps/viewer/src/public-article.ts
+  s_368ad8bb5cc416::t_e23ad0e5aef873 31
+apps/viewer/test/hosted/plan-reader.scene.test.ts
+  s_368ad8bb5cc416::t_8fbb67f71dfdb7 41
+  s_368ad8bb5cc416::t_dbd6547f45e514 171-172
+  s_368ad8bb5cc416::t_7e2e1f47d65fea 216-220,222
+  s_368ad8bb5cc416::t_99324856c376c5 273
+apps/viewer/src/hosted/plan.ts
+  s_368ad8bb5cc416::t_b9af4abc8d1e8d 47-48
+apps/viewer/test/hosted/plan-source.scene.test.ts
+  s_368ad8bb5cc416::t_9e72a7790bfaf6 137-138,142-147,159,174,186,198,209,227
+apps/viewer/src/hosted/view/documentView.ts
+  s_368ad8bb5cc416::t_9df6ecd2b0cb54 139
+  s_368ad8bb5cc416::t_08dfbbd2c5e285 160,163-166
+  s_368ad8bb5cc416::t_0b1adbabd45f15 10
+  s_368ad8bb5cc416::t_f0b8563da91df2 114-130,133-138,140-142
+  s_368ad8bb5cc416::t_0fefb33dbb28a6 131-132
+apps/viewer/src/hosted/planSource.ts
+  s_368ad8bb5cc416::t_8ba38e3a0610e6 148-154
+  s_368ad8bb5cc416::t_97567fd7161b53 119-121
+  s_368ad8bb5cc416::t_a0bbf8187c66d4 133-134
+apps/viewer/src/ui/components.css
+  s_368ad8bb5cc416::t_b18dfff04ebdf2 1874-1905
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e47322871da0f5c713c124df59e3fd1cea46725d",
+  "prompts": {},
+  "sessions": {
+    "s_368ad8bb5cc416": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f2ab7399-b8a7-478a-aaeb-e9b722e87465",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
