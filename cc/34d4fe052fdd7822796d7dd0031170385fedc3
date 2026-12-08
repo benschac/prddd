@@ -1,0 +1,62 @@
+.agent_sources/effect/checklist.md
+  s_784aa1152da006::t_b2d4f93ab912f4 205
+apps/viewer/test/wires.scene.test.ts
+  s_784aa1152da006::t_de3227fa5dcb39 372-375,506
+  s_784aa1152da006::t_e922ecda96e3dd 1,10-11,32,388-415,419,421-422,424-426,428-432,444-446,448-451,453,457,460-466,472-479,481-482,484-487,489,491-494,496-504,509,511,513-517
+  s_784aa1152da006::t_c678c1739e4523 15,418,420,423,456,458-459,480,488,490,495,508,510,512
+apps/viewer/test/fixtures.ts
+  s_784aa1152da006::t_5bfba0df47f673 361
+apps/viewer/src/view/prdPaneView.ts
+  s_784aa1152da006::t_95e5bc50823b71 851
+  s_784aa1152da006::t_c232d7ca1a60e7 840,992
+  s_784aa1152da006::t_817c8d8b6e5975 990
+  s_784aa1152da006::t_ed61f4b1148293 1003
+  s_784aa1152da006::t_a22d22ddae5a41 995
+  s_784aa1152da006::t_bdf4de3af58f14 941
+  s_784aa1152da006::t_6fe43793e69513 1009
+  s_784aa1152da006::t_0eebef705c135c 826-830
+  s_784aa1152da006::t_29cdb7e85ea7bc 870-872
+  s_784aa1152da006::t_52ecf037732a39 857
+  s_784aa1152da006::t_24e6a9d24ac30d 843
+  s_784aa1152da006::t_aed63034c277ae 825
+apps/viewer/src/view/outlineView.ts
+  s_784aa1152da006::t_8acd004492b90e 121-126,130,168
+apps/viewer/EFFECT-UI.md
+  s_784aa1152da006::t_bdeff5d663b47e 194-206
+  s_784aa1152da006::t_9c4775138df469 269-271
+apps/viewer/src/view/evidenceView.ts
+  s_784aa1152da006::t_e2997d17c4c8be 132-137,141,174
+  s_784aa1152da006::t_72126b5ce1abe6 172
+apps/viewer/src/view/stackChipsView.ts
+  s_784aa1152da006::t_cff50af7cdafd7 444-445,447
+  s_784aa1152da006::t_39b183c6f13fba 580-584,586
+  s_784aa1152da006::t_87aa68776d51db 423-428,432
+  s_784aa1152da006::t_08c669eb11f4a2 597
+  s_784aa1152da006::t_6b52ce86593e19 483
+  s_784aa1152da006::t_0e2539aba2ac0e 485-487,489-491,496-501
+  s_784aa1152da006::t_44c87f8380f33b 606
+  s_784aa1152da006::t_56726dd696fa75 467-472,480,599
+  s_784aa1152da006::t_59c8b31b080ad2 434
+  s_784aa1152da006::t_b71815c5a8a39b 602,604-605,608-610
+  s_784aa1152da006::t_450d38a59abb31 495
+  s_784aa1152da006::t_aacbc6406259f7 446
+  s_784aa1152da006::t_997a9d3c6f0547 585
+apps/viewer/src/view/specPaneView.ts
+  s_784aa1152da006::t_1f51201431942f 472
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc34d4fe052fdd7822796d7dd0031170385fedc3",
+  "prompts": {},
+  "sessions": {
+    "s_784aa1152da006": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5dfc9576-72ed-4b98-891b-c3cd27e50235",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
