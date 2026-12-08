@@ -1874,7 +1874,7 @@ li[data-item] > p > .links-button {
 /*
  * The server's copy of a public PRD, which a visitor reads until the viewer's reader replaces it.
  * It takes the reader's column and type, so the reader takes its place without the text jumping
- * from bare monospace to the PRD's prose.
+ * from bare monospace to the PRD's prose: `.reading .prd-body`'s 760px, centered, with its padding.
  */
 .public-prd {
   box-sizing: content-box;
@@ -1883,6 +1883,27 @@ li[data-item] > p > .links-button {
   padding: 113px clamp(20px, 3vw, 48px) 70vh;
   font-size: var(--t-reading);
   line-height: 1.6;
+}
+
+/*
+ * A PRD with a plan is replaced by the planned reader, whose prose sits between the outline's
+ * 264px and the evidence's 340px (`.reading`, `.reading-doc`); 1268px is the three with the
+ * prose's 664px. Under 900px that reader is one column, as the PRD alone is.
+ */
+@media (min-width: 901px) {
+  .public-prd[data-planned] {
+    box-sizing: border-box;
+    max-width: none;
+    padding-right: calc(340px + max(clamp(20px, 3vw, 48px), (100% - 1268px) / 2));
+    padding-left: calc(264px + max(clamp(20px, 3vw, 48px), (100% - 1268px) / 2));
+  }
+}
+
+@media (max-width: 900px) {
+  .public-prd {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
 }
 
 .public-prd h1 {

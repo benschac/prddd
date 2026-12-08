@@ -83,6 +83,8 @@ it.effect(
       const rendered = yield* send(url).pipe(Effect.flatMap(bodyOf));
       expect(rendered).toContain("<article");
       expect(rendered).toContain("public-prd-reader");
+      // No plan has been uploaded, so the article keeps the column of the PRD alone.
+      expect(rendered).not.toContain("data-planned");
       expect(rendered).toContain("Milestone Kestrel.");
       expect(rendered).toContain("Heron");
       expect(rendered).toContain('property="og:title" content="Roadmap"');
