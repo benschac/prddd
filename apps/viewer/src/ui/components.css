@@ -1877,8 +1877,8 @@ li[data-item] > p > .links-button {
  * from bare monospace to the PRD's prose: `.reading .prd-body`'s 760px, centered, with its padding.
  */
 .public-prd {
-  box-sizing: content-box;
-  max-width: 664px;
+  box-sizing: border-box;
+  max-width: 760px;
   margin: 0 auto;
   padding: 113px clamp(20px, 3vw, 48px) 70vh;
   font-size: var(--t-reading);
@@ -1886,16 +1886,15 @@ li[data-item] > p > .links-button {
 }
 
 /*
- * A PRD with a plan is replaced by the planned reader, whose prose sits between the outline's
- * 264px and the evidence's 340px (`.reading`, `.reading-doc`); 1268px is the three with the
- * prose's 664px. Under 900px that reader is one column, as the PRD alone is.
+ * A PRD with a plan is replaced by the planned reader, whose 760px body is centered between the
+ * outline's 264px and the evidence's 340px (`.reading`, `.reading-doc`), 1364px with both.
+ * Under 900px that reader is one column, as the PRD alone is.
  */
 @media (min-width: 901px) {
   .public-prd[data-planned] {
-    box-sizing: border-box;
     max-width: none;
-    padding-right: calc(340px + max(clamp(20px, 3vw, 48px), (100% - 1268px) / 2));
-    padding-left: calc(264px + max(clamp(20px, 3vw, 48px), (100% - 1268px) / 2));
+    padding-right: calc(340px + max(0px, (100% - 1364px) / 2) + clamp(20px, 3vw, 48px));
+    padding-left: calc(264px + max(0px, (100% - 1364px) / 2) + clamp(20px, 3vw, 48px));
   }
 }
 
