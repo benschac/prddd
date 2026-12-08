@@ -86,21 +86,69 @@ const forkLabelOf = (task: BoxTask): Option.Option<string> =>
     Array.last(String.split(section, ".")),
   );
 
+interface KeptStacks {
+  readonly index: Pick<RelationIndex, "out"> | undefined;
+  readonly stacks: ReadonlyArray<Stack>;
+}
+
+interface KeptBoxes {
+  readonly index: Pick<RelationIndex, "out"> | undefined;
+  readonly unfolded: Record.ReadonlyRecord<string, boolean>;
+  readonly boxes: ReadonlyArray<Box>;
+}
+
+// NOTE: kept weakly by the task list, as `memo.ts` keeps its slots, so a trace the viewer has
+// dropped takes its stacks and boxes with it. The stacks pane, its arrows and the wires all ask for
+// the boxes on every render, and a scroll renders once a frame.
+const keptStacks = new WeakMap<ReadonlyArray<BoxTask>, KeptStacks>();
+const keptBoxes = new WeakMap<ReadonlyArray<BoxTask>, KeptBoxes>();
+
+/** `stacksOf`, worked out once for a task list and index and given back while they are the same. */
+export const keptStacksOf = (
+  tasks: ReadonlyArray<BoxTask>,
+  index?: Pick<RelationIndex, "out">,
+): ReadonlyArray<Stack> =>
+  Option.match(
+    Option.filter(Option.fromNullishOr(keptStacks.get(tasks)), (kept) => kept.index === index),
+    {
+      onNone: () => {
+        const stacks = stacksOf(tasks, index);
+        keptStacks.set(tasks, { index, stacks });
+        return stacks;
+      },
+      onSome: (kept) => kept.stacks,
+    },
+  );
+
 /**
  * The box of every stack, each folded unless `unfolded` holds its root as `true`. `index` says what
- * each task needs; the view passes the trace's, built once.
+ * each task needs; the view passes the trace's, built once. The same tasks, `unfolded` and index
+ * give back the same boxes, so a render that changes none of them works nothing out.
  */
 export const stackBoxesOf = (
   tasks: ReadonlyArray<BoxTask>,
   unfolded: Record.ReadonlyRecord<string, boolean>,
   index?: Pick<RelationIndex, "out">,
 ): ReadonlyArray<Box> =>
-  Array.map(stacksOf(tasks, index), (stack) =>
-    boxOf(
-      stack,
-      tasks,
-      Option.getOrElse(Record.get(unfolded, stack.root), () => false),
+  Option.match(
+    Option.filter(
+      Option.fromNullishOr(keptBoxes.get(tasks)),
+      (kept) => kept.unfolded === unfolded && kept.index === index,
     ),
+    {
+      onNone: () => {
+        const boxes = Array.map(keptStacksOf(tasks, index), (stack) =>
+          boxOf(
+            stack,
+            tasks,
+            Option.getOrElse(Record.get(unfolded, stack.root), () => false),
+          ),
+        );
+        keptBoxes.set(tasks, { boxes, index, unfolded });
+        return boxes;
+      },
+      onSome: (kept) => kept.boxes,
+    },
   );
 
 /**

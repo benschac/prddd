@@ -1,5 +1,5 @@
 import type { PrdSectionId, SectionStatus, TaskId, Trace, TraceTask } from "@prddd/contract";
-import { labelOf, stacksOf, type Stack } from "@prddd/core/stacks";
+import { labelOf, type Stack } from "@prddd/core/stacks";
 import { Mount as UiMount } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
 import {
@@ -17,8 +17,16 @@ import {
 } from "effect";
 
 import { STACKS_LIST_KEY, dependencyLinksOf, stackArrowsOf } from "../arrows.ts";
-import { stackBoxesOf, trunkLabelOf, type Box, type BoxCell, type Trunk } from "../boxes.ts";
+import {
+  keptStacksOf,
+  stackBoxesOf,
+  trunkLabelOf,
+  type Box,
+  type BoxCell,
+  type Trunk,
+} from "../boxes.ts";
 import { styleText } from "../effect-ui/attributes.ts";
+import { memoView } from "../effect-ui/memo.ts";
 import { nodeSearchOf } from "../highlight.ts";
 import { pathOfLink } from "../links.ts";
 import { Message } from "../message.ts";
@@ -388,7 +396,7 @@ const stackView = (
 
 /** "N of M stacks hold this section · X of Y tasks done". */
 export const summaryOf = (trace: Trace, current: HashSet.HashSet<string>): string => {
-  const stacks = stacksOf(trace.tasks, relationsOf(trace));
+  const stacks = keptStacksOf(trace.tasks, relationsOf(trace));
   const counts = planCountsOf(trace);
   const holding = Array.length(Array.filter(stacks, (stack) => holdsCurrent(stack, current)));
   return `${holding} of ${Array.length(stacks)} stacks hold this section · ${counts.done} of ${counts.tasks} tasks done`;
@@ -417,14 +425,18 @@ const modelLegendView = (h: Html.H<Message>, model: string) =>
 const overviewView = (
   h: Html.H<Message>,
   trace: Trace,
-  current: HashSet.HashSet<string>,
+  maybeCurrent: Option.Option<PrdSectionId>,
   isShowingModels: boolean,
 ) =>
   h.div
     .class("stacks-top")
     .attr("data-stacks-summary", "")
     .children(
-      h.div.class("col-head").children(labelView(h, `Stacks · ${summaryOf(trace, current)}`)),
+      h.div
+        .class("col-head")
+        .children(
+          labelView(h, `Stacks · ${summaryOf(trace, currentTasksOf(trace, maybeCurrent))}`),
+        ),
       h.div
         .class("stacks-legend")
         .attr("data-legend", "")
@@ -442,6 +454,71 @@ const overviewView = (
           h.span("read up from main"),
         ),
     );
+
+/**
+ * The levels of the diagram, highest first, each a row of its stacks: what the stacks pane draws
+ * under its arrows. They sit in one box that lays nothing out, so the levels stay the list's own
+ * rows, and the box is the one node the memoised call gives back.
+ */
+const levelsView = (
+  h: Html.H<Message>,
+  trace: Trace,
+  unfolded: Record.ReadonlyRecord<string, boolean>,
+  maybeCurrent: Option.Option<PrdSectionId>,
+  isShowingModels: boolean,
+  maybeSelected: Option.Option<Node>,
+  maybeHovered: Option.Option<Node>,
+  maybeFocus: Option.Option<TaskId>,
+  results: ReadonlyArray<SearchResult>,
+  maybeActive: Option.Option<Node>,
+  maybeLinkFocus: Option.Option<Focus>,
+  maybeCopiedLink: Option.Option<string>,
+  notes: Notes,
+  canCopyLink: boolean,
+) => {
+  const boxes = stackBoxesOf(trace.tasks, unfolded, relationsOf(trace));
+  const { lit } = dependencyLinksOf(trace, boxes, maybeFocus);
+  const current = currentTasksOf(trace, maybeCurrent);
+  const hasCurrent = Option.isSome(maybeCurrent);
+  const maybeChain = hoverChainOf(trace, maybeHovered);
+  const levels = pipe(
+    Array.groupBy(boxes, (box) => `${box.stack.level}`),
+    Record.values,
+    Array.sortWith((row) => Array.headNonEmpty(row).stack.level, Order.flip(Order.Number)),
+  );
+  return h.div
+    .class("stacks-levels")
+    .attr("style", styleText({ display: "contents" }))
+    .children(
+      Array.map(levels, (row) =>
+        h.div
+          .key(`level-${Array.headNonEmpty(row).stack.level}`)
+          .class("stacks-level")
+          .attr("data-level", `${Array.headNonEmpty(row).stack.level}`)
+          .children(
+            Array.map(row, (box) =>
+              stackView(
+                h,
+                trace,
+                box,
+                current,
+                lit,
+                hasCurrent,
+                isShowingModels,
+                maybeChain,
+                maybeSelected,
+                results,
+                maybeActive,
+                maybeLinkFocus,
+                maybeCopiedLink,
+                notes,
+                canCopyLink,
+              ),
+            ),
+          ),
+      ),
+    );
+};
 
 /**
  * The stacks pane: every stack, whatever the current section is. The levels are stacked bottom to
@@ -468,20 +545,16 @@ export const stackChipsView = (
   /** Whether a link opens what it names here: the hosted app's addresses do not open a step yet. */
   canCopyLink = true,
 ) => {
-  const current = currentTasksOf(trace, maybeCurrent);
   const maybeChain = hoverChainOf(trace, maybeHovered);
-  const hasCurrent = Option.isSome(maybeCurrent);
   // The diagram is worked out only when it is drawn: a chain in the pane draws no box or arrow.
+  // The arrows follow every measure, and a scroll measures once a frame, so they are drawn apart
+  // from the overview and the levels, which are memoised and built again only when what they
+  // show changes.
   const diagramView = () => {
     const boxes = stackBoxesOf(trace.tasks, unfolded, relationsOf(trace));
     const dependencies = dependencyLinksOf(trace, boxes, maybeFocus);
-    const levels = pipe(
-      Array.groupBy(boxes, (box) => `${box.stack.level}`),
-      Record.values,
-      Array.sortWith((row) => Array.headNonEmpty(row).stack.level, Order.flip(Order.Number)),
-    );
     return [
-      overviewView(h, trace, current, isShowingModels),
+      memoView(h, overviewView, trace, maybeCurrent, isShowingModels),
       h.div
         .class("stacks-list")
         .attr("data-stacks", "")
@@ -492,32 +565,22 @@ export const stackChipsView = (
             maybeChain,
             dependencies.lit,
           ),
-          Array.map(levels, (row) =>
-            h.div
-              .key(`level-${Array.headNonEmpty(row).stack.level}`)
-              .class("stacks-level")
-              .attr("data-level", `${Array.headNonEmpty(row).stack.level}`)
-              .children(
-                Array.map(row, (box) =>
-                  stackView(
-                    h,
-                    trace,
-                    box,
-                    current,
-                    dependencies.lit,
-                    hasCurrent,
-                    isShowingModels,
-                    maybeChain,
-                    maybeSelected,
-                    results,
-                    maybeActive,
-                    maybeLinkFocus,
-                    maybeCopiedLink,
-                    notes,
-                    canCopyLink,
-                  ),
-                ),
-              ),
+          memoView(
+            h,
+            levelsView,
+            trace,
+            unfolded,
+            maybeCurrent,
+            isShowingModels,
+            maybeSelected,
+            maybeHovered,
+            maybeFocus,
+            results,
+            maybeActive,
+            maybeLinkFocus,
+            maybeCopiedLink,
+            notes,
+            canCopyLink,
           ),
         ),
     ];
