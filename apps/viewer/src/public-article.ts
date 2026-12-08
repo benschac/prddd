@@ -15,10 +15,15 @@ export const SCREEN_ATTRIBUTE = "data-screen";
 /** The public page's style: the article gives way to the viewer's own screen. */
 export const publicArticleStyle = `<style>body:has(#root [${SCREEN_ATTRIBUTE}]) > .public-prd-reader {display:none}</style>`;
 
+/**
+ * A public PRD's article, as the server sends it. `hasPlan`: the PRD has a plan, so the viewer
+ * replaces the article with the planned reader, whose prose column the article keeps to.
+ */
 export const publicArticle = Effect.fn("publicArticle")(function* (
   markdown: string,
   threads: readonly ThreadView[],
   links: readonly ResolvedLink[] = [],
+  hasPlan: boolean = false,
 ) {
   const component = Html.component({
     name: "PublicDocument",
@@ -28,7 +33,7 @@ export const publicArticle = Effect.fn("publicArticle")(function* (
     init: () => ({}),
     update: () => ({}),
     view: (h) =>
-      h.article.class("public-prd prose").children(
+      (hasPlan ? h.article.attr("data-planned", "") : h.article).class("public-prd prose").children(
         renderMarkdown(markdown, h, {
           docLink: (href, textOf) =>
             Option.map(parseDocHref(href), ({ target, section }) => {

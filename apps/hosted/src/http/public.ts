@@ -123,7 +123,12 @@ export const publicPage = Effect.fn("publicPage")(function* (
   )
     return html(unavailable, 404);
   const title = record.value.title;
-  const article = yield* publicArticle(snapshot.body.markdown, snapshot.state.threads, outgoing);
+  const article = yield* publicArticle(
+    snapshot.body.markdown,
+    snapshot.state.threads,
+    outgoing,
+    snapshot.state.traceHash !== null,
+  );
   const head = publicHead(
     title,
     publicText(snapshot.body.markdown).description,
