@@ -1871,6 +1871,38 @@ li[data-item] > p > .links-button {
   height: 100dvh;
 }
 
+/*
+ * The server's copy of a public PRD, which a visitor reads until the viewer's reader replaces it.
+ * It takes the reader's column and type, so the reader takes its place without the text jumping
+ * from bare monospace to the PRD's prose.
+ */
+.public-prd {
+  box-sizing: content-box;
+  max-width: 664px;
+  margin: 0 auto;
+  padding: 113px clamp(20px, 3vw, 48px) 70vh;
+  font-size: var(--t-reading);
+  line-height: 1.6;
+}
+
+.public-prd h1 {
+  margin: 0 0 10px;
+  font: 600 var(--t-h-doc) / 1.1 var(--prose);
+  letter-spacing: -0.035em;
+}
+
+.public-prd h2 {
+  margin: 40px 0 12px;
+  font: 600 var(--t-h-section) / 1.15 var(--prose);
+  letter-spacing: -0.03em;
+}
+
+.public-prd :is(h3, h4, h5, h6) {
+  margin: 28px 0 10px;
+  font: 600 var(--t-h-sub) / 1.15 var(--prose);
+  letter-spacing: -0.02em;
+}
+
 .hosted-screen {
   flex: 1;
   min-width: 0;

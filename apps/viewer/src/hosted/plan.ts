@@ -44,7 +44,8 @@ export type PlanFacts = typeof PlanFacts.Type;
 export const PlanSource = UiSchema.TaggedEnum({
   Failed: { document: Schema.String, error: Schema.String },
   Idle: {},
-  Loading: { document: Schema.String },
+  /** `isRetry`: asked again after an answer was drawn, so the reader stays on the page meanwhile. */
+  Loading: { document: Schema.String, isRetry: Schema.Boolean },
   Shown: { document: Schema.String, facts: PlanFacts },
 });
 export type PlanSource = typeof PlanSource.Type;

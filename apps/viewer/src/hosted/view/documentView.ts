@@ -7,6 +7,7 @@ import { hostedMessage, type Message } from "../../message.ts";
 import { loadedTraceOf, type Model } from "../../model.ts";
 import { readerView, type ReaderLayout } from "../../view/readerView.ts";
 import { NOT_AVAILABLE, Opened } from "../directory.ts";
+import { PlanSource } from "../plan.ts";
 import { readerRoute } from "../documents.ts";
 import { isOpenAt } from "../guard.ts";
 import { HostedMessage } from "../message.ts";
@@ -111,6 +112,35 @@ const notAvailableView = (h: Html.H<Message>) =>
     );
 
 /**
+ * What a PRD shows while it loads. A visitor's screen has no `data-screen`, so the server's
+ * article stays until the reader that replaces it is ready.
+ */
+const loadingScreenView = (h: Html.H<Message>, isVisitor: boolean) => {
+  const loading = h.p
+    .attr("role", "status")
+    .attr("data-loading", "")
+    .children("Loading the PRD...");
+  return isVisitor
+    ? h.section.class("hosted-screen").children(loading)
+    : h.section.class("hosted-screen").attr("data-screen", "reader").children(loading);
+};
+
+/**
+ * Whether the PRD shown has a plan that has not been answered for yet. Drawing it alone in the
+ * meantime would lay the page out twice: once as the PRD alone and again when the plan arrives.
+ * A plan that failed to load, or that has no snapshot, leaves the PRD drawn alone, and a plan asked
+ * for again keeps whatever is drawn.
+ */
+const isAwaitingPlan = (hosted: HostedModel, view: DocumentView): boolean =>
+  view.hasPlan &&
+  PlanSource.match(hosted.planSource, {
+    Failed: ({ document }) => document !== view.id,
+    Idle: () => true,
+    Loading: ({ isRetry }) => !isRetry,
+    Shown: ({ document }) => document !== view.id,
+  });
+
+/**
  * A PRD in the reader. A PRD whose plan has arrived is drawn as `prd serve` draws a checkout: the
  * PRD, the spec and the stacks under the one top bar (the model's trace is that plan, see
  * `planSource.ts`), with the document's actions and the account at its right. Any other is
@@ -127,18 +157,13 @@ export const documentScreenView = (h: Html.H<Message>, model: Model, hosted: Hos
         .class("hosted-screen")
         .attr("data-screen", "reader")
         .children(h.p.attr("role", "alert").children(error)),
-    Loading: () => {
-      const loading = h.p
-        .attr("role", "status")
-        .attr("data-loading", "")
-        .children("Loading the PRD...");
-      // The server's article stays until the PRD that replaces it has arrived.
-      return isVisitor
-        ? h.section.class("hosted-screen").children(loading)
-        : h.section.class("hosted-screen").attr("data-screen", "reader").children(loading);
-    },
+    Loading: () => loadingScreenView(h, isVisitor),
     Shown: ({ trace: prdOnly, view }) => {
       const maybePlanned = loadedTraceOf(model.trace);
+      // A PRD with a plan waits for it, so the page goes straight to the planned reader.
+      if (Option.isNone(maybePlanned) && isAwaitingPlan(hosted, view)) {
+        return loadingScreenView(h, isVisitor);
+      }
       const trace = Option.getOrElse(maybePlanned, () => prdOnly);
       // The slots are always drawn, so a notice that arrives does not move the reader.
       const notices = [

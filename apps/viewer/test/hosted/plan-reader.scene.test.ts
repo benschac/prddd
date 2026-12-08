@@ -38,6 +38,7 @@ import { cardsOf, statusWordOf } from "../../src/reader.ts";
 import { ledgerOf } from "../../src/reading.ts";
 import { urlFromString } from "../../src/url.ts";
 import { CODE_NOT_AVAILABLE } from "../../src/codeAccess.ts";
+import { SCREEN_ATTRIBUTE } from "../../src/public-article.ts";
 import { KeepOutlineCurrent } from "../../src/view/outlineView.ts";
 import {
   attr,
@@ -167,7 +168,8 @@ const opened = (view: DocumentView, isSignedIn = true) =>
     );
     s.resolve(LoadDocLinks.make({ document: DOCUMENT }), docLinksLoaded(DOCUMENT));
     s.resolve(LoadThreads.make({ document: DOCUMENT }), threadsLoaded(DOCUMENT));
-    s.pipe(prdScrolledTo(FIRST_SECTION));
+    // A PRD with a plan waits for it, so its reader is drawn once, when the plan is answered for.
+    if (!view.hasPlan) s.pipe(prdScrolledTo(FIRST_SECTION));
     return s;
   });
 
@@ -211,7 +213,13 @@ it.effect("signed out, a public PRD's plan in its public form shows the same, wi
   inHostedBuild(
     Effect.gen(function* () {
       const s = yield* opened(viewOf(true, "public", "read"), false);
+      // Until the plan is answered for, the server's article stays: nothing is drawn as a screen,
+      // so the PRD is never drawn alone and then laid out again as the plan.
+      s.expect(attr(SCREEN_ATTRIBUTE)).toBeAbsent();
+      s.expect(data("unplanned")).toBeAbsent();
+      s.expect(data("loading")).toHaveText("Loading the PRD...");
       s.resolve(LoadPlanSource.make({ document: DOCUMENT }), planLoaded(Option.some(PUBLIC)));
+      s.expect(data("screen", "reader")).toHaveAttribute("data-planned", "");
       showsThePlan(s);
       s.expect(data("detail-code-note", "unavailable")).toHaveText(CODE_NOT_AVAILABLE);
     }),
@@ -262,6 +270,7 @@ it.effect(
         none.expect(byRole("region", { name: "Spec" })).toBeAbsent();
         const unread = yield* opened(viewOf(true));
         unread.resolve(LoadPlanSource.make({ document: DOCUMENT }), planLoaded(Option.none()));
+        unread.pipe(prdScrolledTo(FIRST_SECTION));
         unread.expect(data("unplanned")).toExist();
         unread.expect(byRole("region", { name: "Spec" })).toBeAbsent();
       }),

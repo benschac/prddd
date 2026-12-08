@@ -134,9 +134,16 @@ const opened = (view: ReturnType<typeof viewAt>) =>
     );
     s.resolve(LoadDocLinks.make({ document: view.id }), docLinksLoaded(view.id));
     s.resolve(LoadThreads.make({ document: view.id }), threadsLoaded(view.id));
-    s.pipe(prdScrolledTo("prd.roadmap"));
+    // A PRD with a plan is drawn once its plan is answered for (`answered`).
+    if (!view.hasPlan) s.pipe(prdScrolledTo("prd.roadmap"));
     return s;
   });
+
+/** The plan's facts arrive as `message`, and the reader draws the PRD with no snapshot, alone. */
+const answered = (s: HtmlScene.Steps<typeof Viewer>, message: ReturnType<typeof settled>) => {
+  s.resolve(LoadPlanSource.make({ document: DOCUMENT }), message);
+  s.pipe(prdScrolledTo("prd.roadmap"));
+};
 
 const noticeText = "Plan made from revision 4. The PRD is now at revision 6.";
 
@@ -149,10 +156,7 @@ it.effect(
       Effect.gen(function* () {
         const s = yield* opened(viewAt(6));
         s.expect(data("plan-source")).toBeAbsent();
-        s.resolve(
-          LoadPlanSource.make({ document: DOCUMENT }),
-          settled(Result.succeed(factsOf(4, 6))),
-        );
+        answered(s, settled(Result.succeed(factsOf(4, 6))));
         s.expect(data("plan-source")).toHaveText(containing(noticeText));
         s.expect(data("plan-revision")).toHaveAttribute(
           "href",
@@ -167,10 +171,7 @@ it.effect("restoring revision 4's text as revision 7 leaves the plan on revision
   inHostedBuild(
     Effect.gen(function* () {
       const s = yield* opened(viewAt(7));
-      s.resolve(
-        LoadPlanSource.make({ document: DOCUMENT }),
-        settled(Result.succeed(factsOf(4, 7))),
-      );
+      answered(s, settled(Result.succeed(factsOf(4, 7))));
       s.expect(data("plan-source")).toHaveText(
         containing("Plan made from revision 4. The PRD is now at revision 7."),
       );
@@ -182,10 +183,7 @@ it.effect("a plan made from the current revision shows nothing", () =>
   inHostedBuild(
     Effect.gen(function* () {
       const s = yield* opened(viewAt(6));
-      s.resolve(
-        LoadPlanSource.make({ document: DOCUMENT }),
-        settled(Result.succeed(factsOf(6, 6))),
-      );
+      answered(s, settled(Result.succeed(factsOf(6, 6))));
       s.expect(data("plan-source")).toBeAbsent();
     }),
   ),
@@ -197,10 +195,7 @@ it.effect(
     inHostedBuild(
       Effect.gen(function* () {
         const s = yield* opened(viewAt(6));
-        s.resolve(
-          LoadPlanSource.make({ document: DOCUMENT }),
-          settled(Result.succeed(factsOf(null, 6))),
-        );
+        answered(s, settled(Result.succeed(factsOf(null, 6))));
         s.expect(data("plan-source")).toBeAbsent();
         s.expect(data("plan-revision")).toBeAbsent();
       }),
@@ -211,10 +206,7 @@ it.effect("a reader who may not open history is told the plan is older, without 
   inHostedBuild(
     Effect.gen(function* () {
       const s = yield* opened(viewAt(6));
-      s.resolve(
-        LoadPlanSource.make({ document: DOCUMENT }),
-        settled(Result.succeed(UiStruct.evolve(factsOf(4, 6), { numbers: () => ({}) }))),
-      );
+      answered(s, settled(Result.succeed(UiStruct.evolve(factsOf(4, 6), { numbers: () => ({}) }))));
       s.expect(data("plan-source")).toHaveText(
         containing("Plan made from an earlier revision. The PRD is newer now."),
       );
@@ -232,10 +224,7 @@ it.effect(
         none.expectExact();
         none.expect(data("plan-source")).toBeAbsent();
         const failed = yield* opened(viewAt(6));
-        failed.resolve(
-          LoadPlanSource.make({ document: DOCUMENT }),
-          settled(Result.fail("HTTP 500")),
-        );
+        answered(failed, settled(Result.fail("HTTP 500")));
         failed.expect(data("plan-source", "unchecked")).toHaveText(containing("HTTP 500"));
         failed.click(byRole("button", { name: "Try again" }));
         failed.resolve(
