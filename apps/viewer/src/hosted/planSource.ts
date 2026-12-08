@@ -116,7 +116,9 @@ const factsFollowed = (returned: Return): Return =>
                 ),
                 model: UiStruct.evolve(returned.model, {
                   maybeHosted: () =>
-                    Option.some(withPlanSource(hosted, PlanSource.Loading({ document: id }))),
+                    Option.some(
+                      withPlanSource(hosted, PlanSource.Loading({ document: id, isRetry: false })),
+                    ),
                 }),
               },
       }),
@@ -128,7 +130,8 @@ const factsFollowed = (returned: Return): Return =>
 const retried = (model: Model, hosted: HostedModel, document: string): Return => ({
   commands: [LoadPlanSource.make({ document })],
   model: UiStruct.evolve(model, {
-    maybeHosted: () => Option.some(withPlanSource(hosted, PlanSource.Loading({ document }))),
+    maybeHosted: () =>
+      Option.some(withPlanSource(hosted, PlanSource.Loading({ document, isRetry: true }))),
   }),
 });
 
@@ -142,7 +145,13 @@ export const planRefreshed = (hosted: HostedModel, document: string) =>
         commands: [LoadPlanSource.make({ document })],
         hosted: PlanSource.guards.Shown(hosted.planSource)
           ? hosted
-          : withPlanSource(hosted, PlanSource.Loading({ document })),
+          : withPlanSource(
+              hosted,
+              PlanSource.Loading({
+                document,
+                isRetry: !PlanSource.guards.Loading(hosted.planSource) || hosted.planSource.isRetry,
+              }),
+            ),
       }
     : { commands: [], hosted };
 

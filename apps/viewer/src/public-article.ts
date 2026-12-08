@@ -28,7 +28,7 @@ export const publicArticle = Effect.fn("publicArticle")(function* (
     init: () => ({}),
     update: () => ({}),
     view: (h) =>
-      h.article.children(
+      h.article.class("public-prd prose").children(
         renderMarkdown(markdown, h, {
           docLink: (href, textOf) =>
             Option.map(parseDocHref(href), ({ target, section }) => {
