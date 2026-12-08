@@ -1,6 +1,6 @@
 # effect core API index
 
-Generated from the type declarations of the installed `effect@4.1.6` by `scripts/effect-api/index-effect-core.ts`. Do not edit it; `pnpm check:effect-api` fails when it is stale.
+Generated from the type declarations of the installed `effect@4.2.1` by `scripts/effect-api/index-effect-core.ts`. Do not edit it; `pnpm check:effect-api` fails when it is stale.
 
 Each row is one export of `import { <Module> } from 'effect'`. Its JSDoc, examples, and signature are lines Start to End of `node_modules/effect/dist/<Module>.d.ts`.
 
@@ -27,28 +27,28 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | Arbitrary | UnsupportedPatternDiagnostic | 119 | 139 | Describes a pattern that could not guide construction at a visited schema location. |
 | Arbitrary | SampleError | 140 | 160 | Describes sampling exhaustion before the requested number of values was generated. |
 | Arbitrary | Replay | 161 | 182 | Opaque string token that replays a falsification and its complete shrink path. |
-| Arbitrary | CheckOptions | 183 | 222 | Configures property checking, shrinking, and replay. |
-| Arbitrary | GlobalOptions | 223 | 233 | Independent defaults for property checking and sampling, excluding replay tokens. |
-| Arbitrary | configureGlobal | 234 | 251 | Replaces the defaults used by {@link checkEffect} and {@link sampleEffect}. |
-| Arbitrary | ReturnedFalse | 252 | 261 | Identifies a property that returned `false`. |
-| Arbitrary | PropertyError | 262 | 272 | Preserves a typed failure produced by an effectful property. |
-| Arbitrary | PropertyFailure | 273 | 280 | Represents the reason a property was falsified. |
-| Arbitrary | Passed | 281 | 292 | Reports that every requested property run passed. |
-| Arbitrary | Falsified | 293 | 317 | Reports a generated failure and its shrunk input. |
-| Arbitrary | Exhausted | 318 | 338 | Reports that bounded generation discarded too many candidates. |
-| Arbitrary | ReplayMismatch | 339 | 355 | Reports that replay coordinates no longer reproduce the recorded failure class. |
-| Arbitrary | CheckResult | 356 | 367 | Represents every ordinary outcome of property checking. |
-| Arbitrary | formatCheckFailure | 368 | 379 | Formats an unsuccessful property-check result as a diagnostic message, returning `undefined` for a passed result. |
-| Arbitrary | schema | 380 | 404 | Derives an `Arbitrary` from the decoded `Type` of a Schema. |
-| Arbitrary | Constant | 405 | 421 | Creates an `Arbitrary` that always generates `value` and has no shrink candidates. |
-| Arbitrary | array | 422 | 469 | Generates variable-length arrays from an existing element `Arbitrary`. |
-| Arbitrary | map | 470 | 509 | Transforms every generated value and its shrink candidates. |
-| Arbitrary | filter | 510 | 600 | Keeps generated values and shrink candidates that satisfy a predicate or refinement. |
-| Arbitrary | filterMap | 601 | 658 | Transforms accepted generated values and discards rejected values. |
-| Arbitrary | flatMap | 659 | 734 | Sequentially selects an `Arbitrary` from a generated value. |
-| Arbitrary | all | 735 | 766 | Combines Arbitraries into one `Arbitrary` whose generated value mirrors the input shape. |
-| Arbitrary | sampleEffect | 767 | 778 | Generates a bounded collection of values from an `Arbitrary`. |
-| Arbitrary | checkEffect | 779 | 808 | Checks a pure or effectful property and shrinks the first falsification. |
+| Arbitrary | CheckOptions | 183 | 236 | Configures property checking, shrinking, and replay. |
+| Arbitrary | GlobalOptions | 237 | 247 | Independent defaults for property checking and sampling, excluding replay tokens. |
+| Arbitrary | configureGlobal | 248 | 265 | Replaces the defaults used by {@link checkEffect} and {@link sampleEffect}. |
+| Arbitrary | ReturnedFalse | 266 | 275 | Identifies a property that returned `false`. |
+| Arbitrary | PropertyError | 276 | 286 | Preserves a typed failure produced by an effectful property. |
+| Arbitrary | PropertyFailure | 287 | 294 | Represents the reason a property was falsified. |
+| Arbitrary | Passed | 295 | 306 | Reports that every requested property run passed. |
+| Arbitrary | Falsified | 307 | 331 | Reports a generated failure and its shrunk input. |
+| Arbitrary | Exhausted | 332 | 352 | Reports that bounded generation discarded too many candidates. |
+| Arbitrary | ReplayMismatch | 353 | 369 | Reports that replay coordinates no longer reproduce the recorded failure class. |
+| Arbitrary | CheckResult | 370 | 381 | Represents every ordinary outcome of property checking. |
+| Arbitrary | formatCheckFailure | 382 | 393 | Formats an unsuccessful property-check result as a diagnostic message, returning `undefined` for a passed result. |
+| Arbitrary | schema | 394 | 418 | Derives an `Arbitrary` from the decoded `Type` of a Schema. |
+| Arbitrary | Constant | 419 | 435 | Creates an `Arbitrary` that always generates `value` and has no shrink candidates. |
+| Arbitrary | array | 436 | 483 | Generates variable-length arrays from an existing element `Arbitrary`. |
+| Arbitrary | map | 484 | 523 | Transforms every generated value and its shrink candidates. |
+| Arbitrary | filter | 524 | 614 | Keeps generated values and shrink candidates that satisfy a predicate or refinement. |
+| Arbitrary | filterMap | 615 | 672 | Transforms accepted generated values and discards rejected values. |
+| Arbitrary | flatMap | 673 | 748 | Sequentially selects an `Arbitrary` from a generated value. |
+| Arbitrary | all | 749 | 780 | Combines Arbitraries into one `Arbitrary` whose generated value mirrors the input shape. |
+| Arbitrary | sampleEffect | 781 | 792 | Generates a bounded collection of values from an `Arbitrary`. |
+| Arbitrary | checkEffect | 793 | 822 | Checks a pure or effectful property and shrinks the first falsification. |
 | Array | Array | 11 | 31 | Exposes the global array constructor. |
 | Array | ReadonlyArrayTypeLambda | 32 | 41 | Type lambda for `ReadonlyArray`, used for higher-kinded type operations. |
 | Array | NonEmptyReadonlyArray | 42 | 68 | A readonly array guaranteed to have at least one element. |
@@ -378,72 +378,72 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | Cause | isFailReason | 144 | 169 | Narrows a `Reason` to `Fail`. |
 | Cause | isDieReason | 170 | 195 | Narrows a `Reason` to `Die`. |
 | Cause | isInterruptReason | 196 | 221 | Narrows a `Reason` to `Interrupt`. |
-| Cause | Cause | 222 | 266 | Companion namespace for the `Cause` interface. |
-| Cause | Reason | 267 | 290 | Companion namespace for the `Reason` type. |
-| Cause | Die | 291 | 326 | An untyped defect — typically a programming error or an uncaught exception. |
-| Cause | Fail | 327 | 361 | A typed, expected error produced by `Effect.fail`. |
-| Cause | Interrupt | 362 | 388 | A fiber interruption signal, optionally carrying the ID of the fiber that initiated the interruption. |
-| Cause | fromReasons | 389 | 426 | Creates a `Cause` from an array of `Reason` values. |
-| Cause | empty | 427 | 454 | Represents a `Cause` with an empty `reasons` array. |
-| Cause | fail | 455 | 478 | Creates a `Cause` containing a single `Fail` reason with the given typed error. |
-| Cause | die | 479 | 502 | Creates a `Cause` containing a single `Die` reason with the given defect. |
-| Cause | interrupt | 503 | 522 | Creates a `Cause` containing a single `Interrupt` reason, optionally carrying the interrupting fiber's ID. |
-| Cause | makeFailReason | 523 | 546 | Creates a standalone `Fail` reason (not wrapped in a `Cause`). |
-| Cause | makeDieReason | 547 | 570 | Creates a standalone `Die` reason (not wrapped in a `Cause`). |
-| Cause | makeInterruptReason | 571 | 595 | Creates a standalone `Interrupt` reason (not wrapped in a `Cause`), optionally carrying the interrupting fiber's ID. |
-| Cause | hasInterruptsOnly | 596 | 620 | Returns `true` if every reason in the cause is an `Interrupt` (and there is at least one reason). |
-| Cause | map | 621 | 723 | Transforms the typed error values inside a `Cause` using the provided function. |
-| Cause | combine | 724 | 817 | Merges two causes into a single cause whose `reasons` array is the union of both inputs (de-duplicated by value equality). |
-| Cause | squash | 818 | 858 | Collapses a `Cause` into a single `unknown` value, picking the "most important" failure in this order: |
-| Cause | hasFails | 859 | 883 | Returns `true` if the cause contains at least one `Fail` reason. |
-| Cause | findFail | 884 | 910 | Returns a `Result` whose success value is the first `Fail` reason in the cause, including its annotations. |
-| Cause | findError | 911 | 937 | Returns a `Result` whose success value is the first typed error value `E` from a `Fail` reason in the cause. |
-| Cause | findErrorOption | 938 | 962 | Returns the first typed error value `E` from a cause wrapped in `Option.some`, or `Option.none` if no `Fail` reason exists. |
-| Cause | hasDies | 963 | 987 | Returns `true` if the cause contains at least one `Die` reason. |
-| Cause | findDie | 988 | 1013 | Returns a `Result` whose success value is the first `Die` reason in the cause, including its annotations. |
-| Cause | findDefect | 1014 | 1039 | Returns a `Result` whose success value is the first defect value from a `Die` reason in the cause. |
-| Cause | hasInterrupts | 1040 | 1060 | Returns `true` if the cause contains at least one `Interrupt` reason. |
-| Cause | findInterrupt | 1061 | 1085 | Returns a `Result` whose success value is the first `Interrupt` reason in the cause, including its annotations. |
-| Cause | interruptors | 1086 | 1115 | Collects the defined fiber IDs from all `Interrupt` reasons in the cause into a `ReadonlySet`. |
-| Cause | filterInterruptors | 1116 | 1146 | Returns a `Result` whose success value is the set of defined fiber IDs from the cause's `Interrupt` reasons. |
-| Cause | prettyErrors | 1147 | 1191 | Converts a `Cause` into an `Array<Error>` suitable for logging or rethrowing. |
-| Cause | pretty | 1192 | 1236 | Formats a `Cause` as a human-readable string for logging or debugging. |
-| Cause | YieldableError | 1237 | 1269 | Base interface for error classes that can be yielded directly inside `Effect.gen`. |
-| Cause | isNoSuchElementError | 1270 | 1286 | Checks whether an arbitrary value is a `NoSuchElementError`. |
-| Cause | NoSuchElementErrorTypeId | 1287 | 1294 | Unique brand for `NoSuchElementError`. |
-| Cause | NoSuchElementError | 1295 | 1321 | An error indicating that an expected value was absent. |
-| Cause | NoSuchElementError | 1322 | 1344 | Constructs a `NoSuchElementError` with an optional message. |
-| Cause | isDone | 1345 | 1361 | Checks whether an arbitrary value is a `Done` signal. |
-| Cause | DoneTypeId | 1362 | 1369 | Unique brand for `Done` values. |
-| Cause | Done | 1370 | 1411 | A graceful completion signal for queues and streams. |
-| Cause | Done | 1412 | 1434 | Companion namespace for the `Done` interface. |
-| Cause | Done | 1435 | 1448 | Creates a `Done` signal with an optional value. |
-| Cause | done | 1449 | 1473 | Creates an Effect that fails with a `Done` error. |
-| Cause | TimeoutErrorTypeId | 1474 | 1481 | Unique brand for `TimeoutError`. |
-| Cause | isTimeoutError | 1482 | 1498 | Checks whether an arbitrary value is a `TimeoutError`. |
-| Cause | TimeoutError | 1499 | 1514 | An error indicating that an operation exceeded its time limit. |
-| Cause | TimeoutError | 1515 | 1530 | Constructs a `TimeoutError` with an optional message. |
-| Cause | IllegalArgumentErrorTypeId | 1531 | 1538 | Unique brand for `IllegalArgumentError`. |
-| Cause | isIllegalArgumentError | 1539 | 1555 | Checks whether an arbitrary value is an `IllegalArgumentError`. |
-| Cause | IllegalArgumentError | 1556 | 1571 | An error indicating that a function received an argument that violates its contract (e.g. |
-| Cause | IllegalArgumentError | 1572 | 1587 | Constructs an `IllegalArgumentError` with an optional message. |
-| Cause | isExceededCapacityError | 1588 | 1604 | Checks whether an arbitrary value is an `ExceededCapacityError`. |
-| Cause | ExceededCapacityErrorTypeId | 1605 | 1612 | Unique brand for `ExceededCapacityError`. |
-| Cause | ExceededCapacityError | 1613 | 1633 | An error indicating that a bounded resource (queue, pool, semaphore, etc.) has exceeded its capacity. |
-| Cause | ExceededCapacityError | 1634 | 1655 | Constructs an `ExceededCapacityError` with an optional message. |
-| Cause | AsyncFiberErrorTypeId | 1656 | 1664 | Unique brand present on `AsyncFiberError` values and used by `isAsyncFiberError` for runtime checks. |
-| Cause | isAsyncFiberError | 1665 | 1684 | Checks whether an arbitrary value is an `AsyncFiberError`. |
-| Cause | AsyncFiberError | 1685 | 1718 | An error that occurs when trying to run an async fiber with Effect.runSync. |
-| Cause | AsyncFiberError | 1719 | 1744 | Constructs an `AsyncFiberError` for a fiber that could not be resolved synchronously. |
-| Cause | UnknownErrorTypeId | 1745 | 1752 | Unique brand for `UnknownError`. |
-| Cause | isUnknownError | 1753 | 1769 | Checks whether an arbitrary value is an `UnknownError`. |
-| Cause | UnknownError | 1770 | 1786 | A wrapper for errors whose type is not statically known. |
-| Cause | UnknownError | 1787 | 1804 | Constructs an `UnknownError`. |
-| Cause | annotate | 1805 | 1917 | Attaches metadata to every reason in a `Cause`. |
-| Cause | reasonAnnotations | 1918 | 1945 | Reads the annotations from a single `Reason` as a `Context`. |
-| Cause | annotations | 1946 | 1980 | Reads the merged annotations from all reasons in a `Cause`. |
-| Cause | StackTrace | 1981 | 2005 | Context annotation used to store the stack frame captured at the point of failure. |
-| Cause | InterruptorStackTrace | 2006 | 2030 | Context annotation used to store the stack frame captured at the point of interruption. |
+| Cause | Cause | 222 | 269 | Companion namespace for the `Cause` interface. |
+| Cause | Reason | 270 | 293 | Companion namespace for the `Reason` type. |
+| Cause | Die | 294 | 329 | An untyped defect — typically a programming error or an uncaught exception. |
+| Cause | Fail | 330 | 364 | A typed, expected error produced by `Effect.fail`. |
+| Cause | Interrupt | 365 | 391 | A fiber interruption signal, optionally carrying the ID of the fiber that initiated the interruption. |
+| Cause | fromReasons | 392 | 429 | Creates a `Cause` from an array of `Reason` values. |
+| Cause | empty | 430 | 457 | Represents a `Cause` with an empty `reasons` array. |
+| Cause | fail | 458 | 481 | Creates a `Cause` containing a single `Fail` reason with the given typed error. |
+| Cause | die | 482 | 505 | Creates a `Cause` containing a single `Die` reason with the given defect. |
+| Cause | interrupt | 506 | 525 | Creates a `Cause` containing a single `Interrupt` reason, optionally carrying the interrupting fiber's ID. |
+| Cause | makeFailReason | 526 | 549 | Creates a standalone `Fail` reason (not wrapped in a `Cause`). |
+| Cause | makeDieReason | 550 | 573 | Creates a standalone `Die` reason (not wrapped in a `Cause`). |
+| Cause | makeInterruptReason | 574 | 598 | Creates a standalone `Interrupt` reason (not wrapped in a `Cause`), optionally carrying the interrupting fiber's ID. |
+| Cause | hasInterruptsOnly | 599 | 623 | Returns `true` if every reason in the cause is an `Interrupt` (and there is at least one reason). |
+| Cause | map | 624 | 726 | Transforms the typed error values inside a `Cause` using the provided function. |
+| Cause | combine | 727 | 820 | Merges two causes into a single cause whose `reasons` array is the union of both inputs (de-duplicated by value equality). |
+| Cause | squash | 821 | 861 | Collapses a `Cause` into a single `unknown` value, picking the "most important" failure in this order: |
+| Cause | hasFails | 862 | 886 | Returns `true` if the cause contains at least one `Fail` reason. |
+| Cause | findFail | 887 | 913 | Returns a `Result` whose success value is the first `Fail` reason in the cause, including its annotations. |
+| Cause | findError | 914 | 940 | Returns a `Result` whose success value is the first typed error value `E` from a `Fail` reason in the cause. |
+| Cause | findErrorOption | 941 | 965 | Returns the first typed error value `E` from a cause wrapped in `Option.some`, or `Option.none` if no `Fail` reason exists. |
+| Cause | hasDies | 966 | 990 | Returns `true` if the cause contains at least one `Die` reason. |
+| Cause | findDie | 991 | 1016 | Returns a `Result` whose success value is the first `Die` reason in the cause, including its annotations. |
+| Cause | findDefect | 1017 | 1042 | Returns a `Result` whose success value is the first defect value from a `Die` reason in the cause. |
+| Cause | hasInterrupts | 1043 | 1063 | Returns `true` if the cause contains at least one `Interrupt` reason. |
+| Cause | findInterrupt | 1064 | 1088 | Returns a `Result` whose success value is the first `Interrupt` reason in the cause, including its annotations. |
+| Cause | interruptors | 1089 | 1118 | Collects the defined fiber IDs from all `Interrupt` reasons in the cause into a `ReadonlySet`. |
+| Cause | filterInterruptors | 1119 | 1149 | Returns a `Result` whose success value is the set of defined fiber IDs from the cause's `Interrupt` reasons. |
+| Cause | prettyErrors | 1150 | 1194 | Converts a `Cause` into an `Array<Error>` suitable for logging or rethrowing. |
+| Cause | pretty | 1195 | 1239 | Formats a `Cause` as a human-readable string for logging or debugging. |
+| Cause | YieldableError | 1240 | 1272 | Base interface for error classes that can be yielded directly inside `Effect.gen`. |
+| Cause | isNoSuchElementError | 1273 | 1289 | Checks whether an arbitrary value is a `NoSuchElementError`. |
+| Cause | NoSuchElementErrorTypeId | 1290 | 1297 | Unique brand for `NoSuchElementError`. |
+| Cause | NoSuchElementError | 1298 | 1324 | An error indicating that an expected value was absent. |
+| Cause | NoSuchElementError | 1325 | 1347 | Constructs a `NoSuchElementError` with an optional message. |
+| Cause | isDone | 1348 | 1364 | Checks whether an arbitrary value is a `Done` signal. |
+| Cause | DoneTypeId | 1365 | 1372 | Unique brand for `Done` values. |
+| Cause | Done | 1373 | 1414 | A graceful completion signal for queues and streams. |
+| Cause | Done | 1415 | 1437 | Companion namespace for the `Done` interface. |
+| Cause | Done | 1438 | 1451 | Creates a `Done` signal with an optional value. |
+| Cause | done | 1452 | 1476 | Creates an Effect that fails with a `Done` error. |
+| Cause | TimeoutErrorTypeId | 1477 | 1484 | Unique brand for `TimeoutError`. |
+| Cause | isTimeoutError | 1485 | 1501 | Checks whether an arbitrary value is a `TimeoutError`. |
+| Cause | TimeoutError | 1502 | 1517 | An error indicating that an operation exceeded its time limit. |
+| Cause | TimeoutError | 1518 | 1533 | Constructs a `TimeoutError` with an optional message. |
+| Cause | IllegalArgumentErrorTypeId | 1534 | 1541 | Unique brand for `IllegalArgumentError`. |
+| Cause | isIllegalArgumentError | 1542 | 1558 | Checks whether an arbitrary value is an `IllegalArgumentError`. |
+| Cause | IllegalArgumentError | 1559 | 1574 | An error indicating that a function received an argument that violates its contract (e.g. |
+| Cause | IllegalArgumentError | 1575 | 1590 | Constructs an `IllegalArgumentError` with an optional message. |
+| Cause | isExceededCapacityError | 1591 | 1607 | Checks whether an arbitrary value is an `ExceededCapacityError`. |
+| Cause | ExceededCapacityErrorTypeId | 1608 | 1615 | Unique brand for `ExceededCapacityError`. |
+| Cause | ExceededCapacityError | 1616 | 1636 | An error indicating that a bounded resource (queue, pool, semaphore, etc.) has exceeded its capacity. |
+| Cause | ExceededCapacityError | 1637 | 1658 | Constructs an `ExceededCapacityError` with an optional message. |
+| Cause | AsyncFiberErrorTypeId | 1659 | 1667 | Unique brand present on `AsyncFiberError` values and used by `isAsyncFiberError` for runtime checks. |
+| Cause | isAsyncFiberError | 1668 | 1687 | Checks whether an arbitrary value is an `AsyncFiberError`. |
+| Cause | AsyncFiberError | 1688 | 1721 | An error that occurs when trying to run an async fiber with Effect.runSync. |
+| Cause | AsyncFiberError | 1722 | 1747 | Constructs an `AsyncFiberError` for a fiber that could not be resolved synchronously. |
+| Cause | UnknownErrorTypeId | 1748 | 1755 | Unique brand for `UnknownError`. |
+| Cause | isUnknownError | 1756 | 1772 | Checks whether an arbitrary value is an `UnknownError`. |
+| Cause | UnknownError | 1773 | 1789 | A wrapper for errors whose type is not statically known. |
+| Cause | UnknownError | 1790 | 1807 | Constructs an `UnknownError`. |
+| Cause | annotate | 1808 | 1920 | Attaches metadata to every reason in a `Cause`. |
+| Cause | reasonAnnotations | 1921 | 1948 | Reads the annotations from a single `Reason` as a `Context`. |
+| Cause | annotations | 1949 | 1983 | Reads the merged annotations from all reasons in a `Cause`. |
+| Cause | StackTrace | 1984 | 2008 | Context annotation used to store the stack frame captured at the point of failure. |
+| Cause | InterruptorStackTrace | 2009 | 2033 | Context annotation used to store the stack frame captured at the point of interruption. |
 | Channel | TypeId | 52 | 59 | String literal type used as the unique brand for `Channel` values. |
 | Channel | TypeId | 60 | 68 | Runtime identifier stored on `Channel` values and used by `isChannel` to recognize them. |
 | Channel | isChannel | 69 | 86 | Checks whether a value is a `Channel`. |
@@ -810,25 +810,27 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | Context | Reference | 363 | 400 | Service key with a lazily computed default value. |
 | Context | Service | 401 | 494 | Namespace containing utility types for `Context` service keys. |
 | Context | Context | 495 | 529 | Immutable collection of service implementations used for dependency injection in Effect programs. |
-| Context | makeUnsafe | 530 | 579 | Creates a `Context` from an existing service map. |
-| Context | isContext | 580 | 612 | Checks whether the provided argument is a `Context`. |
-| Context | isKey | 613 | 627 | Checks whether the provided argument is a `Key`. |
-| Context | isReference | 628 | 648 | Checks whether the provided argument is a `Reference`. |
-| Context | empty | 649 | 663 | Returns an empty `Context`. |
-| Context | make | 664 | 683 | Creates a new `Context` with a single service associated to the key. |
-| Context | add | 684 | 798 | Adds a service to a given `Context`. |
-| Context | addUnsafe | 799 | 806 | Adds a service by key to a given `Context` using a string key. |
-| Context | addOrOmit | 807 | 918 | Adds or removes a service depending on an `Option`. |
-| Context | getOrElse | 919 | 1066 | Gets the service for a key, or evaluates the fallback when a non-reference key is absent. |
-| Context | getOrUndefined | 1067 | 1130 | Returns the service currently stored for a key, or `undefined` when the key is absent. |
-| Context | getUnsafe | 1131 | 1242 | Gets the service for a key, throwing if an absent non-reference key cannot be resolved. |
-| Context | get | 1243 | 1371 | Gets a service from the context that corresponds to the given key. |
-| Context | getOption | 1372 | 1477 | Gets the service for a key safely wrapped in an `Option`. |
-| Context | merge | 1478 | 1586 | Merges two `Context`s into one. |
-| Context | mergeAll | 1587 | 1627 | Merges any number of `Context`s into one. |
-| Context | pick | 1628 | 1660 | Returns a new `Context` that contains only the specified services. |
-| Context | omit | 1661 | 1693 | Returns a new `Context` with the specified service keys removed. |
-| Context | Reference | 1694 | 1745 | Creates a context key with a default value. |
+| Context | makeUnsafe | 530 | 580 | Creates a `Context` from an existing service map. |
+| Context | isContext | 581 | 613 | Checks whether the provided argument is a `Context`. |
+| Context | isKey | 614 | 628 | Checks whether the provided argument is a `Key`. |
+| Context | isReference | 629 | 649 | Checks whether the provided argument is a `Reference`. |
+| Context | empty | 650 | 664 | Returns an empty `Context`. |
+| Context | make | 665 | 684 | Creates a new `Context` with a single service associated to the key. |
+| Context | add | 685 | 799 | Adds a service to a given `Context`. |
+| Context | addUnsafe | 800 | 807 | Adds a service by key to a given `Context` using a string key. |
+| Context | addOrOmit | 808 | 919 | Adds or removes a service depending on an `Option`. |
+| Context | getOrElse | 920 | 1067 | Gets the service for a key, or evaluates the fallback when a non-reference key is absent. |
+| Context | getOrUndefined | 1068 | 1131 | Returns the service currently stored for a key, or `undefined` when the key is absent. |
+| Context | getUnsafe | 1132 | 1243 | Gets the service for a key, throwing if an absent non-reference key cannot be resolved. |
+| Context | get | 1244 | 1373 | Gets a service from the context that corresponds to the given key. |
+| Context | ServiceNotFoundError | 1374 | 1390 | Error thrown when a required service is missing from a `Context`. |
+| Context | isServiceNotFoundError | 1391 | 1421 | Checks whether a value is a {@link ServiceNotFoundError}. |
+| Context | getOption | 1422 | 1527 | Gets the service for a key safely wrapped in an `Option`. |
+| Context | merge | 1528 | 1651 | Merges two `Context`s into one. |
+| Context | mergeAll | 1652 | 1692 | Merges any number of `Context`s into one. |
+| Context | pick | 1693 | 1725 | Returns a new `Context` that contains only the specified services. |
+| Context | omit | 1726 | 1758 | Returns a new `Context` with the specified service keys removed. |
+| Context | Reference | 1759 | 1810 | Creates a context key with a default value. |
 | Cron | DstOverlapPolicy | 9 | 61 | Chooses which occurrences of a repeated wall-clock time a `Cron` schedule includes. |
 | Cron | Cron | 62 | 114 | Represents a cron schedule with time constraints and timezone information. |
 | Cron | isCron | 115 | 153 | Checks whether a given value is a Cron instance. |
@@ -1032,254 +1034,255 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | Duration | ReducerSum | 1932 | 1952 | Reducer for summing `Duration`s. |
 | Duration | CombinerMax | 1953 | 1967 | Combiner that returns the maximum `Duration`. |
 | Duration | CombinerMin | 1968 | 1984 | Combiner that returns the minimum `Duration`. |
-| Effect | TypeId | 63 | 70 | Type-level identifier for `Effect` values. |
-| Effect | TypeId | 71 | 78 | Runtime identifier used to recognize `Effect` values. |
-| Effect | Effect | 79 | 110 | The `Effect` interface defines a value that lazily describes a workflow or job. |
-| Effect | EffectUnify | 111 | 122 | Type-level unification support for `Effect` values. |
-| Effect | EffectTypeLambda | 123 | 132 | Type lambda used to represent `Effect` in higher-kinded APIs. |
-| Effect | Variance | 133 | 144 | Variance interface for Effect, encoding the type parameters' variance. |
-| Effect | Success | 145 | 160 | Extracts the success type from an `Effect`. |
-| Effect | Error | 161 | 180 | Extracts the error type from an `Effect`. |
-| Effect | Services | 181 | 196 | Extracts the required services type from an `Effect`. |
-| Effect | isEffect | 197 | 213 | Checks whether a value is an `Effect`. |
-| Effect | EffectIterator | 214 | 230 | Iterator interface for Effect generators, enabling Effect values to work with generator functions. |
-| Effect | All | 231 | 308 | Namespace containing type utilities for the `Effect.all` function, which handles collecting multiple effects into various output structures. |
-| Effect | all | 309 | 440 | Combines an iterable or record of effects into one effect whose success shape follows the input. |
-| Effect | partition | 441 | 532 | Applies an effectful function to each element and partitions successes and failures. |
-| Effect | reduce | 533 | 650 | Reduces elements from left to right with an effectful accumulator function. |
-| Effect | validate | 651 | 808 | Applies an effectful function to each element and accumulates all failures. |
-| Effect | findFirst | 809 | 878 | Returns the first element that satisfies an effectful predicate. |
-| Effect | findFirstFilter | 879 | 939 | Returns the first value that passes an effectful `FilterEffect`. |
-| Effect | forEach | 940 | 1177 | Executes an effectful operation for each element in an `Iterable`. |
-| Effect | head | 1178 | 1203 | Returns the first element of the iterable produced by an effect, or fails with `NoSuchElementError` if the iterable is empty. |
-| Effect | whileLoop | 1204 | 1233 | Executes a body effect repeatedly while a condition holds true. |
-| Effect | promise | 1234 | 1283 | Creates an `Effect` that represents an asynchronous computation guaranteed to succeed. |
-| Effect | tryPromise | 1284 | 1527 | Creates an `Effect` from an asynchronous computation that may throw or reject, mapping failures into the error channel. |
-| Effect | succeed | 1528 | 1554 | Creates an `Effect` that always succeeds with a given value. |
-| Effect | succeedNone | 1555 | 1572 | Returns an effect which succeeds with `None`. |
-| Effect | succeedSome | 1573 | 1590 | Returns an effect which succeeds with the value wrapped in a `Some`. |
-| Effect | suspend | 1591 | 1686 | Creates an `Effect` lazily, delaying construction until it is needed. |
-| Effect | sync | 1687 | 1727 | Creates an `Effect` that represents a synchronous side-effectful computation. |
-| Effect | void | 1728 | 1737 | Returns an effect that succeeds with `void`. |
-| Effect | undefined | 1738 | 1747 | Returns an effect that succeeds with `undefined`. |
-| Effect | callback | 1748 | 1795 | Creates an `Effect` from a callback-based asynchronous API. |
-| Effect | never | 1796 | 1813 | Returns an effect that will never produce anything. |
-| Effect | Do | 1814 | 1837 | Effect that succeeds with an empty record `{}`, used as the starting point for do notation chains. |
-| Effect | bindTo | 1838 | 1893 | Gives a name to the success value of an `Effect`, creating a single-key record used in do notation pipelines. |
-| Effect | let | 1894 | 1922 | Adds a computed plain value to the do notation record. |
-| Effect | bind | 1923 | 2010 | Adds an `Effect` value to the do notation record under a given name. |
-| Effect | gen | 2011 | 2183 | Provides a way to write effectful code using generator functions, simplifying control flow and error handling. |
-| Effect | gen | 2184 | 2199 | Type helpers for `Effect.gen` generator return signatures. |
-| Effect | fail | 2200 | 2232 | Creates an `Effect` that represents a recoverable error. |
-| Effect | failSync | 2233 | 2260 | Creates an `Effect` that represents a recoverable error using a lazy evaluation. |
-| Effect | failCause | 2261 | 2291 | Creates an `Effect` that represents a failure with a specific `Cause`. |
-| Effect | failCauseSync | 2292 | 2319 | Creates an `Effect` that represents a failure with a `Cause` computed lazily. |
-| Effect | die | 2320 | 2359 | Creates an effect that terminates a fiber with a specified error. |
-| Effect | try | 2360 | 2432 | Creates an `Effect` from a synchronous computation that may throw, mapping thrown values into the error channel. |
-| Effect | yieldNow | 2433 | 2456 | Yields control back to the Effect runtime, allowing other fibers to execute. |
-| Effect | yieldNowWith | 2457 | 2480 | Yields control back to the Effect runtime with a specified priority, allowing other fibers to execute. |
-| Effect | withFiber | 2481 | 2498 | Provides access to the current fiber within an effect computation. |
-| Effect | withFiberSucceed | 2499 | 2516 | Accesses the current fiber to compute a successful value. |
-| Effect | fromResult | 2517 | 2541 | Converts a `Result` to an `Effect`. |
-| Effect | fromOption | 2542 | 2582 | Converts an `Option` into an `Effect`. |
-| Effect | transposeOption | 2583 | 2615 | Converts an `Option` of an `Effect` into an `Effect` of an `Option`. |
-| Effect | fromNullishOr | 2616 | 2642 | Converts a nullable value to an `Effect`, failing with a `NoSuchElementError` when the value is `null` or `undefined`. |
-| Effect | flatMap | 2643 | 2868 | Chains effects to produce new `Effect` instances, useful for combining operations that depend on previous results. |
-| Effect | flatten | 2869 | 2893 | Flattens an `Effect` that produces another `Effect` into a single effect. |
-| Effect | andThen | 2894 | 3309 | Runs this effect and then runs another effect, optionally using the first effect's success value to choose the next effect. |
-| Effect | tap | 3310 | 3575 | Runs a side effect with the result of an effect without changing the original value. |
-| Effect | result | 3576 | 3631 | Converts both success and failure of an `Effect` into a `Result` type. |
-| Effect | option | 3632 | 3677 | Converts success to `Option.some` and failure to `Option.none`. |
-| Effect | exit | 3678 | 3719 | Transforms an effect to encapsulate both failure and success using the `Exit` data type. |
-| Effect | map | 3720 | 3912 | Transforms the value inside an effect by applying a function to it. |
-| Effect | as | 3913 | 4009 | Replaces the value inside an effect with a constant value. |
-| Effect | asSome | 4010 | 4027 | Maps the success value of an `Effect` to `Some`, preserving failures. |
-| Effect | asVoid | 4028 | 4045 | Maps the success value of an `Effect` to `void`, preserving failures. |
-| Effect | flip | 4046 | 4076 | Swaps an effect's success and failure channels. |
-| Effect | zip | 4077 | 4249 | Combines two effects into a single effect, producing a tuple with the results of both effects. |
-| Effect | zipWith | 4250 | 4371 | Combines two effects sequentially and applies a function to their results to produce a single value. |
-| Effect | catch | 4372 | 4408 | Handles all errors in an effect by providing a fallback effect. |
-| Effect | catchTag | 4409 | 4574 | Catches and handles specific errors by their `_tag` field, which is used as a discriminator. |
-| Effect | catchTags | 4575 | 4780 | Handles multiple errors in a single block of code using their `_tag` field. |
-| Effect | catchReason | 4781 | 4961 | Catches a specific reason within a tagged error. |
-| Effect | catchReasons | 4962 | 5215 | Catches multiple reasons within a tagged error using an object of handlers. |
-| Effect | TagsWithReason | 5216 | 5239 | Type helper that keeps only error tags whose tagged error contains a tagged `reason` field. |
-| Effect | unwrapReason | 5240 | 5348 | Promotes nested reason errors into the Effect error channel, replacing the parent error. |
-| Effect | catchCause | 5349 | 5508 | Runs a recovery effect with the full cause of failure. |
-| Effect | catchDefect | 5509 | 5662 | Recovers from defects using a provided recovery function. |
-| Effect | catchIf | 5663 | 5923 | Recovers from specific errors using a `Predicate` or `Refinement`. |
-| Effect | catchFilter | 5924 | 6020 | Recovers from specific errors using a `Filter`. |
-| Effect | catchNoSuchElement | 6021 | 6056 | Catches `NoSuchElementError` failures and converts them to `Option.none`. |
-| Effect | catchCauseIf | 6057 | 6201 | Recovers from specific failures based on a predicate. |
-| Effect | catchCauseFilter | 6202 | 6283 | Recovers from specific failures based on a `Filter`. |
-| Effect | mapError | 6284 | 6416 | Transforms the failure value of an effect without changing its success value. |
-| Effect | mapBoth | 6417 | 6561 | Applies transformations to both the success and error channels of an effect. |
-| Effect | orDie | 6562 | 6594 | Converts typed failures from the error channel into defects, removing the error type from the returned effect. |
-| Effect | tapError | 6595 | 6697 | Runs an effectful operation when the source effect fails, while preserving the original failure when the operation succeeds. |
-| Effect | tapErrorTag | 6698 | 6815 | Runs an effectful handler when a failure's `_tag` matches. |
-| Effect | tapCause | 6816 | 6942 | Runs an effectful operation with the full `Cause` when the source effect fails. |
-| Effect | tapCauseIf | 6943 | 7057 | Executes a side effect conditionally when a failed effect's cause matches a predicate. |
-| Effect | tapCauseFilter | 7058 | 7142 | Executes a side effect conditionally when a failed effect's cause passes a filter. |
-| Effect | tapDefect | 7143 | 7251 | Runs an effectful operation when the source effect dies with a defect. |
-| Effect | eventually | 7252 | 7286 | Retries an effect until it succeeds, discarding failures. |
-| Effect | Retry | 7287 | 7334 | Type helpers for retrying effects. |
-| Effect | retry | 7335 | 7734 | Retries typed failures from an effect according to a retry policy. |
-| Effect | retryOrElse | 7735 | 7930 | Retries a failing effect and runs a fallback effect if retries are exhausted. |
-| Effect | sandbox | 7931 | 7965 | Exposes an effect's full failure cause in the error channel as `Cause<E>`. |
-| Effect | ignore | 7966 | 8028 | Discards both the success and failure values of an effect. |
-| Effect | ignoreCause | 8029 | 8069 | Ignores the effect's failure cause, including defects and interruptions. |
-| Effect | withExecutionPlan | 8070 | 8315 | Applies an `ExecutionPlan` to an effect, retrying with step-provided resources until it succeeds or the plan is exhausted. |
-| Effect | withErrorReporting | 8316 | 8334 | Runs an effect and reports any errors to the configured `ErrorReporter`s. |
-| Effect | orElseSucceed | 8335 | 8464 | Recovers from a typed failure by producing a fallback success value. |
-| Effect | firstSuccessOf | 8465 | 8509 | Runs a sequence of effects and returns the result of the first successful one. |
-| Effect | timeout | 8510 | 8660 | Adds a time limit to an effect, triggering a timeout if the effect exceeds the duration. |
-| Effect | timeoutOption | 8661 | 8808 | Runs an effect with a time limit and represents only the timeout case as `Option.none`. |
-| Effect | timeoutOrElse | 8809 | 8959 | Applies a timeout to an effect, lazily evaluating `orElse` after interrupting the source and waiting for its cleanup if the timeout is re... |
-| Effect | delay | 8960 | 9026 | Delays the start of an effect by the specified duration using the context's `Clock`. |
-| Effect | sleep | 9027 | 9051 | Returns an effect that suspends the current fiber for the specified duration using the context's `Clock`, without blocking a JavaScript t... |
-| Effect | timed | 9052 | 9077 | Returns the runtime duration of an effect together with its result. |
-| Effect | raceAll | 9078 | 9131 | Runs multiple effects concurrently and returns the first successful result. |
-| Effect | raceAllFirst | 9132 | 9179 | Runs multiple effects concurrently and completes with the first effect to finish, whether it succeeds or fails. |
-| Effect | race | 9180 | 9330 | Races two effects and returns the first successful result. |
-| Effect | raceFirst | 9331 | 9505 | Races two effects and returns the result of the first one to complete, whether it succeeds or fails. |
-| Effect | filter | 9506 | 9692 | Filters elements of an iterable using a predicate, refinement, or effectful predicate. |
-| Effect | filterMap | 9693 | 9756 | Filters and maps elements of an iterable with a `Filter`. |
-| Effect | filterMapEffect | 9757 | 9839 | Filters and maps elements of an iterable effectfully with a `FilterEffect`. |
-| Effect | filterOrElse | 9840 | 10030 | Filters an effect, providing an alternative effect if the predicate fails. |
-| Effect | filterMapOrElse | 10031 | 10097 | Filters an effect with a `Filter`, providing an alternative effect on failure. |
-| Effect | filterOrFail | 10098 | 10386 | Filters an effect, failing with a custom error if the predicate fails. |
-| Effect | filterMapOrFail | 10387 | 10497 | Filters and maps an effect with a `Filter`, failing when the filter fails. |
-| Effect | when | 10498 | 10612 | Runs an effect conditionally based on the result of an effectful boolean condition. |
-| Effect | match | 10613 | 10793 | Handles both success and failure cases of an effect without performing side effects. |
-| Effect | matchEager | 10794 | 10941 | Handles both success and failure cases of an effect without performing side effects, with eager evaluation for resolved effects. |
-| Effect | matchCause | 10942 | 11068 | Handles failures by matching the cause of failure. |
-| Effect | matchCauseEager | 11069 | 11183 | Handles failures by matching the cause of failure with eager evaluation. |
-| Effect | matchCauseEffectEager | 11184 | 11268 | Handles success or failure eagerly with effectful handlers when the effect is already resolved. |
-| Effect | matchCauseEffect | 11269 | 11467 | Handles failures with access to the cause and allows performing side effects. |
-| Effect | matchEffect | 11468 | 11648 | Handles both success and failure by running effectful handlers. |
-| Effect | isFailure | 11649 | 11675 | Determines whether an effect fails. |
-| Effect | isSuccess | 11676 | 11705 | Returns whether an effect completes successfully. |
-| Effect | context | 11706 | 11758 | Returns the complete context. |
-| Effect | contextWith | 11759 | 11817 | Transforms the current context using the provided function. |
-| Effect | provide | 11818 | 12071 | Provides dependencies to an effect using layers or a context. |
-| Effect | provideContext | 12072 | 12207 | Provides a context to an effect, fulfilling its service requirements. |
-| Effect | setContext | 12208 | 12337 | Runs an effect with the provided context as its complete environment. |
-| Effect | service | 12338 | 12367 | Accesses a service from the context. |
-| Effect | serviceOption | 12368 | 12413 | Optionally accesses a service from the environment. |
-| Effect | updateContext | 12414 | 12546 | Provides part of the required context while leaving the rest unchanged. |
-| Effect | updateService | 12547 | 12658 | Runs an effect with a service implementation transformed by the provided function. |
-| Effect | updateServiceScoped | 12659 | 12721 | Updates a service for the lifetime of the current scope and restores its previous value when the scope closes. |
-| Effect | provideService | 12722 | 12921 | Provides one concrete service implementation to an effect. |
-| Effect | provideServiceEffect | 12922 | 13093 | Provides one service to an effect using an effectful acquisition. |
-| Effect | scope | 13094 | 13124 | Returns the current scope for resource management. |
-| Effect | scoped | 13125 | 13164 | Runs an effect with a scope that closes when the effect completes. |
-| Effect | scopedWith | 13165 | 13206 | Creates a scoped effect by providing access to the scope. |
-| Effect | acquireRelease | 13207 | 13276 | Constructs a scoped resource from an acquisition effect and a release finalizer. |
-| Effect | acquireDisposable | 13277 | 13326 | Acquires a scoped resource that implements JavaScript disposal protocols. |
-| Effect | acquireUseRelease | 13327 | 13406 | Runs resource acquisition, usage, and release as one bracketed effect. |
-| Effect | addFinalizer | 13407 | 13455 | Adds a finalizer to the current scope. |
-| Effect | ensuring | 13456 | 13576 | Returns an effect that, if this effect _starts_ execution, then the specified `finalizer` is guaranteed to be executed, whether this effe... |
-| Effect | onError | 13577 | 13664 | Runs the specified effect if this effect fails, providing the error to the effect if it exists. |
-| Effect | onErrorIf | 13665 | 13767 | Runs the finalizer only when this effect fails and the `Cause` matches the provided predicate. |
-| Effect | onErrorFilter | 13768 | 13834 | Runs the finalizer only when this effect fails and the cause matches the provided `Filter`. |
-| Effect | onExitPrimitive | 13835 | 13857 | Runs an optional finalizer with the effect's `Exit` value when the effect completes. |
-| Effect | onExit | 13858 | 13981 | Ensures that a cleanup function runs whether this effect succeeds, fails, or is interrupted. |
-| Effect | onExitIf | 13982 | 14078 | Runs the cleanup effect only when the `Exit` satisfies the provided predicate. |
-| Effect | onExitFilter | 14079 | 14154 | Runs the cleanup effect only when the `Exit` matches the provided `Filter`. |
-| Effect | cached | 14155 | 14211 | Returns an effect that lazily computes a result and caches it for subsequent evaluations. |
-| Effect | cachedWithTTL | 14212 | 14642 | Returns an effect that caches its result for a fixed duration or a duration computed from its `Exit`, known as "timeToLive" (TTL). |
-| Effect | cachedInvalidateWithTTL | 14643 | 14943 | Creates a cached effect result for a fixed duration or a duration computed from its `Exit` and allows manual invalidation before expiration. |
-| Effect | interrupt | 14944 | 14967 | Fails with an `Interrupt` reason that names the current fiber. |
-| Effect | interruptible | 14968 | 14993 | Runs an effect in an interruptible region. |
-| Effect | onInterrupt | 14994 | 15084 | Runs the specified finalizer effect if this effect is interrupted. |
-| Effect | uninterruptible | 15085 | 15115 | Runs an effect in an uninterruptible region. |
-| Effect | uninterruptibleMask | 15116 | 15156 | Disables interruption and provides a restore function to restore the interruptible state within the effect. |
-| Effect | interruptibleMask | 15157 | 15196 | Runs an effect in an interruptible region while providing `restore` for locally restoring the previous interruptibility. |
-| Effect | abortSignal | 15197 | 15222 | Creates an AbortSignal that is managed by the provided scope. |
-| Effect | Repeat | 15223 | 15266 | Type helpers for repeating effects. |
-| Effect | forever | 15267 | 15289 | Repeats this effect forever (until the first error). |
-| Effect | repeat | 15290 | 15878 | Repeats an effect based on a specified schedule or until the first failure. |
-| Effect | repeatOrElse | 15879 | 16065 | Repeats an effect according to a schedule and runs a fallback effect if repetition fails before the schedule completes. |
-| Effect | replicate | 16066 | 16126 | Returns an array of `n` identical effects. |
-| Effect | replicateEffect | 16127 | 16299 | Performs this effect `n` times and collects results with `Effect.all` semantics. |
-| Effect | schedule | 16300 | 16432 | Runs an effect repeatedly according to a schedule and returns the schedule's final output. |
-| Effect | scheduleFrom | 16433 | 16559 | Runs an effect repeatedly according to a schedule that is initialized with a specific schedule input. |
-| Effect | tracer | 16560 | 16580 | Returns the current tracer from the context. |
-| Effect | withTracer | 16581 | 16644 | Provides a tracer to an effect. |
-| Effect | withTracerEnabled | 16645 | 16723 | Enables or disables tracing for spans created by the given effect. |
-| Effect | withTracerTiming | 16724 | 16787 | Enables or disables tracer timing for the given Effect. |
-| Effect | annotateSpans | 16788 | 16928 | Adds an annotation to each span in this effect. |
-| Effect | annotateCurrentSpan | 16929 | 17019 | Adds an annotation to the current span if available. |
-| Effect | currentSpan | 17020 | 17047 | Returns the currently active local tracing span. |
-| Effect | currentParentSpan | 17048 | 17077 | Returns the current parent span from the effect context. |
-| Effect | spanAnnotations | 17078 | 17103 | Returns the tracing span annotations currently carried in the effect context. |
-| Effect | spanLinks | 17104 | 17130 | Returns the tracing span links currently carried in the effect context. |
-| Effect | linkSpans | 17131 | 17278 | Adds a link with the provided span to all spans in this effect. |
-| Effect | makeSpan | 17279 | 17305 | Creates a new tracing span and returns it without managing its lifetime. |
-| Effect | makeSpanScoped | 17306 | 17335 | Create a new span for tracing, and automatically close it when the Scope finalizes. |
-| Effect | useSpan | 17336 | 17414 | Create a new span for tracing, and automatically close it when the effect completes. |
-| Effect | withSpan | 17415 | 17478 | Wraps the effect with a child span for tracing. |
-| Effect | withSpanScoped | 17479 | 17560 | Wraps the effect with a scoped child span for tracing. |
-| Effect | withParentSpan | 17561 | 17627 | Adds the provided span to the current span stack. |
-| Effect | request | 17628 | 17757 | Executes a request using the provided resolver. |
-| Effect | requestUnsafe | 17758 | 17780 | Registers a request with a resolver and delivers the exit value via `onExit`. |
-| Effect | forkChild | 17781 | 17843 | Forks this effect into a child fiber and returns its handle. |
-| Effect | forkIn | 17844 | 18015 | Forks the effect in the specified scope. |
-| Effect | forkScoped | 18016 | 18078 | Forks the fiber in a `Scope`, interrupting it when the scope is closed. |
-| Effect | forkDetach | 18079 | 18129 | Forks the effect into a new fiber with no parent and no scope, so its lifetime is independent of the forking fiber. |
-| Effect | awaitAllChildren | 18130 | 18157 | Waits for all child fibers forked by this effect to complete before this effect completes. |
-| Effect | fiber | 18158 | 18180 | Accesses the fiber currently executing the effect. |
-| Effect | fiberId | 18181 | 18197 | Accesses the current fiber id executing the effect. |
-| Effect | RunOptions | 18198 | 18227 | Configuration options for running Effect programs, providing control over interruption and scheduling behavior. |
-| Effect | runFork | 18228 | 18266 | Runs an effect in the background, returning a fiber that can be observed or interrupted. |
-| Effect | runForkWith | 18267 | 18314 | Runs an effect in the background with the provided services. |
-| Effect | runCallbackWith | 18315 | 18366 | Forks an effect with the provided services, registers `onExit` as a fiber observer, and returns an interruptor. |
-| Effect | runCallback | 18367 | 18410 | Runs an effect asynchronously, registering `onExit` as a fiber observer and returning an interruptor. |
-| Effect | runPromise | 18411 | 18449 | Executes an effect and returns the result as a `Promise`. |
-| Effect | runPromiseWith | 18450 | 18485 | Executes an effect as a Promise with the provided services. |
-| Effect | runPromiseExit | 18486 | 18519 | Runs an effect and returns a `Promise` that resolves to an `Exit`, which represents the outcome (success or failure) of the effect. |
-| Effect | runPromiseExitWith | 18520 | 18560 | Runs an effect and returns a Promise of Exit with provided services. |
-| Effect | runSync | 18561 | 18619 | Executes an effect synchronously and returns its success value. |
-| Effect | runSyncWith | 18620 | 18656 | Executes an effect synchronously with provided services. |
-| Effect | runSyncExit | 18657 | 18705 | Runs an effect synchronously and captures the outcome safely as an `Exit` type, which represents the outcome (success or failure) of the ... |
-| Effect | runSyncExitWith | 18706 | 18750 | Runs an effect synchronously with provided services, returning an Exit result safely. |
-| Effect | fn | 18751 | 19539 | Type helpers for functions built with `Effect.fn` and `Effect.fnUntraced`. |
-| Effect | fnUntraced | 19540 | 19637 | Creates an Effect-returning function without tracing. |
-| Effect | fn | 19638 | 19763 | Creates a reusable traced function from an Effect body. |
-| Effect | clockWith | 19764 | 19786 | Retrieves the `Clock` service from the context and provides it to the specified effectful function. |
-| Effect | logWithLevel | 19787 | 19821 | Creates a logger function that logs at the specified level. |
-| Effect | log | 19822 | 19849 | Logs one or more messages using the default log level. |
-| Effect | logFatal | 19850 | 19875 | Logs one or more messages at the FATAL level. |
-| Effect | logWarning | 19876 | 19900 | Logs one or more messages at the WARNING level. |
-| Effect | logError | 19901 | 19925 | Logs one or more messages at the ERROR level. |
-| Effect | logInfo | 19926 | 19950 | Logs one or more messages at the INFO level. |
-| Effect | logDebug | 19951 | 19979 | Logs one or more messages at the DEBUG level. |
-| Effect | logTrace | 19980 | 20008 | Logs one or more messages at the TRACE level. |
-| Effect | withLogger | 20009 | 20102 | Adds a logger to the set of loggers which will output logs for this effect. |
-| Effect | annotateLogs | 20103 | 20288 | Adds an annotation to each log line in this effect. |
-| Effect | annotateLogsScoped | 20289 | 20412 | Adds log annotations to the current scope. |
-| Effect | withLogSpan | 20413 | 20524 | Adds a span to each log line in this effect. |
-| Effect | track | 20525 | 20765 | Updates a metric after each effect execution, optionally mapping its `Exit` to the metric's input. |
-| Effect | trackSuccesses | 20766 | 21001 | Updates the provided `Metric` every time the wrapped `Effect` succeeds with a value. |
-| Effect | trackErrors | 21002 | 21247 | Updates the provided `Metric` every time the wrapped `Effect` fails with an |
-| Effect | trackDefects | 21248 | 21498 | Updates the provided `Metric` every time the wrapped `Effect` fails with an |
-| Effect | trackDuration | 21499 | 21729 | Updates the provided `Metric` with the `Duration` of time (in nanoseconds) that the wrapped `Effect` took to complete. |
-| Effect | TransactionRetryReason | 21730 | 21743 | Why the current transaction attempt started after a previous attempt did not commit. |
-| Effect | TransactionMeta | 21744 | 21781 | Journal and attempt metadata for an Effect transaction. |
-| Effect | Transaction | 21782 | 21812 | Service that holds the current transaction state. |
-| Effect | tx | 21813 | 21860 | Defines a transaction boundary. |
-| Effect | txRetry | 21861 | 21898 | Retries the current transaction by signaling that it must be retried. |
-| Effect | Effectify | 21899 | 22122 | Type helpers for converting callback-based functions into `Effect` functions. |
-| Effect | effectify | 22123 | 22339 | Converts an error-first callback API into a function that returns an `Effect`. |
-| Effect | satisfiesSuccessType | 22340 | 22370 | Ensures that an effect's success type extends a given type `A`. |
-| Effect | satisfiesErrorType | 22371 | 22403 | Ensures that an effect's error type extends a given type `E`. |
-| Effect | satisfiesServicesType | 22404 | 22433 | Ensures that an effect's requirements type extends a given type `R`. |
-| Effect | mapEager | 22434 | 22536 | Applies `map` eagerly when an effect is already resolved. |
-| Effect | mapErrorEager | 22537 | 22678 | Applies `mapError` eagerly when an effect is already resolved. |
-| Effect | mapBothEager | 22679 | 22823 | Applies `mapBoth` eagerly when an effect is already resolved. |
-| Effect | flatMapEager | 22824 | 22938 | Applies `flatMap` eagerly when an effect is already resolved. |
-| Effect | catchEager | 22939 | 23119 | Applies `catch` eagerly when an effect is already resolved. |
-| Effect | fnUntracedEager | 23120 | 23150 | Creates untraced function effects with eager evaluation optimization. |
+| Effect | TypeId | 64 | 71 | Type-level identifier for `Effect` values. |
+| Effect | TypeId | 72 | 79 | Runtime identifier used to recognize `Effect` values. |
+| Effect | Effect | 80 | 111 | The `Effect` interface defines a value that lazily describes a workflow or job. |
+| Effect | EffectUnify | 112 | 123 | Type-level unification support for `Effect` values. |
+| Effect | EffectTypeLambda | 124 | 133 | Type lambda used to represent `Effect` in higher-kinded APIs. |
+| Effect | Variance | 134 | 145 | Variance interface for Effect, encoding the type parameters' variance. |
+| Effect | Success | 146 | 161 | Extracts the success type from an `Effect`. |
+| Effect | Error | 162 | 181 | Extracts the error type from an `Effect`. |
+| Effect | Services | 182 | 197 | Extracts the required services type from an `Effect`. |
+| Effect | isEffect | 198 | 214 | Checks whether a value is an `Effect`. |
+| Effect | EffectIterator | 215 | 231 | Iterator interface for Effect generators, enabling Effect values to work with generator functions. |
+| Effect | All | 232 | 309 | Namespace containing type utilities for the `Effect.all` function, which handles collecting multiple effects into various output structures. |
+| Effect | all | 310 | 441 | Combines an iterable or record of effects into one effect whose success shape follows the input. |
+| Effect | partition | 442 | 533 | Applies an effectful function to each element and partitions successes and failures. |
+| Effect | reduce | 534 | 651 | Reduces elements from left to right with an effectful accumulator function. |
+| Effect | validate | 652 | 809 | Applies an effectful function to each element and accumulates all failures. |
+| Effect | findFirst | 810 | 879 | Returns the first element that satisfies an effectful predicate. |
+| Effect | findFirstFilter | 880 | 940 | Returns the first value that passes an effectful `FilterEffect`. |
+| Effect | forEach | 941 | 1178 | Executes an effectful operation for each element in an `Iterable`. |
+| Effect | head | 1179 | 1204 | Returns the first element of the iterable produced by an effect, or fails with `NoSuchElementError` if the iterable is empty. |
+| Effect | whileLoop | 1205 | 1234 | Executes a body effect repeatedly while a condition holds true. |
+| Effect | promise | 1235 | 1284 | Creates an `Effect` that represents an asynchronous computation guaranteed to succeed. |
+| Effect | tryPromise | 1285 | 1528 | Creates an `Effect` from an asynchronous computation that may throw or reject, mapping failures into the error channel. |
+| Effect | succeed | 1529 | 1555 | Creates an `Effect` that always succeeds with a given value. |
+| Effect | succeedNone | 1556 | 1573 | Returns an effect which succeeds with `None`. |
+| Effect | succeedSome | 1574 | 1591 | Returns an effect which succeeds with the value wrapped in a `Some`. |
+| Effect | suspend | 1592 | 1687 | Creates an `Effect` lazily, delaying construction until it is needed. |
+| Effect | sync | 1688 | 1728 | Creates an `Effect` that represents a synchronous side-effectful computation. |
+| Effect | void | 1729 | 1738 | Returns an effect that succeeds with `void`. |
+| Effect | undefined | 1739 | 1748 | Returns an effect that succeeds with `undefined`. |
+| Effect | callback | 1749 | 1803 | Creates an `Effect` from a callback-based asynchronous API. |
+| Effect | never | 1804 | 1821 | Returns an effect that will never produce anything. |
+| Effect | Do | 1822 | 1845 | Effect that succeeds with an empty record `{}`, used as the starting point for do notation chains. |
+| Effect | bindTo | 1846 | 1901 | Gives a name to the success value of an `Effect`, creating a single-key record used in do notation pipelines. |
+| Effect | let | 1902 | 1930 | Adds a computed plain value to the do notation record. |
+| Effect | bind | 1931 | 2018 | Adds an `Effect` value to the do notation record under a given name. |
+| Effect | gen | 2019 | 2191 | Provides a way to write effectful code using generator functions, simplifying control flow and error handling. |
+| Effect | gen | 2192 | 2207 | Type helpers for `Effect.gen` generator return signatures. |
+| Effect | fail | 2208 | 2240 | Creates an `Effect` that represents a recoverable error. |
+| Effect | failSync | 2241 | 2268 | Creates an `Effect` that represents a recoverable error using a lazy evaluation. |
+| Effect | failCause | 2269 | 2299 | Creates an `Effect` that represents a failure with a specific `Cause`. |
+| Effect | failCauseSync | 2300 | 2327 | Creates an `Effect` that represents a failure with a `Cause` computed lazily. |
+| Effect | die | 2328 | 2367 | Creates an effect that terminates a fiber with a specified error. |
+| Effect | try | 2368 | 2440 | Creates an `Effect` from a synchronous computation that may throw, mapping thrown values into the error channel. |
+| Effect | yieldNow | 2441 | 2464 | Yields control back to the Effect runtime, allowing other fibers to execute. |
+| Effect | yieldNowWith | 2465 | 2488 | Yields control back to the Effect runtime with a specified priority, allowing other fibers to execute. |
+| Effect | withFiber | 2489 | 2506 | Provides access to the current fiber within an effect computation. |
+| Effect | withFiberSucceed | 2507 | 2524 | Accesses the current fiber to compute a successful value. |
+| Effect | fromResult | 2525 | 2549 | Converts a `Result` to an `Effect`. |
+| Effect | fromOption | 2550 | 2590 | Converts an `Option` into an `Effect`. |
+| Effect | transposeOption | 2591 | 2623 | Converts an `Option` of an `Effect` into an `Effect` of an `Option`. |
+| Effect | fromNullishOr | 2624 | 2650 | Converts a nullable value to an `Effect`, failing with a `NoSuchElementError` when the value is `null` or `undefined`. |
+| Effect | flatMap | 2651 | 2876 | Chains effects to produce new `Effect` instances, useful for combining operations that depend on previous results. |
+| Effect | flatten | 2877 | 2901 | Flattens an `Effect` that produces another `Effect` into a single effect. |
+| Effect | andThen | 2902 | 3317 | Runs this effect and then runs another effect, optionally using the first effect's success value to choose the next effect. |
+| Effect | tap | 3318 | 3583 | Runs a side effect with the result of an effect without changing the original value. |
+| Effect | result | 3584 | 3639 | Converts both success and failure of an `Effect` into a `Result` type. |
+| Effect | option | 3640 | 3685 | Converts success to `Option.some` and failure to `Option.none`. |
+| Effect | exit | 3686 | 3727 | Transforms an effect to encapsulate both failure and success using the `Exit` data type. |
+| Effect | map | 3728 | 3920 | Transforms the value inside an effect by applying a function to it. |
+| Effect | as | 3921 | 4017 | Replaces the value inside an effect with a constant value. |
+| Effect | asSome | 4018 | 4035 | Maps the success value of an `Effect` to `Some`, preserving failures. |
+| Effect | asVoid | 4036 | 4053 | Maps the success value of an `Effect` to `void`, preserving failures. |
+| Effect | flip | 4054 | 4084 | Swaps an effect's success and failure channels. |
+| Effect | zip | 4085 | 4257 | Combines two effects into a single effect, producing a tuple with the results of both effects. |
+| Effect | zipWith | 4258 | 4379 | Combines two effects sequentially and applies a function to their results to produce a single value. |
+| Effect | catch | 4380 | 4416 | Handles all errors in an effect by providing a fallback effect. |
+| Effect | catchTag | 4417 | 4582 | Catches and handles specific errors by their `_tag` field, which is used as a discriminator. |
+| Effect | catchTags | 4583 | 4788 | Handles multiple errors in a single block of code using their `_tag` field. |
+| Effect | catchReason | 4789 | 4969 | Catches a specific reason within a tagged error. |
+| Effect | catchReasons | 4970 | 5223 | Catches multiple reasons within a tagged error using an object of handlers. |
+| Effect | TagsWithReason | 5224 | 5247 | Type helper that keeps only error tags whose tagged error contains a tagged `reason` field. |
+| Effect | unwrapReason | 5248 | 5356 | Promotes nested reason errors into the Effect error channel, replacing the parent error. |
+| Effect | catchCause | 5357 | 5516 | Runs a recovery effect with the full cause of failure. |
+| Effect | catchDefect | 5517 | 5670 | Recovers from defects using a provided recovery function. |
+| Effect | catchIf | 5671 | 5931 | Recovers from specific errors using a `Predicate` or `Refinement`. |
+| Effect | catchFilter | 5932 | 6028 | Recovers from specific errors using a `Filter`. |
+| Effect | catchNoSuchElement | 6029 | 6064 | Catches `NoSuchElementError` failures and converts them to `Option.none`. |
+| Effect | catchCauseIf | 6065 | 6209 | Recovers from specific failures based on a predicate. |
+| Effect | catchCauseFilter | 6210 | 6291 | Recovers from specific failures based on a `Filter`. |
+| Effect | mapError | 6292 | 6424 | Transforms the failure value of an effect without changing its success value. |
+| Effect | mapBoth | 6425 | 6569 | Applies transformations to both the success and error channels of an effect. |
+| Effect | orDie | 6570 | 6602 | Converts typed failures from the error channel into defects, removing the error type from the returned effect. |
+| Effect | tapError | 6603 | 6705 | Runs an effectful operation when the source effect fails, while preserving the original failure when the operation succeeds. |
+| Effect | tapErrorTag | 6706 | 6823 | Runs an effectful handler when a failure's `_tag` matches. |
+| Effect | tapCause | 6824 | 6950 | Runs an effectful operation with the full `Cause` when the source effect fails. |
+| Effect | tapCauseIf | 6951 | 7065 | Executes a side effect conditionally when a failed effect's cause matches a predicate. |
+| Effect | tapCauseFilter | 7066 | 7150 | Executes a side effect conditionally when a failed effect's cause passes a filter. |
+| Effect | tapDefect | 7151 | 7259 | Runs an effectful operation when the source effect dies with a defect. |
+| Effect | eventually | 7260 | 7294 | Retries an effect until it succeeds, discarding failures. |
+| Effect | Retry | 7295 | 7342 | Type helpers for retrying effects. |
+| Effect | retry | 7343 | 7742 | Retries typed failures from an effect according to a retry policy. |
+| Effect | retryOrElse | 7743 | 7938 | Retries a failing effect and runs a fallback effect if retries are exhausted. |
+| Effect | sandbox | 7939 | 7973 | Exposes an effect's full failure cause in the error channel as `Cause<E>`. |
+| Effect | ignore | 7974 | 8036 | Discards both the success and failure values of an effect. |
+| Effect | ignoreCause | 8037 | 8077 | Ignores the effect's failure cause, including defects and interruptions. |
+| Effect | withExecutionPlan | 8078 | 8323 | Applies an `ExecutionPlan` to an effect, retrying with step-provided resources until it succeeds or the plan is exhausted. |
+| Effect | withErrorReporting | 8324 | 8342 | Runs an effect and reports any errors to the configured `ErrorReporter`s. |
+| Effect | orElseSucceed | 8343 | 8472 | Recovers from a typed failure by producing a fallback success value. |
+| Effect | firstSuccessOf | 8473 | 8517 | Runs a sequence of effects and returns the result of the first successful one. |
+| Effect | timeout | 8518 | 8668 | Adds a time limit to an effect, triggering a timeout if the effect exceeds the duration. |
+| Effect | timeoutOption | 8669 | 8816 | Runs an effect with a time limit and represents only the timeout case as `Option.none`. |
+| Effect | timeoutOrElse | 8817 | 8967 | Applies a timeout to an effect, lazily evaluating `orElse` after interrupting the source and waiting for its cleanup if the timeout is re... |
+| Effect | delay | 8968 | 9034 | Delays the start of an effect by the specified duration using the context's `Clock`. |
+| Effect | sleep | 9035 | 9059 | Returns an effect that suspends the current fiber for the specified duration using the context's `Clock`, without blocking a JavaScript t... |
+| Effect | timed | 9060 | 9085 | Returns the runtime duration of an effect together with its result. |
+| Effect | raceAll | 9086 | 9139 | Runs multiple effects concurrently and returns the first successful result. |
+| Effect | raceAllFirst | 9140 | 9187 | Runs multiple effects concurrently and completes with the first effect to finish, whether it succeeds or fails. |
+| Effect | race | 9188 | 9338 | Races two effects and returns the first successful result. |
+| Effect | raceFirst | 9339 | 9513 | Races two effects and returns the result of the first one to complete, whether it succeeds or fails. |
+| Effect | filter | 9514 | 9700 | Filters elements of an iterable using a predicate, refinement, or effectful predicate. |
+| Effect | filterMap | 9701 | 9764 | Filters and maps elements of an iterable with a `Filter`. |
+| Effect | filterMapEffect | 9765 | 9847 | Filters and maps elements of an iterable effectfully with a `FilterEffect`. |
+| Effect | filterOrElse | 9848 | 10038 | Filters an effect, providing an alternative effect if the predicate fails. |
+| Effect | filterMapOrElse | 10039 | 10105 | Filters an effect with a `Filter`, providing an alternative effect on failure. |
+| Effect | filterOrFail | 10106 | 10394 | Filters an effect, failing with a custom error if the predicate fails. |
+| Effect | filterMapOrFail | 10395 | 10505 | Filters and maps an effect with a `Filter`, failing when the filter fails. |
+| Effect | when | 10506 | 10620 | Runs an effect conditionally based on the result of an effectful boolean condition. |
+| Effect | match | 10621 | 10801 | Handles both success and failure cases of an effect without performing side effects. |
+| Effect | matchEager | 10802 | 10949 | Handles both success and failure cases of an effect without performing side effects, with eager evaluation for resolved effects. |
+| Effect | matchCause | 10950 | 11076 | Handles failures by matching the cause of failure. |
+| Effect | matchCauseEager | 11077 | 11191 | Handles failures by matching the cause of failure with eager evaluation. |
+| Effect | matchCauseEffectEager | 11192 | 11276 | Handles success or failure eagerly with effectful handlers when the effect is already resolved. |
+| Effect | matchCauseEffect | 11277 | 11475 | Handles failures with access to the cause and allows performing side effects. |
+| Effect | matchEffect | 11476 | 11656 | Handles both success and failure by running effectful handlers. |
+| Effect | isFailure | 11657 | 11683 | Determines whether an effect fails. |
+| Effect | isSuccess | 11684 | 11713 | Returns whether an effect completes successfully. |
+| Effect | context | 11714 | 11766 | Returns the complete context. |
+| Effect | contextWith | 11767 | 11825 | Transforms the current context using the provided function. |
+| Effect | provide | 11826 | 12079 | Provides dependencies to an effect using layers or a context. |
+| Effect | provideContext | 12080 | 12215 | Provides a context to an effect, fulfilling its service requirements. |
+| Effect | setContext | 12216 | 12345 | Runs an effect with the provided context as its complete environment. |
+| Effect | service | 12346 | 12375 | Accesses a service from the context. |
+| Effect | serviceOption | 12376 | 12421 | Optionally accesses a service from the environment. |
+| Effect | updateContext | 12422 | 12554 | Provides part of the required context while leaving the rest unchanged. |
+| Effect | updateService | 12555 | 12666 | Runs an effect with a service implementation transformed by the provided function. |
+| Effect | updateServiceScoped | 12667 | 12729 | Updates a service for the lifetime of the current scope and restores its previous value when the scope closes. |
+| Effect | provideService | 12730 | 12929 | Provides one concrete service implementation to an effect. |
+| Effect | provideServiceEffect | 12930 | 13101 | Provides one service to an effect using an effectful acquisition. |
+| Effect | scope | 13102 | 13132 | Returns the current scope for resource management. |
+| Effect | scoped | 13133 | 13172 | Runs an effect with a scope that closes when the effect completes. |
+| Effect | scopedWith | 13173 | 13214 | Creates a scoped effect by providing access to the scope. |
+| Effect | acquireRelease | 13215 | 13284 | Constructs a scoped resource from an acquisition effect and a release finalizer. |
+| Effect | acquireDisposable | 13285 | 13334 | Acquires a scoped resource that implements JavaScript disposal protocols. |
+| Effect | acquireUseRelease | 13335 | 13414 | Runs resource acquisition, usage, and release as one bracketed effect. |
+| Effect | addFinalizer | 13415 | 13463 | Adds a finalizer to the current scope. |
+| Effect | ensuring | 13464 | 13584 | Returns an effect that, if this effect _starts_ execution, then the specified `finalizer` is guaranteed to be executed, whether this effe... |
+| Effect | onError | 13585 | 13672 | Runs the specified effect if this effect fails, providing the error to the effect if it exists. |
+| Effect | onErrorIf | 13673 | 13775 | Runs the finalizer only when this effect fails and the `Cause` matches the provided predicate. |
+| Effect | onErrorFilter | 13776 | 13842 | Runs the finalizer only when this effect fails and the cause matches the provided `Filter`. |
+| Effect | onExitPrimitive | 13843 | 13865 | Runs an optional finalizer with the effect's `Exit` value when the effect completes. |
+| Effect | onExit | 13866 | 13989 | Ensures that a cleanup function runs whether this effect succeeds, fails, or is interrupted. |
+| Effect | onExitIf | 13990 | 14086 | Runs the cleanup effect only when the `Exit` satisfies the provided predicate. |
+| Effect | onExitFilter | 14087 | 14162 | Runs the cleanup effect only when the `Exit` matches the provided `Filter`. |
+| Effect | cached | 14163 | 14219 | Returns an effect that lazily computes a result and caches it for subsequent evaluations. |
+| Effect | cachedWithTTL | 14220 | 14650 | Returns an effect that caches its result for a fixed duration or a duration computed from its `Exit`, known as "timeToLive" (TTL). |
+| Effect | cachedInvalidateWithTTL | 14651 | 14951 | Creates a cached effect result for a fixed duration or a duration computed from its `Exit` and allows manual invalidation before expiration. |
+| Effect | interrupt | 14952 | 14975 | Fails with an `Interrupt` reason that names the current fiber. |
+| Effect | interruptible | 14976 | 15001 | Runs an effect in an interruptible region. |
+| Effect | onInterrupt | 15002 | 15092 | Runs the specified finalizer effect if this effect is interrupted. |
+| Effect | uninterruptible | 15093 | 15123 | Runs an effect in an uninterruptible region. |
+| Effect | uninterruptibleMask | 15124 | 15164 | Disables interruption and provides a restore function to restore the interruptible state within the effect. |
+| Effect | interruptibleMask | 15165 | 15204 | Runs an effect in an interruptible region while providing `restore` for locally restoring the previous interruptibility. |
+| Effect | abortSignal | 15205 | 15230 | Creates an AbortSignal that is managed by the provided scope. |
+| Effect | Repeat | 15231 | 15274 | Type helpers for repeating effects. |
+| Effect | forever | 15275 | 15297 | Repeats this effect forever (until the first error). |
+| Effect | repeat | 15298 | 15886 | Repeats an effect based on a specified schedule or until the first failure. |
+| Effect | repeatOrElse | 15887 | 16073 | Repeats an effect according to a schedule and runs a fallback effect if repetition fails before the schedule completes. |
+| Effect | replicate | 16074 | 16134 | Returns an array of `n` identical effects. |
+| Effect | replicateEffect | 16135 | 16307 | Performs this effect `n` times and collects results with `Effect.all` semantics. |
+| Effect | schedule | 16308 | 16440 | Runs an effect repeatedly according to a schedule and returns the schedule's final output. |
+| Effect | scheduleFrom | 16441 | 16567 | Runs an effect repeatedly according to a schedule that is initialized with a specific schedule input. |
+| Effect | tracer | 16568 | 16588 | Returns the current tracer from the context. |
+| Effect | withTracer | 16589 | 16652 | Provides a tracer to an effect. |
+| Effect | withTracerEnabled | 16653 | 16731 | Enables or disables tracing for spans created by the given effect. |
+| Effect | withTracerTiming | 16732 | 16795 | Enables or disables tracer timing for the given Effect. |
+| Effect | annotateSpans | 16796 | 16936 | Adds an annotation to each span in this effect. |
+| Effect | annotateCurrentSpan | 16937 | 17027 | Adds an annotation to the current span if available. |
+| Effect | currentSpan | 17028 | 17055 | Returns the currently active local tracing span. |
+| Effect | currentParentSpan | 17056 | 17085 | Returns the current parent span from the effect context. |
+| Effect | spanAnnotations | 17086 | 17111 | Returns the tracing span annotations currently carried in the effect context. |
+| Effect | spanLinks | 17112 | 17138 | Returns the tracing span links currently carried in the effect context. |
+| Effect | linkSpans | 17139 | 17286 | Adds a link with the provided span to all spans in this effect. |
+| Effect | makeSpan | 17287 | 17313 | Creates a new tracing span and returns it without managing its lifetime. |
+| Effect | makeSpanScoped | 17314 | 17343 | Create a new span for tracing, and automatically close it when the Scope finalizes. |
+| Effect | useSpan | 17344 | 17422 | Create a new span for tracing, and automatically close it when the effect completes. |
+| Effect | withSpan | 17423 | 17486 | Wraps the effect with a child span for tracing. |
+| Effect | withSpanScoped | 17487 | 17568 | Wraps the effect with a scoped child span for tracing. |
+| Effect | withParentSpan | 17569 | 17635 | Adds the provided span to the current span stack. |
+| Effect | request | 17636 | 17765 | Executes a request using the provided resolver. |
+| Effect | requestUnsafe | 17766 | 17788 | Registers a request with a resolver and delivers the exit value via `onExit`. |
+| Effect | forkChild | 17789 | 17851 | Forks this effect into a child fiber and returns its handle. |
+| Effect | forkIn | 17852 | 18023 | Forks the effect in the specified scope. |
+| Effect | forkScoped | 18024 | 18086 | Forks the fiber in a `Scope`, interrupting it when the scope is closed. |
+| Effect | forkDetach | 18087 | 18137 | Forks the effect into a new fiber with no parent and no scope, so its lifetime is independent of the forking fiber. |
+| Effect | awaitAllChildren | 18138 | 18165 | Waits for all child fibers forked by this effect to complete before this effect completes. |
+| Effect | fiber | 18166 | 18188 | Accesses the fiber currently executing the effect. |
+| Effect | fiberId | 18189 | 18205 | Accesses the current fiber id executing the effect. |
+| Effect | RunOptions | 18206 | 18235 | Configuration options for running Effect programs, providing control over interruption and scheduling behavior. |
+| Effect | runFork | 18236 | 18274 | Runs an effect in the background, returning a fiber that can be observed or interrupted. |
+| Effect | runForkWith | 18275 | 18322 | Runs an effect in the background with the provided services. |
+| Effect | runCallbackWith | 18323 | 18374 | Forks an effect with the provided services, registers `onExit` as a fiber observer, and returns an interruptor. |
+| Effect | runCallback | 18375 | 18418 | Runs an effect asynchronously, registering `onExit` as a fiber observer and returning an interruptor. |
+| Effect | runPromise | 18419 | 18457 | Executes an effect and returns the result as a `Promise`. |
+| Effect | runPromiseWith | 18458 | 18493 | Executes an effect as a Promise with the provided services. |
+| Effect | runPromiseExit | 18494 | 18527 | Runs an effect and returns a `Promise` that resolves to an `Exit`, which represents the outcome (success or failure) of the effect. |
+| Effect | runPromiseExitWith | 18528 | 18568 | Runs an effect and returns a Promise of Exit with provided services. |
+| Effect | runSync | 18569 | 18627 | Executes an effect synchronously and returns its success value. |
+| Effect | runSyncWith | 18628 | 18664 | Executes an effect synchronously with provided services. |
+| Effect | runSyncExit | 18665 | 18713 | Runs an effect synchronously and captures the outcome safely as an `Exit` type, which represents the outcome (success or failure) of the ... |
+| Effect | runSyncExitWith | 18714 | 18758 | Runs an effect synchronously with provided services, returning an Exit result safely. |
+| Effect | fn | 18759 | 19547 | Type helpers for functions built with `Effect.fn` and `Effect.fnUntraced`. |
+| Effect | fnUntraced | 19548 | 19645 | Creates an Effect-returning function without tracing. |
+| Effect | fn | 19646 | 19781 | Creates a reusable traced function from an Effect body. |
+| Effect | clockWith | 19782 | 19804 | Retrieves the `Clock` service from the context and provides it to the specified effectful function. |
+| Effect | logWithLevel | 19805 | 19839 | Creates a logger function that logs at the specified level. |
+| Effect | log | 19840 | 19867 | Logs one or more messages using the default log level. |
+| Effect | logFatal | 19868 | 19893 | Logs one or more messages at the FATAL level. |
+| Effect | logWarning | 19894 | 19918 | Logs one or more messages at the WARNING level. |
+| Effect | logError | 19919 | 19943 | Logs one or more messages at the ERROR level. |
+| Effect | logInfo | 19944 | 19968 | Logs one or more messages at the INFO level. |
+| Effect | logDebug | 19969 | 19997 | Logs one or more messages at the DEBUG level. |
+| Effect | logTrace | 19998 | 20026 | Logs one or more messages at the TRACE level. |
+| Effect | withLogger | 20027 | 20120 | Adds a logger to the set of loggers which will output logs for this effect. |
+| Effect | withSupervisor | 20121 | 20166 | Runs an effect in a new child fiber whose context adds `supervisor` to the Supervisor in place, and joins it. |
+| Effect | annotateLogs | 20167 | 20352 | Adds an annotation to each log line in this effect. |
+| Effect | annotateLogsScoped | 20353 | 20476 | Adds log annotations to the current scope. |
+| Effect | withLogSpan | 20477 | 20588 | Adds a span to each log line in this effect. |
+| Effect | track | 20589 | 20829 | Updates a metric after each effect execution, optionally mapping its `Exit` to the metric's input. |
+| Effect | trackSuccesses | 20830 | 21065 | Updates the provided `Metric` every time the wrapped `Effect` succeeds with a value. |
+| Effect | trackErrors | 21066 | 21311 | Updates the provided `Metric` every time the wrapped `Effect` fails with an |
+| Effect | trackDefects | 21312 | 21562 | Updates the provided `Metric` every time the wrapped `Effect` fails with an |
+| Effect | trackDuration | 21563 | 21793 | Updates the provided `Metric` with the `Duration` of time (in nanoseconds) that the wrapped `Effect` took to complete. |
+| Effect | TransactionRetryReason | 21794 | 21807 | Why the current transaction attempt started after a previous attempt did not commit. |
+| Effect | TransactionMeta | 21808 | 21845 | Journal and attempt metadata for an Effect transaction. |
+| Effect | Transaction | 21846 | 21876 | Service that holds the current transaction state. |
+| Effect | tx | 21877 | 21924 | Defines a transaction boundary. |
+| Effect | txRetry | 21925 | 21962 | Retries the current transaction by signaling that it must be retried. |
+| Effect | Effectify | 21963 | 22186 | Type helpers for converting callback-based functions into `Effect` functions. |
+| Effect | effectify | 22187 | 22403 | Converts an error-first callback API into a function that returns an `Effect`. |
+| Effect | satisfiesSuccessType | 22404 | 22434 | Ensures that an effect's success type extends a given type `A`. |
+| Effect | satisfiesErrorType | 22435 | 22467 | Ensures that an effect's error type extends a given type `E`. |
+| Effect | satisfiesServicesType | 22468 | 22497 | Ensures that an effect's requirements type extends a given type `R`. |
+| Effect | mapEager | 22498 | 22600 | Applies `map` eagerly when an effect is already resolved. |
+| Effect | mapErrorEager | 22601 | 22742 | Applies `mapError` eagerly when an effect is already resolved. |
+| Effect | mapBothEager | 22743 | 22887 | Applies `mapBoth` eagerly when an effect is already resolved. |
+| Effect | flatMapEager | 22888 | 23002 | Applies `flatMap` eagerly when an effect is already resolved. |
+| Effect | catchEager | 23003 | 23183 | Applies `catch` eagerly when an effect is already resolved. |
+| Effect | fnUntracedEager | 23184 | 23214 | Creates untraced function effects with eager evaluation optimization. |
 | Effectable | Prototype | 12 | 61 | Create a low-level `Effect` prototype. |
 | Effectable | Mixin | 62 | 109 | Returns a subclass of the provided class that inserts the Effect prototype into the inheritance chain. |
 | Equal | symbol | 15 | 54 | Defines the unique string identifier for the `Equal` interface. |
@@ -1369,19 +1372,37 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | Exit | getSuccess | 1201 | 1229 | Returns the success value of an Exit as an Option. |
 | Exit | getCause | 1230 | 1258 | Returns the Cause of a failed Exit as an Option. |
 | Exit | findErrorOption | 1259 | 1295 | Returns the first typed error from a failed Exit as an Option. |
-| Fiber | Fiber | 29 | 91 | A runtime fiber is a lightweight thread that executes Effects. |
-| Fiber | Fiber | 92 | 186 | The Fiber namespace contains utility types and functions for working with fibers. |
-| Fiber | await | 187 | 227 | Waits for a fiber to complete and returns its exit value. |
-| Fiber | awaitAll | 228 | 269 | Waits for all fibers in the provided iterable to complete and returns an array of their exit values. |
-| Fiber | join | 270 | 310 | Joins a fiber, blocking until it completes. |
-| Fiber | joinAll | 311 | 340 | Waits for all fibers to succeed and returns their values in input order. |
-| Fiber | interrupt | 341 | 381 | Interrupts a fiber, causing it to stop executing and clean up any acquired resources. |
-| Fiber | interruptAs | 382 | 532 | Interrupts a fiber with a specific fiber ID as the interruptor. |
-| Fiber | interruptAll | 533 | 573 | Interrupts all fibers in the provided iterable, causing them to stop executing and clean up any acquired resources. |
-| Fiber | interruptAllAs | 574 | 709 | Interrupts all fibers in the provided iterable using the specified fiber ID as the interrupting fiber. |
-| Fiber | isFiber | 710 | 745 | Checks whether a value is a Fiber. |
-| Fiber | getCurrent | 746 | 778 | Returns the current fiber if called from within a fiber context, otherwise returns `undefined`. |
-| Fiber | runIn | 779 | 852 | Adds a fiber to a `Scope` and returns the same fiber. |
+| Fiber | Fiber | 30 | 92 | A runtime fiber is a lightweight thread that executes Effects. |
+| Fiber | Fiber | 93 | 195 | The Fiber namespace contains utility types and functions for working with fibers. |
+| Fiber | await | 196 | 236 | Waits for a fiber to complete and returns its exit value. |
+| Fiber | awaitAll | 237 | 278 | Waits for all fibers in the provided iterable to complete and returns an array of their exit values. |
+| Fiber | join | 279 | 319 | Joins a fiber, blocking until it completes. |
+| Fiber | joinAll | 320 | 349 | Waits for all fibers to succeed and returns their values in input order. |
+| Fiber | interrupt | 350 | 390 | Interrupts a fiber, causing it to stop executing and clean up any acquired resources. |
+| Fiber | interruptAs | 391 | 541 | Interrupts a fiber with a specific fiber ID as the interruptor. |
+| Fiber | interruptAll | 542 | 582 | Interrupts all fibers in the provided iterable, causing them to stop executing and clean up any acquired resources. |
+| Fiber | interruptAllAs | 583 | 718 | Interrupts all fibers in the provided iterable using the specified fiber ID as the interrupting fiber. |
+| Fiber | isFiber | 719 | 754 | Checks whether a value is a Fiber. |
+| Fiber | getCurrent | 755 | 787 | Returns the current fiber if called from within a fiber context, otherwise returns `undefined`. |
+| Fiber | runIn | 788 | 861 | Adds a fiber to a `Scope` and returns the same fiber. |
+| FiberDiagnostics | FiberDiagnostics | 101 | 111 | A Supervisor that keeps track of the fibers it sees. |
+| FiberDiagnostics | FiberState | 112 | 130 | A live fiber and what it is doing. |
+| FiberDiagnostics | Running | 131 | 142 | A live fiber that is not waiting. |
+| FiberDiagnostics | Blocked | 143 | 161 | A live fiber blocked on a known wait primitive. |
+| FiberDiagnostics | Pending | 162 | 174 | A live fiber waiting for an untracked external operation to settle: I/O, a live timer, a promise. |
+| FiberDiagnostics | Stats | 175 | 196 | Counts of the fibers a {@link FiberDiagnostics} sees. |
+| FiberDiagnostics | UnjoinedDefect | 197 | 208 | The failure cause of a fiber that died with at least one defect while no fiber a {@link FiberDiagnostics} sees was waiting on it. |
+| FiberDiagnostics | isFiberDiagnostics | 209 | 216 | Checks whether a value is a {@link FiberDiagnostics}. |
+| FiberDiagnostics | makeUnsafe | 217 | 229 | Creates a {@link FiberDiagnostics}, to install like any Supervisor. |
+| FiberDiagnostics | make | 230 | 252 | Creates a {@link FiberDiagnostics}, to install like any Supervisor. |
+| FiberDiagnostics | snapshotUnsafe | 253 | 265 | Returns the current live fibers and their states in start order. |
+| FiberDiagnostics | snapshot | 266 | 291 | Reads live fibers and their states in start order when executed. |
+| FiberDiagnostics | statsUnsafe | 292 | 299 | Returns the current fiber and lifecycle event counts. |
+| FiberDiagnostics | stats | 300 | 307 | Reads fiber and lifecycle event counts when executed. |
+| FiberDiagnostics | unjoinedDefectsUnsafe | 308 | 363 | Returns up to 100 recent causes from fibers that ended with defects while no observed fiber was waiting on them. |
+| FiberDiagnostics | unjoinedDefects | 364 | 443 | The causes of fibers that died with at least one defect while no fiber it sees was waiting on them. |
+| FiberDiagnostics | settle | 444 | 461 | Gives finishing fibers up to 10 scheduler turns before checking for fibers a region left running. |
+| FiberDiagnostics | watch | 462 | 593 | Calls `onStall` with a {@link snapshot} after at least `quietFor` of real time with live fibers and no observed start, block, unblock or ... |
 | FiberHandle | FiberHandle | 10 | 48 | Scoped handle that manages at most one fiber, interrupts the current fiber when the handle's scope closes, and removes managed fibers fro... |
 | FiberHandle | isFiberHandle | 49 | 72 | Returns `true` if a value is a `FiberHandle` by checking for the `FiberHandle` runtime marker. |
 | FiberHandle | make | 73 | 110 | Creates a scoped `FiberHandle` that can store a single fiber. |
@@ -1430,52 +1451,53 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | FiberSet | size | 679 | 707 | Gets the number of fibers currently in the FiberSet. |
 | FiberSet | join | 708 | 742 | Waits for the `FiberSet` to fail or close. |
 | FiberSet | awaitEmpty | 743 | 773 | Waits until the fiber set is empty. |
-| FileSystem | FileSystem | 11 | 339 | Core interface for file system operations in Effect. |
-| FileSystem | OpenFlag | 340 | 372 | File open flags that determine how a file is opened and what operations are allowed. |
-| FileSystem | FileSystem | 373 | 415 | Service tag for platform file-system operations. |
-| FileSystem | DirectoryEntry | 416 | 429 | A directory entry with its type, independent of any symlink target. |
-| FileSystem | make | 430 | 454 | Creates a FileSystem implementation from a partial implementation. |
-| FileSystem | makeNoop | 455 | 508 | Creates a stub `FileSystem` implementation for tests. |
-| FileSystem | layerNoop | 509 | 543 | Creates a Layer that provides a no-op FileSystem implementation for testing. |
-| FileSystem | FileTypeId | 544 | 560 | Runtime type identifier attached to `FileSystem.File` handles and used by `isFile` to recognize them. |
-| FileSystem | isFile | 561 | 582 | Returns `true` if a value is a `File` handle by checking for the `FileTypeId` marker. |
-| FileSystem | File | 583 | 665 | Interface representing an open file handle. |
-| FileSystem | File | 666 | 784 | Namespace containing types associated with open file handles, including file descriptors, entry kinds, and stat information. |
-| FileSystem | SeekMode | 785 | 805 | Specifies the reference point for seeking within an open file. |
-| FileSystem | WatchOptions | 806 | 824 | Options for watching files or directories. |
-| FileSystem | WatchEvent | 825 | 844 | Represents file system events emitted when watching files or directories. |
-| FileSystem | WatchEvent | 845 | 900 | Namespace containing the concrete event shapes emitted by `FileSystem.watch`. |
-| FileSystem | WatchBackend | 901 | 945 | Service key for file system watch backend implementations. |
+| FileSystem | FileSystem | 12 | 355 | Core interface for file system operations in Effect. |
+| FileSystem | OpenFlag | 356 | 388 | File open flags that determine how a file is opened and what operations are allowed. |
+| FileSystem | FileSystem | 389 | 431 | Service tag for platform file-system operations. |
+| FileSystem | DirectoryEntry | 432 | 445 | A directory entry with its type, independent of any symlink target. |
+| FileSystem | make | 446 | 470 | Creates a FileSystem implementation from a partial implementation. |
+| FileSystem | makeNoop | 471 | 524 | Creates a stub `FileSystem` implementation for tests. |
+| FileSystem | layerNoop | 525 | 559 | Creates a Layer that provides a no-op FileSystem implementation for testing. |
+| FileSystem | FileTypeId | 560 | 576 | Runtime type identifier attached to `FileSystem.File` handles and used by `isFile` to recognize them. |
+| FileSystem | isFile | 577 | 598 | Returns `true` if a value is a `File` handle by checking for the `FileTypeId` marker. |
+| FileSystem | File | 599 | 681 | Interface representing an open file handle. |
+| FileSystem | File | 682 | 800 | Namespace containing types associated with open file handles, including file descriptors, entry kinds, and stat information. |
+| FileSystem | SeekMode | 801 | 821 | Specifies the reference point for seeking within an open file. |
+| FileSystem | WatchOptions | 822 | 840 | Options for watching files or directories. |
+| FileSystem | WatchEvent | 841 | 860 | Represents file system events emitted when watching files or directories. |
+| FileSystem | WatchEvent | 861 | 916 | Namespace containing the concrete event shapes emitted by `FileSystem.watch`. |
+| FileSystem | WatchBackend | 917 | 961 | Service key for file system watch backend implementations. |
 | Filter | Filter | 19 | 45 | Represents a filter function that can transform inputs to outputs or filter them out. |
 | Filter | FilterEffect | 46 | 86 | Represents an effectful filter function that can produce Effects. |
 | Filter | make | 87 | 115 | Creates a Filter from a function that returns either a `pass` or `fail` value. |
 | Filter | makeEffect | 116 | 145 | Creates an effectful Filter from a function that returns an Effect. |
-| Filter | mapFail | 146 | 173 | Transforms the failure value produced by a `Filter`, leaving successful results unchanged. |
-| Filter | try | 174 | 184 | Creates a Filter that tries to apply a function and returns `fail` on error. |
-| Filter | fromPredicate | 185 | 281 | Creates a Filter from a predicate or refinement function. |
-| Filter | fromPredicateOption | 282 | 290 | Creates a `Filter` from a function that returns an `Option`; `Some(value)` passes with `value`, and `None` fails with the original input. |
-| Filter | toPredicate | 291 | 306 | Converts a Filter into a predicate function. |
-| Filter | string | 307 | 323 | A predefined filter that only passes through string values. |
-| Filter | equalsStrict | 324 | 346 | Creates a `Filter` that passes only values strictly equal to the specified value using JavaScript `===` comparison. |
-| Filter | has | 347 | 367 | Creates a `Filter` that passes inputs whose `has(key)` method returns `true` for the specified key. |
-| Filter | instanceOf | 368 | 392 | Creates a filter that only passes instances of the given constructor. |
-| Filter | number | 393 | 409 | A predefined filter that only passes through number values. |
-| Filter | boolean | 410 | 430 | A predefined filter that only passes through boolean values. |
-| Filter | bigint | 431 | 456 | A predefined filter that only passes through `bigint` primitive values. |
-| Filter | symbol | 457 | 464 | A predefined filter that only passes through Symbol values. |
-| Filter | date | 465 | 491 | A predefined filter that only passes through Date objects. |
-| Filter | tagged | 492 | 596 | Creates a filter that checks if an input is tagged with a specific tag. |
-| Filter | reason | 597 | 629 | Creates a filter that extracts a reason from a tagged error. |
-| Filter | equals | 630 | 651 | Creates a filter that only passes values equal to the specified value using structural equality. |
-| Filter | or | 652 | 676 | Combines two filters with logical OR semantics. |
-| Filter | zipWith | 677 | 734 | Combines two filters and applies a function to their results. |
-| Filter | zip | 735 | 810 | Combines two filters into a tuple of their results. |
-| Filter | andLeft | 811 | 871 | Combines two filters but only returns the result of the left filter. |
-| Filter | andRight | 872 | 938 | Combines two filters but only returns the result of the right filter. |
-| Filter | compose | 939 | 1005 | Composes two filters sequentially, feeding the output of the first into the second. |
-| Filter | composePassthrough | 1006 | 1048 | Composes two filters sequentially, passing the successful output of the first filter to the second. |
-| Filter | toOption | 1049 | 1065 | Converts a `Filter` into a function that returns `Some` for passed values and `None` for filtered-out values. |
-| Filter | toResult | 1066 | 1083 | Converts a `Filter` into a function that returns the underlying `Result.Result` for each input. |
+| Filter | map | 146 | 227 | Transforms the passing value produced by a `Filter`, leaving failures unchanged. |
+| Filter | mapFail | 228 | 255 | Transforms the failure value produced by a `Filter`, leaving successful results unchanged. |
+| Filter | try | 256 | 266 | Creates a Filter that tries to apply a function and returns `fail` on error. |
+| Filter | fromPredicate | 267 | 363 | Creates a Filter from a predicate or refinement function. |
+| Filter | fromPredicateOption | 364 | 372 | Creates a `Filter` from a function that returns an `Option`; `Some(value)` passes with `value`, and `None` fails with the original input. |
+| Filter | toPredicate | 373 | 388 | Converts a Filter into a predicate function. |
+| Filter | string | 389 | 405 | A predefined filter that only passes through string values. |
+| Filter | equalsStrict | 406 | 428 | Creates a `Filter` that passes only values strictly equal to the specified value using JavaScript `===` comparison. |
+| Filter | has | 429 | 449 | Creates a `Filter` that passes inputs whose `has(key)` method returns `true` for the specified key. |
+| Filter | instanceOf | 450 | 474 | Creates a filter that only passes instances of the given constructor. |
+| Filter | number | 475 | 491 | A predefined filter that only passes through number values. |
+| Filter | boolean | 492 | 512 | A predefined filter that only passes through boolean values. |
+| Filter | bigint | 513 | 538 | A predefined filter that only passes through `bigint` primitive values. |
+| Filter | symbol | 539 | 546 | A predefined filter that only passes through Symbol values. |
+| Filter | date | 547 | 573 | A predefined filter that only passes through Date objects. |
+| Filter | tagged | 574 | 678 | Creates a filter that checks if an input is tagged with a specific tag. |
+| Filter | reason | 679 | 711 | Creates a filter that extracts a reason from a tagged error. |
+| Filter | equals | 712 | 733 | Creates a filter that only passes values equal to the specified value using structural equality. |
+| Filter | or | 734 | 758 | Combines two filters with logical OR semantics. |
+| Filter | zipWith | 759 | 816 | Combines two filters and applies a function to their results. |
+| Filter | zip | 817 | 892 | Combines two filters into a tuple of their results. |
+| Filter | andLeft | 893 | 953 | Combines two filters but only returns the result of the left filter. |
+| Filter | andRight | 954 | 1020 | Combines two filters but only returns the result of the right filter. |
+| Filter | compose | 1021 | 1087 | Composes two filters sequentially, feeding the output of the first into the second. |
+| Filter | composePassthrough | 1088 | 1130 | Composes two filters sequentially, passing the successful output of the first filter to the second. |
+| Filter | toOption | 1131 | 1147 | Converts a `Filter` into a function that returns `Some` for passed values and `None` for filtered-out values. |
+| Filter | toResult | 1148 | 1165 | Converts a `Filter` into a function that returns the underlying `Result.Result` for each input. |
 | Formatter | Formatter | 1 | 30 | A callable interface representing a function that converts a `Value` into a `Format`, which defaults to `string`. |
 | Formatter | format | 31 | 100 | Converts any JavaScript value into a human-readable string. |
 | Formatter | formatJson | 101 | 163 | Stringifies a value to JSON safely, silently dropping circular references. |
@@ -1677,16 +1699,16 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | HKT | Kind | 147 | 220 | Applies type parameters to a `TypeLambda` to get the concrete type. |
 | Hash | symbol | 1 | 17 | Defines the unique identifier used to identify objects that implement the Hash interface. |
 | Hash | Hash | 18 | 52 | A type that represents an object that can be hashed. |
-| Hash | hash | 53 | 89 | Computes a hash value for any given value. |
-| Hash | random | 90 | 120 | Generates a random hash value for an object and caches it. |
-| Hash | combine | 121 | 217 | Combines two hash values into a single hash value. |
-| Hash | optimize | 218 | 242 | Applies bit manipulation techniques to optimize a hash value. |
-| Hash | isHash | 243 | 276 | Checks whether a value implements the Hash interface. |
-| Hash | number | 277 | 305 | Computes a hash value for a number. |
-| Hash | string | 306 | 335 | Computes a hash value for a string using the djb2 algorithm. |
-| Hash | structureKeys | 336 | 371 | Computes a hash value for an object using only the specified keys. |
-| Hash | structure | 372 | 403 | Computes a structural hash for an object using Effect's object key collection. |
-| Hash | array | 404 | 440 | Computes a hash value for an iterable by hashing all of its elements. |
+| Hash | hash | 53 | 91 | Computes a hash value for any given value. |
+| Hash | random | 92 | 122 | Generates a random hash value for an object and caches it. |
+| Hash | combine | 123 | 219 | Combines two hash values into a single hash value. |
+| Hash | optimize | 220 | 244 | Applies bit manipulation techniques to optimize a hash value. |
+| Hash | isHash | 245 | 278 | Checks whether a value implements the Hash interface. |
+| Hash | number | 279 | 307 | Computes a hash value for a number. |
+| Hash | string | 308 | 337 | Computes a hash value for a string using the djb2 algorithm. |
+| Hash | structureKeys | 338 | 373 | Computes a hash value for an object using only the specified keys. |
+| Hash | structure | 374 | 405 | Computes a structural hash for an object using Effect's object key collection. |
+| Hash | array | 406 | 442 | Computes a hash value for an iterable by hashing all of its elements. |
 | HashMap | HashMap | 20 | 50 | A HashMap is an immutable key-value data structure that provides efficient lookup, insertion, and deletion operations. |
 | HashMap | HashMap | 51 | 201 | The HashMap namespace contains type-level utilities and helper types for working with HashMap instances. |
 | HashMap | isHashMap | 202 | 265 | Checks whether a value is a HashMap. |
@@ -1756,6 +1778,9 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | HashSet | some | 894 | 957 | Checks whether at least one value in the HashSet satisfies the predicate. |
 | HashSet | every | 958 | 1021 | Checks whether all values in the HashSet satisfy the predicate. |
 | HashSet | reduce | 1022 | 1075 | Reduces the HashSet to a single value by iterating through the values and applying an accumulator function. |
+| IgnoreFile | ParseError | 6 | 24 | The error returned by {@link dockerignore} for a pattern that Docker rejects or reads as regular expression syntax. |
+| IgnoreFile | gitignore | 25 | 83 | Parses the contents of a `.gitignore` file into a `PathFilter`. |
+| IgnoreFile | dockerignore | 84 | 141 | Parses the contents of a `.dockerignore` file into a `PathFilter`. |
 | Inspectable | NodeInspectSymbol | 1 | 35 | Defines the symbol used by Node.js for custom object inspection. |
 | Inspectable | NodeInspectSymbol | 36 | 66 | The type of the Node.js inspection symbol used for custom object inspection. |
 | Inspectable | Inspectable | 67 | 116 | Interface for objects that can be inspected and provide custom string representations. |
@@ -1821,32 +1846,36 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | JsonPointer | parseUriFragment | 78 | 113 | Parses a JSON Pointer URI fragment into decoded path tokens. |
 | JsonPointer | formatUriFragment | 114 | 144 | Formats path tokens as a JSON Pointer URI fragment. |
 | JsonSchema | JsonSchema | 1 | 19 | A plain object representing a single JSON Schema node. |
-| JsonSchema | Dialect | 20 | 42 | The set of JSON Schema dialects supported by this module. |
-| JsonSchema | Type | 43 | 54 | The JSON Schema primitive type names. |
-| JsonSchema | Definitions | 55 | 75 | A record of named JSON Schema definitions, keyed by definition name. |
-| JsonSchema | Document | 76 | 121 | A structured container for a single JSON Schema and its associated definitions. |
-| JsonSchema | MultiDocument | 122 | 145 | Like {@link Document}, but carries multiple root schemas that share a single definitions pool. |
-| JsonSchema | META_SCHEMA_URI_DRAFT_04 | 146 | 159 | Represents the `$schema` meta-schema URI for JSON Schema Draft-04. |
-| JsonSchema | META_SCHEMA_URI_DRAFT_07 | 160 | 180 | Represents the `$schema` meta-schema URI for JSON Schema Draft-07. |
-| JsonSchema | META_SCHEMA_URI_DRAFT_2020_12 | 181 | 200 | Represents the `$schema` meta-schema URI for JSON Schema Draft 2020-12. |
-| JsonSchema | fromSchemaDraft07 | 201 | 255 | Parses a raw Draft-07 JSON Schema into a `Document<"draft-2020-12">`. |
-| JsonSchema | fromSchemaDraft2020_12 | 256 | 290 | Parses a raw Draft-2020-12 JSON Schema into a `Document<"draft-2020-12">`. |
-| JsonSchema | fromSchemaOpenApi3_1 | 291 | 335 | Parses a raw OpenAPI 3.1 JSON Schema into a `Document<"draft-2020-12">`. |
-| JsonSchema | fromSchemaOpenApi3_0 | 336 | 386 | Parses a raw OpenAPI 3.0 JSON Schema into a `Document<"draft-2020-12">`. |
-| JsonSchema | toDocumentDraft07 | 387 | 438 | Converts a `Document<"draft-2020-12">` to a `Document<"draft-07">`. |
-| JsonSchema | toDocumentDraft04 | 439 | 485 | Converts a `Document<"draft-2020-12">` to a `Document<"draft-04">`. |
-| JsonSchema | toMultiDocumentOpenApi3_1 | 486 | 539 | Converts a `MultiDocument<"draft-2020-12">` to a `MultiDocument<"openapi-3.1">`. |
+| JsonSchema | FromOpenApiOptions | 20 | 62 | Options for {@link fromSchemaOpenApi3_1} and {@link fromSchemaOpenApi3_0}. |
+| JsonSchema | Dialect | 63 | 85 | The set of JSON Schema dialects supported by this module. |
+| JsonSchema | Type | 86 | 97 | The JSON Schema primitive type names. |
+| JsonSchema | Definitions | 98 | 118 | A record of named JSON Schema definitions, keyed by definition name. |
+| JsonSchema | Document | 119 | 164 | A structured container for a single JSON Schema and its associated definitions. |
+| JsonSchema | MultiDocument | 165 | 188 | Like {@link Document}, but carries multiple root schemas that share a single definitions pool. |
+| JsonSchema | META_SCHEMA_URI_DRAFT_04 | 189 | 202 | Represents the `$schema` meta-schema URI for JSON Schema Draft-04. |
+| JsonSchema | META_SCHEMA_URI_DRAFT_07 | 203 | 223 | Represents the `$schema` meta-schema URI for JSON Schema Draft-07. |
+| JsonSchema | META_SCHEMA_URI_DRAFT_2020_12 | 224 | 243 | Represents the `$schema` meta-schema URI for JSON Schema Draft 2020-12. |
+| JsonSchema | fromSchemaDraft07 | 244 | 298 | Parses a raw Draft-07 JSON Schema into a `Document<"draft-2020-12">`. |
+| JsonSchema | fromSchemaDraft2020_12 | 299 | 333 | Parses a raw Draft-2020-12 JSON Schema into a `Document<"draft-2020-12">`. |
+| JsonSchema | fromSchemaOpenApi3_1 | 334 | 383 | Parses a raw OpenAPI 3.1 JSON Schema into a `Document<"draft-2020-12">`. |
+| JsonSchema | fromSchemaOpenApi3_1 | 384 | 388 |  |
+| JsonSchema | fromSchemaOpenApi3_0 | 389 | 444 | Parses a raw OpenAPI 3.0 JSON Schema into a `Document<"draft-2020-12">`. |
+| JsonSchema | fromSchemaOpenApi3_0 | 445 | 449 |  |
+| JsonSchema | toDocumentDraft07 | 450 | 501 | Converts a `Document<"draft-2020-12">` to a `Document<"draft-07">`. |
+| JsonSchema | toDocumentDraft04 | 502 | 548 | Converts a `Document<"draft-2020-12">` to a `Document<"draft-04">`. |
+| JsonSchema | toMultiDocumentOpenApi3_1 | 549 | 602 | Converts a `MultiDocument<"draft-2020-12">` to a `MultiDocument<"openapi-3.1">`. |
 | Latch | Latch | 12 | 118 | A reusable coordination primitive that lets fibers wait until they are released by the latch. |
 | Latch | makeUnsafe | 119 | 154 | Creates a `Latch` synchronously, outside of `Effect`. |
-| Latch | make | 155 | 189 | Creates a `Latch` inside `Effect`. |
-| Latch | open | 190 | 209 | Opens the latch and releases fibers waiting on it. |
-| Latch | openUnsafe | 210 | 232 | Opens the latch synchronously and releases fibers waiting on it. |
-| Latch | release | 233 | 253 | Releases the fibers currently waiting on a closed latch without opening it. |
-| Latch | await | 254 | 282 | Waits for the latch to be opened. |
-| Latch | close | 283 | 303 | Closes the latch so future `await` and `whenOpen` calls suspend. |
-| Latch | closeUnsafe | 304 | 327 | Closes the latch synchronously so future `await` and `whenOpen` calls suspend. |
-| Latch | whenOpen | 328 | 400 | Waits on the latch, then runs the provided effect. |
-| Latch | isOpen | 401 | 413 | Checks whether the latch is currently open or closed. |
+| Latch | isLatch | 155 | 167 | Checks whether a value is a `Latch`. |
+| Latch | make | 168 | 202 | Creates a `Latch` inside `Effect`. |
+| Latch | open | 203 | 222 | Opens the latch and releases fibers waiting on it. |
+| Latch | openUnsafe | 223 | 245 | Opens the latch synchronously and releases fibers waiting on it. |
+| Latch | release | 246 | 266 | Releases the fibers currently waiting on a closed latch without opening it. |
+| Latch | await | 267 | 295 | Waits for the latch to be opened. |
+| Latch | close | 296 | 316 | Closes the latch so future `await` and `whenOpen` calls suspend. |
+| Latch | closeUnsafe | 317 | 340 | Closes the latch synchronously so future `await` and `whenOpen` calls suspend. |
+| Latch | whenOpen | 341 | 413 | Waits on the latch, then runs the provided effect. |
+| Latch | isOpen | 414 | 426 | Checks whether the latch is currently open or closed. |
 | Layer | Layer | 27 | 50 | A `Layer` describes how to build one or more services for dependency injection. |
 | Layer | LayerUnify | 51 | 68 | Type-level hook that allows `Layer` values to participate in `Unify` inference. |
 | Layer | LayerUnifyIgnore | 69 | 78 | Type-level marker used by `Unify` for `Layer` types that should be ignored during unification. |
@@ -1860,48 +1889,48 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | Layer | fromBuild | 242 | 276 | Constructs a `Layer` from a function that uses a `MemoMap` and `Scope` to build the layer. |
 | Layer | fromBuildMemo | 277 | 311 | Constructs a `Layer` from a function that uses a `MemoMap` and `Scope` to build the layer, with automatic memoization. |
 | Layer | makeMemoMapUnsafe | 312 | 345 | Constructs a `MemoMap` synchronously so it can be used to build additional layers. |
-| Layer | forkMemoMapUnsafe | 346 | 364 | Constructs a child `MemoMap` synchronously, allowing it to reuse layers already memoized in the parent while isolating any new layer allo... |
-| Layer | makeMemoMap | 365 | 398 | Constructs a `MemoMap` effectfully so it can be used to build additional layers. |
-| Layer | forkMemoMap | 399 | 418 | Constructs a child `MemoMap` effectfully, allowing it to reuse layers already memoized in the parent while isolating any new layer alloca... |
-| Layer | CurrentMemoMap | 419 | 440 | Context service for the current `MemoMap` used in layer construction. |
-| Layer | buildWithMemoMap | 441 | 609 | Builds a layer into an `Effect` value, using the specified `MemoMap` to memoize the layer construction. |
-| Layer | build | 610 | 644 | Builds a layer into a scoped value. |
-| Layer | buildWithScope | 645 | 807 | Builds a layer using an explicit scope. |
-| Layer | succeed | 808 | 904 | Constructs a layer that provides a single service from an already available value. |
-| Layer | succeedContext | 905 | 953 | Constructs a layer that provides all services in an already available `Context`. |
-| Layer | empty | 954 | 978 | An empty layer that provides no services, cannot fail, has no requirements, and performs no construction or finalization work. |
-| Layer | sync | 979 | 1087 | Constructs a layer lazily that provides a single service. |
-| Layer | syncContext | 1088 | 1126 | Constructs a layer lazily that provides all services in a `Context`. |
-| Layer | effect | 1127 | 1247 | Constructs a layer from an effect that produces a single service. |
-| Layer | effectContext | 1248 | 1287 | Constructs a layer from an effect that produces all services in a `Context`. |
-| Layer | effectDiscard | 1288 | 1318 | Constructs a layer from an effect, discarding its value and providing no services. |
-| Layer | suspend | 1319 | 1348 | Constructs a layer lazily using the specified factory. |
-| Layer | unwrap | 1349 | 1384 | Unwraps a `Layer` from an `Effect`, flattening the nested structure. |
-| Layer | mergeAll | 1385 | 1434 | Combines all the provided layers concurrently, creating a new layer with merged input, error, and output types. |
-| Layer | merge | 1435 | 1670 | Merges this layer with another layer concurrently, producing a new layer with combined input, error, and output types. |
-| Layer | provide | 1671 | 2081 | Feeds the output services of the dependency layer into the requirements of this layer, returning a layer that only provides the services ... |
-| Layer | provideMerge | 2082 | 2522 | Feeds the output services of the dependency layer into the requirements of this layer, returning a layer that provides both sets of servi... |
-| Layer | flatMap | 2523 | 2754 | Constructs a layer dynamically based on the output of this layer. |
-| Layer | tap | 2755 | 2821 | Performs the specified effect if this layer succeeds. |
-| Layer | tapError | 2822 | 2910 | Performs the specified effect if this layer fails. |
-| Layer | tapCause | 2911 | 3003 | Performs the specified effect when this layer fails with any cause. |
-| Layer | orDie | 3004 | 3051 | Converts layer construction failures into defects, removing them from the layer's error type. |
-| Layer | catch | 3052 | 3072 | Recovers from all typed errors by switching to another layer. |
-| Layer | catchTag | 3073 | 3181 | Recovers from specific tagged errors. |
-| Layer | catchCause | 3182 | 3353 | Recovers from any failure cause by switching to another layer. |
-| Layer | updateService | 3354 | 3414 | Updates a service in the context with a new implementation. |
-| Layer | fresh | 3415 | 3494 | Creates a fresh version of this layer that will not be shared. |
-| Layer | launch | 3495 | 3540 | Builds this layer and keeps it alive until the returned effect is interrupted. |
-| Layer | PartialEffectful | 3541 | 3567 | A utility type for creating partial mocks of services in testing. |
-| Layer | mock | 3568 | 3745 | Creates a mock layer for testing purposes. |
-| Layer | satisfiesSuccessType | 3746 | 3773 | Ensures that a layer's success type extends a given type `ROut`. |
-| Layer | satisfiesErrorType | 3774 | 3800 | Ensures that a layer's error type extends a given type `E`. |
-| Layer | satisfiesServicesType | 3801 | 3828 | Ensures that a layer's requirements type extends a given type `R`. |
-| Layer | SpanOptions | 3829 | 3857 | Represents options that can be used to control the behavior of spans created for layers. |
-| Layer | span | 3858 | 3909 | Constructs a new `Layer` which creates a span and registers it as the current parent span. |
-| Layer | parentSpan | 3910 | 3953 | Constructs a layer that provides an existing span as the current parent span. |
-| Layer | withSpan | 3954 | 4140 | Wraps a `Layer` with a new tracing span, making all operations in the layer constructor part of the named trace span. |
-| Layer | withParentSpan | 4141 | 4346 | Wraps a layer so spans created during its construction use the supplied span as their parent. |
+| Layer | forkMemoMapUnsafe | 346 | 372 | Constructs a child `MemoMap` synchronously, allowing it to reuse layers already memoized in the parent while isolating any new layer allo... |
+| Layer | makeMemoMap | 373 | 406 | Constructs a `MemoMap` effectfully so it can be used to build additional layers. |
+| Layer | forkMemoMap | 407 | 434 | Constructs a child `MemoMap` effectfully, allowing it to reuse layers already memoized in the parent while isolating any new layer alloca... |
+| Layer | CurrentMemoMap | 435 | 458 | Context service for the current `MemoMap` used in layer construction. |
+| Layer | buildWithMemoMap | 459 | 627 | Builds a layer into an `Effect` value, using the specified `MemoMap` to memoize the layer construction. |
+| Layer | build | 628 | 662 | Builds a layer into a scoped value. |
+| Layer | buildWithScope | 663 | 825 | Builds a layer using an explicit scope. |
+| Layer | succeed | 826 | 922 | Constructs a layer that provides a single service from an already available value. |
+| Layer | succeedContext | 923 | 971 | Constructs a layer that provides all services in an already available `Context`. |
+| Layer | empty | 972 | 996 | An empty layer that provides no services, cannot fail, has no requirements, and performs no construction or finalization work. |
+| Layer | sync | 997 | 1105 | Constructs a layer lazily that provides a single service. |
+| Layer | syncContext | 1106 | 1144 | Constructs a layer lazily that provides all services in a `Context`. |
+| Layer | effect | 1145 | 1265 | Constructs a layer from an effect that produces a single service. |
+| Layer | effectContext | 1266 | 1305 | Constructs a layer from an effect that produces all services in a `Context`. |
+| Layer | effectDiscard | 1306 | 1336 | Constructs a layer from an effect, discarding its value and providing no services. |
+| Layer | suspend | 1337 | 1366 | Constructs a layer lazily using the specified factory. |
+| Layer | unwrap | 1367 | 1402 | Unwraps a `Layer` from an `Effect`, flattening the nested structure. |
+| Layer | mergeAll | 1403 | 1452 | Combines all the provided layers concurrently, creating a new layer with merged input, error, and output types. |
+| Layer | merge | 1453 | 1688 | Merges this layer with another layer concurrently, producing a new layer with combined input, error, and output types. |
+| Layer | provide | 1689 | 2099 | Feeds the output services of the dependency layer into the requirements of this layer, returning a layer that only provides the services ... |
+| Layer | provideMerge | 2100 | 2540 | Feeds the output services of the dependency layer into the requirements of this layer, returning a layer that provides both sets of servi... |
+| Layer | flatMap | 2541 | 2772 | Constructs a layer dynamically based on the output of this layer. |
+| Layer | tap | 2773 | 2839 | Performs the specified effect if this layer succeeds. |
+| Layer | tapError | 2840 | 2928 | Performs the specified effect if this layer fails. |
+| Layer | tapCause | 2929 | 3021 | Performs the specified effect when this layer fails with any cause. |
+| Layer | orDie | 3022 | 3069 | Converts layer construction failures into defects, removing them from the layer's error type. |
+| Layer | catch | 3070 | 3090 | Recovers from all typed errors by switching to another layer. |
+| Layer | catchTag | 3091 | 3199 | Recovers from specific tagged errors. |
+| Layer | catchCause | 3200 | 3371 | Recovers from any failure cause by switching to another layer. |
+| Layer | updateService | 3372 | 3432 | Updates a service in the context with a new implementation. |
+| Layer | fresh | 3433 | 3512 | Creates a fresh version of this layer that will not be shared. |
+| Layer | launch | 3513 | 3558 | Builds this layer and keeps it alive until the returned effect is interrupted. |
+| Layer | PartialEffectful | 3559 | 3585 | A utility type for creating partial mocks of services in testing. |
+| Layer | mock | 3586 | 3763 | Creates a mock layer for testing purposes. |
+| Layer | satisfiesSuccessType | 3764 | 3791 | Ensures that a layer's success type extends a given type `ROut`. |
+| Layer | satisfiesErrorType | 3792 | 3818 | Ensures that a layer's error type extends a given type `E`. |
+| Layer | satisfiesServicesType | 3819 | 3846 | Ensures that a layer's requirements type extends a given type `R`. |
+| Layer | SpanOptions | 3847 | 3875 | Represents options that can be used to control the behavior of spans created for layers. |
+| Layer | span | 3876 | 3927 | Constructs a new `Layer` which creates a span and registers it as the current parent span. |
+| Layer | parentSpan | 3928 | 3971 | Constructs a layer that provides an existing span as the current parent span. |
+| Layer | withSpan | 3972 | 4158 | Wraps a `Layer` with a new tracing span, making all operations in the layer constructor part of the named trace span. |
+| Layer | withParentSpan | 4159 | 4364 | Wraps a layer so spans created during its construction use the supplied span as their parent. |
 | LayerMap | LayerMap | 23 | 104 | A scoped, keyed map of layer-built service contexts. |
 | LayerMap | make | 105 | 155 | Creates a `LayerMap` that dynamically provides resources based on a key. |
 | LayerMap | fromRecord | 156 | 219 | Creates a `LayerMap` from a record of predefined layers. |
@@ -1952,55 +1981,56 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | ManagedRuntime | ManagedRuntime | 45 | 81 | Type helpers associated with `ManagedRuntime`. |
 | ManagedRuntime | ManagedRuntime | 82 | 214 | A runtime built from a layer that can execute effects requiring that layer's services. |
 | ManagedRuntime | make | 215 | 280 | Creates a `ManagedRuntime` from a layer. |
-| Match | ValueFlavor | 30 | 37 | Marker used by `Matcher` to distinguish matchers created with `Match.value`. |
-| Match | Matcher | 38 | 75 | Union type for matchers created by `Match.type` and `Match.value`. |
-| Match | TypeMatcher | 76 | 119 | Represents a pattern matcher that operates on types rather than specific values. |
-| Match | ValueMatcher | 120 | 163 | Represents a pattern matcher that operates on a specific provided value. |
-| Match | Case | 164 | 185 | Represents a single pattern matching case. |
-| Match | When | 186 | 219 | Represents a positive pattern matching case. |
-| Match | Not | 220 | 253 | Represents a negative pattern matching case. |
-| Match | type | 254 | 297 | Creates a matcher for a specific type. |
-| Match | fn | 298 | 324 | Creates a reusable matcher from a function that selects the value to match. |
-| Match | value | 325 | 369 | Creates a matcher from a specific value. |
-| Match | valueTags | 370 | 467 | Creates a match function for a specific value with discriminated union handling. |
-| Match | typeTags | 468 | 615 | Creates a type-safe match function for discriminated unions based on `_tag` field. |
-| Match | withReturnType | 616 | 658 | Ensures that all branches of a matcher return a specific type. |
-| Match | when | 659 | 711 | Defines a condition for matching values. |
-| Match | whenOr | 712 | 757 | Matches one of multiple patterns in a single condition. |
-| Match | whenAnd | 758 | 800 | Matches a value that satisfies all provided patterns. |
-| Match | discriminator | 801 | 843 | Matches values based on a specified discriminant field. |
-| Match | discriminatorStartsWith | 844 | 881 | Matches values where a specified field starts with a given prefix. |
-| Match | discriminators | 882 | 932 | Matches values based on a field that serves as a discriminator, mapping each possible value to a corresponding handler. |
-| Match | discriminatorsExhaustive | 933 | 978 | Matches values by a discriminator field and requires every possible case to be handled. |
-| Match | tag | 979 | 1022 | Matches discriminated union members by their `_tag` field. |
-| Match | tagStartsWith | 1023 | 1054 | Matches values where the `_tag` field starts with a given prefix. |
-| Match | tags | 1055 | 1094 | Matches values based on their `_tag` field, mapping each tag to a corresponding handler. |
-| Match | tagsExhaustive | 1095 | 1134 | Matches values based on their `_tag` field and requires handling of all possible cases. |
-| Match | literals | 1135 | 1172 | Matches string and number literal values, mapping each literal to a corresponding handler. |
-| Match | literalsExhaustive | 1173 | 1210 | Matches string and number literal values and requires handling of all remaining cases. |
-| Match | not | 1211 | 1251 | Creates a pattern that excludes a specific value while allowing all others. |
-| Match | nonEmptyString | 1252 | 1288 | Matches non-empty strings. |
-| Match | is | 1289 | 1329 | Matches a specific set of literal values (e.g., `Match.is("a", 42, true)`). |
-| Match | string | 1330 | 1359 | Matches values of type `string`. |
-| Match | number | 1360 | 1400 | Matches values of type `number`. |
-| Match | any | 1401 | 1449 | Matches any value without restrictions. |
-| Match | defined | 1450 | 1492 | Matches any defined (non-null and non-undefined) value. |
-| Match | boolean | 1493 | 1533 | Matches values of type `boolean`. |
-| Match | undefined | 1534 | 1555 | Matches the value `undefined`. |
-| Match | null | 1556 | 1577 | Matches the value `null`. |
-| Match | bigint | 1578 | 1618 | Matches values of type `bigint`. |
-| Match | symbol | 1619 | 1656 | Matches values of type `symbol`. |
-| Match | date | 1657 | 1698 | Matches values that are instances of `Date`. |
-| Match | record | 1699 | 1745 | Matches non-null objects other than arrays. |
-| Match | instanceOf | 1746 | 1804 | Matches instances of a given class. |
-| Match | instanceOfUnsafe | 1805 | 1847 | Checks whether a value is an instance of a constructor without type-safe narrowing. |
-| Match | orElse | 1848 | 1888 | Provides a fallback value when no patterns match. |
-| Match | orElseAbsurd | 1889 | 1933 | Returns a matcher that throws an error if no pattern matches. |
-| Match | result | 1934 | 1972 | Wraps the match result in a `Result`, distinguishing matched and unmatched cases. |
-| Match | option | 1973 | 2017 | Wraps the match result in an `Option`, representing an optional match. |
-| Match | exhaustive | 2018 | 2052 | Completes a matcher that handles every remaining input case. |
-| Match | SafeRefinement | 2053 | 2089 | A safe refinement that narrows types without runtime errors. |
-| Match | Types | 2090 | 2557 | A namespace containing utility types for Match operations. |
+| Match | ValueFlavor | 48 | 55 | Marker used by `Matcher` to distinguish matchers created with `Match.value`. |
+| Match | Matcher | 56 | 93 | Union type for matchers created by `Match.type` and `Match.value`. |
+| Match | TypeMatcher | 94 | 137 | Represents a pattern matcher that operates on types rather than specific values. |
+| Match | ValueMatcher | 138 | 181 | Represents a pattern matcher that operates on a specific provided value. |
+| Match | Case | 182 | 203 | Represents a single pattern matching case. |
+| Match | When | 204 | 237 | Represents a positive pattern matching case. |
+| Match | Not | 238 | 271 | Represents a negative pattern matching case. |
+| Match | type | 272 | 315 | Creates a matcher for a specific type. |
+| Match | fn | 316 | 342 | Creates a reusable matcher from a function that selects the value to match. |
+| Match | value | 343 | 387 | Creates a matcher from a specific value. |
+| Match | valueTags | 388 | 485 | Creates a match function for a specific value with discriminated union handling. |
+| Match | typeTags | 486 | 633 | Creates a type-safe match function for discriminated unions based on `_tag` field. |
+| Match | withReturnType | 634 | 676 | Ensures that all branches of a matcher return a specific type. |
+| Match | when | 677 | 729 | Defines a condition for matching values. |
+| Match | whenOr | 730 | 775 | Matches one of multiple patterns in a single condition. |
+| Match | whenAnd | 776 | 818 | Matches a value that satisfies all provided patterns. |
+| Match | whenFilter | 819 | 866 | Defines a case that extracts a value with a `Filter`. |
+| Match | discriminator | 867 | 909 | Matches values based on a specified discriminant field. |
+| Match | discriminatorStartsWith | 910 | 947 | Matches values where a specified field starts with a given prefix. |
+| Match | discriminators | 948 | 998 | Matches values based on a field that serves as a discriminator, mapping each possible value to a corresponding handler. |
+| Match | discriminatorsExhaustive | 999 | 1044 | Matches values by a discriminator field and requires every possible case to be handled. |
+| Match | tag | 1045 | 1088 | Matches discriminated union members by their `_tag` field. |
+| Match | tagStartsWith | 1089 | 1120 | Matches values where the `_tag` field starts with a given prefix. |
+| Match | tags | 1121 | 1160 | Matches values based on their `_tag` field, mapping each tag to a corresponding handler. |
+| Match | tagsExhaustive | 1161 | 1200 | Matches values based on their `_tag` field and requires handling of all possible cases. |
+| Match | literals | 1201 | 1238 | Matches string and number literal values, mapping each literal to a corresponding handler. |
+| Match | literalsExhaustive | 1239 | 1276 | Matches string and number literal values and requires handling of all remaining cases. |
+| Match | not | 1277 | 1317 | Creates a pattern that excludes a specific value while allowing all others. |
+| Match | nonEmptyString | 1318 | 1354 | Matches non-empty strings. |
+| Match | is | 1355 | 1395 | Matches a specific set of literal values (e.g., `Match.is("a", 42, true)`). |
+| Match | string | 1396 | 1425 | Matches values of type `string`. |
+| Match | number | 1426 | 1466 | Matches values of type `number`. |
+| Match | any | 1467 | 1515 | Matches any value without restrictions. |
+| Match | defined | 1516 | 1558 | Matches any defined (non-null and non-undefined) value. |
+| Match | boolean | 1559 | 1599 | Matches values of type `boolean`. |
+| Match | undefined | 1600 | 1621 | Matches the value `undefined`. |
+| Match | null | 1622 | 1643 | Matches the value `null`. |
+| Match | bigint | 1644 | 1684 | Matches values of type `bigint`. |
+| Match | symbol | 1685 | 1722 | Matches values of type `symbol`. |
+| Match | date | 1723 | 1764 | Matches values that are instances of `Date`. |
+| Match | record | 1765 | 1811 | Matches non-null objects other than arrays. |
+| Match | instanceOf | 1812 | 1870 | Matches instances of a given class. |
+| Match | instanceOfUnsafe | 1871 | 1913 | Checks whether a value is an instance of a constructor without type-safe narrowing. |
+| Match | orElse | 1914 | 1954 | Provides a fallback value when no patterns match. |
+| Match | orElseAbsurd | 1955 | 1999 | Returns a matcher that throws an error if no pattern matches. |
+| Match | result | 2000 | 2038 | Wraps the match result in a `Result`, distinguishing matched and unmatched cases. |
+| Match | option | 2039 | 2083 | Wraps the match result in an `Option`, representing an optional match. |
+| Match | exhaustive | 2084 | 2118 | Completes a matcher that handles every remaining input case. |
+| Match | SafeRefinement | 2119 | 2155 | A safe refinement that narrows types without runtime errors. |
+| Match | Types | 2156 | 2623 | A namespace containing utility types for Match operations. |
 | Metric | Metric | 21 | 113 | A `Metric<Input, State>` represents a concurrent metric which accepts update values of type `Input` and are aggregated to a value of type... |
 | Metric | Counter | 114 | 181 | A Counter metric that tracks cumulative values that typically only increase. |
 | Metric | CounterState | 182 | 244 | State interface for Counter metrics containing the current count and increment mode. |
@@ -2276,24 +2306,43 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | Ordering | match | 96 | 188 | Matches an `Ordering` value and returns the branch selected by that ordering. |
 | Ordering | Reducer | 189 | 212 | Reducer for combining `Ordering`s. |
 | PartitionedSemaphore | PartitionedTypeId | 13 | 26 | Runtime type identifier used to mark values that implement `PartitionedSemaphore`. |
-| PartitionedSemaphore | PartitionedTypeId | 27 | 43 | Literal type of the `PartitionedSemaphore` runtime type identifier. |
-| PartitionedSemaphore | PartitionedSemaphore | 44 | 71 | A `PartitionedSemaphore` controls access to a shared permit pool while tracking waiters by partition key. |
-| PartitionedSemaphore | Partitioned | 72 | 90 | Alias interface for a `PartitionedSemaphore` keyed by values of type `K`. |
-| PartitionedSemaphore | makeUnsafe | 91 | 113 | Constructs a `PartitionedSemaphore` synchronously, outside of `Effect`. |
-| PartitionedSemaphore | make | 114 | 140 | Creates a `PartitionedSemaphore` inside an `Effect`. |
-| PartitionedSemaphore | available | 141 | 166 | Gets the current number of available permits. |
-| PartitionedSemaphore | capacity | 167 | 185 | Gets the total capacity. |
-| PartitionedSemaphore | take | 186 | 273 | Returns an effect that acquires the requested number of permits for the given partition key. |
-| PartitionedSemaphore | release | 274 | 346 | Returns an effect that releases permits back to the shared pool and returns the current available permit count. |
-| PartitionedSemaphore | withPermits | 347 | 440 | Runs an effect after acquiring permits for a partition, then releases those permits when the effect exits. |
-| PartitionedSemaphore | withPermit | 441 | 516 | Runs an effect after acquiring one permit for a partition, then releases the permit when the effect exits. |
-| PartitionedSemaphore | withPermitsIfAvailable | 517 | 590 | Runs an effect only when the requested permits can be acquired immediately, returning the result in `Some`. |
+| PartitionedSemaphore | isPartitionedSemaphore | 27 | 39 | Checks whether a value is a `PartitionedSemaphore`. |
+| PartitionedSemaphore | PartitionedTypeId | 40 | 56 | Literal type of the `PartitionedSemaphore` runtime type identifier. |
+| PartitionedSemaphore | PartitionedSemaphore | 57 | 84 | A `PartitionedSemaphore` controls access to a shared permit pool while tracking waiters by partition key. |
+| PartitionedSemaphore | Partitioned | 85 | 103 | Alias interface for a `PartitionedSemaphore` keyed by values of type `K`. |
+| PartitionedSemaphore | makeUnsafe | 104 | 126 | Constructs a `PartitionedSemaphore` synchronously, outside of `Effect`. |
+| PartitionedSemaphore | make | 127 | 153 | Creates a `PartitionedSemaphore` inside an `Effect`. |
+| PartitionedSemaphore | available | 154 | 179 | Gets the current number of available permits. |
+| PartitionedSemaphore | capacity | 180 | 198 | Gets the total capacity. |
+| PartitionedSemaphore | take | 199 | 286 | Returns an effect that acquires the requested number of permits for the given partition key. |
+| PartitionedSemaphore | release | 287 | 359 | Returns an effect that releases permits back to the shared pool and returns the current available permit count. |
+| PartitionedSemaphore | withPermits | 360 | 453 | Runs an effect after acquiring permits for a partition, then releases those permits when the effect exits. |
+| PartitionedSemaphore | withPermit | 454 | 529 | Runs an effect after acquiring one permit for a partition, then releases the permit when the effect exits. |
+| PartitionedSemaphore | withPermitsIfAvailable | 530 | 603 | Runs an effect only when the requested permits can be acquired immediately, returning the result in `Some`. |
 | Path | TypeId | 18 | 33 | Runtime type identifier used to mark implementations of the `Path` service. |
 | Path | Path | 34 | 111 | Defines the service interface for platform-specific path manipulation. |
 | Path | Path | 112 | 199 | Namespace containing types associated with the `Path` service. |
 | Path | Path | 200 | 265 | Service tag for accessing the current `Path` implementation. |
 | Path | make | 266 | 287 | Creates a `Path` service from platform path operations. |
 | Path | layer | 288 | 308 | Layer that provides the built-in POSIX `Path` implementation. |
+| PathFilter | PathFilter | 4 | 31 | An ordered list of rules that decides which paths to exclude. |
+| PathFilter | PathMatcher | 32 | 56 | Decides whether a rule matches a path relative to the rule's scope. |
+| PathFilter | ExcludeRule | 57 | 78 | A rule that excludes the paths its matcher accepts. |
+| PathFilter | IncludeRule | 79 | 100 | A rule that includes the paths its matcher accepts, overriding earlier rules. |
+| PathFilter | Rule | 101 | 108 | An exclusion or inclusion rule of a {@link PathFilter}. |
+| PathFilter | Match | 109 | 127 | The result of evaluating a path: `None` when no rule decides it, otherwise the deciding `rule` as it was passed in. |
+| PathFilter | isPathFilter | 128 | 135 | Checks whether a value is a {@link PathFilter}. |
+| PathFilter | Input | 136 | 151 | Values accepted wherever a filter is expected: a filter, a pattern, or a list of patterns and rules. |
+| PathFilter | make | 152 | 177 | Creates a filter from rules, with later rules taking precedence. |
+| PathFilter | empty | 178 | 185 | A filter without rules, which keeps every path. |
+| PathFilter | fromInput | 186 | 219 | Converts an {@link Input} into a `PathFilter`. |
+| PathFilter | select | 220 | 263 | Creates a filter that keeps only the paths its rules include. |
+| PathFilter | exclude | 264 | 390 | Creates a rule that excludes the paths matching a pattern. |
+| PathFilter | include | 391 | 466 | Creates a rule that includes the paths matching a pattern, overriding earlier rules. |
+| PathFilter | concat | 467 | 569 | Combines the rules of two filters, with the rules of `that` taking precedence. |
+| PathFilter | restrict | 570 | 657 | Keeps the paths that `self` keeps and `by` does not exclude. |
+| PathFilter | match | 658 | 784 | Evaluates a `/`-separated path relative to the root and returns the rule that decides it. |
+| PathFilter | excludes | 785 | 880 | Tests whether a filter excludes a `/`-separated path relative to the root. |
 | Pipeable | Pipeable | 14 | 68 | Interface for values that support method-style `pipe` composition. |
 | Pipeable | pipeArguments | 69 | 108 | Applies a `pipe` method's variadic arguments to an initial value from left to right. |
 | Pipeable | Prototype | 109 | 121 | Reusable prototype that implements `Pipeable.pipe`. |
@@ -2309,19 +2358,19 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | PlatformError | badArgument | 210 | 229 | Creates a `PlatformError` whose reason is a `BadArgument`. |
 | Pool | Pool | 8 | 32 | A `Pool<A, E>` is a pool of items of type `A`, each of which may be associated with the acquisition and release of resources. |
 | Pool | Config | 33 | 62 | Normalized configuration used by a `Pool`. |
-| Pool | Stats | 63 | 84 | A point-in-time count of a pool's items and waiting borrowers. |
-| Pool | State | 85 | 118 | Mutable runtime state maintained by a `Pool`. |
-| Pool | PoolItem | 119 | 152 | Internal record for a value managed by a `Pool`. |
-| Pool | Strategy | 153 | 178 | Strategy used by a `Pool` to manage background resizing and item reclamation. |
-| Pool | isPool | 179 | 195 | Returns `true` if the specified value is a `Pool`, `false` otherwise. |
-| Pool | make | 196 | 230 | Makes a new pool of the specified fixed size. |
-| Pool | makeWithTTL | 231 | 302 | Creates a scoped pool with minimum and maximum sizes and a time-to-live policy for shrinking unused excess items. |
-| Pool | makeWithStrategy | 303 | 331 | Creates a scoped pool using a custom resizing and reclamation strategy. |
-| Pool | get | 332 | 355 | Retrieves an item from the pool in a scoped effect. |
-| Pool | use | 356 | 446 | Borrows an item while an effect runs and returns it when the effect exits. |
-| Pool | invalidate | 447 | 510 | Invalidates the specified item so the pool can remove it and reallocate the item, lazily if needed. |
-| Pool | reserve | 511 | 550 | Reserves a leased item for exclusive use until the scope closes. |
-| Pool | stats | 551 | 581 | Returns a snapshot of how many items are idle or in use and how many borrowers are waiting. |
+| Pool | Stats | 63 | 87 | A point-in-time count of a pool's items and waiting borrowers. |
+| Pool | State | 88 | 121 | Mutable runtime state maintained by a `Pool`. |
+| Pool | PoolItem | 122 | 155 | Internal record for a value managed by a `Pool`. |
+| Pool | Strategy | 156 | 181 | Strategy used by a `Pool` to manage background resizing and item reclamation. |
+| Pool | isPool | 182 | 198 | Returns `true` if the specified value is a `Pool`, `false` otherwise. |
+| Pool | make | 199 | 233 | Makes a new pool of the specified fixed size. |
+| Pool | makeWithTTL | 234 | 305 | Creates a scoped pool with minimum and maximum sizes and a time-to-live policy for shrinking unused excess items. |
+| Pool | makeWithStrategy | 306 | 334 | Creates a scoped pool using a custom resizing and reclamation strategy. |
+| Pool | get | 335 | 358 | Retrieves an item from the pool in a scoped effect. |
+| Pool | use | 359 | 449 | Borrows an item while an effect runs and returns it when the effect exits. |
+| Pool | invalidate | 450 | 513 | Invalidates the specified item so the pool can remove it and reallocate the item, lazily if needed. |
+| Pool | reserve | 514 | 553 | Reserves a leased item for exclusive use until the scope closes. |
+| Pool | stats | 554 | 591 | Returns a snapshot of how many items are idle, in use, or being acquired and how many borrowers are waiting. |
 | Predicate | Predicate | 3 | 36 | A function that decides whether a value of type `A` satisfies a condition. |
 | Predicate | PredicateTypeLambda | 37 | 69 | Type-level lambda for higher-kinded usage of {@link Predicate}. |
 | Predicate | Refinement | 70 | 106 | A predicate that also narrows the input type when it returns `true`. |
@@ -2339,80 +2388,81 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | Predicate | isBigInt | 777 | 806 | Checks whether a value is a `bigint`. |
 | Predicate | isSymbol | 807 | 836 | Checks whether a value is a `symbol`. |
 | Predicate | isPropertyKey | 837 | 869 | Checks whether a value is a valid `PropertyKey` (string, number, or symbol). |
-| Predicate | isFunction | 870 | 899 | Checks whether a value is a `function`. |
-| Predicate | isUndefined | 900 | 928 | Checks whether a value is `undefined`. |
-| Predicate | isNotUndefined | 929 | 956 | Checks whether a value is not `undefined`. |
-| Predicate | isNull | 957 | 984 | Checks whether a value is `null`. |
-| Predicate | isNotNull | 985 | 1012 | Checks whether a value is not `null`. |
-| Predicate | isNullish | 1013 | 1040 | Checks whether a value is `null` or `undefined`. |
-| Predicate | isNotNullish | 1041 | 1069 | Checks whether a value is not `null` and not `undefined`. |
-| Predicate | isNever | 1070 | 1090 | Type guard that always returns `false`. |
-| Predicate | isUnknown | 1091 | 1111 | Type guard that always returns `true`. |
-| Predicate | isObjectOrArray | 1112 | 1140 | Checks whether a value is an object or an array (non-null object). |
-| Predicate | isObject | 1141 | 1172 | Checks whether a value is a non-null object value that is not an array. |
-| Predicate | isReadonlyObject | 1173 | 1205 | Checks whether a value is a non-null, non-array object and narrows it to a readonly indexable object type. |
-| Predicate | isObjectKeyword | 1206 | 1233 | Checks whether a value is an `object` in the JavaScript sense (objects, arrays, functions). |
-| Predicate | hasProperty | 1234 | 1337 | Checks whether a value has a given property key. |
-| Predicate | isTagged | 1338 | 1426 | Checks whether a value has a `_tag` property equal to the given tag. |
-| Predicate | isError | 1427 | 1453 | Checks whether a value is an `Error`. |
-| Predicate | isUint8Array | 1454 | 1481 | Checks whether a value is a `Uint8Array`. |
-| Predicate | isDate | 1482 | 1508 | Checks whether a value is a `Date`. |
-| Predicate | isIterable | 1509 | 1536 | Checks whether a value is iterable. |
-| Predicate | isPromise | 1537 | 1563 | Checks whether a value is a `Promise`-like object with `then` and `catch`. |
-| Predicate | isPromiseLike | 1564 | 1591 | Checks whether a value is `PromiseLike` (has a `then` method). |
-| Predicate | isRegExp | 1592 | 1618 | Checks whether a value is a `RegExp`. |
-| Predicate | compose | 1619 | 1784 | Composes two predicates or refinements into one. |
-| Predicate | Tuple | 1785 | 1820 | Creates a predicate for tuples by applying predicates to each element. |
-| Predicate | Struct | 1821 | 1862 | Creates a predicate for objects by applying predicates to named properties. |
-| Predicate | not | 1863 | 1891 | Negates a predicate. |
-| Predicate | or | 1892 | 2042 | Creates a predicate that returns `true` if either predicate is `true`. |
-| Predicate | and | 2043 | 2248 | Creates a predicate that returns `true` only if both predicates are `true`. |
-| Predicate | xor | 2249 | 2339 | Creates a predicate that returns `true` if exactly one predicate is `true`. |
-| Predicate | eqv | 2340 | 2424 | Creates a predicate that returns `true` when both predicates agree. |
-| Predicate | implies | 2425 | 2521 | Creates a predicate representing logical implication: if `antecedent`, then `consequent`. |
-| Predicate | nor | 2522 | 2606 | Creates a predicate that returns `true` when neither predicate is `true`. |
-| Predicate | nand | 2607 | 2691 | Creates a predicate that returns `true` unless both predicates are `true`. |
-| Predicate | every | 2692 | 2720 | Creates a predicate that returns `true` if all predicates in the collection return `true`. |
-| Predicate | some | 2721 | 2750 | Creates a predicate that returns `true` if any predicate in the collection returns `true`. |
+| Predicate | isFunction | 870 | 911 | Checks whether a value is a `function`. |
+| Predicate | isUndefined | 912 | 940 | Checks whether a value is `undefined`. |
+| Predicate | isNotUndefined | 941 | 968 | Checks whether a value is not `undefined`. |
+| Predicate | isNull | 969 | 996 | Checks whether a value is `null`. |
+| Predicate | isNotNull | 997 | 1024 | Checks whether a value is not `null`. |
+| Predicate | isNullish | 1025 | 1052 | Checks whether a value is `null` or `undefined`. |
+| Predicate | isNotNullish | 1053 | 1081 | Checks whether a value is not `null` and not `undefined`. |
+| Predicate | isNever | 1082 | 1102 | Type guard that always returns `false`. |
+| Predicate | isUnknown | 1103 | 1123 | Type guard that always returns `true`. |
+| Predicate | isObjectOrArray | 1124 | 1152 | Checks whether a value is an object or an array (non-null object). |
+| Predicate | isObject | 1153 | 1184 | Checks whether a value is a non-null object value that is not an array. |
+| Predicate | isReadonlyObject | 1185 | 1217 | Checks whether a value is a non-null, non-array object and narrows it to a readonly indexable object type. |
+| Predicate | isObjectKeyword | 1218 | 1245 | Checks whether a value is an `object` in the JavaScript sense (objects, arrays, functions). |
+| Predicate | hasProperty | 1246 | 1349 | Checks whether a value has a given property key. |
+| Predicate | isTagged | 1350 | 1438 | Checks whether a value has a `_tag` property equal to the given tag. |
+| Predicate | isError | 1439 | 1465 | Checks whether a value is an `Error`. |
+| Predicate | isUint8Array | 1466 | 1493 | Checks whether a value is a `Uint8Array`. |
+| Predicate | isDate | 1494 | 1520 | Checks whether a value is a `Date`. |
+| Predicate | isIterable | 1521 | 1548 | Checks whether a value is iterable. |
+| Predicate | isPromise | 1549 | 1575 | Checks whether a value is a `Promise`-like object with `then` and `catch`. |
+| Predicate | isPromiseLike | 1576 | 1603 | Checks whether a value is `PromiseLike` (has a `then` method). |
+| Predicate | isRegExp | 1604 | 1630 | Checks whether a value is a `RegExp`. |
+| Predicate | compose | 1631 | 1796 | Composes two predicates or refinements into one. |
+| Predicate | Tuple | 1797 | 1832 | Creates a predicate for tuples by applying predicates to each element. |
+| Predicate | Struct | 1833 | 1874 | Creates a predicate for objects by applying predicates to named properties. |
+| Predicate | not | 1875 | 1903 | Negates a predicate. |
+| Predicate | or | 1904 | 2054 | Creates a predicate that returns `true` if either predicate is `true`. |
+| Predicate | and | 2055 | 2260 | Creates a predicate that returns `true` only if both predicates are `true`. |
+| Predicate | xor | 2261 | 2351 | Creates a predicate that returns `true` if exactly one predicate is `true`. |
+| Predicate | eqv | 2352 | 2436 | Creates a predicate that returns `true` when both predicates agree. |
+| Predicate | implies | 2437 | 2533 | Creates a predicate representing logical implication: if `antecedent`, then `consequent`. |
+| Predicate | nor | 2534 | 2618 | Creates a predicate that returns `true` when neither predicate is `true`. |
+| Predicate | nand | 2619 | 2703 | Creates a predicate that returns `true` unless both predicates are `true`. |
+| Predicate | every | 2704 | 2732 | Creates a predicate that returns `true` if all predicates in the collection return `true`. |
+| Predicate | some | 2733 | 2762 | Creates a predicate that returns `true` if any predicate in the collection returns `true`. |
 | PrimaryKey | symbol | 10 | 26 | Defines the unique identifier used to identify objects that implement the `PrimaryKey` interface. |
 | PrimaryKey | PrimaryKey | 27 | 63 | An interface for objects that can provide a string-based primary key. |
 | PrimaryKey | isPrimaryKey | 64 | 86 | Checks whether a value implements the `PrimaryKey` protocol. |
 | PrimaryKey | value | 87 | 123 | Extracts the string value from a `PrimaryKey`. |
 | PubSub | PubSub | 26 | 71 | A `PubSub<A>` is an asynchronous message hub into which publishers can publish messages of type `A` and subscribers can subscribe to take... |
-| PubSub | PubSub | 72 | 175 | Companion namespace containing the low-level building blocks used by `PubSub`, including atomic implementations, backing subscriptions, r... |
-| PubSub | isPubSub | 176 | 202 | Returns `true` if a value is a `PubSub`. |
-| PubSub | Subscription | 203 | 249 | A subscription represents a consumer's connection to a PubSub, allowing them to take messages. |
-| PubSub | make | 250 | 282 | Creates a PubSub with a custom atomic implementation and strategy. |
-| PubSub | bounded | 283 | 328 | Creates a bounded `PubSub` that applies backpressure when it reaches capacity. |
-| PubSub | dropping | 329 | 371 | Creates a bounded `PubSub` with the dropping strategy. |
-| PubSub | sliding | 372 | 413 | Creates a bounded `PubSub` with the sliding strategy. |
-| PubSub | unbounded | 414 | 446 | Creates an unbounded `PubSub`. |
-| PubSub | makeAtomicBounded | 447 | 480 | Creates a bounded atomic PubSub implementation with optional replay buffer. |
-| PubSub | makeAtomicUnbounded | 481 | 504 | Creates an unbounded atomic PubSub implementation with optional replay buffer. |
-| PubSub | capacity | 505 | 527 | Returns the number of elements the queue can hold. |
-| PubSub | size | 528 | 567 | Returns the current number of messages retained by the `PubSub` for active subscribers. |
-| PubSub | sizeUnsafe | 568 | 600 | Returns the current number of messages retained by the `PubSub` for active subscribers synchronously. |
-| PubSub | isFull | 601 | 638 | Returns `true` when the `PubSub` has reached its configured capacity. |
-| PubSub | isEmpty | 639 | 671 | Returns `true` if the `Pubsub` contains zero elements, `false` otherwise. |
-| PubSub | shutdown | 672 | 708 | Shuts down the `PubSub`, interrupting suspended publishers and subscribers and finalizing active subscriptions. |
-| PubSub | end | 709 | 895 | Ends the `PubSub` with a final message. |
-| PubSub | endUnsafe | 896 | 932 | Ends the `PubSub` with a final message synchronously. |
-| PubSub | isShutdown | 933 | 963 | Checks effectfully whether `shutdown` has been called, returning `true` after shutdown and `false` otherwise. |
-| PubSub | isShutdownUnsafe | 964 | 993 | Checks synchronously whether `shutdown` has been called, returning `true` after shutdown and `false` otherwise. |
-| PubSub | awaitShutdown | 994 | 1030 | Waits until the queue is shutdown. |
-| PubSub | publish | 1031 | 1163 | Publishes a message to the `PubSub` as an `Effect`, returning whether the message was accepted. |
-| PubSub | publishUnsafe | 1164 | 1272 | Attempts to publish a message synchronously without applying the PubSub strategy's effectful surplus handling. |
-| PubSub | publishAll | 1273 | 1384 | Publishes all of the specified messages to the `PubSub`, returning whether they were published to the `PubSub`. |
-| PubSub | subscribe | 1385 | 1437 | Subscribes to receive messages from the `PubSub`. |
-| PubSub | take | 1438 | 1470 | Takes a single message from the subscription. |
-| PubSub | takeAll | 1471 | 1500 | Takes all available messages from the subscription, suspending if no items are available. |
-| PubSub | takeUpTo | 1501 | 1615 | Takes up to the specified number of messages from the subscription without suspending. |
-| PubSub | takeBetween | 1616 | 1721 | Takes between the specified minimum and maximum number of messages from the subscription. |
-| PubSub | remaining | 1722 | 1769 | Returns the number of messages currently available in the subscription as an `Effect`. |
-| PubSub | remainingUnsafe | 1770 | 1800 | Synchronously returns the number of messages currently available in the subscription, or `Option.none()` when it is shut down. |
-| PubSub | BackPressureStrategy | 1801 | 1836 | Represents the back-pressure strategy for bounded `PubSub` values. |
-| PubSub | DroppingStrategy | 1837 | 1892 | Represents the dropping strategy for bounded `PubSub` values. |
-| PubSub | SlidingStrategy | 1893 | 1951 | Represents the sliding strategy for bounded `PubSub` values. |
+| PubSub | PubSub | 72 | 179 | Companion namespace containing the low-level building blocks used by `PubSub`, including atomic implementations, backing subscriptions, r... |
+| PubSub | isPubSub | 180 | 206 | Returns `true` if a value is a `PubSub`. |
+| PubSub | isSubscription | 207 | 219 | Checks whether a value is a `Subscription`. |
+| PubSub | Subscription | 220 | 266 | A subscription represents a consumer's connection to a PubSub, allowing them to take messages. |
+| PubSub | make | 267 | 299 | Creates a PubSub with a custom atomic implementation and strategy. |
+| PubSub | bounded | 300 | 345 | Creates a bounded `PubSub` that applies backpressure when it reaches capacity. |
+| PubSub | dropping | 346 | 388 | Creates a bounded `PubSub` with the dropping strategy. |
+| PubSub | sliding | 389 | 430 | Creates a bounded `PubSub` with the sliding strategy. |
+| PubSub | unbounded | 431 | 463 | Creates an unbounded `PubSub`. |
+| PubSub | makeAtomicBounded | 464 | 497 | Creates a bounded atomic PubSub implementation with optional replay buffer. |
+| PubSub | makeAtomicUnbounded | 498 | 521 | Creates an unbounded atomic PubSub implementation with optional replay buffer. |
+| PubSub | capacity | 522 | 544 | Returns the number of elements the queue can hold. |
+| PubSub | size | 545 | 584 | Returns the current number of messages retained by the `PubSub` for active subscribers. |
+| PubSub | sizeUnsafe | 585 | 617 | Returns the current number of messages retained by the `PubSub` for active subscribers synchronously. |
+| PubSub | isFull | 618 | 655 | Returns `true` when the `PubSub` has reached its configured capacity. |
+| PubSub | isEmpty | 656 | 688 | Returns `true` if the `Pubsub` contains zero elements, `false` otherwise. |
+| PubSub | shutdown | 689 | 725 | Shuts down the `PubSub`, interrupting suspended publishers and subscribers and finalizing active subscriptions. |
+| PubSub | end | 726 | 912 | Ends the `PubSub` with a final message. |
+| PubSub | endUnsafe | 913 | 949 | Ends the `PubSub` with a final message synchronously. |
+| PubSub | isShutdown | 950 | 980 | Checks effectfully whether `shutdown` has been called, returning `true` after shutdown and `false` otherwise. |
+| PubSub | isShutdownUnsafe | 981 | 1010 | Checks synchronously whether `shutdown` has been called, returning `true` after shutdown and `false` otherwise. |
+| PubSub | awaitShutdown | 1011 | 1047 | Waits until the queue is shutdown. |
+| PubSub | publish | 1048 | 1180 | Publishes a message to the `PubSub` as an `Effect`, returning whether the message was accepted. |
+| PubSub | publishUnsafe | 1181 | 1289 | Attempts to publish a message synchronously without applying the PubSub strategy's effectful surplus handling. |
+| PubSub | publishAll | 1290 | 1401 | Publishes all of the specified messages to the `PubSub`, returning whether they were published to the `PubSub`. |
+| PubSub | subscribe | 1402 | 1454 | Subscribes to receive messages from the `PubSub`. |
+| PubSub | take | 1455 | 1487 | Takes a single message from the subscription. |
+| PubSub | takeAll | 1488 | 1517 | Takes all available messages from the subscription, suspending if no items are available. |
+| PubSub | takeUpTo | 1518 | 1632 | Takes up to the specified number of messages from the subscription without suspending. |
+| PubSub | takeBetween | 1633 | 1738 | Takes between the specified minimum and maximum number of messages from the subscription. |
+| PubSub | remaining | 1739 | 1786 | Returns the number of messages currently available in the subscription as an `Effect`. |
+| PubSub | remainingUnsafe | 1787 | 1817 | Synchronously returns the number of messages currently available in the subscription, or `Option.none()` when it is shut down. |
+| PubSub | BackPressureStrategy | 1818 | 1853 | Represents the back-pressure strategy for bounded `PubSub` values. |
+| PubSub | DroppingStrategy | 1854 | 1909 | Represents the dropping strategy for bounded `PubSub` values. |
+| PubSub | SlidingStrategy | 1910 | 1968 | Represents the sliding strategy for bounded `PubSub` values. |
 | Pull | Pull | 18 | 39 | An effectful pull step that either produces a value, fails with `E`, or signals completion with `Cause.Done<Done>`. |
 | Pull | Success | 40 | 56 | Extracts the success type from a Pull type. |
 | Pull | Error | 57 | 74 | Extracts the error type from a Pull type, excluding Done errors. |
@@ -2785,712 +2835,712 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | Scheduler | MixedScheduler | 80 | 157 | Provides a scheduler implementation that batches queued tasks and dispatches them by priority. |
 | Scheduler | MaxOpsBeforeYield | 158 | 179 | Context reference that controls the maximum number of operations a fiber can perform before yielding control back to the scheduler. |
 | Scheduler | PreventSchedulerYield | 180 | 204 | Context reference that controls whether the runtime should bypass scheduler yield checks. |
-| Schema | Optionality | 70 | 80 | Whether a schema field is required or optional within a struct. |
-| Schema | Mutability | 81 | 90 | Whether a schema field is readonly or mutable within a struct. |
-| Schema | ConstructorDefault | 91 | 101 | Whether a schema field has a constructor default value. |
-| Schema | MakeOptions | 102 | 127 | Options for `makeEffect`, `make`, and Class constructors. |
-| Schema | BottomWithoutNew | 128 | 241 | The fully-parameterized schema interface without a construct signature. |
-| Schema | Bottom | 242 | 265 | Fully-parameterized base interface for schemas that can be extended directly by TypeScript classes. |
-| Schema | BottomLazyWithoutNew | 266 | 292 | Lazy `BottomWithoutNew` variant for schema implementations that compute their public views on demand. |
-| Schema | BottomLazy | 293 | 316 | Lazy `Bottom` variant for schemas that can be extended directly by TypeScript classes. |
-| Schema | declareConstructor | 317 | 325 | Type-level representation returned by {@link declareConstructor}. |
-| Schema | declareConstructor | 326 | 382 | Creates a schema for a **parametric** type (a generic container such as `Array<A>`, `Option<A>`, etc.) by accepting a list of type-parame... |
-| Schema | declare | 383 | 392 | Type-level representation returned by {@link declare}. |
-| Schema | declare | 393 | 426 | Creates a schema for a **non-parametric** opaque type using a type-guard function. |
-| Schema | revealBottom | 427 | 457 | Returns a schema widened to the fully-parameterized {@link Bottom} interface, making all 14 type parameters visible to TypeScript. |
-| Schema | annotate | 458 | 488 | Adds metadata annotations to a schema without changing its runtime behavior. |
-| Schema | annotateEncoded | 489 | 519 | Adds metadata annotations to the **encoded** side of a schema without changing its runtime behavior. |
-| Schema | annotateKey | 520 | 552 | Adds key-level annotations to a schema field. |
-| Schema | Top | 553 | 574 | The existential "any schema" type — all type parameters are erased to `unknown`. |
-| Schema | Constraint | 575 | 614 | Lightweight structural constraint for APIs that accept schema values but only read their data and type-level views. |
-| Schema | ConstraintCodec | 615 | 637 | Lightweight structural constraint for APIs that need codec type views but do not need the full schema protocol. |
-| Schema | ConstraintDecoder | 638 | 657 | Lightweight structural constraint for APIs that need decoder type views but do not need the full schema protocol. |
-| Schema | ConstraintEncoder | 658 | 677 | Lightweight structural constraint for APIs that need encoder type views but do not need the full schema protocol. |
-| Schema | ConstraintRebuildable | 678 | 694 | Lightweight structural constraint for APIs that need schema views and the rebuilt schema type, but do not call the full schema protocol. |
-| Schema | Schema | 695 | 721 | Namespace of type-level helpers for {@link Schema}. |
-| Schema | Schema | 722 | 756 | A typed view of a schema that tracks only the decoded (output) type `T`. |
-| Schema | Codec | 757 | 821 | Namespace of type-level helpers for {@link Codec}. |
-| Schema | Codec | 822 | 862 | A schema that tracks the decoded type `T`, the encoded type `E`, and the Effect services required during decoding (`RD`) and encoding (`R... |
-| Schema | Decoder | 863 | 885 | A schema that tracks the decoded type `T` and the Effect services required during decoding (`RD`). |
-| Schema | Encoder | 886 | 908 | A schema that tracks the encoded type `E` and the Effect services required during encoding (`RE`). |
-| Schema | revealCodec | 909 | 935 | Returns a codec widened to the full {@link Codec} interface, prompting TypeScript to infer all four type parameters (`T`, `E`, `RD`, `RE`). |
-| Schema | Optic | 936 | 963 | A schema that additionally supports optic (lens/prism) operations. |
-| Schema | SchemaError | 964 | 1010 | Error thrown or returned when schema decoding or encoding fails. |
-| Schema | isSchemaError | 1011 | 1032 | Returns `true` if `u` is a {@link SchemaError}. |
-| Schema | toStandardSchemaV1 | 1033 | 1106 | Returns a "Standard Schema" object conforming to the [Standard Schema v1](https://standardschema.dev/) specification. |
-| Schema | toStandardJSONSchemaV1 | 1107 | 1118 | Converts a schema to an experimental Standard JSON Schema V1 representation. |
-| Schema | is | 1119 | 1157 | Creates a type guard function that checks if a value conforms to a given schema. |
-| Schema | asserts | 1158 | 1207 | Creates an assertion function that throws an error if the input does not match the schema. |
-| Schema | decodeUnknownEffect | 1208 | 1230 | Decodes an `unknown` input against a schema, returning an `Effect` that succeeds with the decoded value or fails with a {@link SchemaError}. |
-| Schema | decodeEffect | 1231 | 1253 | Decodes a typed input (the schema's `Encoded` type) against a schema, returning an `Effect` that succeeds with the decoded value or fails... |
-| Schema | decodeUnknownExit | 1254 | 1285 | Decodes an `unknown` input against a schema synchronously, returning an `Exit` that is either a `Success` with the decoded value or a `Fa... |
-| Schema | decodeExit | 1286 | 1317 | Decodes a typed input (the schema's `Encoded` type) against a schema synchronously, returning an `Exit` that is either a `Success` with t... |
-| Schema | decodeUnknownOption | 1318 | 1345 | Decodes an `unknown` input against a schema, returning an `Option` that is `Some` with the decoded value on success or `None` for schema ... |
-| Schema | decodeOption | 1346 | 1372 | Decodes a typed input (the schema's `Encoded` type) against a schema, returning an `Option` that is `Some` with the decoded value on succ... |
-| Schema | decodeUnknownResult | 1373 | 1403 | Decodes an `unknown` input against a schema, returning a `Result` that succeeds with the decoded value or fails with a {@link SchemaError... |
-| Schema | decodeResult | 1404 | 1433 | Decodes a typed input (the schema's `Encoded` type) against a schema, returning a `Result` that succeeds with the decoded value or fails ... |
-| Schema | decodeUnknownPromise | 1434 | 1462 | Decodes an `unknown` input against a schema, returning a `Promise` that resolves with the decoded value or rejects with a {@link SchemaEr... |
-| Schema | decodePromise | 1463 | 1491 | Decodes a typed input (the schema's `Encoded` type) against a schema, returning a `Promise` that resolves with the decoded value or rejec... |
-| Schema | decodeUnknownSync | 1492 | 1530 | Decodes an `unknown` input against a schema synchronously, returning the decoded value or throwing a {@link SchemaError} for schema misma... |
-| Schema | decodeSync | 1531 | 1558 | Decodes a typed input (the schema's `Encoded` type) against a schema synchronously, returning the decoded value or throwing a {@link Sche... |
-| Schema | encodeUnknownEffect | 1559 | 1591 | Encodes an `unknown` input against a schema, returning an `Effect` that succeeds with the encoded value or fails with a {@link SchemaError}. |
-| Schema | encodeEffect | 1592 | 1614 | Encodes a typed input (the schema's `Type`) against a schema, returning an `Effect` that succeeds with the encoded value or fails with a ... |
-| Schema | encodeUnknownExit | 1615 | 1645 | Encodes an `unknown` input against a schema synchronously, returning an `Exit` that is either a `Success` with the encoded value or a `Fa... |
-| Schema | encodeExit | 1646 | 1677 | Encodes a typed input (the schema's `Type`) against a schema synchronously, returning an `Exit` that is either a `Success` with the encod... |
-| Schema | encodeUnknownOption | 1678 | 1705 | Encodes an `unknown` input against a schema, returning an `Option` that is `Some` with the encoded value on success or `None` for schema ... |
-| Schema | encodeOption | 1706 | 1732 | Encodes a typed input (the schema's `Type`) against a schema, returning an `Option` that is `Some` with the encoded value on success or `... |
-| Schema | encodeUnknownResult | 1733 | 1762 | Encodes an `unknown` input against a schema, returning a `Result` that succeeds with the encoded value or fails with a {@link SchemaError... |
-| Schema | encodeResult | 1763 | 1792 | Encodes a typed input (the schema's `Type`) against a schema, returning a `Result` that succeeds with the encoded value or fails with a {... |
-| Schema | encodeUnknownPromise | 1793 | 1820 | Encodes an `unknown` input against a schema, returning a `Promise` that resolves with the encoded value or rejects with a {@link SchemaEr... |
-| Schema | encodePromise | 1821 | 1849 | Encodes a typed input (the schema's `Type`) against a schema, returning a `Promise` that resolves with the encoded value or rejects with ... |
-| Schema | encodeUnknownSync | 1850 | 1877 | Encodes an `unknown` input against a schema synchronously, throwing a {@link SchemaError} for schema mismatches. |
-| Schema | encodeSync | 1878 | 1903 | Encodes a typed input (the schema's `Type`) against a schema synchronously, throwing a {@link SchemaError} for schema mismatches. |
-| Schema | make | 1904 | 1922 | Creates a schema from an AST (Abstract Syntax Tree) node. |
-| Schema | isSchema | 1923 | 1930 | Checks whether a value is a `Schema`. |
-| Schema | optionalKey | 1931 | 1951 | Type-level representation returned by {@link optionalKey}. |
-| Schema | optionalKey | 1952 | 1979 | Creates an exact optional key schema for struct fields. |
-| Schema | requiredKey | 1980 | 1992 | Reverses `optionalKey` and returns the inner required schema. |
-| Schema | optional | 1993 | 2006 | Type-level representation returned by {@link optional}. |
-| Schema | optional | 2007 | 2041 | Marks a struct field as optional, allowing the key to be absent or `undefined`. |
-| Schema | required | 2042 | 2058 | Reverses `optional` and returns the inner schema. |
-| Schema | mutableKey | 2059 | 2079 | Type-level representation returned by {@link mutableKey}. |
-| Schema | mutableKey | 2080 | 2092 | Makes a struct field mutable (removes the `readonly` modifier on the property). |
-| Schema | readonlyKey | 2093 | 2105 | Reverses `mutableKey` and returns the inner readonly schema. |
-| Schema | toType | 2106 | 2126 | Type-level representation returned by {@link toType}. |
-| Schema | toType | 2127 | 2135 | Extracts the type-side schema: sets `Encoded` to equal the decoded `Type`, discarding the encoding transformation path. |
-| Schema | toEncoded | 2136 | 2156 | Type-level representation returned by {@link toEncoded}. |
-| Schema | toEncoded | 2157 | 2166 | Extracts the encoded-side schema: sets `Type` to equal the `Encoded`, discarding the decoding transformation path. |
-| Schema | flip | 2167 | 2184 | Type-level representation returned by {@link flip}. |
-| Schema | flip | 2185 | 2210 | Swaps the decoded and encoded sides of a schema. |
-| Schema | Literal | 2211 | 2221 | Type-level representation returned by {@link Literal}. |
-| Schema | Literal | 2222 | 2242 | Creates a schema for a single literal value (string, number, bigint, boolean, or null). |
-| Schema | TemplateLiteral | 2243 | 2299 | Namespace for {@link TemplateLiteral} helper types. |
-| Schema | TemplateLiteral | 2300 | 2309 | Type-level representation returned by {@link TemplateLiteral}. |
-| Schema | TemplateLiteral | 2310 | 2349 | Creates a schema that validates strings against a fixed-length tuple of template literal parts. |
-| Schema | TemplateLiteralParser | 2350 | 2373 | Namespace for {@link TemplateLiteralParser} helper types. |
-| Schema | TemplateLiteralParser | 2374 | 2390 | Type-level representation returned by {@link TemplateLiteralParser}. |
-| Schema | TemplateLiteralParser | 2391 | 2431 | Parses strings into typed tuples using a fixed-length tuple of template literal parts. |
-| Schema | Enum | 2432 | 2443 | Type-level representation returned by {@link Enum}. |
-| Schema | Enum | 2444 | 2472 | Creates a schema from a TypeScript enum or an object mapping names to string or number values. |
-| Schema | Never | 2473 | 2481 | Type-level representation of {@link Never}. |
-| Schema | Never | 2482 | 2489 | Schema for the `never` type. |
-| Schema | Any | 2490 | 2498 | Type-level representation of {@link Any}. |
-| Schema | Any | 2499 | 2507 | Schema for the `any` type. |
-| Schema | Unknown | 2508 | 2516 | Type-level representation of {@link Unknown}. |
-| Schema | Unknown | 2517 | 2530 | Schema for the `unknown` type. |
-| Schema | Null | 2531 | 2539 | Type-level representation of {@link Null}. |
-| Schema | Null | 2540 | 2548 | Schema for the `null` literal. |
-| Schema | Undefined | 2549 | 2557 | Type-level representation of {@link Undefined}. |
-| Schema | Undefined | 2558 | 2566 | Schema for the `undefined` literal. |
-| Schema | String | 2567 | 2575 | Type-level representation of {@link String}. |
-| Schema | String | 2576 | 2583 | Schema for `string` values. |
-| Schema | StringForLiteralAutocomplete | 2584 | 2592 | Type-level representation of {@link StringForLiteralAutocomplete}. |
-| Schema | StringForLiteralAutocomplete | 2593 | 2628 | Schema for `string & {}`. |
-| Schema | Number | 2629 | 2637 | Type-level representation of {@link Number}. |
-| Schema | Number | 2638 | 2653 | Schema for `number` values, including `NaN`, `Infinity`, and `-Infinity`. |
-| Schema | Boolean | 2654 | 2662 | Type-level representation of {@link Boolean}. |
-| Schema | Boolean | 2663 | 2676 | Schema for `boolean` values. |
-| Schema | Symbol | 2677 | 2685 | Type-level representation of {@link Symbol}. |
-| Schema | Symbol | 2686 | 2694 | Schema for `symbol` values. |
-| Schema | BigInt | 2695 | 2703 | Type-level representation of {@link BigInt}. |
-| Schema | BigInt | 2704 | 2718 | Schema for `bigint` values. |
-| Schema | Void | 2719 | 2727 | Type-level representation of {@link Void}. |
-| Schema | Void | 2728 | 2748 | Schema for a TypeScript `void` return value. |
-| Schema | ObjectKeyword | 2749 | 2757 | Type-level representation of {@link ObjectKeyword}. |
-| Schema | ObjectKeyword | 2758 | 2766 | Schema for the `object` type. |
-| Schema | UniqueSymbol | 2767 | 2775 | Type-level representation returned by {@link UniqueSymbol}. |
-| Schema | UniqueSymbol | 2776 | 2800 | Creates a schema for a specific symbol. |
-| Schema | Struct | 2801 | 2940 | Namespace for struct field type utilities. |
-| Schema | Struct | 2941 | 2998 | Type-level representation returned by {@link Struct}. |
-| Schema | Struct | 2999 | 3041 | Defines a struct schema from a map of field schemas. |
-| Schema | fieldsAssign | 3042 | 3071 | Adds fields to a struct schema through a struct-mapping lambda. |
-| Schema | encodeKeys | 3072 | 3086 | Type-level representation returned by {@link encodeKeys}. |
-| Schema | encodeKeys | 3087 | 3122 | Renames struct keys in the encoded form without changing the decoded type. |
-| Schema | extendTo | 3123 | 3160 | Adds derived fields to a struct schema during decoding. |
-| Schema | Record | 3161 | 3309 | Namespace for `Record` type utilities. |
-| Schema | $Record | 3310 | 3327 | Type-level representation returned by {@link Record}. |
-| Schema | Record | 3328 | 3374 | Defines a record schema whose dynamic properties are selected by a key schema and decoded with a value schema. |
-| Schema | StructWithRest | 3375 | 3508 | Namespace for `StructWithRest` type utilities. |
-| Schema | StructWithRest | 3509 | 3526 | Type-level representation returned by {@link StructWithRest}. |
-| Schema | StructWithRest | 3527 | 3566 | Extends a struct schema with a fixed-length tuple of record schemas, producing a schema whose decoded type intersects the struct and all ... |
-| Schema | Tuple | 3567 | 3671 | Namespace for `Tuple` type utilities. |
-| Schema | Tuple | 3672 | 3708 | Type-level representation returned by {@link Tuple}. |
-| Schema | Tuple | 3709 | 3731 | Defines a tuple schema from a fixed-length tuple of element schemas. |
-| Schema | TupleWithRest | 3732 | 3848 | Namespace for `TupleWithRest` type utilities. |
-| Schema | TupleWithRest | 3849 | 3866 | Type-level representation returned by {@link TupleWithRest}. |
-| Schema | TupleWithRest | 3867 | 3898 | Extends a fixed-length tuple schema with a variadic rest segment. |
-| Schema | $Array | 3899 | 3923 | Type-level representation returned by {@link Array}. |
-| Schema | Array | 3924 | 3943 | Defines a `ReadonlyArray` schema for a given element schema. |
-| Schema | NonEmptyArray | 3944 | 3964 | Type-level representation returned by {@link NonEmptyArray}. |
-| Schema | NonEmptyArray | 3965 | 3983 | Defines a non-empty `ReadonlyArray` schema — at least one element required. |
-| Schema | ArrayEnsure | 3984 | 3993 | Type-level representation returned by {@link ArrayEnsure}. |
-| Schema | ArrayEnsure | 3994 | 4021 | Creates a schema that accepts either a value decoded by `schema` or an array decoded by `Schema.Array(schema)`, then returns an array. |
-| Schema | UniqueArray | 4022 | 4031 | Type-level representation returned by {@link UniqueArray}. |
-| Schema | UniqueArray | 4032 | 4044 | Returns a new array schema that ensures all elements are unique. |
-| Schema | mutable | 4045 | 4071 | Type-level representation returned by {@link mutable}. |
-| Schema | mutable | 4072 | 4099 | Makes an array or tuple schema mutable, removing the `readonly` modifier. |
-| Schema | Union | 4100 | 4152 | Type-level representation returned by {@link Union}. |
-| Schema | Union | 4153 | 4184 | Creates a union schema from a fixed-length tuple of member schemas. |
-| Schema | Literals | 4185 | 4216 | Type-level representation returned by {@link Literals}. |
-| Schema | Literals | 4217 | 4239 | Creates a union schema from a fixed-length tuple of literal values. |
-| Schema | NullOr | 4240 | 4253 | Type-level representation returned by {@link NullOr}. |
-| Schema | NullOr | 4254 | 4261 | Creates a union schema of `S \| null`. |
-| Schema | UndefinedOr | 4262 | 4275 | Type-level representation returned by {@link UndefinedOr}. |
-| Schema | UndefinedOr | 4276 | 4283 | Creates a union schema of `S \| undefined`. |
-| Schema | NullishOr | 4284 | 4297 | Type-level representation returned by {@link NullishOr}. |
-| Schema | NullishOr | 4298 | 4305 | Creates a union schema of `S \| null \| undefined`. |
-| Schema | suspend | 4306 | 4321 | Type-level representation returned by {@link suspend}. |
-| Schema | suspend | 4322 | 4348 | Creates a suspended schema that defers evaluation until needed. |
-| Schema | check | 4349 | 4369 | Attaches one or more filter checks to a schema without changing the TypeScript type. |
-| Schema | refine | 4370 | 4386 | Type-level representation returned by {@link refine}. |
-| Schema | refine | 4387 | 4405 | Narrows the TypeScript type of a schema's output via a type guard predicate, attaching the guard as a runtime filter check. |
-| Schema | brand | 4406 | 4423 | Type-level representation returned by {@link brand}. |
-| Schema | brand | 4424 | 4449 | Intersects a schema's output type with `Brand.Brand<B>` to prevent accidental mixing of structurally identical types. |
-| Schema | fromBrand | 4450 | 4472 | Creates a branded schema from a {@link Brand.Constructor}, applying the constructor's checks and branded type to the underlying schema. |
-| Schema | middlewareDecoding | 4473 | 4489 | Type-level representation returned by {@link middlewareDecoding}. |
-| Schema | middlewareDecoding | 4490 | 4519 | Intercepts the decoding pipeline of a schema. |
-| Schema | middlewareEncoding | 4520 | 4536 | Type-level representation returned by {@link middlewareEncoding}. |
-| Schema | middlewareEncoding | 4537 | 4566 | Intercepts the encoding pipeline of a schema. |
-| Schema | catchDecoding | 4567 | 4591 | Recovers from a decoding error by providing a fallback value. |
-| Schema | catchDecodingWithContext | 4592 | 4613 | Recovers from a decoding error with a handler that may require Effect services. |
-| Schema | catchEncoding | 4614 | 4627 | Recovers from an encoding error by providing a fallback value. |
-| Schema | catchEncodingWithContext | 4628 | 4649 | Recovers from an encoding error with a handler that may require Effect services. |
-| Schema | decodeTo | 4650 | 4667 | Type-level representation returned by {@link decodeTo}. |
-| Schema | compose | 4668 | 4676 | Type-level representation returned by {@link decodeTo} without a custom transformation. |
-| Schema | decodeTo | 4677 | 4725 | Creates a schema that transforms from a source schema to a target schema. |
-| Schema | decodeTo | 4726 | 4729 |  |
-| Schema | decode | 4730 | 4776 | Applies a transformation to a schema, creating a new schema with the same type but transformed encoding/decoding. |
-| Schema | encodeTo | 4777 | 4808 | Reverses a schema transformation so the encoded schema is supplied first. |
-| Schema | encodeTo | 4809 | 4812 |  |
-| Schema | encode | 4813 | 4843 | Applies a transformation to a schema's encoded type, creating a new schema where encoding/decoding operate on `S["Encoded"]` rather than ... |
-| Schema | WithoutConstructorDefault | 4844 | 4857 | Constraint used to ensure a schema field does not already have a constructor default. |
-| Schema | withConstructorDefault | 4858 | 4874 | Type-level representation returned by {@link withConstructorDefault}. |
-| Schema | withConstructorDefault | 4875 | 4902 | Attaches a constructor default value to a schema field. |
-| Schema | withDecodingDefaultKey | 4903 | 4912 | Type-level representation returned by {@link withDecodingDefaultKey}. |
-| Schema | DecodingDefaultOptions | 4913 | 4928 | Options for {@link withDecodingDefaultKey} and {@link withDecodingDefault}. |
-| Schema | withDecodingDefaultKey | 4929 | 4963 | Makes a struct key optional on the `Encoded` side and provides a default `Encoded` value when the key is missing during decoding. |
+| Schema | Optionality | 69 | 79 | Whether a schema field is required or optional within a struct. |
+| Schema | Mutability | 80 | 89 | Whether a schema field is readonly or mutable within a struct. |
+| Schema | ConstructorDefault | 90 | 100 | Whether a schema field has a constructor default value. |
+| Schema | MakeOptions | 101 | 126 | Options for `makeEffect`, `make`, and Class constructors. |
+| Schema | BottomWithoutNew | 127 | 240 | The fully-parameterized schema interface without a construct signature. |
+| Schema | Bottom | 241 | 264 | Fully-parameterized base interface for schemas that can be extended directly by TypeScript classes. |
+| Schema | BottomLazyWithoutNew | 265 | 291 | Lazy `BottomWithoutNew` variant for schema implementations that compute their public views on demand. |
+| Schema | BottomLazy | 292 | 315 | Lazy `Bottom` variant for schemas that can be extended directly by TypeScript classes. |
+| Schema | declareConstructor | 316 | 324 | Type-level representation returned by {@link declareConstructor}. |
+| Schema | declareConstructor | 325 | 381 | Creates a schema for a **parametric** type (a generic container such as `Array<A>`, `Option<A>`, etc.) by accepting a list of type-parame... |
+| Schema | declare | 382 | 391 | Type-level representation returned by {@link declare}. |
+| Schema | declare | 392 | 425 | Creates a schema for a **non-parametric** opaque type using a type-guard function. |
+| Schema | revealBottom | 426 | 456 | Returns a schema widened to the fully-parameterized {@link Bottom} interface, making all 14 type parameters visible to TypeScript. |
+| Schema | annotate | 457 | 487 | Adds metadata annotations to a schema without changing its runtime behavior. |
+| Schema | annotateEncoded | 488 | 518 | Adds metadata annotations to the **encoded** side of a schema without changing its runtime behavior. |
+| Schema | annotateKey | 519 | 551 | Adds key-level annotations to a schema field. |
+| Schema | Top | 552 | 573 | The existential "any schema" type — all type parameters are erased to `unknown`. |
+| Schema | Constraint | 574 | 613 | Lightweight structural constraint for APIs that accept schema values but only read their data and type-level views. |
+| Schema | ConstraintCodec | 614 | 636 | Lightweight structural constraint for APIs that need codec type views but do not need the full schema protocol. |
+| Schema | ConstraintDecoder | 637 | 656 | Lightweight structural constraint for APIs that need decoder type views but do not need the full schema protocol. |
+| Schema | ConstraintEncoder | 657 | 676 | Lightweight structural constraint for APIs that need encoder type views but do not need the full schema protocol. |
+| Schema | ConstraintRebuildable | 677 | 693 | Lightweight structural constraint for APIs that need schema views and the rebuilt schema type, but do not call the full schema protocol. |
+| Schema | Schema | 694 | 720 | Namespace of type-level helpers for {@link Schema}. |
+| Schema | Schema | 721 | 755 | A typed view of a schema that tracks only the decoded (output) type `T`. |
+| Schema | Codec | 756 | 820 | Namespace of type-level helpers for {@link Codec}. |
+| Schema | Codec | 821 | 861 | A schema that tracks the decoded type `T`, the encoded type `E`, and the Effect services required during decoding (`RD`) and encoding (`R... |
+| Schema | Decoder | 862 | 884 | A schema that tracks the decoded type `T` and the Effect services required during decoding (`RD`). |
+| Schema | Encoder | 885 | 907 | A schema that tracks the encoded type `E` and the Effect services required during encoding (`RE`). |
+| Schema | revealCodec | 908 | 934 | Returns a codec widened to the full {@link Codec} interface, prompting TypeScript to infer all four type parameters (`T`, `E`, `RD`, `RE`). |
+| Schema | Optic | 935 | 962 | A schema that additionally supports optic (lens/prism) operations. |
+| Schema | SchemaError | 963 | 1009 | Error thrown or returned when schema decoding or encoding fails. |
+| Schema | isSchemaError | 1010 | 1031 | Returns `true` if `u` is a {@link SchemaError}. |
+| Schema | toStandardSchemaV1 | 1032 | 1105 | Returns a "Standard Schema" object conforming to the [Standard Schema v1](https://standardschema.dev/) specification. |
+| Schema | toStandardJSONSchemaV1 | 1106 | 1117 | Converts a schema to an experimental Standard JSON Schema V1 representation. |
+| Schema | is | 1118 | 1156 | Creates a type guard function that checks if a value conforms to a given schema. |
+| Schema | asserts | 1157 | 1206 | Creates an assertion function that throws an error if the input does not match the schema. |
+| Schema | decodeUnknownEffect | 1207 | 1229 | Decodes an `unknown` input against a schema, returning an `Effect` that succeeds with the decoded value or fails with a {@link SchemaError}. |
+| Schema | decodeEffect | 1230 | 1252 | Decodes a typed input (the schema's `Encoded` type) against a schema, returning an `Effect` that succeeds with the decoded value or fails... |
+| Schema | decodeUnknownExit | 1253 | 1284 | Decodes an `unknown` input against a schema synchronously, returning an `Exit` that is either a `Success` with the decoded value or a `Fa... |
+| Schema | decodeExit | 1285 | 1316 | Decodes a typed input (the schema's `Encoded` type) against a schema synchronously, returning an `Exit` that is either a `Success` with t... |
+| Schema | decodeUnknownOption | 1317 | 1344 | Decodes an `unknown` input against a schema, returning an `Option` that is `Some` with the decoded value on success or `None` for schema ... |
+| Schema | decodeOption | 1345 | 1371 | Decodes a typed input (the schema's `Encoded` type) against a schema, returning an `Option` that is `Some` with the decoded value on succ... |
+| Schema | decodeUnknownResult | 1372 | 1402 | Decodes an `unknown` input against a schema, returning a `Result` that succeeds with the decoded value or fails with a {@link SchemaError... |
+| Schema | decodeResult | 1403 | 1432 | Decodes a typed input (the schema's `Encoded` type) against a schema, returning a `Result` that succeeds with the decoded value or fails ... |
+| Schema | decodeUnknownPromise | 1433 | 1461 | Decodes an `unknown` input against a schema, returning a `Promise` that resolves with the decoded value or rejects with a {@link SchemaEr... |
+| Schema | decodePromise | 1462 | 1490 | Decodes a typed input (the schema's `Encoded` type) against a schema, returning a `Promise` that resolves with the decoded value or rejec... |
+| Schema | decodeUnknownSync | 1491 | 1529 | Decodes an `unknown` input against a schema synchronously, returning the decoded value or throwing a {@link SchemaError} for schema misma... |
+| Schema | decodeSync | 1530 | 1557 | Decodes a typed input (the schema's `Encoded` type) against a schema synchronously, returning the decoded value or throwing a {@link Sche... |
+| Schema | encodeUnknownEffect | 1558 | 1590 | Encodes an `unknown` input against a schema, returning an `Effect` that succeeds with the encoded value or fails with a {@link SchemaError}. |
+| Schema | encodeEffect | 1591 | 1613 | Encodes a typed input (the schema's `Type`) against a schema, returning an `Effect` that succeeds with the encoded value or fails with a ... |
+| Schema | encodeUnknownExit | 1614 | 1644 | Encodes an `unknown` input against a schema synchronously, returning an `Exit` that is either a `Success` with the encoded value or a `Fa... |
+| Schema | encodeExit | 1645 | 1676 | Encodes a typed input (the schema's `Type`) against a schema synchronously, returning an `Exit` that is either a `Success` with the encod... |
+| Schema | encodeUnknownOption | 1677 | 1704 | Encodes an `unknown` input against a schema, returning an `Option` that is `Some` with the encoded value on success or `None` for schema ... |
+| Schema | encodeOption | 1705 | 1731 | Encodes a typed input (the schema's `Type`) against a schema, returning an `Option` that is `Some` with the encoded value on success or `... |
+| Schema | encodeUnknownResult | 1732 | 1761 | Encodes an `unknown` input against a schema, returning a `Result` that succeeds with the encoded value or fails with a {@link SchemaError... |
+| Schema | encodeResult | 1762 | 1791 | Encodes a typed input (the schema's `Type`) against a schema, returning a `Result` that succeeds with the encoded value or fails with a {... |
+| Schema | encodeUnknownPromise | 1792 | 1819 | Encodes an `unknown` input against a schema, returning a `Promise` that resolves with the encoded value or rejects with a {@link SchemaEr... |
+| Schema | encodePromise | 1820 | 1848 | Encodes a typed input (the schema's `Type`) against a schema, returning a `Promise` that resolves with the encoded value or rejects with ... |
+| Schema | encodeUnknownSync | 1849 | 1876 | Encodes an `unknown` input against a schema synchronously, throwing a {@link SchemaError} for schema mismatches. |
+| Schema | encodeSync | 1877 | 1902 | Encodes a typed input (the schema's `Type`) against a schema synchronously, throwing a {@link SchemaError} for schema mismatches. |
+| Schema | make | 1903 | 1921 | Creates a schema from an AST (Abstract Syntax Tree) node. |
+| Schema | isSchema | 1922 | 1929 | Checks whether a value is a `Schema`. |
+| Schema | optionalKey | 1930 | 1950 | Type-level representation returned by {@link optionalKey}. |
+| Schema | optionalKey | 1951 | 1978 | Creates an exact optional key schema for struct fields. |
+| Schema | requiredKey | 1979 | 1991 | Reverses `optionalKey` and returns the inner required schema. |
+| Schema | optional | 1992 | 2005 | Type-level representation returned by {@link optional}. |
+| Schema | optional | 2006 | 2040 | Marks a struct field as optional, allowing the key to be absent or `undefined`. |
+| Schema | required | 2041 | 2057 | Reverses `optional` and returns the inner schema. |
+| Schema | mutableKey | 2058 | 2078 | Type-level representation returned by {@link mutableKey}. |
+| Schema | mutableKey | 2079 | 2091 | Makes a struct field mutable (removes the `readonly` modifier on the property). |
+| Schema | readonlyKey | 2092 | 2104 | Reverses `mutableKey` and returns the inner readonly schema. |
+| Schema | toType | 2105 | 2125 | Type-level representation returned by {@link toType}. |
+| Schema | toType | 2126 | 2134 | Extracts the type-side schema: sets `Encoded` to equal the decoded `Type`, discarding the encoding transformation path. |
+| Schema | toEncoded | 2135 | 2155 | Type-level representation returned by {@link toEncoded}. |
+| Schema | toEncoded | 2156 | 2165 | Extracts the encoded-side schema: sets `Type` to equal the `Encoded`, discarding the decoding transformation path. |
+| Schema | flip | 2166 | 2183 | Type-level representation returned by {@link flip}. |
+| Schema | flip | 2184 | 2209 | Swaps the decoded and encoded sides of a schema. |
+| Schema | Literal | 2210 | 2220 | Type-level representation returned by {@link Literal}. |
+| Schema | Literal | 2221 | 2241 | Creates a schema for a single literal value (string, number, bigint, boolean, or null). |
+| Schema | TemplateLiteral | 2242 | 2298 | Namespace for {@link TemplateLiteral} helper types. |
+| Schema | TemplateLiteral | 2299 | 2308 | Type-level representation returned by {@link TemplateLiteral}. |
+| Schema | TemplateLiteral | 2309 | 2348 | Creates a schema that validates strings against a fixed-length tuple of template literal parts. |
+| Schema | TemplateLiteralParser | 2349 | 2372 | Namespace for {@link TemplateLiteralParser} helper types. |
+| Schema | TemplateLiteralParser | 2373 | 2389 | Type-level representation returned by {@link TemplateLiteralParser}. |
+| Schema | TemplateLiteralParser | 2390 | 2430 | Parses strings into typed tuples using a fixed-length tuple of template literal parts. |
+| Schema | Enum | 2431 | 2442 | Type-level representation returned by {@link Enum}. |
+| Schema | Enum | 2443 | 2471 | Creates a schema from a TypeScript enum or an object mapping names to string or number values. |
+| Schema | Never | 2472 | 2480 | Type-level representation of {@link Never}. |
+| Schema | Never | 2481 | 2488 | Schema for the `never` type. |
+| Schema | Any | 2489 | 2497 | Type-level representation of {@link Any}. |
+| Schema | Any | 2498 | 2506 | Schema for the `any` type. |
+| Schema | Unknown | 2507 | 2515 | Type-level representation of {@link Unknown}. |
+| Schema | Unknown | 2516 | 2529 | Schema for the `unknown` type. |
+| Schema | Null | 2530 | 2538 | Type-level representation of {@link Null}. |
+| Schema | Null | 2539 | 2547 | Schema for the `null` literal. |
+| Schema | Undefined | 2548 | 2556 | Type-level representation of {@link Undefined}. |
+| Schema | Undefined | 2557 | 2565 | Schema for the `undefined` literal. |
+| Schema | String | 2566 | 2574 | Type-level representation of {@link String}. |
+| Schema | String | 2575 | 2582 | Schema for `string` values. |
+| Schema | StringForLiteralAutocomplete | 2583 | 2591 | Type-level representation of {@link StringForLiteralAutocomplete}. |
+| Schema | StringForLiteralAutocomplete | 2592 | 2627 | Schema for `string & {}`. |
+| Schema | Number | 2628 | 2636 | Type-level representation of {@link Number}. |
+| Schema | Number | 2637 | 2652 | Schema for `number` values, including `NaN`, `Infinity`, and `-Infinity`. |
+| Schema | Boolean | 2653 | 2661 | Type-level representation of {@link Boolean}. |
+| Schema | Boolean | 2662 | 2675 | Schema for `boolean` values. |
+| Schema | Symbol | 2676 | 2684 | Type-level representation of {@link Symbol}. |
+| Schema | Symbol | 2685 | 2693 | Schema for `symbol` values. |
+| Schema | BigInt | 2694 | 2702 | Type-level representation of {@link BigInt}. |
+| Schema | BigInt | 2703 | 2717 | Schema for `bigint` values. |
+| Schema | Void | 2718 | 2726 | Type-level representation of {@link Void}. |
+| Schema | Void | 2727 | 2747 | Schema for a TypeScript `void` return value. |
+| Schema | ObjectKeyword | 2748 | 2756 | Type-level representation of {@link ObjectKeyword}. |
+| Schema | ObjectKeyword | 2757 | 2765 | Schema for the `object` type. |
+| Schema | UniqueSymbol | 2766 | 2774 | Type-level representation returned by {@link UniqueSymbol}. |
+| Schema | UniqueSymbol | 2775 | 2799 | Creates a schema for a specific symbol. |
+| Schema | Struct | 2800 | 2939 | Namespace for struct field type utilities. |
+| Schema | Struct | 2940 | 2997 | Type-level representation returned by {@link Struct}. |
+| Schema | Struct | 2998 | 3040 | Defines a struct schema from a map of field schemas. |
+| Schema | fieldsAssign | 3041 | 3070 | Adds fields to a struct schema through a struct-mapping lambda. |
+| Schema | encodeKeys | 3071 | 3085 | Type-level representation returned by {@link encodeKeys}. |
+| Schema | encodeKeys | 3086 | 3121 | Renames struct keys in the encoded form without changing the decoded type. |
+| Schema | extendTo | 3122 | 3159 | Adds derived fields to a struct schema during decoding. |
+| Schema | Record | 3160 | 3308 | Namespace for `Record` type utilities. |
+| Schema | $Record | 3309 | 3326 | Type-level representation returned by {@link Record}. |
+| Schema | Record | 3327 | 3373 | Defines a record schema whose dynamic properties are selected by a key schema and decoded with a value schema. |
+| Schema | StructWithRest | 3374 | 3507 | Namespace for `StructWithRest` type utilities. |
+| Schema | StructWithRest | 3508 | 3525 | Type-level representation returned by {@link StructWithRest}. |
+| Schema | StructWithRest | 3526 | 3565 | Extends a struct schema with a fixed-length tuple of record schemas, producing a schema whose decoded type intersects the struct and all ... |
+| Schema | Tuple | 3566 | 3670 | Namespace for `Tuple` type utilities. |
+| Schema | Tuple | 3671 | 3707 | Type-level representation returned by {@link Tuple}. |
+| Schema | Tuple | 3708 | 3730 | Defines a tuple schema from a fixed-length tuple of element schemas. |
+| Schema | TupleWithRest | 3731 | 3847 | Namespace for `TupleWithRest` type utilities. |
+| Schema | TupleWithRest | 3848 | 3865 | Type-level representation returned by {@link TupleWithRest}. |
+| Schema | TupleWithRest | 3866 | 3897 | Extends a fixed-length tuple schema with a variadic rest segment. |
+| Schema | $Array | 3898 | 3922 | Type-level representation returned by {@link Array}. |
+| Schema | Array | 3923 | 3942 | Defines a `ReadonlyArray` schema for a given element schema. |
+| Schema | NonEmptyArray | 3943 | 3963 | Type-level representation returned by {@link NonEmptyArray}. |
+| Schema | NonEmptyArray | 3964 | 3982 | Defines a non-empty `ReadonlyArray` schema — at least one element required. |
+| Schema | ArrayEnsure | 3983 | 3992 | Type-level representation returned by {@link ArrayEnsure}. |
+| Schema | ArrayEnsure | 3993 | 4020 | Creates a schema that accepts either a value decoded by `schema` or an array decoded by `Schema.Array(schema)`, then returns an array. |
+| Schema | UniqueArray | 4021 | 4030 | Type-level representation returned by {@link UniqueArray}. |
+| Schema | UniqueArray | 4031 | 4043 | Returns a new array schema that ensures all elements are unique. |
+| Schema | mutable | 4044 | 4070 | Type-level representation returned by {@link mutable}. |
+| Schema | mutable | 4071 | 4098 | Makes an array or tuple schema mutable, removing the `readonly` modifier. |
+| Schema | Union | 4099 | 4151 | Type-level representation returned by {@link Union}. |
+| Schema | Union | 4152 | 4183 | Creates a union schema from a fixed-length tuple of member schemas. |
+| Schema | Literals | 4184 | 4215 | Type-level representation returned by {@link Literals}. |
+| Schema | Literals | 4216 | 4238 | Creates a union schema from a fixed-length tuple of literal values. |
+| Schema | NullOr | 4239 | 4252 | Type-level representation returned by {@link NullOr}. |
+| Schema | NullOr | 4253 | 4260 | Creates a union schema of `S \| null`. |
+| Schema | UndefinedOr | 4261 | 4274 | Type-level representation returned by {@link UndefinedOr}. |
+| Schema | UndefinedOr | 4275 | 4282 | Creates a union schema of `S \| undefined`. |
+| Schema | NullishOr | 4283 | 4296 | Type-level representation returned by {@link NullishOr}. |
+| Schema | NullishOr | 4297 | 4304 | Creates a union schema of `S \| null \| undefined`. |
+| Schema | suspend | 4305 | 4320 | Type-level representation returned by {@link suspend}. |
+| Schema | suspend | 4321 | 4347 | Creates a suspended schema that defers evaluation until needed. |
+| Schema | check | 4348 | 4368 | Attaches one or more filter checks to a schema without changing the TypeScript type. |
+| Schema | refine | 4369 | 4385 | Type-level representation returned by {@link refine}. |
+| Schema | refine | 4386 | 4404 | Narrows the TypeScript type of a schema's output via a type guard predicate, attaching the guard as a runtime filter check. |
+| Schema | brand | 4405 | 4422 | Type-level representation returned by {@link brand}. |
+| Schema | brand | 4423 | 4448 | Intersects a schema's output type with `Brand.Brand<B>` to prevent accidental mixing of structurally identical types. |
+| Schema | fromBrand | 4449 | 4471 | Creates a branded schema from a {@link Brand.Constructor}, applying the constructor's checks and branded type to the underlying schema. |
+| Schema | middlewareDecoding | 4472 | 4488 | Type-level representation returned by {@link middlewareDecoding}. |
+| Schema | middlewareDecoding | 4489 | 4518 | Intercepts the decoding pipeline of a schema. |
+| Schema | middlewareEncoding | 4519 | 4535 | Type-level representation returned by {@link middlewareEncoding}. |
+| Schema | middlewareEncoding | 4536 | 4565 | Intercepts the encoding pipeline of a schema. |
+| Schema | catchDecoding | 4566 | 4590 | Recovers from a decoding error by providing a fallback value. |
+| Schema | catchDecodingWithContext | 4591 | 4612 | Recovers from a decoding error with a handler that may require Effect services. |
+| Schema | catchEncoding | 4613 | 4626 | Recovers from an encoding error by providing a fallback value. |
+| Schema | catchEncodingWithContext | 4627 | 4648 | Recovers from an encoding error with a handler that may require Effect services. |
+| Schema | decodeTo | 4649 | 4666 | Type-level representation returned by {@link decodeTo}. |
+| Schema | compose | 4667 | 4675 | Type-level representation returned by {@link decodeTo} without a custom transformation. |
+| Schema | decodeTo | 4676 | 4724 | Creates a schema that transforms from a source schema to a target schema. |
+| Schema | decodeTo | 4725 | 4728 |  |
+| Schema | decode | 4729 | 4775 | Applies a transformation to a schema, creating a new schema with the same type but transformed encoding/decoding. |
+| Schema | encodeTo | 4776 | 4807 | Reverses a schema transformation so the encoded schema is supplied first. |
+| Schema | encodeTo | 4808 | 4811 |  |
+| Schema | encode | 4812 | 4842 | Applies a transformation to a schema's encoded type, creating a new schema where encoding/decoding operate on `S["Encoded"]` rather than ... |
+| Schema | WithoutConstructorDefault | 4843 | 4856 | Constraint used to ensure a schema field does not already have a constructor default. |
+| Schema | withConstructorDefault | 4857 | 4873 | Type-level representation returned by {@link withConstructorDefault}. |
+| Schema | withConstructorDefault | 4874 | 4901 | Attaches a constructor default value to a schema field. |
+| Schema | withDecodingDefaultKey | 4902 | 4911 | Type-level representation returned by {@link withDecodingDefaultKey}. |
+| Schema | DecodingDefaultOptions | 4912 | 4927 | Options for {@link withDecodingDefaultKey} and {@link withDecodingDefault}. |
+| Schema | withDecodingDefaultKey | 4928 | 4963 | Makes a struct key optional on the `Encoded` side and provides a default `Encoded` value when the key is missing during decoding. |
 | Schema | withDecodingDefaultTypeKey | 4964 | 4973 | Type-level representation returned by {@link withDecodingDefaultTypeKey}. |
-| Schema | withDecodingDefaultTypeKey | 4974 | 4997 | Makes a struct key optional on the `Encoded` side (`optionalKey`, so the key may be absent but **not** `undefined`) and provides a defaul... |
-| Schema | withDecodingDefault | 4998 | 5007 | Type-level representation returned by {@link withDecodingDefault}. |
-| Schema | withDecodingDefault | 5008 | 5047 | Wraps the `Encoded` side with `optional` (key absent **or** `undefined`) and provides a default `Encoded` value when the field is missing... |
-| Schema | withDecodingDefaultType | 5048 | 5057 | Type-level representation returned by {@link withDecodingDefaultType}. |
-| Schema | withDecodingDefaultType | 5058 | 5086 | Wraps the `Encoded` side with `optional` (key absent **or** `undefined`) and provides a default `Type` value when the field is missing or... |
-| Schema | tag | 5087 | 5095 | Type-level representation returned by {@link tag}. |
-| Schema | tag | 5096 | 5119 | Combines a {@link Literal} schema with {@link withConstructorDefault}, making it ideal for discriminator fields in tagged unions. |
-| Schema | tagDefaultOmit | 5120 | 5152 | Creates a literal `_tag` schema that is omitted from encoded output. |
-| Schema | TaggedStruct | 5153 | 5162 | Type-level representation returned by {@link TaggedStruct}. |
-| Schema | TaggedStruct | 5163 | 5274 | Creates a struct schema with an automatically populated `_tag` field. |
-| Schema | toTaggedUnion | 5275 | 5286 | Type-level representation returned by {@link toTaggedUnion}. |
-| Schema | toTaggedUnion | 5287 | 5325 | Augments a {@link Union} of tagged structs or nested unions with utility methods and an ordered tuple of discriminant values. |
-| Schema | TaggedUnion | 5326 | 5365 | Type-level representation returned by {@link TaggedUnion}. |
-| Schema | TaggedUnion | 5366 | 5396 | Builds a discriminated union from a record of field sets, one per variant. |
-| Schema | Opaque | 5397 | 5413 | Type-level representation returned by {@link Opaque}. |
-| Schema | Opaque | 5414 | 5439 | Wraps a struct schema so that its decoded `Type` becomes a nominally distinct type `Self`. |
-| Schema | instanceOf | 5440 | 5449 | Type-level representation returned by {@link instanceOf}. |
-| Schema | instanceOf | 5450 | 5469 | Creates a schema that validates values using `instanceof`. |
-| Schema | link | 5470 | 5481 | Constructs an `SchemaAST.Link` that describes how a value of type `T` encodes to and decodes from a `To` schema. |
-| Schema | makeFilter | 5482 | 5539 | Creates a custom validation filter from a predicate function. |
-| Schema | FilterIssue | 5540 | 5563 | A single failure reported by a filter predicate. |
-| Schema | FilterOutput | 5564 | 5588 | The value a filter predicate (see {@link makeFilter}) may return. |
-| Schema | makeFilterGroup | 5589 | 5597 | Groups multiple checks into a single {@link SchemaAST.FilterGroup}, applying optional shared annotations to the group as a whole. |
-| Schema | isTrimmed | 5598 | 5617 | Validates that a string has no leading or trailing whitespace. |
-| Schema | isPattern | 5618 | 5638 | Validates that a string matches the specified regular expression pattern. |
-| Schema | isStringFinite | 5639 | 5658 | Validates that a string represents a finite number. |
-| Schema | isStringBigInt | 5659 | 5677 | Validates that a string is a signed base-10 integer literal for Effect's BigInt string encoding. |
-| Schema | isStringSymbol | 5678 | 5691 | Validates that a string has the `Symbol(description)` format used by Effect's symbol string encoding. |
-| Schema | isUUID | 5692 | 5723 | Validates that a string is a strict Universally Unique Identifier (UUID). |
-| Schema | isGUID | 5724 | 5749 | Validates that a string has the GUID / UUID textual shape. |
-| Schema | isULID | 5750 | 5773 | Validates that a string is a valid ULID (Universally Unique Lexicographically Sortable Identifier). |
-| Schema | isAscii | 5774 | 5802 | Validates that a string contains only ASCII characters. |
-| Schema | isBase64 | 5803 | 5822 | Validates that a string is valid Base64 encoded data. |
-| Schema | isBase64Url | 5823 | 5843 | Validates that a string is valid Base64URL encoded data (Base64 with URL-safe characters). |
-| Schema | isStartingWith | 5844 | 5857 | Validates at runtime that a string starts with the specified literal prefix. |
-| Schema | isEndingWith | 5858 | 5871 | Validates at runtime that a string ends with the specified literal suffix. |
-| Schema | isIncluding | 5872 | 5886 | Validates at runtime that a string contains the specified literal substring. |
-| Schema | isUppercased | 5887 | 5900 | Validates that a string is unchanged by JavaScript's `toUpperCase()`. |
-| Schema | isLowercased | 5901 | 5914 | Validates that a string is unchanged by JavaScript's `toLowerCase()`. |
-| Schema | isCapitalized | 5915 | 5928 | Validates that the first character of a string is unchanged by `toUpperCase()`. |
-| Schema | isUncapitalized | 5929 | 5942 | Validates that the first character of a string is unchanged by `toLowerCase()`. |
-| Schema | Finite | 5943 | 5952 | Type-level representation of {@link Finite}. |
-| Schema | Finite | 5953 | 5960 | Schema for finite numbers, rejecting `NaN`, `Infinity`, and `-Infinity`. |
-| Schema | isFinite | 5961 | 5979 | Validates that a number is finite (not `Infinity`, `-Infinity`, or `NaN`). |
-| Schema | makeIsGreaterThan | 5980 | 5992 | Creates a greater-than (`>`) check for any ordered type from an `Order.Order` instance. |
-| Schema | makeIsGreaterThanOrEqualTo | 5993 | 6005 | Creates a greater-than-or-equal-to (`>=`) check for any ordered type from an `Order.Order` instance. |
-| Schema | makeIsLessThan | 6006 | 6018 | Creates a less-than (`<`) check for any ordered type from an `Order.Order` instance. |
-| Schema | makeIsLessThanOrEqualTo | 6019 | 6031 | Creates a less-than-or-equal-to (`<=`) check for any ordered type from an `Order.Order` instance. |
-| Schema | makeIsBetween | 6032 | 6054 | Creates an inclusive or exclusive range check for any ordered type from an `Order.Order` instance. |
-| Schema | makeIsMultipleOf | 6055 | 6068 | Creates a divisibility check for any numeric type from a remainder function and a zero value. |
-| Schema | isGreaterThan | 6069 | 6088 | Validates that a number is greater than the specified value (exclusive). |
-| Schema | isGreaterThanOrEqualTo | 6089 | 6108 | Validates that a number is greater than or equal to the specified value (inclusive). |
-| Schema | isLessThan | 6109 | 6128 | Validates that a number is less than the specified value (exclusive). |
-| Schema | isLessThanOrEqualTo | 6129 | 6148 | Validates that a number is less than or equal to the specified value (inclusive). |
-| Schema | isBetween | 6149 | 6176 | Validates that a number is within a specified range. |
-| Schema | isMultipleOf | 6177 | 6196 | Validates that a number is a multiple of the specified divisor. |
-| Schema | isInt | 6197 | 6216 | Validates that a number is a safe integer (within the safe integer range that can be exactly represented in JavaScript). |
-| Schema | Int | 6217 | 6226 | Type-level representation of {@link Int}. |
-| Schema | Int | 6227 | 6234 | Schema for integers, rejecting `NaN`, `Infinity`, and `-Infinity`. |
-| Schema | Natural | 6235 | 6244 | Type-level representation of {@link Natural}. |
-| Schema | Natural | 6245 | 6258 | Schema for non-negative safe integers, including zero. |
-| Schema | isInt32 | 6259 | 6279 | Validates that a number is a 32-bit signed integer (range: -2,147,483,648 to 2,147,483,647). |
-| Schema | isUint32 | 6280 | 6300 | Validates that a number is a 32-bit unsigned integer (range: 0 to 4,294,967,295). |
-| Schema | isGreaterThanDate | 6301 | 6314 | Validates that a Date is greater than the specified value (exclusive). |
-| Schema | isGreaterThanOrEqualToDate | 6315 | 6334 | Validates that a Date is greater than or equal to the specified date (inclusive). |
-| Schema | isLessThanDate | 6335 | 6348 | Validates that a Date is less than the specified value (exclusive). |
-| Schema | isLessThanOrEqualToDate | 6349 | 6368 | Validates that a Date is less than or equal to the specified date (inclusive). |
-| Schema | isBetweenDate | 6369 | 6393 | Validates that a Date is within a specified range. |
-| Schema | isGreaterThanBigInt | 6394 | 6407 | Validates that a BigInt is greater than the specified value (exclusive). |
-| Schema | isGreaterThanOrEqualToBigInt | 6408 | 6422 | Validates that a BigInt is greater than or equal to the specified value (inclusive). |
-| Schema | isLessThanBigInt | 6423 | 6436 | Validates that a BigInt is less than the specified value (exclusive). |
-| Schema | isLessThanOrEqualToBigInt | 6437 | 6451 | Validates that a BigInt is less than or equal to the specified value (inclusive). |
-| Schema | isBetweenBigInt | 6452 | 6471 | Validates that a BigInt is within a specified range. |
-| Schema | isMinLength | 6472 | 6509 | Validates that a value has at least the specified length. |
-| Schema | isNonEmpty | 6510 | 6532 | Validates that a value has at least one element. |
-| Schema | isMaxLength | 6533 | 6558 | Validates that a value has at most the specified length. |
-| Schema | isBetweenLength | 6559 | 6585 | Validates that a value's length is within the specified range. |
-| Schema | isMinCodePoints | 6586 | 6608 | Validates that a string contains at least the specified number of Unicode code points. |
-| Schema | isMaxCodePoints | 6609 | 6631 | Validates that a string contains at most the specified number of Unicode code points. |
-| Schema | isBetweenCodePoints | 6632 | 6654 | Validates that a string's Unicode code point count is within the specified inclusive range. |
-| Schema | isMinSize | 6655 | 6678 | Validates that a value has at least the specified size. |
-| Schema | isMaxSize | 6679 | 6702 | Validates that a value has at most the specified size. |
-| Schema | isBetweenSize | 6703 | 6726 | Validates that a value's size is within the specified range. |
-| Schema | isMinProperties | 6727 | 6750 | Validates that an object contains at least the specified number of own enumerable properties, including both string and symbol keys. |
-| Schema | isMaxProperties | 6751 | 6774 | Validates that an object contains at most the specified number of own enumerable properties, including both string and symbol keys. |
-| Schema | isBetweenProperties | 6775 | 6798 | Validates that an object contains between `minimum` and `maximum` own enumerable properties (inclusive), including both string and symbol... |
-| Schema | isPropertyNames | 6799 | 6818 | Validates that every own enumerable property key of an object satisfies the encoded side of the provided key schema. |
-| Schema | isUnique | 6819 | 6835 | Validates that all items in an array are unique according to Effect equality. |
-| Schema | isUniqueKey | 6836 | 6852 | Validates that all first elements in an array of key-value tuples are unique according to Effect equality. |
-| Schema | NonEmptyString | 6853 | 6862 | Type-level representation of {@link NonEmptyString}. |
-| Schema | NonEmptyString | 6863 | 6871 | Schema for non-empty strings. |
-| Schema | Char | 6872 | 6881 | Type-level representation of {@link Char}. |
-| Schema | Char | 6882 | 6902 | Schema for strings whose JavaScript `length` is exactly `1`. |
-| Schema | ErrorInstance | 6903 | 6912 | Type-level representation of {@link ErrorInstance}. |
-| Schema | ErrorOptions | 6913 | 6934 | Options for {@link ErrorInstance} and {@link Defect}. |
-| Schema | ErrorInstance | 6935 | 6951 | Schema for JavaScript `Error` objects. |
-| Schema | Defect | 6952 | 6961 | Type-level representation of {@link Defect}. |
-| Schema | Defect | 6962 | 7004 | Schema for unexpected defect values represented as `unknown` with a JSON encoded form. |
-| Schema | $ReadonlyMap | 7005 | 7016 | Type-level representation returned by {@link ReadonlyMap}. |
-| Schema | ReadonlyMapIso | 7017 | 7025 | Iso representation used for `ReadonlyMap` schemas: an array of readonly `[key, value]` tuples using each entry schema's `Iso` type. |
-| Schema | ReadonlyMap | 7026 | 7034 | Schema for readonly maps whose keys and values conform to the provided schemas. |
-| Schema | $ReadonlySet | 7035 | 7045 | Type-level representation returned by {@link ReadonlySet}. |
-| Schema | ReadonlySetIso | 7046 | 7054 | Iso representation used for `ReadonlySet` schemas: an array of element values using the element schema's `Iso` type. |
-| Schema | ReadonlySet | 7055 | 7062 | Schema for readonly sets whose values conform to the provided element schema. |
-| Schema | RegExp | 7063 | 7072 | Type-level representation of {@link RegExp}. |
-| Schema | RegExp | 7073 | 7084 | Schema for JavaScript `RegExp` objects. |
-| Schema | URL | 7085 | 7094 | Type-level representation of {@link URL}. |
-| Schema | URL | 7095 | 7108 | Schema for JavaScript `URL` objects. |
-| Schema | URLFromString | 7109 | 7118 | Type-level representation of {@link URLFromString}. |
-| Schema | URLFromString | 7119 | 7134 | Schema that decodes a `string` into a `URL`. |
-| Schema | Date | 7135 | 7144 | Type-level representation of {@link Date}. |
-| Schema | Date | 7145 | 7174 | Schema for valid JavaScript `Date` objects. |
-| Schema | DateFromString | 7175 | 7184 | Type-level representation of {@link DateFromString}. |
-| Schema | DateFromString | 7185 | 7211 | Schema that decodes a string into a JavaScript `Date`. |
-| Schema | DateFromMillis | 7212 | 7221 | Type-level representation of {@link DateFromMillis}. |
-| Schema | DateFromMillis | 7222 | 7251 | Schema that decodes epoch milliseconds into a JavaScript `Date`. |
-| Schema | fromJsonString | 7252 | 7261 | Type-level representation returned by {@link fromJsonString}. |
-| Schema | fromJsonString | 7262 | 7296 | Returns a schema that decodes a JSON string and then decodes the parsed value using the given schema. |
-| Schema | File | 7297 | 7306 | Type-level representation of {@link File}. |
-| Schema | File | 7307 | 7319 | Schema for JavaScript `File` objects. |
-| Schema | FormData | 7320 | 7329 | Type-level representation of {@link FormData}. |
-| Schema | FormData | 7330 | 7342 | Schema for JavaScript `FormData` objects. |
-| Schema | fromFormData | 7343 | 7352 | Type-level representation returned by {@link fromFormData}. |
-| Schema | fromFormData | 7353 | 7436 | Schema for decoding `FormData` through a bracket-notation tree. |
-| Schema | URLSearchParams | 7437 | 7446 | Type-level representation of {@link URLSearchParams}. |
-| Schema | URLSearchParams | 7447 | 7458 | Schema for JavaScript `URLSearchParams` objects. |
-| Schema | fromURLSearchParams | 7459 | 7468 | Type-level representation returned by {@link fromURLSearchParams}. |
-| Schema | fromURLSearchParams | 7469 | 7547 | Schema for decoding `URLSearchParams` through a bracket-notation tree. |
-| Schema | NumberFromString | 7548 | 7557 | Type-level representation of {@link NumberFromString}. |
-| Schema | NumberFromString | 7558 | 7576 | Schema that parses a string into a `number` using JavaScript number coercion. |
-| Schema | FiniteFromString | 7577 | 7586 | Type-level representation of {@link FiniteFromString}. |
-| Schema | FiniteFromString | 7587 | 7603 | Schema that parses a string into a finite number. |
-| Schema | BigIntFromString | 7604 | 7613 | Type-level representation of {@link BigIntFromString}. |
-| Schema | BigIntFromString | 7614 | 7643 | Schema that parses a string into a `bigint`. |
-| Schema | Trimmed | 7644 | 7653 | Type-level representation of {@link Trimmed}. |
-| Schema | Trimmed | 7654 | 7661 | Schema for strings that contains no leading or trailing whitespaces. |
-| Schema | Trim | 7662 | 7671 | Type-level representation of {@link Trim}. |
-| Schema | Trim | 7672 | 7687 | Schema that trims whitespace from a string. |
-| Schema | StringFromBase64 | 7688 | 7697 | Type-level representation of {@link StringFromBase64}. |
-| Schema | StringFromBase64 | 7698 | 7714 | Decodes a base64 (RFC4648) encoded string into a UTF-8 string. |
-| Schema | StringFromBase64Url | 7715 | 7724 | Type-level representation of {@link StringFromBase64Url}. |
-| Schema | StringFromBase64Url | 7725 | 7741 | Decodes a base64 (URL) encoded string into a UTF-8 string. |
-| Schema | StringFromHex | 7742 | 7751 | Type-level representation of {@link StringFromHex}. |
-| Schema | StringFromHex | 7752 | 7768 | Decodes a hex encoded string into a UTF-8 string. |
-| Schema | StringFromUriComponent | 7769 | 7778 | Type-level representation of {@link StringFromUriComponent}. |
-| Schema | StringFromUriComponent | 7779 | 7813 | Decodes a URI component encoded string into a UTF-8 string. |
-| Schema | PropertyKey | 7814 | 7822 | Schema for property keys accepted by Effect schemas: finite `number`, `symbol`, or `string`. |
-| Schema | StandardSchemaV1FailureResult | 7823 | 7845 | Schema for a Standard Schema v1 failure result. |
-| Schema | BooleanFromBit | 7846 | 7855 | Type-level representation of {@link BooleanFromBit}. |
-| Schema | BooleanFromBit | 7856 | 7876 | Schema for a boolean parsed from 0 or 1. |
-| Schema | Uint8Array | 7877 | 7886 | Type-level representation of {@link Uint8Array}. |
-| Schema | Uint8Array | 7887 | 7900 | Schema for JavaScript `Uint8Array` objects. |
-| Schema | Uint8ArrayFromBase64 | 7901 | 7910 | Type-level representation of {@link Uint8ArrayFromBase64}. |
-| Schema | Uint8ArrayFromBase64 | 7911 | 7927 | Schema that decodes a base64 encoded string into a `Uint8Array`. |
-| Schema | Uint8ArrayFromBase64Url | 7928 | 7937 | Type-level representation of {@link Uint8ArrayFromBase64Url}. |
-| Schema | Uint8ArrayFromBase64Url | 7938 | 7954 | Schema that decodes a base64 (URL) encoded string into a `Uint8Array`. |
-| Schema | Uint8ArrayFromHex | 7955 | 7964 | Type-level representation of {@link Uint8ArrayFromHex}. |
-| Schema | Uint8ArrayFromHex | 7965 | 7981 | Schema that decodes a hex encoded string into a `Uint8Array`. |
-| Schema | isGreaterThanBigDecimal | 7982 | 7989 | Validates that a BigDecimal is greater than the specified value (exclusive). |
-| Schema | isGreaterThanOrEqualToBigDecimal | 7990 | 7998 | Validates that a BigDecimal is greater than or equal to the specified value (inclusive). |
-| Schema | isLessThanBigDecimal | 7999 | 8006 | Validates that a BigDecimal is less than the specified value (exclusive). |
-| Schema | isLessThanOrEqualToBigDecimal | 8007 | 8015 | Validates that a BigDecimal is less than or equal to the specified value (inclusive). |
-| Schema | isBetweenBigDecimal | 8016 | 8033 | Validates that a `BigDecimal` is within a specified range. |
-| Schema | BigDecimal | 8034 | 8043 | Type-level representation of {@link BigDecimal}. |
-| Schema | BigDecimal | 8044 | 8064 | Schema for `BigDecimal` values. |
-| Schema | BigDecimalFromString | 8065 | 8074 | Type-level representation of {@link BigDecimalFromString}. |
-| Schema | BigDecimalFromString | 8075 | 8104 | Schema that parses a string into a `BigDecimal`. |
-| Schema | Rational | 8105 | 8114 | Type-level representation of {@link Rational}. |
-| Schema | Rational | 8115 | 8129 | Schema for `Rational` values. |
-| Schema | RationalFromString | 8130 | 8139 | Type-level representation of {@link RationalFromString}. |
-| Schema | RationalFromString | 8140 | 8158 | Schema that parses a fraction string into a `Rational`. |
-| Schema | ByteSize | 8159 | 8168 | Type-level representation of {@link ByteSize}. |
-| Schema | ByteSize | 8169 | 8182 | Schema for exact, non-negative `ByteSize` values. |
-| Schema | ByteSizeFromString | 8183 | 8192 | Type-level representation of {@link ByteSizeFromString}. |
-| Schema | ByteSizeFromString | 8193 | 8223 | Schema that decodes byte-size strings into exact, non-negative `ByteSize` values. |
-| Schema | ByteSizeFromBigInt | 8224 | 8233 | Type-level representation of {@link ByteSizeFromBigInt}. |
-| Schema | ByteSizeFromBigInt | 8234 | 8241 | Schema that decodes non-negative bigint byte counts. |
-| Schema | ByteSizeFromNumber | 8242 | 8251 | Type-level representation of {@link ByteSizeFromNumber}. |
-| Schema | ByteSizeFromNumber | 8252 | 8263 | Schema that decodes non-negative safe-integer byte counts. |
-| Schema | CauseReason | 8264 | 8275 | Type-level representation returned by {@link CauseReason}. |
-| Schema | CauseReasonIso | 8276 | 8297 | Iso representation used for `CauseReason` schemas. |
-| Schema | CauseReason | 8298 | 8319 | Creates a schema for `Cause.Reason` values using separate schemas for typed failures and unexpected defects. |
-| Schema | Cause | 8320 | 8331 | Type-level representation returned by {@link Cause}. |
-| Schema | CauseIso | 8332 | 8348 | Iso representation used for `Cause` schemas: an ordered array of `CauseReasonIso` values. |
-| Schema | Cause | 8349 | 8371 | Creates a schema for `Cause` values using separate schemas for typed failures and unexpected defects. |
-| Schema | Chunk | 8372 | 8382 | Type-level representation returned by {@link Chunk}. |
-| Schema | ChunkIso | 8383 | 8398 | Iso representation used for `Chunk` schemas: an array of element values using the element schema's `Iso` type. |
-| Schema | Chunk | 8399 | 8406 | Schema for chunks whose values conform to the provided element schema. |
-| Schema | DateTimeUtc | 8407 | 8416 | Type-level representation of {@link DateTimeUtc}. |
-| Schema | DateTimeUtc | 8417 | 8439 | Schema for `DateTime.Utc` values. |
-| Schema | DateTimeUtcFromDate | 8440 | 8449 | Type-level representation of {@link DateTimeUtcFromDate}. |
-| Schema | DateTimeUtcFromDate | 8450 | 8475 | Schema that decodes a `Date` into a `DateTime.Utc`. |
-| Schema | DateTimeUtcFromString | 8476 | 8485 | Type-level representation of {@link DateTimeUtcFromString}. |
-| Schema | DateTimeUtcFromString | 8486 | 8508 | Schema that decodes a date-time string into a `DateTime.Utc`. |
-| Schema | DateTimeUtcFromHttpDate | 8509 | 8518 | Type-level representation of {@link DateTimeUtcFromHttpDate}. |
-| Schema | DateTimeUtcFromHttpDate | 8519 | 8544 | Schema for HTTP date header values, such as `Date`, `Last-Modified` and `Expires`, decoded as `DateTime.Utc`. |
-| Schema | DateTimeUtcFromMillis | 8545 | 8554 | Type-level representation of {@link DateTimeUtcFromMillis}. |
-| Schema | DateTimeUtcFromMillis | 8555 | 8574 | Schema that decodes a number into a `DateTime.Utc`. |
-| Schema | TimeZoneOffset | 8575 | 8584 | Type-level representation of {@link TimeZoneOffset}. |
-| Schema | TimeZoneOffset | 8585 | 8598 | Schema for `DateTime.TimeZone.Offset` values. |
-| Schema | TimeZoneNamed | 8599 | 8608 | Type-level representation of {@link TimeZoneNamed}. |
-| Schema | TimeZoneNamed | 8609 | 8622 | Schema for `DateTime.TimeZone.Named` values. |
-| Schema | TimeZoneNamedFromString | 8623 | 8632 | Type-level representation of {@link TimeZoneNamedFromString}. |
-| Schema | TimeZoneNamedFromString | 8633 | 8648 | Schema that parses an IANA time zone identifier string into a `DateTime.TimeZone.Named`. |
-| Schema | TimeZone | 8649 | 8658 | Type-level representation of {@link TimeZone}. |
-| Schema | TimeZone | 8659 | 8673 | Schema for `DateTime.TimeZone` values. |
-| Schema | TimeZoneFromString | 8674 | 8683 | Type-level representation of {@link TimeZoneFromString}. |
-| Schema | TimeZoneFromString | 8684 | 8699 | Schema that parses a time zone string into a `DateTime.TimeZone`. |
-| Schema | DateTimeZoned | 8700 | 8709 | Type-level representation of {@link DateTimeZoned}. |
-| Schema | DateTimeZoned | 8710 | 8726 | Schema for `DateTime.Zoned` values. |
-| Schema | DateTimeZonedFromString | 8727 | 8736 | Type-level representation of {@link DateTimeZonedFromString}. |
-| Schema | DateTimeZonedFromString | 8737 | 8752 | Schema that parses a zoned DateTime string into a `DateTime.Zoned`. |
-| Schema | MacAddress | 8753 | 8762 | Type-level representation of {@link MacAddress}. |
-| Schema | MacAddress | 8763 | 8770 | Schema for already-constructed MAC address values. |
-| Schema | MacAddressFromString | 8771 | 8780 | Type-level representation of {@link MacAddressFromString}. |
-| Schema | MacAddressFromString | 8781 | 8788 | Schema for MAC addresses encoded as canonical colon-separated hexadecimal strings. |
-| Schema | Ipv4Address | 8789 | 8798 | Type-level representation of {@link Ipv4Address}. |
-| Schema | Ipv4Address | 8799 | 8806 | Schema for already-constructed IPv4 address values. |
-| Schema | Ipv4AddressFromString | 8807 | 8816 | Type-level representation of {@link Ipv4AddressFromString}. |
-| Schema | Ipv4AddressFromString | 8817 | 8824 | Schema for IPv4 addresses encoded as canonical dotted-decimal strings. |
-| Schema | Ipv6Address | 8825 | 8834 | Type-level representation of {@link Ipv6Address}. |
-| Schema | Ipv6Address | 8835 | 8842 | Schema for already-constructed IPv6 address values. |
-| Schema | Ipv6AddressFromString | 8843 | 8852 | Type-level representation of {@link Ipv6AddressFromString}. |
-| Schema | Ipv6AddressFromString | 8853 | 8860 | Schema for IPv6 addresses encoded as canonical strings. |
-| Schema | IpAddress | 8861 | 8870 | Type-level representation of {@link IpAddress}. |
-| Schema | IpAddress | 8871 | 8878 | Schema for already-constructed IPv4 or IPv6 address values. |
-| Schema | IpAddressFromString | 8879 | 8888 | Type-level representation of {@link IpAddressFromString}. |
-| Schema | IpAddressFromString | 8889 | 8896 | Schema for IP addresses encoded as canonical numeric strings. |
-| Schema | IpMulticastAddress | 8897 | 8906 | Type-level representation of {@link IpMulticastAddress}. |
-| Schema | IpMulticastAddress | 8907 | 8914 | Schema for already-constructed multicast IP addresses. |
-| Schema | IpMulticastAddressFromString | 8915 | 8924 | Type-level representation of {@link IpMulticastAddressFromString}. |
-| Schema | IpMulticastAddressFromString | 8925 | 8943 | Schema for multicast IP addresses encoded as numeric strings. |
-| Schema | MacMulticastAddress | 8944 | 8953 | Type-level representation of {@link MacMulticastAddress}. |
-| Schema | MacMulticastAddress | 8954 | 8961 | Schema for already-constructed multicast MAC addresses. |
-| Schema | MacMulticastAddressFromString | 8962 | 8971 | Type-level representation of {@link MacMulticastAddressFromString}. |
-| Schema | MacMulticastAddressFromString | 8972 | 8979 | Schema for multicast MAC addresses encoded as canonical strings. |
-| Schema | IpUnicastAddress | 8980 | 8989 | Type-level representation of {@link IpUnicastAddress}. |
-| Schema | IpUnicastAddress | 8990 | 8997 | Schema for already-constructed syntactic unicast IP addresses. |
-| Schema | IpUnicastAddressFromString | 8998 | 9007 | Type-level representation of {@link IpUnicastAddressFromString}. |
-| Schema | IpUnicastAddressFromString | 9008 | 9015 | Schema for syntactic unicast IP addresses encoded as numeric strings. |
-| Schema | MacUnicastAddress | 9016 | 9025 | Type-level representation of {@link MacUnicastAddress}. |
-| Schema | MacUnicastAddress | 9026 | 9033 | Schema for already-constructed unicast MAC addresses. |
-| Schema | MacUnicastAddressFromString | 9034 | 9043 | Type-level representation of {@link MacUnicastAddressFromString}. |
-| Schema | MacUnicastAddressFromString | 9044 | 9051 | Schema for unicast MAC addresses encoded as canonical strings. |
-| Schema | Ipv4BroadcastAddress | 9052 | 9061 | Type-level representation of {@link Ipv4BroadcastAddress}. |
-| Schema | Ipv4BroadcastAddress | 9062 | 9069 | Schema for the already-constructed IPv4 limited broadcast address. |
-| Schema | Ipv4BroadcastAddressFromString | 9070 | 9079 | Type-level representation of {@link Ipv4BroadcastAddressFromString}. |
-| Schema | Ipv4BroadcastAddressFromString | 9080 | 9087 | Schema for the IPv4 limited broadcast address encoded as a string. |
-| Schema | MacBroadcastAddress | 9088 | 9097 | Type-level representation of {@link MacBroadcastAddress}. |
-| Schema | MacBroadcastAddress | 9098 | 9105 | Schema for the already-constructed MAC all-ones broadcast address. |
-| Schema | MacBroadcastAddressFromString | 9106 | 9115 | Type-level representation of {@link MacBroadcastAddressFromString}. |
-| Schema | MacBroadcastAddressFromString | 9116 | 9123 | Schema for the MAC all-ones broadcast address encoded as a string. |
-| Schema | IpLoopbackAddress | 9124 | 9133 | Type-level representation of {@link IpLoopbackAddress}. |
-| Schema | IpLoopbackAddress | 9134 | 9141 | Schema for already-constructed loopback IP addresses. |
-| Schema | IpLoopbackAddressFromString | 9142 | 9151 | Type-level representation of {@link IpLoopbackAddressFromString}. |
-| Schema | IpLoopbackAddressFromString | 9152 | 9159 | Schema for loopback IP addresses encoded as numeric strings. |
-| Schema | IpLinkLocalAddress | 9160 | 9169 | Type-level representation of {@link IpLinkLocalAddress}. |
-| Schema | IpLinkLocalAddress | 9170 | 9177 | Schema for already-constructed link-local IP addresses. |
-| Schema | IpLinkLocalAddressFromString | 9178 | 9187 | Type-level representation of {@link IpLinkLocalAddressFromString}. |
-| Schema | IpLinkLocalAddressFromString | 9188 | 9195 | Schema for link-local IP addresses encoded as numeric strings. |
-| Schema | IpUnspecifiedAddress | 9196 | 9205 | Type-level representation of {@link IpUnspecifiedAddress}. |
-| Schema | IpUnspecifiedAddress | 9206 | 9213 | Schema for already-constructed unspecified IP addresses. |
-| Schema | IpUnspecifiedAddressFromString | 9214 | 9223 | Type-level representation of {@link IpUnspecifiedAddressFromString}. |
-| Schema | IpUnspecifiedAddressFromString | 9224 | 9231 | Schema for unspecified IP addresses encoded as numeric strings. |
-| Schema | Ipv4PrivateAddress | 9232 | 9241 | Type-level representation of {@link Ipv4PrivateAddress}. |
-| Schema | Ipv4PrivateAddress | 9242 | 9249 | Schema for already-constructed RFC 1918 private-use addresses. |
-| Schema | Ipv4PrivateAddressFromString | 9250 | 9259 | Type-level representation of {@link Ipv4PrivateAddressFromString}. |
-| Schema | Ipv4PrivateAddressFromString | 9260 | 9267 | Schema for RFC 1918 private-use addresses encoded as strings. |
-| Schema | Ipv6UniqueLocalAddress | 9268 | 9277 | Type-level representation of {@link Ipv6UniqueLocalAddress}. |
-| Schema | Ipv6UniqueLocalAddress | 9278 | 9285 | Schema for already-constructed IPv6 unique-local addresses. |
-| Schema | Ipv6UniqueLocalAddressFromString | 9286 | 9295 | Type-level representation of {@link Ipv6UniqueLocalAddressFromString}. |
-| Schema | Ipv6UniqueLocalAddressFromString | 9296 | 9303 | Schema for IPv6 unique-local addresses encoded as strings. |
-| Schema | MacLocallyAdministeredAddress | 9304 | 9313 | Type-level representation of {@link MacLocallyAdministeredAddress}. |
-| Schema | MacLocallyAdministeredAddress | 9314 | 9321 | Schema for already-constructed locally administered MAC addresses. |
-| Schema | MacLocallyAdministeredAddressFromString | 9322 | 9331 | Type-level representation of {@link MacLocallyAdministeredAddressFromString}. |
-| Schema | MacLocallyAdministeredAddressFromString | 9332 | 9339 | Schema for locally administered MAC addresses encoded as strings. |
-| Schema | MacUniversallyAdministeredAddress | 9340 | 9349 | Type-level representation of {@link MacUniversallyAdministeredAddress}. |
-| Schema | MacUniversallyAdministeredAddress | 9350 | 9357 | Schema for already-constructed universally administered MAC addresses. |
-| Schema | MacUniversallyAdministeredAddressFromString | 9358 | 9367 | Type-level representation of {@link MacUniversallyAdministeredAddressFromString}. |
-| Schema | MacUniversallyAdministeredAddressFromString | 9368 | 9375 | Schema for universally administered MAC addresses encoded as strings. |
-| Schema | Ipv4Interface | 9376 | 9385 | Type-level representation of {@link Ipv4Interface}. |
-| Schema | Ipv4Interface | 9386 | 9393 | Schema for already-constructed IPv4 interface address values. |
-| Schema | Ipv4InterfaceFromString | 9394 | 9403 | Type-level representation of {@link Ipv4InterfaceFromString}. |
-| Schema | Ipv4InterfaceFromString | 9404 | 9411 | Schema for IPv4 interface addresses encoded as an address and prefix length. |
-| Schema | Ipv6Interface | 9412 | 9421 | Type-level representation of {@link Ipv6Interface}. |
-| Schema | Ipv6Interface | 9422 | 9429 | Schema for already-constructed IPv6 interface address values. |
-| Schema | Ipv6InterfaceFromString | 9430 | 9439 | Type-level representation of {@link Ipv6InterfaceFromString}. |
-| Schema | Ipv6InterfaceFromString | 9440 | 9447 | Schema for IPv6 interface addresses encoded as an address and prefix length. |
-| Schema | IpInterface | 9448 | 9457 | Type-level representation of {@link IpInterface}. |
-| Schema | IpInterface | 9458 | 9465 | Schema for already-constructed IPv4 or IPv6 interface address values. |
-| Schema | IpInterfaceFromString | 9466 | 9475 | Type-level representation of {@link IpInterfaceFromString}. |
-| Schema | IpInterfaceFromString | 9476 | 9483 | Schema for IPv4 or IPv6 interface addresses encoded as an address and prefix length. |
-| Schema | Ipv4Network | 9484 | 9493 | Type-level representation of {@link Ipv4Network}. |
-| Schema | Ipv4Network | 9494 | 9501 | Schema for already-constructed canonical IPv4 network prefixes. |
-| Schema | Ipv4NetworkFromString | 9502 | 9511 | Type-level representation of {@link Ipv4NetworkFromString}. |
-| Schema | Ipv4NetworkFromString | 9512 | 9519 | Schema for canonical IPv4 network prefixes encoded in CIDR notation. |
-| Schema | Ipv6Network | 9520 | 9529 | Type-level representation of {@link Ipv6Network}. |
-| Schema | Ipv6Network | 9530 | 9537 | Schema for already-constructed canonical IPv6 network prefixes. |
-| Schema | Ipv6NetworkFromString | 9538 | 9547 | Type-level representation of {@link Ipv6NetworkFromString}. |
-| Schema | Ipv6NetworkFromString | 9548 | 9555 | Schema for canonical IPv6 network prefixes encoded in CIDR notation. |
-| Schema | IpNetwork | 9556 | 9565 | Type-level representation of {@link IpNetwork}. |
-| Schema | IpNetwork | 9566 | 9573 | Schema for already-constructed canonical IPv4 or IPv6 network prefixes. |
-| Schema | IpNetworkFromString | 9574 | 9583 | Type-level representation of {@link IpNetworkFromString}. |
-| Schema | IpNetworkFromString | 9584 | 9591 | Schema for canonical IPv4 or IPv6 network prefixes encoded in CIDR notation. |
-| Schema | InetAddressV4 | 9592 | 9601 | Type-level representation of {@link InetAddressV4}. |
-| Schema | InetAddressV4 | 9602 | 9609 | Schema for already-constructed resolved IPv4 internet addresses. |
-| Schema | InetAddressV6 | 9610 | 9619 | Type-level representation of {@link InetAddressV6}. |
-| Schema | InetAddressV6 | 9620 | 9627 | Schema for already-constructed resolved IPv6 internet addresses. |
-| Schema | InetAddress | 9628 | 9637 | Type-level representation of {@link InetAddress}. |
-| Schema | InetAddress | 9638 | 9645 | Schema for already-constructed resolved internet addresses. |
-| Schema | InetAddressFromString | 9646 | 9655 | Type-level representation of {@link InetAddressFromString}. |
-| Schema | InetAddressFromString | 9656 | 9663 | Schema for resolved internet addresses encoded as numeric socket strings. |
-| Schema | UnixPathAddress | 9664 | 9673 | Type-level representation of {@link UnixPathAddress}. |
-| Schema | UnixPathAddress | 9674 | 9681 | Schema for already-constructed Unix-domain filesystem addresses. |
-| Schema | UnixPathAddressFromString | 9682 | 9691 | Type-level representation of {@link UnixPathAddressFromString}. |
-| Schema | UnixPathAddressFromString | 9692 | 9699 | Schema for Unix-domain filesystem addresses encoded as opaque path strings. |
-| Schema | SocketAddress | 9700 | 9709 | Type-level representation of {@link SocketAddress}. |
-| Schema | SocketAddress | 9710 | 9717 | Schema for already-constructed portable concrete socket addresses. |
-| Schema | DomainName | 9718 | 9727 | Type-level representation of {@link DomainName}. |
-| Schema | DomainName | 9728 | 9741 | Schema for normalized DNS domain names. |
-| Schema | DomainNameFromString | 9742 | 9751 | Type-level representation of {@link DomainNameFromString}. |
-| Schema | DomainNameFromString | 9752 | 9760 | Schema for DNS domain names decoded from strings, normalizing case and converting internationalized names to their ASCII form. |
-| Schema | ScopedIpv6Literal | 9761 | 9770 | Type-level representation of {@link ScopedIpv6Literal}. |
-| Schema | ScopedIpv6Literal | 9771 | 9778 | Schema for canonical scoped IPv6 literals such as `fe80::1%eth0`. |
-| Schema | ScopedIpv6LiteralFromString | 9779 | 9788 | Type-level representation of {@link ScopedIpv6LiteralFromString}. |
-| Schema | ScopedIpv6LiteralFromString | 9789 | 9797 | Schema for scoped IPv6 literals decoded from strings, normalizing the address and numeric zones. |
-| Schema | Host | 9798 | 9807 | Type-level representation of {@link Host}. |
-| Schema | Host | 9808 | 9815 | Schema for hosts: numeric IP addresses, scoped IPv6 literals, or domain names. |
-| Schema | HostFromString | 9816 | 9825 | Type-level representation of {@link HostFromString}. |
-| Schema | HostFromString | 9826 | 9834 | Schema for hosts decoded from strings. |
-| Schema | HostPort | 9835 | 9844 | Type-level representation of {@link HostPort}. |
-| Schema | HostPort | 9845 | 9852 | Schema for already-constructed unresolved host and port values. |
-| Schema | HostPortFromString | 9853 | 9862 | Type-level representation of {@link HostPortFromString}. |
-| Schema | HostPortFromString | 9863 | 9871 | Schema for unresolved endpoints encoded as `host:port` or `[IPv6]:port` strings. |
-| Schema | Port | 9872 | 9881 | Type-level representation of {@link Port}. |
-| Schema | Port | 9882 | 9895 | Schema for TCP and UDP port numbers from 0 through 65535. |
-| Schema | Duration | 9896 | 9905 | Type-level representation of {@link Duration}. |
-| Schema | Duration | 9906 | 9927 | Schema for `Duration` values. |
-| Schema | DurationFromString | 9928 | 9937 | Type-level representation of {@link DurationFromString}. |
-| Schema | DurationFromString | 9938 | 9954 | Schema that parses a string into a `Duration`. |
-| Schema | DurationFromNanos | 9955 | 9964 | Type-level representation of {@link DurationFromNanos}. |
-| Schema | DurationFromNanos | 9965 | 9983 | Schema that decodes a `bigint` into a `Duration`, treating the bigint as nanoseconds. |
-| Schema | DurationFromMillis | 9984 | 9993 | Type-level representation of {@link DurationFromMillis}. |
-| Schema | DurationFromMillis | 9994 | 10014 | Schema that decodes a number into a `Duration`, treating the number as milliseconds. |
-| Schema | DurationFromIsoString | 10015 | 10024 | Type-level representation of {@link DurationFromIsoString}. |
-| Schema | DurationFromIsoString | 10025 | 10046 | Schema that decodes an ISO 8601 duration string into a `Duration`. |
-| Schema | DnsRecordType | 10047 | 10055 | Type-level representation of {@link DnsRecordType}. |
-| Schema | DnsRecordType | 10056 | 10063 | Schema for supported DNS record types such as `"A"` or `"SRV"`. |
-| Schema | DnsARecord | 10064 | 10073 | Type-level representation of {@link DnsARecord}. |
-| Schema | DnsARecord | 10074 | 10081 | Schema for already-constructed IPv4 address (`A`) DNS records. |
-| Schema | DnsAaaaRecord | 10082 | 10091 | Type-level representation of {@link DnsAaaaRecord}. |
-| Schema | DnsAaaaRecord | 10092 | 10099 | Schema for already-constructed IPv6 address (`AAAA`) DNS records. |
-| Schema | DnsCaaRecord | 10100 | 10109 | Type-level representation of {@link DnsCaaRecord}. |
-| Schema | DnsCaaRecord | 10110 | 10117 | Schema for already-constructed certification authority authorization (`CAA`) DNS records. |
-| Schema | DnsCnameRecord | 10118 | 10127 | Type-level representation of {@link DnsCnameRecord}. |
-| Schema | DnsCnameRecord | 10128 | 10135 | Schema for already-constructed canonical name (`CNAME`) DNS records. |
-| Schema | DnsMxRecord | 10136 | 10145 | Type-level representation of {@link DnsMxRecord}. |
-| Schema | DnsMxRecord | 10146 | 10153 | Schema for already-constructed mail exchange (`MX`) DNS records. |
-| Schema | DnsNaptrRecord | 10154 | 10163 | Type-level representation of {@link DnsNaptrRecord}. |
-| Schema | DnsNaptrRecord | 10164 | 10171 | Schema for already-constructed naming authority pointer (`NAPTR`) DNS records. |
-| Schema | DnsNsRecord | 10172 | 10181 | Type-level representation of {@link DnsNsRecord}. |
-| Schema | DnsNsRecord | 10182 | 10189 | Schema for already-constructed name server (`NS`) DNS records. |
-| Schema | DnsPtrRecord | 10190 | 10199 | Type-level representation of {@link DnsPtrRecord}. |
-| Schema | DnsPtrRecord | 10200 | 10207 | Schema for already-constructed pointer (`PTR`) DNS records. |
-| Schema | DnsSoaRecord | 10208 | 10217 | Type-level representation of {@link DnsSoaRecord}. |
-| Schema | DnsSoaRecord | 10218 | 10225 | Schema for already-constructed start of authority (`SOA`) DNS records. |
-| Schema | DnsSrvRecord | 10226 | 10235 | Type-level representation of {@link DnsSrvRecord}. |
-| Schema | DnsSrvRecord | 10236 | 10243 | Schema for already-constructed service locator (`SRV`) DNS records. |
-| Schema | DnsTlsaRecord | 10244 | 10253 | Type-level representation of {@link DnsTlsaRecord}. |
-| Schema | DnsTlsaRecord | 10254 | 10266 | Schema for already-constructed TLS authentication (`TLSA`) DNS records. |
-| Schema | DnsTxtRecord | 10267 | 10276 | Type-level representation of {@link DnsTxtRecord}. |
-| Schema | DnsTxtRecord | 10277 | 10284 | Schema for already-constructed text (`TXT`) DNS records. |
-| Schema | DnsRecord | 10285 | 10307 | Type-level representation of {@link DnsRecord}. |
-| Schema | DnsRecord | 10308 | 10327 | Schema for already-constructed DNS records of any supported record type. |
-| Schema | MacKey | 10328 | 10337 | Type-level representation of {@link MacKey}. |
-| Schema | MacKey | 10338 | 10352 | Schema for live `Mac.Key` values of an algorithm. |
-| Schema | MacKeyFromBytes | 10353 | 10379 | Schema that decodes raw key bytes into a `Mac.Key`. |
-| Schema | MacKeyFromFormat | 10380 | 10394 | Schema that decodes a `Mac.Key` from a JWK with `KeyFormat.decodeSecret`. |
-| Schema | AeadKey | 10395 | 10404 | Type-level representation of {@link AeadKey}. |
-| Schema | AeadKey | 10405 | 10419 | Schema for live `Aead.Key` values of an algorithm. |
-| Schema | AeadKeyFromBytes | 10420 | 10434 | Schema that decodes raw key bytes into an `Aead.Key`. |
-| Schema | AeadKeyFromFormat | 10435 | 10449 | Schema that decodes an `Aead.Key` from a JWK with `KeyFormat.decodeSecret`. |
-| Schema | CipherKey | 10450 | 10459 | Type-level representation of {@link CipherKey}. |
-| Schema | CipherKey | 10460 | 10475 | Schema for live `Cipher.Key` values of an algorithm. |
-| Schema | CipherKeyFromBytes | 10476 | 10490 | Schema that decodes raw key bytes into a `Cipher.Key`. |
-| Schema | CipherKeyFromFormat | 10491 | 10506 | Schema that decodes a `Cipher.Key` from a JWK with `KeyFormat.decodeSecret`. |
-| Schema | SignaturePublicKey | 10507 | 10516 | Type-level representation of {@link SignaturePublicKey}. |
-| Schema | SignaturePublicKey | 10517 | 10531 | Schema for live `Signature.PublicKey` values of an algorithm. |
-| Schema | SignaturePublicKeyFromBytes | 10532 | 10548 | Schema that decodes a raw public key into a `Signature.PublicKey`: 32 bytes for Ed25519, or an uncompressed SEC1 point for ECDSA. |
-| Schema | SignaturePublicKeyFromFormat | 10549 | 10565 | Schema that decodes a `Signature.PublicKey` with `KeyFormat.decodePublic` and encodes it with `KeyFormat.encode`. |
-| Schema | SignaturePrivateKey | 10566 | 10575 | Type-level representation of {@link SignaturePrivateKey}. |
-| Schema | SignaturePrivateKey | 10576 | 10591 | Schema for live `Signature.PrivateKey` values of an algorithm. |
-| Schema | SignaturePrivateKeyFromBytes | 10592 | 10608 | Schema that decodes an Ed25519 seed into a `Signature.PrivateKey`. |
-| Schema | SignaturePrivateKeyFromFormat | 10609 | 10627 | Schema that decodes a `Signature.PrivateKey` with `KeyFormat.decodePrivate`. |
-| Schema | KeyAgreementPublicKey | 10628 | 10637 | Type-level representation of {@link KeyAgreementPublicKey}. |
-| Schema | KeyAgreementPublicKey | 10638 | 10653 | Schema for live `KeyAgreement.PublicKey` values of an algorithm. |
-| Schema | KeyAgreementPublicKeyFromBytes | 10654 | 10669 | Schema that decodes a raw public key into a `KeyAgreement.PublicKey`: 32 bytes for X25519, or an uncompressed SEC1 point for ECDH. |
-| Schema | KeyAgreementPublicKeyFromFormat | 10670 | 10686 | Schema that decodes a `KeyAgreement.PublicKey` with `KeyFormat.decodePublic` and encodes it with `KeyFormat.encode`. |
-| Schema | KeyAgreementPrivateKey | 10687 | 10696 | Type-level representation of {@link KeyAgreementPrivateKey}. |
-| Schema | KeyAgreementPrivateKey | 10697 | 10712 | Schema for live `KeyAgreement.PrivateKey` values of an algorithm. |
-| Schema | KeyAgreementPrivateKeyFromBytes | 10713 | 10730 | Schema that decodes an X25519 private key into a `KeyAgreement.PrivateKey`. |
-| Schema | KeyAgreementPrivateKeyFromFormat | 10731 | 10749 | Schema that decodes a `KeyAgreement.PrivateKey` with `KeyFormat.decodePrivate`. |
-| Schema | KeyWrapKey | 10750 | 10759 | Type-level representation of {@link KeyWrapKey}. |
-| Schema | KeyWrapKey | 10760 | 10775 | Schema for live AES-KW `KeyWrap.Key` values of an algorithm. |
-| Schema | KeyWrapKeyFromBytes | 10776 | 10790 | Schema that decodes raw key bytes into an AES-KW `KeyWrap.Key`. |
-| Schema | KeyWrapKeyFromFormat | 10791 | 10806 | Schema that decodes an AES-KW `KeyWrap.Key` from a JWK with `KeyFormat.decodeSecret`. |
-| Schema | KeyWrapPublicKey | 10807 | 10816 | Type-level representation of {@link KeyWrapPublicKey}. |
-| Schema | KeyWrapPublicKey | 10817 | 10831 | Schema for live RSA-OAEP `KeyWrap.PublicKey` values of an algorithm. |
-| Schema | KeyWrapPublicKeyFromFormat | 10832 | 10848 | Schema that decodes an RSA-OAEP `KeyWrap.PublicKey` with `KeyFormat.decodePublic` and encodes it with `KeyFormat.encode`. |
-| Schema | KeyWrapPrivateKey | 10849 | 10858 | Type-level representation of {@link KeyWrapPrivateKey}. |
-| Schema | KeyWrapPrivateKey | 10859 | 10874 | Schema for live RSA-OAEP `KeyWrap.PrivateKey` values of an algorithm. |
-| Schema | KeyWrapPrivateKeyFromFormat | 10875 | 10893 | Schema that decodes an RSA-OAEP `KeyWrap.PrivateKey` with `KeyFormat.decodePrivate`. |
-| Schema | Exit | 10894 | 10906 | Type-level representation returned by {@link Exit}. |
-| Schema | ExitIso | 10907 | 10925 | Iso representation used for `Exit` schemas. |
-| Schema | Exit | 10926 | 10939 | Creates a schema for `Exit` values using schemas for the success value, typed failure, and unexpected defect channels. |
-| Schema | EncodedGraph | 10940 | 10947 | Encoded representation of an immutable Effect graph. |
-| Schema | GraphIso | 10948 | 10955 | Iso representation used for {@link Graph} schemas. |
-| Schema | Graph | 10956 | 10968 | Type-level representation returned by {@link Graph}. |
-| Schema | Graph | 10969 | 11003 | Creates a schema for immutable directed or undirected Effect graphs. |
-| Schema | Graph | 11004 | 11004 |  |
-| Schema | Graph | 11005 | 11005 |  |
-| Schema | HashMap | 11006 | 11017 | Type-level representation returned by {@link HashMap}. |
-| Schema | HashMapIso | 11018 | 11026 | Iso representation used for `HashMap` schemas: an array of readonly `[key, value]` tuples using each entry schema's `Iso` type. |
-| Schema | HashMap | 11027 | 11034 | Schema for hash maps whose keys and values conform to the provided schemas. |
-| Schema | HashSet | 11035 | 11045 | Type-level representation returned by {@link HashSet}. |
-| Schema | HashSetIso | 11046 | 11054 | Iso representation used for `HashSet` schemas: an array of element values using the element schema's `Iso` type. |
-| Schema | HashSet | 11055 | 11062 | Schema for hash sets whose values conform to the provided element schema. |
-| Schema | Option | 11063 | 11073 | Type-level representation returned by {@link Option}. |
-| Schema | OptionIso | 11074 | 11091 | Iso representation used for `Option` schemas. |
-| Schema | Option | 11092 | 11099 | Schema for `Option<A>` values. |
-| Schema | OptionFromNullOr | 11100 | 11109 | Type-level representation returned by {@link OptionFromNullOr}. |
-| Schema | OptionFromNullOr | 11110 | 11122 | Decodes a nullable, required value `T` to a required `Option<T>` value. |
-| Schema | OptionFromUndefinedOr | 11123 | 11132 | Type-level representation returned by {@link OptionFromUndefinedOr}. |
-| Schema | OptionFromUndefinedOr | 11133 | 11146 | Decodes a required value that may be `undefined` to a required `Option<T>` value. |
-| Schema | OptionFromNullishOr | 11147 | 11156 | Type-level representation returned by {@link OptionFromNullishOr}. |
-| Schema | OptionFromNullishOr | 11157 | 11173 | Decodes a nullish value `T` to a required `Option<T>` value. |
-| Schema | Cookie | 11174 | 11183 | Type-level representation of {@link Cookie}. |
-| Schema | Cookie | 11184 | 11191 | Schema for HTTP cookie values. |
-| Schema | Cookies | 11192 | 11201 | Type-level representation of {@link Cookies}. |
-| Schema | Cookies | 11202 | 11214 | Schema for HTTP cookie collections. |
-| Schema | RecordFromCookies | 11215 | 11224 | Type-level representation of {@link RecordFromCookies}. |
-| Schema | RecordFromCookies | 11225 | 11233 | Schema that decodes HTTP cookies into a record of decoded string values keyed by cookie name. |
-| Schema | Headers | 11234 | 11245 | Type-level representation of {@link Headers}. |
-| Schema | Headers | 11246 | 11257 | Schema for HTTP headers encoded as records of string values. |
-| Schema | RetryAfter | 11258 | 11276 | Type-level representation of {@link RetryAfter}. |
-| Schema | RetryAfter | 11277 | 11290 | Schema for parsed `Retry-After` header values. |
-| Schema | RetryAfterFromString | 11291 | 11300 | Type-level representation of {@link RetryAfterFromString}. |
-| Schema | RetryAfterFromString | 11301 | 11325 | Schema for `Retry-After` header values, decoded with `Headers.parseRetryAfter`. |
-| Schema | LinkHeaderFromString | 11326 | 11339 | Type-level representation of {@link LinkHeaderFromString}. |
-| Schema | LinkHeaderFromString | 11340 | 11366 | Schema for `Link` header values (RFC 8288), decoded with `Headers.parseLink` and encoded with `Headers.formatLink`. |
-| Schema | UrlParams | 11367 | 11376 | Type-level representation of {@link UrlParams}. |
-| Schema | UrlParams | 11377 | 11388 | Schema for HTTP URL parameters. |
-| Schema | JsonFromUrlParamsField | 11389 | 11398 | Type-level representation of {@link JsonFromUrlParamsField}. |
-| Schema | JsonFromUrlParamsField | 11399 | 11429 | Extracts a JSON value from the first occurrence of the given `field` in URL parameters. |
-| Schema | RecordFromUrlParams | 11430 | 11439 | Type-level representation of {@link RecordFromUrlParams}. |
-| Schema | RecordFromUrlParams | 11440 | 11472 | Schema that decodes URL parameters into a record of string values. |
-| Schema | OptionFromOptionalKey | 11473 | 11482 | Type-level representation returned by {@link OptionFromOptionalKey}. |
-| Schema | OptionFromOptionalKey | 11483 | 11495 | Decodes an optional value `A` to a required `Option<A>` value. |
-| Schema | OptionFromOptional | 11496 | 11505 | Type-level representation returned by {@link OptionFromOptional}. |
-| Schema | OptionFromOptional | 11506 | 11520 | Decodes an optional or `undefined` value `A` to a required `Option<A>` value. |
-| Schema | OptionFromOptionalNullOr | 11521 | 11530 | Type-level representation returned by {@link OptionFromOptionalNullOr}. |
-| Schema | OptionFromOptionalNullOr | 11531 | 11548 | Decodes an optional or `null` or `undefined` value `A` to a required `Option<A>` value. |
-| Schema | Redacted | 11549 | 11559 | Type-level representation returned by {@link Redacted}. |
-| Schema | Redacted | 11560 | 11584 | Schema for `Redacted` values, which hide their contents from inspection. |
-| Schema | RedactedFromValue | 11585 | 11594 | Type-level representation returned by {@link RedactedFromValue}. |
-| Schema | RedactedFromValue | 11595 | 11608 | Decodes a value and wraps it in `Redacted<A>`. |
-| Schema | Result | 11609 | 11620 | Type-level representation returned by {@link Result}. |
-| Schema | ResultIso | 11621 | 11639 | Iso representation used for `Result` schemas. |
-| Schema | Result | 11640 | 11647 | Schema for `Result<A, E>` values. |
-| Schema | SemVer | 11648 | 11657 | Type-level representation of {@link SemVer}. |
-| Schema | SemVer | 11658 | 11671 | Schema for `SemVer` values. |
-| Schema | SemVerFromString | 11672 | 11681 | Type-level representation of {@link SemVerFromString}. |
-| Schema | SemVerFromString | 11682 | 11696 | Schema that parses a Semantic Versioning 2.0.0 string into a `SemVer`. |
-| Schema | SemVerRange | 11697 | 11706 | Type-level representation of {@link SemVerRange}. |
-| Schema | SemVerRange | 11707 | 11719 | Schema for `SemVerRange` values. |
-| Schema | SemVerRangeFromString | 11720 | 11729 | Type-level representation of {@link SemVerRangeFromString}. |
-| Schema | SemVerRangeFromString | 11730 | 11743 | Schema that parses an npm-style version range string into a `SemVerRange`. |
-| Schema | Class | 11744 | 11818 | Type-level representation returned by {@link Class}. |
-| Schema | Class | 11819 | 11976 | Creates a schema-backed class whose constructor validates input against a {@link Struct} schema. |
-| Schema | TaggedClass | 11977 | 12048 | Defines a schema-backed class with an automatically populated `_tag` field. |
-| Schema | Error | 12049 | 12106 | Creates a schema-backed error class that can be used as a typed, yieldable error in Effect programs. |
-| Schema | TaggedError | 12107 | 12176 | Defines a schema-backed yieldable error class with an automatically populated `_tag` field. |
-| Schema | overrideToFormatter | 12177 | 12190 | Attaches a custom formatter used by `toFormatter`. |
-| Schema | toFormatter | 12191 | 12208 | Derives a string formatter from the decoded type side of a schema. |
-| Schema | overrideToEquivalence | 12209 | 12222 | Overrides the equivalence derivation for a schema by supplying a custom `Equivalence`. |
-| Schema | toEquivalence | 12223 | 12247 | Derives an `Equivalence` from the decoded type side of a schema. |
-| Schema | toRepresentation | 12248 | 12270 | Derives an intermediate `SchemaRepresentation.Document` from the encoded side of a schema. |
-| Schema | ToJsonSchemaOptions | 12271 | 12356 | Options for reference allocation and JSON Schema generation in {@link toJsonSchemaDocument}. |
-| Schema | toJsonSchemaDocument | 12357 | 12429 | Returns a JSON Schema document using draft 2020-12. |
-| Schema | toCodecJson | 12430 | 12446 | Type-level representation returned by {@link toCodecJson}. |
-| Schema | toCodecJson | 12447 | 12499 | Derives a canonical JSON codec from a schema. |
-| Schema | toCodecIso | 12500 | 12538 | Derives an isomorphism codec from a schema. |
-| Schema | StringTree | 12539 | 12547 | A {@link Tree} of `string \| undefined` nodes. |
-| Schema | toCodecStringTree | 12548 | 12564 | Type-level representation returned by {@link toCodecStringTree}. |
-| Schema | toCodecStringTree | 12565 | 12609 | Converts a schema to the StringTree canonical codec, where every leaf value becomes a string while preserving the original structure. |
-| Schema | toCodecArrayFromSingle | 12610 | 12625 | Type-level representation returned by {@link toCodecArrayFromSingle}. |
-| Schema | toCodecArrayFromSingle | 12626 | 12666 | Allows array schemas to decode from either an array input or a single value input. |
-| Schema | toCodecGoJson | 12667 | 12683 | Type-level representation returned by {@link toCodecGoJson}. |
-| Schema | toCodecGoJson | 12684 | 12840 | Derives a JSON codec, like {@link toCodecJson}, that also accepts the `null` values Go's `encoding/json` writes for nil pointers, slices,... |
-| Schema | toEncoderXml | 12841 | 12854 | Derives an XML encoder from a codec. |
-| Schema | toIso | 12855 | 12876 | Derives an `Iso` optic from a schema that isomorphically converts between the schema's `Type` and its `Iso` (intermediate / serialized fo... |
-| Schema | toIsoSource | 12877 | 12884 | Returns an identity `Iso` over the schema's source (`Type`) side. |
-| Schema | toIsoFocus | 12885 | 12892 | Returns an identity `Iso` over the schema's focus (`Iso`) side. |
-| Schema | overrideToCodecIso | 12893 | 12909 | Type-level representation returned by {@link overrideToCodecIso}. |
-| Schema | overrideToCodecIso | 12910 | 12931 | Overrides a schema's derived ISO codec with an explicit target codec. |
-| Schema | toDifferJsonPatch | 12932 | 12954 | Derives a JSON Patch differ from a codec. |
-| Schema | Tree | 12955 | 12963 | Recursive tree type whose leaves are `Node` values and whose branches are readonly arrays or string-keyed records of child trees. |
-| Schema | TreeRecord | 12964 | 12974 | A record node in a {@link Tree}: an object mapping string keys to child `Tree` nodes. |
-| Schema | Tree | 12975 | 12984 | Creates a recursive schema for a {@link Tree} of values described by `node`. |
-| Schema | Json | 12985 | 12995 | Recursive TypeScript type for any valid immutable JSON value: `null`, `number`, `boolean`, `string`, a readonly array of `Json` values, o... |
-| Schema | JsonArray | 12996 | 13004 | A readonly array of {@link Json} values. |
-| Schema | JsonObject | 13005 | 13014 | A readonly record whose values are {@link Json} values. |
-| Schema | Json | 13015 | 13030 | Schema that accepts and validates any immutable JSON-compatible value. |
-| Schema | JsonObject | 13031 | 13052 | Schema for readonly string-keyed records whose values are JSON-compatible. |
-| Schema | MutableJson | 13053 | 13061 | Recursive TypeScript type for mutable JSON values: `null`, `number`, `boolean`, `string`, mutable arrays, or mutable string-keyed records. |
-| Schema | MutableJsonArray | 13062 | 13070 | A mutable array of {@link MutableJson} values. |
-| Schema | MutableJsonObject | 13071 | 13080 | A mutable record whose values are {@link MutableJson} values. |
-| Schema | MutableJson | 13081 | 13089 | Schema that accepts any mutable JSON-compatible value. |
-| Schema | resolveAnnotations | 13090 | 13100 | Resolves the typed annotations from a schema. |
-| Schema | resolveAnnotationsKey | 13101 | 13128 | Resolves the context (key-level) annotations from a schema. |
-| Schema | Annotations | 13129 | 13601 | The `Annotations` namespace groups all annotation interfaces used to attach metadata to schemas. |
+| Schema | withDecodingDefaultTypeKey | 4974 | 5001 | Makes a struct key optional on the `Encoded` side and provides a default `Type` value when the key is still missing after the field's dec... |
+| Schema | withDecodingDefault | 5002 | 5011 | Type-level representation returned by {@link withDecodingDefault}. |
+| Schema | withDecodingDefault | 5012 | 5051 | Wraps the `Encoded` side with `optional` (key absent **or** `undefined`) and provides a default `Encoded` value when the field is missing... |
+| Schema | withDecodingDefaultType | 5052 | 5061 | Type-level representation returned by {@link withDecodingDefaultType}. |
+| Schema | withDecodingDefaultType | 5062 | 5090 | Wraps the `Encoded` side with `optional` (key absent **or** `undefined`) and provides a default `Type` value when the field is missing or... |
+| Schema | tag | 5091 | 5099 | Type-level representation returned by {@link tag}. |
+| Schema | tag | 5100 | 5123 | Combines a {@link Literal} schema with {@link withConstructorDefault}, making it ideal for discriminator fields in tagged unions. |
+| Schema | tagDefaultOmit | 5124 | 5156 | Creates a literal `_tag` schema that is omitted from encoded output. |
+| Schema | TaggedStruct | 5157 | 5166 | Type-level representation returned by {@link TaggedStruct}. |
+| Schema | TaggedStruct | 5167 | 5278 | Creates a struct schema with an automatically populated `_tag` field. |
+| Schema | toTaggedUnion | 5279 | 5290 | Type-level representation returned by {@link toTaggedUnion}. |
+| Schema | toTaggedUnion | 5291 | 5329 | Augments a {@link Union} of tagged structs or nested unions with utility methods and an ordered tuple of discriminant values. |
+| Schema | TaggedUnion | 5330 | 5369 | Type-level representation returned by {@link TaggedUnion}. |
+| Schema | TaggedUnion | 5370 | 5400 | Builds a discriminated union from a record of field sets, one per variant. |
+| Schema | Opaque | 5401 | 5417 | Type-level representation returned by {@link Opaque}. |
+| Schema | Opaque | 5418 | 5443 | Wraps a struct schema so that its decoded `Type` becomes a nominally distinct type `Self`. |
+| Schema | instanceOf | 5444 | 5453 | Type-level representation returned by {@link instanceOf}. |
+| Schema | instanceOf | 5454 | 5473 | Creates a schema that validates values using `instanceof`. |
+| Schema | link | 5474 | 5485 | Constructs an `SchemaAST.Link` that describes how a value of type `T` encodes to and decodes from a `To` schema. |
+| Schema | makeFilter | 5486 | 5543 | Creates a custom validation filter from a predicate function. |
+| Schema | FilterIssue | 5544 | 5567 | A single failure reported by a filter predicate. |
+| Schema | FilterOutput | 5568 | 5592 | The value a filter predicate (see {@link makeFilter}) may return. |
+| Schema | makeFilterGroup | 5593 | 5601 | Groups multiple checks into a single {@link SchemaAST.FilterGroup}, applying optional shared annotations to the group as a whole. |
+| Schema | isTrimmed | 5602 | 5621 | Validates that a string has no leading or trailing whitespace. |
+| Schema | isPattern | 5622 | 5642 | Validates that a string matches the specified regular expression pattern. |
+| Schema | isStringFinite | 5643 | 5662 | Validates that a string represents a finite number. |
+| Schema | isStringBigInt | 5663 | 5681 | Validates that a string is a signed base-10 integer literal for Effect's BigInt string encoding. |
+| Schema | isStringSymbol | 5682 | 5695 | Validates that a string has the `Symbol(description)` format used by Effect's symbol string encoding. |
+| Schema | isUUID | 5696 | 5727 | Validates that a string is a strict Universally Unique Identifier (UUID). |
+| Schema | isGUID | 5728 | 5753 | Validates that a string has the GUID / UUID textual shape. |
+| Schema | isULID | 5754 | 5777 | Validates that a string is a valid ULID (Universally Unique Lexicographically Sortable Identifier). |
+| Schema | isAscii | 5778 | 5806 | Validates that a string contains only ASCII characters. |
+| Schema | isBase64 | 5807 | 5826 | Validates that a string is valid Base64 encoded data. |
+| Schema | isBase64Url | 5827 | 5847 | Validates that a string is valid Base64URL encoded data (Base64 with URL-safe characters). |
+| Schema | isStartingWith | 5848 | 5861 | Validates at runtime that a string starts with the specified literal prefix. |
+| Schema | isEndingWith | 5862 | 5875 | Validates at runtime that a string ends with the specified literal suffix. |
+| Schema | isIncluding | 5876 | 5890 | Validates at runtime that a string contains the specified literal substring. |
+| Schema | isUppercased | 5891 | 5904 | Validates that a string is unchanged by JavaScript's `toUpperCase()`. |
+| Schema | isLowercased | 5905 | 5918 | Validates that a string is unchanged by JavaScript's `toLowerCase()`. |
+| Schema | isCapitalized | 5919 | 5932 | Validates that the first character of a string is unchanged by `toUpperCase()`. |
+| Schema | isUncapitalized | 5933 | 5946 | Validates that the first character of a string is unchanged by `toLowerCase()`. |
+| Schema | Finite | 5947 | 5956 | Type-level representation of {@link Finite}. |
+| Schema | Finite | 5957 | 5964 | Schema for finite numbers, rejecting `NaN`, `Infinity`, and `-Infinity`. |
+| Schema | isFinite | 5965 | 5983 | Validates that a number is finite (not `Infinity`, `-Infinity`, or `NaN`). |
+| Schema | makeIsGreaterThan | 5984 | 5996 | Creates a greater-than (`>`) check for any ordered type from an `Order.Order` instance. |
+| Schema | makeIsGreaterThanOrEqualTo | 5997 | 6009 | Creates a greater-than-or-equal-to (`>=`) check for any ordered type from an `Order.Order` instance. |
+| Schema | makeIsLessThan | 6010 | 6022 | Creates a less-than (`<`) check for any ordered type from an `Order.Order` instance. |
+| Schema | makeIsLessThanOrEqualTo | 6023 | 6035 | Creates a less-than-or-equal-to (`<=`) check for any ordered type from an `Order.Order` instance. |
+| Schema | makeIsBetween | 6036 | 6058 | Creates an inclusive or exclusive range check for any ordered type from an `Order.Order` instance. |
+| Schema | makeIsMultipleOf | 6059 | 6072 | Creates a divisibility check for any numeric type from a remainder function and a zero value. |
+| Schema | isGreaterThan | 6073 | 6092 | Validates that a number is greater than the specified value (exclusive). |
+| Schema | isGreaterThanOrEqualTo | 6093 | 6112 | Validates that a number is greater than or equal to the specified value (inclusive). |
+| Schema | isLessThan | 6113 | 6132 | Validates that a number is less than the specified value (exclusive). |
+| Schema | isLessThanOrEqualTo | 6133 | 6152 | Validates that a number is less than or equal to the specified value (inclusive). |
+| Schema | isBetween | 6153 | 6180 | Validates that a number is within a specified range. |
+| Schema | isMultipleOf | 6181 | 6200 | Validates that a number is a multiple of the specified divisor. |
+| Schema | isInt | 6201 | 6220 | Validates that a number is a safe integer (within the safe integer range that can be exactly represented in JavaScript). |
+| Schema | Int | 6221 | 6230 | Type-level representation of {@link Int}. |
+| Schema | Int | 6231 | 6238 | Schema for integers, rejecting `NaN`, `Infinity`, and `-Infinity`. |
+| Schema | Natural | 6239 | 6248 | Type-level representation of {@link Natural}. |
+| Schema | Natural | 6249 | 6262 | Schema for non-negative safe integers, including zero. |
+| Schema | isInt32 | 6263 | 6283 | Validates that a number is a 32-bit signed integer (range: -2,147,483,648 to 2,147,483,647). |
+| Schema | isUint32 | 6284 | 6304 | Validates that a number is a 32-bit unsigned integer (range: 0 to 4,294,967,295). |
+| Schema | isGreaterThanDate | 6305 | 6318 | Validates that a Date is greater than the specified value (exclusive). |
+| Schema | isGreaterThanOrEqualToDate | 6319 | 6338 | Validates that a Date is greater than or equal to the specified date (inclusive). |
+| Schema | isLessThanDate | 6339 | 6352 | Validates that a Date is less than the specified value (exclusive). |
+| Schema | isLessThanOrEqualToDate | 6353 | 6372 | Validates that a Date is less than or equal to the specified date (inclusive). |
+| Schema | isBetweenDate | 6373 | 6397 | Validates that a Date is within a specified range. |
+| Schema | isGreaterThanBigInt | 6398 | 6411 | Validates that a BigInt is greater than the specified value (exclusive). |
+| Schema | isGreaterThanOrEqualToBigInt | 6412 | 6426 | Validates that a BigInt is greater than or equal to the specified value (inclusive). |
+| Schema | isLessThanBigInt | 6427 | 6440 | Validates that a BigInt is less than the specified value (exclusive). |
+| Schema | isLessThanOrEqualToBigInt | 6441 | 6455 | Validates that a BigInt is less than or equal to the specified value (inclusive). |
+| Schema | isBetweenBigInt | 6456 | 6475 | Validates that a BigInt is within a specified range. |
+| Schema | isMinLength | 6476 | 6513 | Validates that a value has at least the specified length. |
+| Schema | isNonEmpty | 6514 | 6536 | Validates that a value has at least one element. |
+| Schema | isMaxLength | 6537 | 6562 | Validates that a value has at most the specified length. |
+| Schema | isBetweenLength | 6563 | 6589 | Validates that a value's length is within the specified range. |
+| Schema | isMinCodePoints | 6590 | 6612 | Validates that a string contains at least the specified number of Unicode code points. |
+| Schema | isMaxCodePoints | 6613 | 6635 | Validates that a string contains at most the specified number of Unicode code points. |
+| Schema | isBetweenCodePoints | 6636 | 6658 | Validates that a string's Unicode code point count is within the specified inclusive range. |
+| Schema | isMinSize | 6659 | 6682 | Validates that a value has at least the specified size. |
+| Schema | isMaxSize | 6683 | 6706 | Validates that a value has at most the specified size. |
+| Schema | isBetweenSize | 6707 | 6730 | Validates that a value's size is within the specified range. |
+| Schema | isMinProperties | 6731 | 6754 | Validates that an object contains at least the specified number of own enumerable properties, including both string and symbol keys. |
+| Schema | isMaxProperties | 6755 | 6778 | Validates that an object contains at most the specified number of own enumerable properties, including both string and symbol keys. |
+| Schema | isBetweenProperties | 6779 | 6802 | Validates that an object contains between `minimum` and `maximum` own enumerable properties (inclusive), including both string and symbol... |
+| Schema | isPropertyNames | 6803 | 6822 | Validates that every own enumerable property key of an object satisfies the encoded side of the provided key schema. |
+| Schema | isUnique | 6823 | 6839 | Validates that all items in an array are unique according to Effect equality. |
+| Schema | isUniqueKey | 6840 | 6856 | Validates that all first elements in an array of key-value tuples are unique according to Effect equality. |
+| Schema | NonEmptyString | 6857 | 6866 | Type-level representation of {@link NonEmptyString}. |
+| Schema | NonEmptyString | 6867 | 6875 | Schema for non-empty strings. |
+| Schema | Char | 6876 | 6885 | Type-level representation of {@link Char}. |
+| Schema | Char | 6886 | 6906 | Schema for strings whose JavaScript `length` is exactly `1`. |
+| Schema | ErrorInstance | 6907 | 6916 | Type-level representation of {@link ErrorInstance}. |
+| Schema | ErrorOptions | 6917 | 6938 | Options for {@link ErrorInstance} and {@link Defect}. |
+| Schema | ErrorInstance | 6939 | 6955 | Schema for JavaScript `Error` objects. |
+| Schema | Defect | 6956 | 6965 | Type-level representation of {@link Defect}. |
+| Schema | Defect | 6966 | 7008 | Schema for unexpected defect values represented as `unknown` with a JSON encoded form. |
+| Schema | $ReadonlyMap | 7009 | 7020 | Type-level representation returned by {@link ReadonlyMap}. |
+| Schema | ReadonlyMapIso | 7021 | 7029 | Iso representation used for `ReadonlyMap` schemas: an array of readonly `[key, value]` tuples using each entry schema's `Iso` type. |
+| Schema | ReadonlyMap | 7030 | 7038 | Schema for readonly maps whose keys and values conform to the provided schemas. |
+| Schema | $ReadonlySet | 7039 | 7049 | Type-level representation returned by {@link ReadonlySet}. |
+| Schema | ReadonlySetIso | 7050 | 7058 | Iso representation used for `ReadonlySet` schemas: an array of element values using the element schema's `Iso` type. |
+| Schema | ReadonlySet | 7059 | 7066 | Schema for readonly sets whose values conform to the provided element schema. |
+| Schema | RegExp | 7067 | 7076 | Type-level representation of {@link RegExp}. |
+| Schema | RegExp | 7077 | 7088 | Schema for JavaScript `RegExp` objects. |
+| Schema | URL | 7089 | 7098 | Type-level representation of {@link URL}. |
+| Schema | URL | 7099 | 7112 | Schema for JavaScript `URL` objects. |
+| Schema | URLFromString | 7113 | 7122 | Type-level representation of {@link URLFromString}. |
+| Schema | URLFromString | 7123 | 7138 | Schema that decodes a `string` into a `URL`. |
+| Schema | Date | 7139 | 7148 | Type-level representation of {@link Date}. |
+| Schema | Date | 7149 | 7178 | Schema for valid JavaScript `Date` objects. |
+| Schema | DateFromString | 7179 | 7188 | Type-level representation of {@link DateFromString}. |
+| Schema | DateFromString | 7189 | 7215 | Schema that decodes a string into a JavaScript `Date`. |
+| Schema | DateFromMillis | 7216 | 7225 | Type-level representation of {@link DateFromMillis}. |
+| Schema | DateFromMillis | 7226 | 7255 | Schema that decodes epoch milliseconds into a JavaScript `Date`. |
+| Schema | fromJsonString | 7256 | 7265 | Type-level representation returned by {@link fromJsonString}. |
+| Schema | fromJsonString | 7266 | 7300 | Returns a schema that decodes a JSON string and then decodes the parsed value using the given schema. |
+| Schema | File | 7301 | 7310 | Type-level representation of {@link File}. |
+| Schema | File | 7311 | 7323 | Schema for JavaScript `File` objects. |
+| Schema | FormData | 7324 | 7333 | Type-level representation of {@link FormData}. |
+| Schema | FormData | 7334 | 7346 | Schema for JavaScript `FormData` objects. |
+| Schema | fromFormData | 7347 | 7356 | Type-level representation returned by {@link fromFormData}. |
+| Schema | fromFormData | 7357 | 7440 | Schema for decoding `FormData` through a bracket-notation tree. |
+| Schema | URLSearchParams | 7441 | 7450 | Type-level representation of {@link URLSearchParams}. |
+| Schema | URLSearchParams | 7451 | 7462 | Schema for JavaScript `URLSearchParams` objects. |
+| Schema | fromURLSearchParams | 7463 | 7472 | Type-level representation returned by {@link fromURLSearchParams}. |
+| Schema | fromURLSearchParams | 7473 | 7551 | Schema for decoding `URLSearchParams` through a bracket-notation tree. |
+| Schema | NumberFromString | 7552 | 7561 | Type-level representation of {@link NumberFromString}. |
+| Schema | NumberFromString | 7562 | 7580 | Schema that parses a string into a `number` using JavaScript number coercion. |
+| Schema | FiniteFromString | 7581 | 7590 | Type-level representation of {@link FiniteFromString}. |
+| Schema | FiniteFromString | 7591 | 7607 | Schema that parses a string into a finite number. |
+| Schema | BigIntFromString | 7608 | 7617 | Type-level representation of {@link BigIntFromString}. |
+| Schema | BigIntFromString | 7618 | 7647 | Schema that parses a string into a `bigint`. |
+| Schema | Trimmed | 7648 | 7657 | Type-level representation of {@link Trimmed}. |
+| Schema | Trimmed | 7658 | 7665 | Schema for strings that contains no leading or trailing whitespaces. |
+| Schema | Trim | 7666 | 7675 | Type-level representation of {@link Trim}. |
+| Schema | Trim | 7676 | 7691 | Schema that trims whitespace from a string. |
+| Schema | StringFromBase64 | 7692 | 7701 | Type-level representation of {@link StringFromBase64}. |
+| Schema | StringFromBase64 | 7702 | 7718 | Decodes a base64 (RFC4648) encoded string into a UTF-8 string. |
+| Schema | StringFromBase64Url | 7719 | 7728 | Type-level representation of {@link StringFromBase64Url}. |
+| Schema | StringFromBase64Url | 7729 | 7745 | Decodes a base64 (URL) encoded string into a UTF-8 string. |
+| Schema | StringFromHex | 7746 | 7755 | Type-level representation of {@link StringFromHex}. |
+| Schema | StringFromHex | 7756 | 7772 | Decodes a hex encoded string into a UTF-8 string. |
+| Schema | StringFromUriComponent | 7773 | 7782 | Type-level representation of {@link StringFromUriComponent}. |
+| Schema | StringFromUriComponent | 7783 | 7817 | Decodes a URI component encoded string into a UTF-8 string. |
+| Schema | PropertyKey | 7818 | 7826 | Schema for property keys accepted by Effect schemas: finite `number`, `symbol`, or `string`. |
+| Schema | StandardSchemaV1FailureResult | 7827 | 7849 | Schema for a Standard Schema v1 failure result. |
+| Schema | BooleanFromBit | 7850 | 7859 | Type-level representation of {@link BooleanFromBit}. |
+| Schema | BooleanFromBit | 7860 | 7880 | Schema for a boolean parsed from 0 or 1. |
+| Schema | Uint8Array | 7881 | 7890 | Type-level representation of {@link Uint8Array}. |
+| Schema | Uint8Array | 7891 | 7904 | Schema for JavaScript `Uint8Array` objects. |
+| Schema | Uint8ArrayFromBase64 | 7905 | 7914 | Type-level representation of {@link Uint8ArrayFromBase64}. |
+| Schema | Uint8ArrayFromBase64 | 7915 | 7931 | Schema that decodes a base64 encoded string into a `Uint8Array`. |
+| Schema | Uint8ArrayFromBase64Url | 7932 | 7941 | Type-level representation of {@link Uint8ArrayFromBase64Url}. |
+| Schema | Uint8ArrayFromBase64Url | 7942 | 7958 | Schema that decodes a base64 (URL) encoded string into a `Uint8Array`. |
+| Schema | Uint8ArrayFromHex | 7959 | 7968 | Type-level representation of {@link Uint8ArrayFromHex}. |
+| Schema | Uint8ArrayFromHex | 7969 | 7985 | Schema that decodes a hex encoded string into a `Uint8Array`. |
+| Schema | isGreaterThanBigDecimal | 7986 | 7993 | Validates that a BigDecimal is greater than the specified value (exclusive). |
+| Schema | isGreaterThanOrEqualToBigDecimal | 7994 | 8002 | Validates that a BigDecimal is greater than or equal to the specified value (inclusive). |
+| Schema | isLessThanBigDecimal | 8003 | 8010 | Validates that a BigDecimal is less than the specified value (exclusive). |
+| Schema | isLessThanOrEqualToBigDecimal | 8011 | 8019 | Validates that a BigDecimal is less than or equal to the specified value (inclusive). |
+| Schema | isBetweenBigDecimal | 8020 | 8037 | Validates that a `BigDecimal` is within a specified range. |
+| Schema | BigDecimal | 8038 | 8047 | Type-level representation of {@link BigDecimal}. |
+| Schema | BigDecimal | 8048 | 8068 | Schema for `BigDecimal` values. |
+| Schema | BigDecimalFromString | 8069 | 8078 | Type-level representation of {@link BigDecimalFromString}. |
+| Schema | BigDecimalFromString | 8079 | 8108 | Schema that parses a string into a `BigDecimal`. |
+| Schema | Rational | 8109 | 8118 | Type-level representation of {@link Rational}. |
+| Schema | Rational | 8119 | 8133 | Schema for `Rational` values. |
+| Schema | RationalFromString | 8134 | 8143 | Type-level representation of {@link RationalFromString}. |
+| Schema | RationalFromString | 8144 | 8162 | Schema that parses a fraction string into a `Rational`. |
+| Schema | ByteSize | 8163 | 8172 | Type-level representation of {@link ByteSize}. |
+| Schema | ByteSize | 8173 | 8186 | Schema for exact, non-negative `ByteSize` values. |
+| Schema | ByteSizeFromString | 8187 | 8196 | Type-level representation of {@link ByteSizeFromString}. |
+| Schema | ByteSizeFromString | 8197 | 8227 | Schema that decodes byte-size strings into exact, non-negative `ByteSize` values. |
+| Schema | ByteSizeFromBigInt | 8228 | 8237 | Type-level representation of {@link ByteSizeFromBigInt}. |
+| Schema | ByteSizeFromBigInt | 8238 | 8245 | Schema that decodes non-negative bigint byte counts. |
+| Schema | ByteSizeFromNumber | 8246 | 8255 | Type-level representation of {@link ByteSizeFromNumber}. |
+| Schema | ByteSizeFromNumber | 8256 | 8267 | Schema that decodes non-negative safe-integer byte counts. |
+| Schema | CauseReason | 8268 | 8279 | Type-level representation returned by {@link CauseReason}. |
+| Schema | CauseReasonIso | 8280 | 8301 | Iso representation used for `CauseReason` schemas. |
+| Schema | CauseReason | 8302 | 8323 | Creates a schema for `Cause.Reason` values using separate schemas for typed failures and unexpected defects. |
+| Schema | Cause | 8324 | 8335 | Type-level representation returned by {@link Cause}. |
+| Schema | CauseIso | 8336 | 8352 | Iso representation used for `Cause` schemas: an ordered array of `CauseReasonIso` values. |
+| Schema | Cause | 8353 | 8375 | Creates a schema for `Cause` values using separate schemas for typed failures and unexpected defects. |
+| Schema | Chunk | 8376 | 8386 | Type-level representation returned by {@link Chunk}. |
+| Schema | ChunkIso | 8387 | 8402 | Iso representation used for `Chunk` schemas: an array of element values using the element schema's `Iso` type. |
+| Schema | Chunk | 8403 | 8410 | Schema for chunks whose values conform to the provided element schema. |
+| Schema | DateTimeUtc | 8411 | 8420 | Type-level representation of {@link DateTimeUtc}. |
+| Schema | DateTimeUtc | 8421 | 8443 | Schema for `DateTime.Utc` values. |
+| Schema | DateTimeUtcFromDate | 8444 | 8453 | Type-level representation of {@link DateTimeUtcFromDate}. |
+| Schema | DateTimeUtcFromDate | 8454 | 8479 | Schema that decodes a `Date` into a `DateTime.Utc`. |
+| Schema | DateTimeUtcFromString | 8480 | 8489 | Type-level representation of {@link DateTimeUtcFromString}. |
+| Schema | DateTimeUtcFromString | 8490 | 8512 | Schema that decodes a date-time string into a `DateTime.Utc`. |
+| Schema | DateTimeUtcFromHttpDate | 8513 | 8522 | Type-level representation of {@link DateTimeUtcFromHttpDate}. |
+| Schema | DateTimeUtcFromHttpDate | 8523 | 8548 | Schema for HTTP date header values, such as `Date`, `Last-Modified` and `Expires`, decoded as `DateTime.Utc`. |
+| Schema | DateTimeUtcFromMillis | 8549 | 8558 | Type-level representation of {@link DateTimeUtcFromMillis}. |
+| Schema | DateTimeUtcFromMillis | 8559 | 8578 | Schema that decodes a number into a `DateTime.Utc`. |
+| Schema | TimeZoneOffset | 8579 | 8588 | Type-level representation of {@link TimeZoneOffset}. |
+| Schema | TimeZoneOffset | 8589 | 8602 | Schema for `DateTime.TimeZone.Offset` values. |
+| Schema | TimeZoneNamed | 8603 | 8612 | Type-level representation of {@link TimeZoneNamed}. |
+| Schema | TimeZoneNamed | 8613 | 8626 | Schema for `DateTime.TimeZone.Named` values. |
+| Schema | TimeZoneNamedFromString | 8627 | 8636 | Type-level representation of {@link TimeZoneNamedFromString}. |
+| Schema | TimeZoneNamedFromString | 8637 | 8652 | Schema that parses an IANA time zone identifier string into a `DateTime.TimeZone.Named`. |
+| Schema | TimeZone | 8653 | 8662 | Type-level representation of {@link TimeZone}. |
+| Schema | TimeZone | 8663 | 8677 | Schema for `DateTime.TimeZone` values. |
+| Schema | TimeZoneFromString | 8678 | 8687 | Type-level representation of {@link TimeZoneFromString}. |
+| Schema | TimeZoneFromString | 8688 | 8703 | Schema that parses a time zone string into a `DateTime.TimeZone`. |
+| Schema | DateTimeZoned | 8704 | 8713 | Type-level representation of {@link DateTimeZoned}. |
+| Schema | DateTimeZoned | 8714 | 8730 | Schema for `DateTime.Zoned` values. |
+| Schema | DateTimeZonedFromString | 8731 | 8740 | Type-level representation of {@link DateTimeZonedFromString}. |
+| Schema | DateTimeZonedFromString | 8741 | 8756 | Schema that parses a zoned DateTime string into a `DateTime.Zoned`. |
+| Schema | MacAddress | 8757 | 8766 | Type-level representation of {@link MacAddress}. |
+| Schema | MacAddress | 8767 | 8774 | Schema for already-constructed MAC address values. |
+| Schema | MacAddressFromString | 8775 | 8784 | Type-level representation of {@link MacAddressFromString}. |
+| Schema | MacAddressFromString | 8785 | 8792 | Schema for MAC addresses encoded as canonical colon-separated hexadecimal strings. |
+| Schema | Ipv4Address | 8793 | 8802 | Type-level representation of {@link Ipv4Address}. |
+| Schema | Ipv4Address | 8803 | 8810 | Schema for already-constructed IPv4 address values. |
+| Schema | Ipv4AddressFromString | 8811 | 8820 | Type-level representation of {@link Ipv4AddressFromString}. |
+| Schema | Ipv4AddressFromString | 8821 | 8828 | Schema for IPv4 addresses encoded as canonical dotted-decimal strings. |
+| Schema | Ipv6Address | 8829 | 8838 | Type-level representation of {@link Ipv6Address}. |
+| Schema | Ipv6Address | 8839 | 8846 | Schema for already-constructed IPv6 address values. |
+| Schema | Ipv6AddressFromString | 8847 | 8856 | Type-level representation of {@link Ipv6AddressFromString}. |
+| Schema | Ipv6AddressFromString | 8857 | 8864 | Schema for IPv6 addresses encoded as canonical strings. |
+| Schema | IpAddress | 8865 | 8874 | Type-level representation of {@link IpAddress}. |
+| Schema | IpAddress | 8875 | 8882 | Schema for already-constructed IPv4 or IPv6 address values. |
+| Schema | IpAddressFromString | 8883 | 8892 | Type-level representation of {@link IpAddressFromString}. |
+| Schema | IpAddressFromString | 8893 | 8900 | Schema for IP addresses encoded as canonical numeric strings. |
+| Schema | IpMulticastAddress | 8901 | 8910 | Type-level representation of {@link IpMulticastAddress}. |
+| Schema | IpMulticastAddress | 8911 | 8918 | Schema for already-constructed multicast IP addresses. |
+| Schema | IpMulticastAddressFromString | 8919 | 8928 | Type-level representation of {@link IpMulticastAddressFromString}. |
+| Schema | IpMulticastAddressFromString | 8929 | 8947 | Schema for multicast IP addresses encoded as numeric strings. |
+| Schema | MacMulticastAddress | 8948 | 8957 | Type-level representation of {@link MacMulticastAddress}. |
+| Schema | MacMulticastAddress | 8958 | 8965 | Schema for already-constructed multicast MAC addresses. |
+| Schema | MacMulticastAddressFromString | 8966 | 8975 | Type-level representation of {@link MacMulticastAddressFromString}. |
+| Schema | MacMulticastAddressFromString | 8976 | 8983 | Schema for multicast MAC addresses encoded as canonical strings. |
+| Schema | IpUnicastAddress | 8984 | 8993 | Type-level representation of {@link IpUnicastAddress}. |
+| Schema | IpUnicastAddress | 8994 | 9001 | Schema for already-constructed syntactic unicast IP addresses. |
+| Schema | IpUnicastAddressFromString | 9002 | 9011 | Type-level representation of {@link IpUnicastAddressFromString}. |
+| Schema | IpUnicastAddressFromString | 9012 | 9019 | Schema for syntactic unicast IP addresses encoded as numeric strings. |
+| Schema | MacUnicastAddress | 9020 | 9029 | Type-level representation of {@link MacUnicastAddress}. |
+| Schema | MacUnicastAddress | 9030 | 9037 | Schema for already-constructed unicast MAC addresses. |
+| Schema | MacUnicastAddressFromString | 9038 | 9047 | Type-level representation of {@link MacUnicastAddressFromString}. |
+| Schema | MacUnicastAddressFromString | 9048 | 9055 | Schema for unicast MAC addresses encoded as canonical strings. |
+| Schema | Ipv4BroadcastAddress | 9056 | 9065 | Type-level representation of {@link Ipv4BroadcastAddress}. |
+| Schema | Ipv4BroadcastAddress | 9066 | 9073 | Schema for the already-constructed IPv4 limited broadcast address. |
+| Schema | Ipv4BroadcastAddressFromString | 9074 | 9083 | Type-level representation of {@link Ipv4BroadcastAddressFromString}. |
+| Schema | Ipv4BroadcastAddressFromString | 9084 | 9091 | Schema for the IPv4 limited broadcast address encoded as a string. |
+| Schema | MacBroadcastAddress | 9092 | 9101 | Type-level representation of {@link MacBroadcastAddress}. |
+| Schema | MacBroadcastAddress | 9102 | 9109 | Schema for the already-constructed MAC all-ones broadcast address. |
+| Schema | MacBroadcastAddressFromString | 9110 | 9119 | Type-level representation of {@link MacBroadcastAddressFromString}. |
+| Schema | MacBroadcastAddressFromString | 9120 | 9127 | Schema for the MAC all-ones broadcast address encoded as a string. |
+| Schema | IpLoopbackAddress | 9128 | 9137 | Type-level representation of {@link IpLoopbackAddress}. |
+| Schema | IpLoopbackAddress | 9138 | 9145 | Schema for already-constructed loopback IP addresses. |
+| Schema | IpLoopbackAddressFromString | 9146 | 9155 | Type-level representation of {@link IpLoopbackAddressFromString}. |
+| Schema | IpLoopbackAddressFromString | 9156 | 9163 | Schema for loopback IP addresses encoded as numeric strings. |
+| Schema | IpLinkLocalAddress | 9164 | 9173 | Type-level representation of {@link IpLinkLocalAddress}. |
+| Schema | IpLinkLocalAddress | 9174 | 9181 | Schema for already-constructed link-local IP addresses. |
+| Schema | IpLinkLocalAddressFromString | 9182 | 9191 | Type-level representation of {@link IpLinkLocalAddressFromString}. |
+| Schema | IpLinkLocalAddressFromString | 9192 | 9199 | Schema for link-local IP addresses encoded as numeric strings. |
+| Schema | IpUnspecifiedAddress | 9200 | 9209 | Type-level representation of {@link IpUnspecifiedAddress}. |
+| Schema | IpUnspecifiedAddress | 9210 | 9217 | Schema for already-constructed unspecified IP addresses. |
+| Schema | IpUnspecifiedAddressFromString | 9218 | 9227 | Type-level representation of {@link IpUnspecifiedAddressFromString}. |
+| Schema | IpUnspecifiedAddressFromString | 9228 | 9235 | Schema for unspecified IP addresses encoded as numeric strings. |
+| Schema | Ipv4PrivateAddress | 9236 | 9245 | Type-level representation of {@link Ipv4PrivateAddress}. |
+| Schema | Ipv4PrivateAddress | 9246 | 9253 | Schema for already-constructed RFC 1918 private-use addresses. |
+| Schema | Ipv4PrivateAddressFromString | 9254 | 9263 | Type-level representation of {@link Ipv4PrivateAddressFromString}. |
+| Schema | Ipv4PrivateAddressFromString | 9264 | 9271 | Schema for RFC 1918 private-use addresses encoded as strings. |
+| Schema | Ipv6UniqueLocalAddress | 9272 | 9281 | Type-level representation of {@link Ipv6UniqueLocalAddress}. |
+| Schema | Ipv6UniqueLocalAddress | 9282 | 9289 | Schema for already-constructed IPv6 unique-local addresses. |
+| Schema | Ipv6UniqueLocalAddressFromString | 9290 | 9299 | Type-level representation of {@link Ipv6UniqueLocalAddressFromString}. |
+| Schema | Ipv6UniqueLocalAddressFromString | 9300 | 9307 | Schema for IPv6 unique-local addresses encoded as strings. |
+| Schema | MacLocallyAdministeredAddress | 9308 | 9317 | Type-level representation of {@link MacLocallyAdministeredAddress}. |
+| Schema | MacLocallyAdministeredAddress | 9318 | 9325 | Schema for already-constructed locally administered MAC addresses. |
+| Schema | MacLocallyAdministeredAddressFromString | 9326 | 9335 | Type-level representation of {@link MacLocallyAdministeredAddressFromString}. |
+| Schema | MacLocallyAdministeredAddressFromString | 9336 | 9343 | Schema for locally administered MAC addresses encoded as strings. |
+| Schema | MacUniversallyAdministeredAddress | 9344 | 9353 | Type-level representation of {@link MacUniversallyAdministeredAddress}. |
+| Schema | MacUniversallyAdministeredAddress | 9354 | 9361 | Schema for already-constructed universally administered MAC addresses. |
+| Schema | MacUniversallyAdministeredAddressFromString | 9362 | 9371 | Type-level representation of {@link MacUniversallyAdministeredAddressFromString}. |
+| Schema | MacUniversallyAdministeredAddressFromString | 9372 | 9379 | Schema for universally administered MAC addresses encoded as strings. |
+| Schema | Ipv4Interface | 9380 | 9389 | Type-level representation of {@link Ipv4Interface}. |
+| Schema | Ipv4Interface | 9390 | 9397 | Schema for already-constructed IPv4 interface address values. |
+| Schema | Ipv4InterfaceFromString | 9398 | 9407 | Type-level representation of {@link Ipv4InterfaceFromString}. |
+| Schema | Ipv4InterfaceFromString | 9408 | 9415 | Schema for IPv4 interface addresses encoded as an address and prefix length. |
+| Schema | Ipv6Interface | 9416 | 9425 | Type-level representation of {@link Ipv6Interface}. |
+| Schema | Ipv6Interface | 9426 | 9433 | Schema for already-constructed IPv6 interface address values. |
+| Schema | Ipv6InterfaceFromString | 9434 | 9443 | Type-level representation of {@link Ipv6InterfaceFromString}. |
+| Schema | Ipv6InterfaceFromString | 9444 | 9451 | Schema for IPv6 interface addresses encoded as an address and prefix length. |
+| Schema | IpInterface | 9452 | 9461 | Type-level representation of {@link IpInterface}. |
+| Schema | IpInterface | 9462 | 9469 | Schema for already-constructed IPv4 or IPv6 interface address values. |
+| Schema | IpInterfaceFromString | 9470 | 9479 | Type-level representation of {@link IpInterfaceFromString}. |
+| Schema | IpInterfaceFromString | 9480 | 9487 | Schema for IPv4 or IPv6 interface addresses encoded as an address and prefix length. |
+| Schema | Ipv4Network | 9488 | 9497 | Type-level representation of {@link Ipv4Network}. |
+| Schema | Ipv4Network | 9498 | 9505 | Schema for already-constructed canonical IPv4 network prefixes. |
+| Schema | Ipv4NetworkFromString | 9506 | 9515 | Type-level representation of {@link Ipv4NetworkFromString}. |
+| Schema | Ipv4NetworkFromString | 9516 | 9523 | Schema for canonical IPv4 network prefixes encoded in CIDR notation. |
+| Schema | Ipv6Network | 9524 | 9533 | Type-level representation of {@link Ipv6Network}. |
+| Schema | Ipv6Network | 9534 | 9541 | Schema for already-constructed canonical IPv6 network prefixes. |
+| Schema | Ipv6NetworkFromString | 9542 | 9551 | Type-level representation of {@link Ipv6NetworkFromString}. |
+| Schema | Ipv6NetworkFromString | 9552 | 9559 | Schema for canonical IPv6 network prefixes encoded in CIDR notation. |
+| Schema | IpNetwork | 9560 | 9569 | Type-level representation of {@link IpNetwork}. |
+| Schema | IpNetwork | 9570 | 9577 | Schema for already-constructed canonical IPv4 or IPv6 network prefixes. |
+| Schema | IpNetworkFromString | 9578 | 9587 | Type-level representation of {@link IpNetworkFromString}. |
+| Schema | IpNetworkFromString | 9588 | 9595 | Schema for canonical IPv4 or IPv6 network prefixes encoded in CIDR notation. |
+| Schema | InetAddressV4 | 9596 | 9605 | Type-level representation of {@link InetAddressV4}. |
+| Schema | InetAddressV4 | 9606 | 9613 | Schema for already-constructed resolved IPv4 internet addresses. |
+| Schema | InetAddressV6 | 9614 | 9623 | Type-level representation of {@link InetAddressV6}. |
+| Schema | InetAddressV6 | 9624 | 9631 | Schema for already-constructed resolved IPv6 internet addresses. |
+| Schema | InetAddress | 9632 | 9641 | Type-level representation of {@link InetAddress}. |
+| Schema | InetAddress | 9642 | 9649 | Schema for already-constructed resolved internet addresses. |
+| Schema | InetAddressFromString | 9650 | 9659 | Type-level representation of {@link InetAddressFromString}. |
+| Schema | InetAddressFromString | 9660 | 9667 | Schema for resolved internet addresses encoded as numeric socket strings. |
+| Schema | UnixPathAddress | 9668 | 9677 | Type-level representation of {@link UnixPathAddress}. |
+| Schema | UnixPathAddress | 9678 | 9685 | Schema for already-constructed Unix-domain filesystem addresses. |
+| Schema | UnixPathAddressFromString | 9686 | 9695 | Type-level representation of {@link UnixPathAddressFromString}. |
+| Schema | UnixPathAddressFromString | 9696 | 9703 | Schema for Unix-domain filesystem addresses encoded as opaque path strings. |
+| Schema | SocketAddress | 9704 | 9713 | Type-level representation of {@link SocketAddress}. |
+| Schema | SocketAddress | 9714 | 9721 | Schema for already-constructed portable concrete socket addresses. |
+| Schema | DomainName | 9722 | 9731 | Type-level representation of {@link DomainName}. |
+| Schema | DomainName | 9732 | 9745 | Schema for normalized DNS domain names. |
+| Schema | DomainNameFromString | 9746 | 9755 | Type-level representation of {@link DomainNameFromString}. |
+| Schema | DomainNameFromString | 9756 | 9764 | Schema for DNS domain names decoded from strings, normalizing case and converting internationalized names to their ASCII form. |
+| Schema | ScopedIpv6Literal | 9765 | 9774 | Type-level representation of {@link ScopedIpv6Literal}. |
+| Schema | ScopedIpv6Literal | 9775 | 9782 | Schema for canonical scoped IPv6 literals such as `fe80::1%eth0`. |
+| Schema | ScopedIpv6LiteralFromString | 9783 | 9792 | Type-level representation of {@link ScopedIpv6LiteralFromString}. |
+| Schema | ScopedIpv6LiteralFromString | 9793 | 9801 | Schema for scoped IPv6 literals decoded from strings, normalizing the address and numeric zones. |
+| Schema | Host | 9802 | 9811 | Type-level representation of {@link Host}. |
+| Schema | Host | 9812 | 9819 | Schema for hosts: numeric IP addresses, scoped IPv6 literals, or domain names. |
+| Schema | HostFromString | 9820 | 9829 | Type-level representation of {@link HostFromString}. |
+| Schema | HostFromString | 9830 | 9838 | Schema for hosts decoded from strings. |
+| Schema | HostPort | 9839 | 9848 | Type-level representation of {@link HostPort}. |
+| Schema | HostPort | 9849 | 9856 | Schema for already-constructed unresolved host and port values. |
+| Schema | HostPortFromString | 9857 | 9866 | Type-level representation of {@link HostPortFromString}. |
+| Schema | HostPortFromString | 9867 | 9875 | Schema for unresolved endpoints encoded as `host:port` or `[IPv6]:port` strings. |
+| Schema | Port | 9876 | 9885 | Type-level representation of {@link Port}. |
+| Schema | Port | 9886 | 9899 | Schema for TCP and UDP port numbers from 0 through 65535. |
+| Schema | Duration | 9900 | 9909 | Type-level representation of {@link Duration}. |
+| Schema | Duration | 9910 | 9931 | Schema for `Duration` values. |
+| Schema | DurationFromString | 9932 | 9941 | Type-level representation of {@link DurationFromString}. |
+| Schema | DurationFromString | 9942 | 9958 | Schema that parses a string into a `Duration`. |
+| Schema | DurationFromNanos | 9959 | 9968 | Type-level representation of {@link DurationFromNanos}. |
+| Schema | DurationFromNanos | 9969 | 9987 | Schema that decodes a `bigint` into a `Duration`, treating the bigint as nanoseconds. |
+| Schema | DurationFromMillis | 9988 | 9997 | Type-level representation of {@link DurationFromMillis}. |
+| Schema | DurationFromMillis | 9998 | 10018 | Schema that decodes a number into a `Duration`, treating the number as milliseconds. |
+| Schema | DurationFromIsoString | 10019 | 10028 | Type-level representation of {@link DurationFromIsoString}. |
+| Schema | DurationFromIsoString | 10029 | 10050 | Schema that decodes an ISO 8601 duration string into a `Duration`. |
+| Schema | DnsRecordType | 10051 | 10059 | Type-level representation of {@link DnsRecordType}. |
+| Schema | DnsRecordType | 10060 | 10067 | Schema for supported DNS record types such as `"A"` or `"SRV"`. |
+| Schema | DnsARecord | 10068 | 10077 | Type-level representation of {@link DnsARecord}. |
+| Schema | DnsARecord | 10078 | 10085 | Schema for already-constructed IPv4 address (`A`) DNS records. |
+| Schema | DnsAaaaRecord | 10086 | 10095 | Type-level representation of {@link DnsAaaaRecord}. |
+| Schema | DnsAaaaRecord | 10096 | 10103 | Schema for already-constructed IPv6 address (`AAAA`) DNS records. |
+| Schema | DnsCaaRecord | 10104 | 10113 | Type-level representation of {@link DnsCaaRecord}. |
+| Schema | DnsCaaRecord | 10114 | 10121 | Schema for already-constructed certification authority authorization (`CAA`) DNS records. |
+| Schema | DnsCnameRecord | 10122 | 10131 | Type-level representation of {@link DnsCnameRecord}. |
+| Schema | DnsCnameRecord | 10132 | 10139 | Schema for already-constructed canonical name (`CNAME`) DNS records. |
+| Schema | DnsMxRecord | 10140 | 10149 | Type-level representation of {@link DnsMxRecord}. |
+| Schema | DnsMxRecord | 10150 | 10157 | Schema for already-constructed mail exchange (`MX`) DNS records. |
+| Schema | DnsNaptrRecord | 10158 | 10167 | Type-level representation of {@link DnsNaptrRecord}. |
+| Schema | DnsNaptrRecord | 10168 | 10175 | Schema for already-constructed naming authority pointer (`NAPTR`) DNS records. |
+| Schema | DnsNsRecord | 10176 | 10185 | Type-level representation of {@link DnsNsRecord}. |
+| Schema | DnsNsRecord | 10186 | 10193 | Schema for already-constructed name server (`NS`) DNS records. |
+| Schema | DnsPtrRecord | 10194 | 10203 | Type-level representation of {@link DnsPtrRecord}. |
+| Schema | DnsPtrRecord | 10204 | 10211 | Schema for already-constructed pointer (`PTR`) DNS records. |
+| Schema | DnsSoaRecord | 10212 | 10221 | Type-level representation of {@link DnsSoaRecord}. |
+| Schema | DnsSoaRecord | 10222 | 10229 | Schema for already-constructed start of authority (`SOA`) DNS records. |
+| Schema | DnsSrvRecord | 10230 | 10239 | Type-level representation of {@link DnsSrvRecord}. |
+| Schema | DnsSrvRecord | 10240 | 10247 | Schema for already-constructed service locator (`SRV`) DNS records. |
+| Schema | DnsTlsaRecord | 10248 | 10257 | Type-level representation of {@link DnsTlsaRecord}. |
+| Schema | DnsTlsaRecord | 10258 | 10270 | Schema for already-constructed TLS authentication (`TLSA`) DNS records. |
+| Schema | DnsTxtRecord | 10271 | 10280 | Type-level representation of {@link DnsTxtRecord}. |
+| Schema | DnsTxtRecord | 10281 | 10288 | Schema for already-constructed text (`TXT`) DNS records. |
+| Schema | DnsRecord | 10289 | 10311 | Type-level representation of {@link DnsRecord}. |
+| Schema | DnsRecord | 10312 | 10331 | Schema for already-constructed DNS records of any supported record type. |
+| Schema | MacKey | 10332 | 10341 | Type-level representation of {@link MacKey}. |
+| Schema | MacKey | 10342 | 10356 | Schema for live `Mac.Key` values of an algorithm. |
+| Schema | MacKeyFromBytes | 10357 | 10383 | Schema that decodes raw key bytes into a `Mac.Key`. |
+| Schema | MacKeyFromFormat | 10384 | 10398 | Schema that decodes a `Mac.Key` from a JWK with `KeyFormat.decodeSecret`. |
+| Schema | AeadKey | 10399 | 10408 | Type-level representation of {@link AeadKey}. |
+| Schema | AeadKey | 10409 | 10423 | Schema for live `Aead.Key` values of an algorithm. |
+| Schema | AeadKeyFromBytes | 10424 | 10438 | Schema that decodes raw key bytes into an `Aead.Key`. |
+| Schema | AeadKeyFromFormat | 10439 | 10453 | Schema that decodes an `Aead.Key` from a JWK with `KeyFormat.decodeSecret`. |
+| Schema | CipherKey | 10454 | 10463 | Type-level representation of {@link CipherKey}. |
+| Schema | CipherKey | 10464 | 10479 | Schema for live `Cipher.Key` values of an algorithm. |
+| Schema | CipherKeyFromBytes | 10480 | 10494 | Schema that decodes raw key bytes into a `Cipher.Key`. |
+| Schema | CipherKeyFromFormat | 10495 | 10510 | Schema that decodes a `Cipher.Key` from a JWK with `KeyFormat.decodeSecret`. |
+| Schema | SignaturePublicKey | 10511 | 10520 | Type-level representation of {@link SignaturePublicKey}. |
+| Schema | SignaturePublicKey | 10521 | 10535 | Schema for live `Signature.PublicKey` values of an algorithm. |
+| Schema | SignaturePublicKeyFromBytes | 10536 | 10553 | Schema that decodes a raw public key into a `Signature.PublicKey`: 32 bytes for Ed25519, an uncompressed SEC1 point for ECDSA, or the FIP... |
+| Schema | SignaturePublicKeyFromFormat | 10554 | 10570 | Schema that decodes a `Signature.PublicKey` with `KeyFormat.decodePublic` and encodes it with `KeyFormat.encode`. |
+| Schema | SignaturePrivateKey | 10571 | 10580 | Type-level representation of {@link SignaturePrivateKey}. |
+| Schema | SignaturePrivateKey | 10581 | 10596 | Schema for live `Signature.PrivateKey` values of an algorithm. |
+| Schema | SignaturePrivateKeyFromBytes | 10597 | 10613 | Schema that decodes an Ed25519 or ML-DSA seed into a `Signature.PrivateKey`. |
+| Schema | SignaturePrivateKeyFromFormat | 10614 | 10632 | Schema that decodes a `Signature.PrivateKey` with `KeyFormat.decodePrivate`. |
+| Schema | KeyAgreementPublicKey | 10633 | 10642 | Type-level representation of {@link KeyAgreementPublicKey}. |
+| Schema | KeyAgreementPublicKey | 10643 | 10658 | Schema for live `KeyAgreement.PublicKey` values of an algorithm. |
+| Schema | KeyAgreementPublicKeyFromBytes | 10659 | 10674 | Schema that decodes a raw public key into a `KeyAgreement.PublicKey`: 32 bytes for X25519, or an uncompressed SEC1 point for ECDH. |
+| Schema | KeyAgreementPublicKeyFromFormat | 10675 | 10691 | Schema that decodes a `KeyAgreement.PublicKey` with `KeyFormat.decodePublic` and encodes it with `KeyFormat.encode`. |
+| Schema | KeyAgreementPrivateKey | 10692 | 10701 | Type-level representation of {@link KeyAgreementPrivateKey}. |
+| Schema | KeyAgreementPrivateKey | 10702 | 10717 | Schema for live `KeyAgreement.PrivateKey` values of an algorithm. |
+| Schema | KeyAgreementPrivateKeyFromBytes | 10718 | 10735 | Schema that decodes an X25519 private key into a `KeyAgreement.PrivateKey`. |
+| Schema | KeyAgreementPrivateKeyFromFormat | 10736 | 10754 | Schema that decodes a `KeyAgreement.PrivateKey` with `KeyFormat.decodePrivate`. |
+| Schema | KeyWrapKey | 10755 | 10764 | Type-level representation of {@link KeyWrapKey}. |
+| Schema | KeyWrapKey | 10765 | 10780 | Schema for live AES-KW `KeyWrap.Key` values of an algorithm. |
+| Schema | KeyWrapKeyFromBytes | 10781 | 10795 | Schema that decodes raw key bytes into an AES-KW `KeyWrap.Key`. |
+| Schema | KeyWrapKeyFromFormat | 10796 | 10811 | Schema that decodes an AES-KW `KeyWrap.Key` from a JWK with `KeyFormat.decodeSecret`. |
+| Schema | KeyWrapPublicKey | 10812 | 10821 | Type-level representation of {@link KeyWrapPublicKey}. |
+| Schema | KeyWrapPublicKey | 10822 | 10836 | Schema for live RSA-OAEP `KeyWrap.PublicKey` values of an algorithm. |
+| Schema | KeyWrapPublicKeyFromFormat | 10837 | 10853 | Schema that decodes an RSA-OAEP `KeyWrap.PublicKey` with `KeyFormat.decodePublic` and encodes it with `KeyFormat.encode`. |
+| Schema | KeyWrapPrivateKey | 10854 | 10863 | Type-level representation of {@link KeyWrapPrivateKey}. |
+| Schema | KeyWrapPrivateKey | 10864 | 10879 | Schema for live RSA-OAEP `KeyWrap.PrivateKey` values of an algorithm. |
+| Schema | KeyWrapPrivateKeyFromFormat | 10880 | 10898 | Schema that decodes an RSA-OAEP `KeyWrap.PrivateKey` with `KeyFormat.decodePrivate`. |
+| Schema | Exit | 10899 | 10911 | Type-level representation returned by {@link Exit}. |
+| Schema | ExitIso | 10912 | 10930 | Iso representation used for `Exit` schemas. |
+| Schema | Exit | 10931 | 10944 | Creates a schema for `Exit` values using schemas for the success value, typed failure, and unexpected defect channels. |
+| Schema | EncodedGraph | 10945 | 10952 | Encoded representation of an immutable Effect graph. |
+| Schema | GraphIso | 10953 | 10960 | Iso representation used for {@link Graph} schemas. |
+| Schema | Graph | 10961 | 10973 | Type-level representation returned by {@link Graph}. |
+| Schema | Graph | 10974 | 11008 | Creates a schema for immutable directed or undirected Effect graphs. |
+| Schema | Graph | 11009 | 11009 |  |
+| Schema | Graph | 11010 | 11010 |  |
+| Schema | HashMap | 11011 | 11022 | Type-level representation returned by {@link HashMap}. |
+| Schema | HashMapIso | 11023 | 11031 | Iso representation used for `HashMap` schemas: an array of readonly `[key, value]` tuples using each entry schema's `Iso` type. |
+| Schema | HashMap | 11032 | 11039 | Schema for hash maps whose keys and values conform to the provided schemas. |
+| Schema | HashSet | 11040 | 11050 | Type-level representation returned by {@link HashSet}. |
+| Schema | HashSetIso | 11051 | 11059 | Iso representation used for `HashSet` schemas: an array of element values using the element schema's `Iso` type. |
+| Schema | HashSet | 11060 | 11067 | Schema for hash sets whose values conform to the provided element schema. |
+| Schema | Option | 11068 | 11078 | Type-level representation returned by {@link Option}. |
+| Schema | OptionIso | 11079 | 11096 | Iso representation used for `Option` schemas. |
+| Schema | Option | 11097 | 11104 | Schema for `Option<A>` values. |
+| Schema | OptionFromNullOr | 11105 | 11114 | Type-level representation returned by {@link OptionFromNullOr}. |
+| Schema | OptionFromNullOr | 11115 | 11127 | Decodes a nullable, required value `T` to a required `Option<T>` value. |
+| Schema | OptionFromUndefinedOr | 11128 | 11137 | Type-level representation returned by {@link OptionFromUndefinedOr}. |
+| Schema | OptionFromUndefinedOr | 11138 | 11151 | Decodes a required value that may be `undefined` to a required `Option<T>` value. |
+| Schema | OptionFromNullishOr | 11152 | 11161 | Type-level representation returned by {@link OptionFromNullishOr}. |
+| Schema | OptionFromNullishOr | 11162 | 11178 | Decodes a nullish value `T` to a required `Option<T>` value. |
+| Schema | Cookie | 11179 | 11188 | Type-level representation of {@link Cookie}. |
+| Schema | Cookie | 11189 | 11196 | Schema for HTTP cookie values. |
+| Schema | Cookies | 11197 | 11206 | Type-level representation of {@link Cookies}. |
+| Schema | Cookies | 11207 | 11219 | Schema for HTTP cookie collections. |
+| Schema | RecordFromCookies | 11220 | 11229 | Type-level representation of {@link RecordFromCookies}. |
+| Schema | RecordFromCookies | 11230 | 11238 | Schema that decodes HTTP cookies into a record of decoded string values keyed by cookie name. |
+| Schema | Headers | 11239 | 11250 | Type-level representation of {@link Headers}. |
+| Schema | Headers | 11251 | 11262 | Schema for HTTP headers encoded as records of string values. |
+| Schema | RetryAfter | 11263 | 11281 | Type-level representation of {@link RetryAfter}. |
+| Schema | RetryAfter | 11282 | 11295 | Schema for parsed `Retry-After` header values. |
+| Schema | RetryAfterFromString | 11296 | 11305 | Type-level representation of {@link RetryAfterFromString}. |
+| Schema | RetryAfterFromString | 11306 | 11330 | Schema for `Retry-After` header values, decoded with `Headers.parseRetryAfter`. |
+| Schema | LinkHeaderFromString | 11331 | 11344 | Type-level representation of {@link LinkHeaderFromString}. |
+| Schema | LinkHeaderFromString | 11345 | 11371 | Schema for `Link` header values (RFC 8288), decoded with `Headers.parseLink` and encoded with `Headers.formatLink`. |
+| Schema | UrlParams | 11372 | 11381 | Type-level representation of {@link UrlParams}. |
+| Schema | UrlParams | 11382 | 11393 | Schema for HTTP URL parameters. |
+| Schema | JsonFromUrlParamsField | 11394 | 11403 | Type-level representation of {@link JsonFromUrlParamsField}. |
+| Schema | JsonFromUrlParamsField | 11404 | 11434 | Extracts a JSON value from the first occurrence of the given `field` in URL parameters. |
+| Schema | RecordFromUrlParams | 11435 | 11444 | Type-level representation of {@link RecordFromUrlParams}. |
+| Schema | RecordFromUrlParams | 11445 | 11477 | Schema that decodes URL parameters into a record of string values. |
+| Schema | OptionFromOptionalKey | 11478 | 11487 | Type-level representation returned by {@link OptionFromOptionalKey}. |
+| Schema | OptionFromOptionalKey | 11488 | 11500 | Decodes an optional value `A` to a required `Option<A>` value. |
+| Schema | OptionFromOptional | 11501 | 11510 | Type-level representation returned by {@link OptionFromOptional}. |
+| Schema | OptionFromOptional | 11511 | 11525 | Decodes an optional or `undefined` value `A` to a required `Option<A>` value. |
+| Schema | OptionFromOptionalNullOr | 11526 | 11535 | Type-level representation returned by {@link OptionFromOptionalNullOr}. |
+| Schema | OptionFromOptionalNullOr | 11536 | 11553 | Decodes an optional or `null` or `undefined` value `A` to a required `Option<A>` value. |
+| Schema | Redacted | 11554 | 11564 | Type-level representation returned by {@link Redacted}. |
+| Schema | Redacted | 11565 | 11589 | Schema for `Redacted` values, which hide their contents from inspection. |
+| Schema | RedactedFromValue | 11590 | 11599 | Type-level representation returned by {@link RedactedFromValue}. |
+| Schema | RedactedFromValue | 11600 | 11613 | Decodes a value and wraps it in `Redacted<A>`. |
+| Schema | Result | 11614 | 11625 | Type-level representation returned by {@link Result}. |
+| Schema | ResultIso | 11626 | 11644 | Iso representation used for `Result` schemas. |
+| Schema | Result | 11645 | 11652 | Schema for `Result<A, E>` values. |
+| Schema | SemVer | 11653 | 11662 | Type-level representation of {@link SemVer}. |
+| Schema | SemVer | 11663 | 11676 | Schema for `SemVer` values. |
+| Schema | SemVerFromString | 11677 | 11686 | Type-level representation of {@link SemVerFromString}. |
+| Schema | SemVerFromString | 11687 | 11701 | Schema that parses a Semantic Versioning 2.0.0 string into a `SemVer`. |
+| Schema | SemVerRange | 11702 | 11711 | Type-level representation of {@link SemVerRange}. |
+| Schema | SemVerRange | 11712 | 11724 | Schema for `SemVerRange` values. |
+| Schema | SemVerRangeFromString | 11725 | 11734 | Type-level representation of {@link SemVerRangeFromString}. |
+| Schema | SemVerRangeFromString | 11735 | 11748 | Schema that parses an npm-style version range string into a `SemVerRange`. |
+| Schema | Class | 11749 | 11823 | Type-level representation returned by {@link Class}. |
+| Schema | Class | 11824 | 11981 | Creates a schema-backed class whose constructor validates input against a {@link Struct} schema. |
+| Schema | TaggedClass | 11982 | 12053 | Defines a schema-backed class with an automatically populated `_tag` field. |
+| Schema | Error | 12054 | 12111 | Creates a schema-backed error class that can be used as a typed, yieldable error in Effect programs. |
+| Schema | TaggedError | 12112 | 12181 | Defines a schema-backed yieldable error class with an automatically populated `_tag` field. |
+| Schema | overrideToFormatter | 12182 | 12195 | Attaches a custom formatter used by `toFormatter`. |
+| Schema | toFormatter | 12196 | 12213 | Derives a string formatter from the decoded type side of a schema. |
+| Schema | overrideToEquivalence | 12214 | 12227 | Overrides the equivalence derivation for a schema by supplying a custom `Equivalence`. |
+| Schema | toEquivalence | 12228 | 12252 | Derives an `Equivalence` from the decoded type side of a schema. |
+| Schema | toRepresentation | 12253 | 12275 | Derives an intermediate `SchemaRepresentation.Document` from the encoded side of a schema. |
+| Schema | ToJsonSchemaOptions | 12276 | 12361 | Options for reference allocation and JSON Schema generation in {@link toJsonSchemaDocument}. |
+| Schema | toJsonSchemaDocument | 12362 | 12434 | Returns a JSON Schema document using draft 2020-12. |
+| Schema | toCodecJson | 12435 | 12451 | Type-level representation returned by {@link toCodecJson}. |
+| Schema | toCodecJson | 12452 | 12504 | Derives a canonical JSON codec from a schema. |
+| Schema | toCodecIso | 12505 | 12543 | Derives an isomorphism codec from a schema. |
+| Schema | StringTree | 12544 | 12552 | A {@link Tree} of `string \| undefined` nodes. |
+| Schema | toCodecStringTree | 12553 | 12569 | Type-level representation returned by {@link toCodecStringTree}. |
+| Schema | toCodecStringTree | 12570 | 12614 | Converts a schema to the StringTree canonical codec, where every leaf value becomes a string while preserving the original structure. |
+| Schema | toCodecArrayFromSingle | 12615 | 12630 | Type-level representation returned by {@link toCodecArrayFromSingle}. |
+| Schema | toCodecArrayFromSingle | 12631 | 12671 | Allows array schemas to decode from either an array input or a single value input. |
+| Schema | toCodecGoJson | 12672 | 12688 | Type-level representation returned by {@link toCodecGoJson}. |
+| Schema | toCodecGoJson | 12689 | 12845 | Derives a JSON codec, like {@link toCodecJson}, that also accepts the `null` values Go's `encoding/json` writes for nil pointers, slices,... |
+| Schema | toEncoderXml | 12846 | 12859 | Derives an XML encoder from a codec. |
+| Schema | toIso | 12860 | 12881 | Derives an `Iso` optic from a schema that isomorphically converts between the schema's `Type` and its `Iso` (intermediate / serialized fo... |
+| Schema | toIsoSource | 12882 | 12889 | Returns an identity `Iso` over the schema's source (`Type`) side. |
+| Schema | toIsoFocus | 12890 | 12897 | Returns an identity `Iso` over the schema's focus (`Iso`) side. |
+| Schema | overrideToCodecIso | 12898 | 12914 | Type-level representation returned by {@link overrideToCodecIso}. |
+| Schema | overrideToCodecIso | 12915 | 12936 | Overrides a schema's derived ISO codec with an explicit target codec. |
+| Schema | toDifferJsonPatch | 12937 | 12959 | Derives a JSON Patch differ from a codec. |
+| Schema | Tree | 12960 | 12968 | Recursive tree type whose leaves are `Node` values and whose branches are readonly arrays or string-keyed records of child trees. |
+| Schema | TreeRecord | 12969 | 12979 | A record node in a {@link Tree}: an object mapping string keys to child `Tree` nodes. |
+| Schema | Tree | 12980 | 12989 | Creates a recursive schema for a {@link Tree} of values described by `node`. |
+| Schema | Json | 12990 | 13000 | Recursive TypeScript type for any valid immutable JSON value: `null`, `number`, `boolean`, `string`, a readonly array of `Json` values, o... |
+| Schema | JsonArray | 13001 | 13009 | A readonly array of {@link Json} values. |
+| Schema | JsonObject | 13010 | 13019 | A readonly record whose values are {@link Json} values. |
+| Schema | Json | 13020 | 13035 | Schema that accepts and validates any immutable JSON-compatible value. |
+| Schema | JsonObject | 13036 | 13057 | Schema for readonly string-keyed records whose values are JSON-compatible. |
+| Schema | MutableJson | 13058 | 13066 | Recursive TypeScript type for mutable JSON values: `null`, `number`, `boolean`, `string`, mutable arrays, or mutable string-keyed records. |
+| Schema | MutableJsonArray | 13067 | 13075 | A mutable array of {@link MutableJson} values. |
+| Schema | MutableJsonObject | 13076 | 13085 | A mutable record whose values are {@link MutableJson} values. |
+| Schema | MutableJson | 13086 | 13094 | Schema that accepts any mutable JSON-compatible value. |
+| Schema | resolveAnnotations | 13095 | 13105 | Resolves the typed annotations from a schema. |
+| Schema | resolveAnnotationsKey | 13106 | 13133 | Resolves the context (key-level) annotations from a schema. |
+| Schema | Annotations | 13134 | 13606 | The `Annotations` namespace groups all annotation interfaces used to attach metadata to schemas. |
 | SchemaAST | AST | 20 | 38 | Discriminated union of all AST node types. |
 | SchemaAST | isAST | 39 | 52 | Returns `true` if the value is an {@link AST} node (any variant). |
 | SchemaAST | isDeclaration | 53 | 67 | Narrows an {@link AST} to {@link Declaration}. |
@@ -4015,18 +4065,20 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | SemVerRange | matches | 288 | 435 | Checks whether a range matches a version. |
 | SemVerRange | maxSatisfying | 436 | 511 | Returns the version with the highest precedence that a range matches. |
 | SemVerRange | minSatisfying | 512 | 559 | Returns the version with the lowest precedence that a range matches. |
-| Semaphore | Semaphore | 17 | 176 | A counting semaphore that coordinates concurrent access with permits. |
-| Semaphore | makeUnsafe | 177 | 217 | Creates a `Semaphore` synchronously with the specified total number of permits. |
-| Semaphore | make | 218 | 253 | Creates a `Semaphore` initialized with the specified total number of permits. |
-| Semaphore | resize | 254 | 320 | Sets the total number of permits managed by the semaphore. |
-| Semaphore | withPermits | 321 | 393 | Runs an effect with the given number of permits and releases the permits when the effect completes. |
-| Semaphore | withPermit | 394 | 451 | Runs an effect with a single permit and releases the permit when the effect completes. |
-| Semaphore | withPermitsIfAvailable | 452 | 521 | Runs an effect only if the specified number of permits are immediately available. |
-| Semaphore | take | 522 | 591 | Acquires the specified number of permits and returns the acquired permit count. |
-| Semaphore | takeScoped | 592 | 703 | Acquires the specified number of permits until the current scope closes. |
-| Semaphore | takeIfAvailable | 704 | 776 | Acquires the specified number of permits only if they are immediately available. |
-| Semaphore | release | 777 | 867 | Releases the specified number of permits and returns the resulting available permits. |
-| Semaphore | releaseAll | 868 | 892 | Releases all permits held by this semaphore and returns the resulting available permits. |
+| Semaphore | Semaphore | 18 | 177 | A counting semaphore that coordinates concurrent access with permits. |
+| Semaphore | makeUnsafe | 178 | 218 | Creates a `Semaphore` synchronously with the specified total number of permits. |
+| Semaphore | isSemaphore | 219 | 231 | Checks whether a value is a `Semaphore`. |
+| Semaphore | make | 232 | 267 | Creates a `Semaphore` initialized with the specified total number of permits. |
+| Semaphore | resize | 268 | 334 | Sets the total number of permits managed by the semaphore. |
+| Semaphore | withPermits | 335 | 407 | Runs an effect with the given number of permits and releases the permits when the effect completes. |
+| Semaphore | withPermitsTraced | 408 | 435 | Runs an effect with the given number of permits, tracing only the time spent waiting for them. |
+| Semaphore | withPermit | 436 | 493 | Runs an effect with a single permit and releases the permit when the effect completes. |
+| Semaphore | withPermitsIfAvailable | 494 | 563 | Runs an effect only if the specified number of permits are immediately available. |
+| Semaphore | take | 564 | 633 | Acquires the specified number of permits and returns the acquired permit count. |
+| Semaphore | takeScoped | 634 | 745 | Acquires the specified number of permits until the current scope closes. |
+| Semaphore | takeIfAvailable | 746 | 818 | Acquires the specified number of permits only if they are immediately available. |
+| Semaphore | release | 819 | 909 | Releases the specified number of permits and returns the resulting available permits. |
+| Semaphore | releaseAll | 910 | 934 | Releases all permits held by this semaphore and returns the resulting available permits. |
 | Sink | Sink | 34 | 63 | A `Sink<A, In, L, E, R>` is used to consume elements produced by a `Stream`. |
 | Sink | End | 64 | 76 | Tuple returned when a `Sink` finishes. |
 | Sink | SinkUnify | 77 | 95 | Type-level unification support for `Sink` values. |
@@ -4379,61 +4431,62 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | String | toLowerCase | 201 | 217 | Converts a string to lowercase. |
 | String | capitalize | 218 | 235 | Capitalizes the first character (Unicode code point) of a string. |
 | String | uncapitalize | 236 | 253 | Uncapitalizes the first character (Unicode code point) of a string. |
-| String | replace | 254 | 275 | Replaces matches in a string using `String.prototype.replace`. |
-| String | Trim | 276 | 293 | Type-level representation of trimming whitespace from both ends of a string. |
-| String | trim | 294 | 310 | Removes whitespace from both ends of a string. |
-| String | TrimStart | 311 | 328 | Type-level representation of trimming whitespace from the start of a string. |
-| String | trimStart | 329 | 345 | Removes whitespace from the start of a string. |
-| String | TrimEnd | 346 | 363 | Type-level representation of trimming whitespace from the end of a string. |
-| String | trimEnd | 364 | 380 | Removes whitespace from the end of a string. |
-| String | slice | 381 | 397 | Extracts a section of a string and returns it as a new string. |
-| String | isEmpty | 398 | 414 | Checks whether a `string` is empty. |
-| String | isNonEmpty | 415 | 431 | Checks whether a `string` is non-empty. |
-| String | isWellFormed | 432 | 457 | Checks whether a `string` has no unpaired UTF-16 surrogates, so that it is valid Unicode and can be encoded as UTF-8 without loss. |
-| String | length | 458 | 473 | Returns the JavaScript string length, measured in UTF-16 code units. |
-| String | split | 474 | 528 | Splits a string into an array of substrings using a separator. |
-| String | includes | 529 | 546 | Returns `true` if `searchString` appears as a substring of `self`, at one or more positions that are greater than or equal to `position`;... |
-| String | startsWith | 547 | 563 | Returns `true` if the string starts with the specified search string. |
-| String | endsWith | 564 | 580 | Returns `true` if the string ends with the specified search string. |
-| String | charCodeAt | 581 | 632 | Returns the character code at the specified index safely, or `None` if the index is out of bounds. |
-| String | substring | 633 | 649 | Extracts characters from a string between two specified indices. |
-| String | at | 650 | 701 | Returns the character at the specified relative index safely, or `None` if the index is out of bounds. |
-| String | charAt | 702 | 753 | Returns the character at the specified non-negative index safely, or `None` if the index is out of bounds. |
-| String | codePointAt | 754 | 805 | Returns the Unicode code point at the specified index safely, or `None` if the index is out of bounds. |
-| String | indexOf | 806 | 822 | Returns the index of the first occurrence of a substring safely, or `None` if not found. |
-| String | lastIndexOf | 823 | 839 | Returns the index of the last occurrence of a substring safely, or `None` if not found. |
-| String | localeCompare | 840 | 859 | Computes locale-aware ordering for two strings, with optional locales and collator options, and returns the result as an `Ordering` (`-1`... |
-| String | match | 860 | 881 | Matches a string against a pattern safely and returns `Option.some` with the match array, or `Option.none` when the pattern does not match. |
-| String | matchAll | 882 | 900 | Returns an iterator over all regular expression matches in the string using native `String.prototype.matchAll` semantics. |
-| String | normalize | 901 | 927 | Normalizes a string according to the specified Unicode normalization form. |
-| String | toWellFormed | 928 | 952 | Replaces every unpaired UTF-16 surrogate in a `string` with the replacement character U+FFFD, as UTF-8 encoders such as `TextEncoder` do. |
-| String | padEnd | 953 | 969 | Pads the string from the end with a given fill string to a specified length. |
-| String | padStart | 970 | 986 | Pads the string from the start with a given fill string to a specified length. |
-| String | repeat | 987 | 1007 | Repeats the string the specified number of times. |
-| String | replaceAll | 1008 | 1024 | Replaces all occurrences of a substring or pattern in a string. |
-| String | search | 1025 | 1082 | Returns the index of the first match for a string or regular expression safely, or `Option.none` when no match is found. |
-| String | toLocaleLowerCase | 1083 | 1099 | Converts the string to lowercase according to the specified locale. |
-| String | toLocaleUpperCase | 1100 | 1116 | Converts the string to uppercase according to the specified locale. |
-| String | takeLeft | 1117 | 1195 | Keeps the specified number of characters from the start of a string. |
-| String | takeRight | 1196 | 1274 | Keeps the specified number of characters from the end of a string. |
-| String | linesIterator | 1275 | 1291 | Returns an `IterableIterator` which yields each line contained within the string, trimming off the trailing newline character. |
-| String | linesWithSeparators | 1292 | 1308 | Returns an `IterableIterator` which yields each line contained within the string as well as the trailing newline character. |
-| String | stripMarginWith | 1309 | 1360 | Strips a leading margin prefix from every line using the supplied margin character. |
-| String | stripMargin | 1361 | 1376 | Strips a leading `\|` margin prefix from every line. |
-| String | snakeToCamel | 1377 | 1399 | Converts a snake_case string to camelCase. |
-| String | snakeToPascal | 1400 | 1422 | Converts a snake_case string to PascalCase. |
-| String | snakeToKebab | 1423 | 1439 | Converts a snake_case string to kebab-case. |
-| String | camelToSnake | 1440 | 1456 | Converts a camelCase string to snake_case. |
-| String | pascalToSnake | 1457 | 1473 | Converts a PascalCase string to snake_case. |
-| String | kebabToSnake | 1474 | 1500 | Converts a kebab-case string to snake_case. |
-| String | noCase | 1501 | 1574 | Normalizes a string by splitting it into word parts, transforming each part, and joining the parts with a configurable delimiter. |
-| String | pascalCase | 1575 | 1591 | Converts a string to PascalCase. |
-| String | camelCase | 1592 | 1610 | Converts a string to camelCase. |
-| String | constantCase | 1611 | 1630 | Converts a string to CONSTANT_CASE (uppercase with underscores). |
-| String | configCase | 1631 | 1653 | Converts a string to CONFIG_CASE (uppercase with underscores) for configuration keys. |
-| String | kebabCase | 1654 | 1672 | Converts a string to kebab-case (lowercase with hyphens). |
-| String | snakeCase | 1673 | 1689 | Converts a string to snake_case (lowercase with underscores). |
-| String | ReducerConcat | 1690 | 1709 | Reducer for concatenating `string`s. |
+| String | replace | 254 | 320 | Replaces matches in a string using `String.prototype.replace`. |
+| String | Trim | 321 | 338 | Type-level representation of trimming whitespace from both ends of a string. |
+| String | trim | 339 | 355 | Removes whitespace from both ends of a string. |
+| String | TrimStart | 356 | 373 | Type-level representation of trimming whitespace from the start of a string. |
+| String | trimStart | 374 | 390 | Removes whitespace from the start of a string. |
+| String | TrimEnd | 391 | 408 | Type-level representation of trimming whitespace from the end of a string. |
+| String | trimEnd | 409 | 425 | Removes whitespace from the end of a string. |
+| String | slice | 426 | 477 | Extracts a section of a string and returns it as a new string. |
+| String | isEmpty | 478 | 494 | Checks whether a `string` is empty. |
+| String | isNonEmpty | 495 | 511 | Checks whether a `string` is non-empty. |
+| String | isWellFormed | 512 | 537 | Checks whether a `string` has no unpaired UTF-16 surrogates, so that it is valid Unicode and can be encoded as UTF-8 without loss. |
+| String | hasNonWhitespace | 538 | 561 | Checks whether a string contains at least one non-whitespace character. |
+| String | length | 562 | 577 | Returns the JavaScript string length, measured in UTF-16 code units. |
+| String | split | 578 | 632 | Splits a string into an array of substrings using a separator. |
+| String | includes | 633 | 687 | Returns `true` if `searchString` appears as a substring of `self`, at one or more positions that are greater than or equal to `position`;... |
+| String | startsWith | 688 | 739 | Returns `true` if the string starts with the specified search string. |
+| String | endsWith | 740 | 791 | Returns `true` if the string ends with the specified search string. |
+| String | charCodeAt | 792 | 843 | Returns the character code at the specified index safely, or `None` if the index is out of bounds. |
+| String | substring | 844 | 895 | Extracts characters from a string between two specified indices. |
+| String | at | 896 | 947 | Returns the character at the specified relative index safely, or `None` if the index is out of bounds. |
+| String | charAt | 948 | 999 | Returns the character at the specified non-negative index safely, or `None` if the index is out of bounds. |
+| String | codePointAt | 1000 | 1051 | Returns the Unicode code point at the specified index safely, or `None` if the index is out of bounds. |
+| String | indexOf | 1052 | 1118 | Returns the index of the first occurrence of a substring, or `None` if not found. |
+| String | lastIndexOf | 1119 | 1185 | Returns the index of the last occurrence of a substring, or `None` if not found. |
+| String | localeCompare | 1186 | 1246 | Computes locale-aware ordering for two strings, with optional locales and collator options, and returns the result as an `Ordering` (`-1`... |
+| String | match | 1247 | 1313 | Matches a string against a pattern safely and returns `Option.some` with the match array, or `Option.none` when the pattern does not match. |
+| String | matchAll | 1314 | 1374 | Returns an iterator over all regular expression matches in the string using native `String.prototype.matchAll` semantics. |
+| String | normalize | 1375 | 1401 | Normalizes a string according to the specified Unicode normalization form. |
+| String | toWellFormed | 1402 | 1426 | Replaces every unpaired UTF-16 surrogate in a `string` with the replacement character U+FFFD, as UTF-8 encoders such as `TextEncoder` do. |
+| String | padEnd | 1427 | 1478 | Pads the string from the end with a given fill string to a specified length. |
+| String | padStart | 1479 | 1530 | Pads the string from the start with a given fill string to a specified length. |
+| String | repeat | 1531 | 1594 | Repeats the string the specified number of times. |
+| String | replaceAll | 1595 | 1646 | Replaces all occurrences of a substring or pattern in a string. |
+| String | search | 1647 | 1704 | Returns the index of the first match for a string or regular expression safely, or `Option.none` when no match is found. |
+| String | toLocaleLowerCase | 1705 | 1721 | Converts the string to lowercase according to the specified locale. |
+| String | toLocaleUpperCase | 1722 | 1738 | Converts the string to uppercase according to the specified locale. |
+| String | takeLeft | 1739 | 1817 | Keeps the specified number of characters from the start of a string. |
+| String | takeRight | 1818 | 1896 | Keeps the specified number of characters from the end of a string. |
+| String | linesIterator | 1897 | 1913 | Returns an `IterableIterator` which yields each line contained within the string, trimming off the trailing newline character. |
+| String | linesWithSeparators | 1914 | 1930 | Returns an `IterableIterator` which yields each line contained within the string as well as the trailing newline character. |
+| String | stripMarginWith | 1931 | 1982 | Strips a leading margin prefix from every line using the supplied margin character. |
+| String | stripMargin | 1983 | 1998 | Strips a leading `\|` margin prefix from every line. |
+| String | snakeToCamel | 1999 | 2021 | Converts a snake_case string to camelCase. |
+| String | snakeToPascal | 2022 | 2044 | Converts a snake_case string to PascalCase. |
+| String | snakeToKebab | 2045 | 2061 | Converts a snake_case string to kebab-case. |
+| String | camelToSnake | 2062 | 2078 | Converts a camelCase string to snake_case. |
+| String | pascalToSnake | 2079 | 2095 | Converts a PascalCase string to snake_case. |
+| String | kebabToSnake | 2096 | 2122 | Converts a kebab-case string to snake_case. |
+| String | noCase | 2123 | 2196 | Normalizes a string by splitting it into word parts, transforming each part, and joining the parts with a configurable delimiter. |
+| String | pascalCase | 2197 | 2213 | Converts a string to PascalCase. |
+| String | camelCase | 2214 | 2232 | Converts a string to camelCase. |
+| String | constantCase | 2233 | 2252 | Converts a string to CONSTANT_CASE (uppercase with underscores). |
+| String | configCase | 2253 | 2275 | Converts a string to CONFIG_CASE (uppercase with underscores) for configuration keys. |
+| String | kebabCase | 2276 | 2294 | Converts a string to kebab-case (lowercase with hyphens). |
+| String | snakeCase | 2295 | 2311 | Converts a string to snake_case (lowercase with underscores). |
+| String | ReducerConcat | 2312 | 2331 | Reducer for concatenating `string`s. |
 | Struct | Simplify | 26 | 60 | Flattens intersection types into a single object type for readability. |
 | Struct | Mutable | 61 | 94 | Removes `readonly` modifiers from all properties of an object type. |
 | Struct | Assign | 95 | 127 | Merges two object types with properties from `U` taking precedence over `T` on overlapping keys (like `Object.assign` at the type level). |
@@ -4483,6 +4536,10 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | SubscriptionRef | updateSomeEffect | 1616 | 1730 | Applies an effectful update only when it produces a new value. |
 | SubscriptionRef | updateSomeAndGet | 1731 | 1839 | Applies an optional update and returns the current value afterward. |
 | SubscriptionRef | updateSomeAndGetEffect | 1840 | 1950 | Applies an effectful optional update and returns the current value afterward. |
+| Supervisor | Supervisor | 110 | 184 | Receives the lifecycle events of the fibers created in a context that provides it through the {@link Supervisor} reference. |
+| Supervisor | Supervisor | 185 | 201 | The {@link Supervisor} the fibers created in this context report to; none by default. |
+| Supervisor | combine | 202 | 262 | Combines two Supervisors into one that calls `outer`, then `inner`, on every hook. |
+| Supervisor | layer | 263 | 281 | A layer that adds `supervisor` to the Supervisor in place. |
 | Symbol | isSymbol | 10 | 31 | Checks whether a value is a `symbol`. |
 | SynchronizedRef | SynchronizedRef | 20 | 40 | A mutable reference whose update and modify operations are serialized with an internal semaphore, including effectful transformations. |
 | SynchronizedRef | makeUnsafe | 41 | 53 | Creates a `SynchronizedRef` synchronously from an initial value. |
@@ -4789,12 +4846,13 @@ For a native pattern and its Effect replacement, start with [native-to-effect.md
 | TxReentrantLock | writeLocked | 553 | 573 | Checks whether any fiber holds a write lock. |
 | TxReentrantLock | isTxReentrantLock | 574 | 593 | Checks whether the given value is a TxReentrantLock. |
 | TxRef | TxRef | 19 | 64 | TxRef is a transactional value, it can be read and modified within the body of a transaction. |
-| TxRef | make | 65 | 98 | Creates a new `TxRef` with the specified initial value. |
-| TxRef | makeUnsafe | 99 | 125 | Creates a new `TxRef` synchronously with the specified initial value. |
-| TxRef | modify | 126 | 216 | Modifies the value of the `TxRef` using the provided function. |
-| TxRef | update | 217 | 310 | Updates the value of the `TxRef` using the provided function. |
-| TxRef | get | 311 | 341 | Reads the current value of the `TxRef`. |
-| TxRef | set | 342 | 437 | Sets the value of the `TxRef`. |
+| TxRef | isTxRef | 65 | 77 | Checks whether a value is a `TxRef`. |
+| TxRef | make | 78 | 111 | Creates a new `TxRef` with the specified initial value. |
+| TxRef | makeUnsafe | 112 | 138 | Creates a new `TxRef` synchronously with the specified initial value. |
+| TxRef | modify | 139 | 229 | Modifies the value of the `TxRef` using the provided function. |
+| TxRef | update | 230 | 323 | Updates the value of the `TxRef` using the provided function. |
+| TxRef | get | 324 | 354 | Reads the current value of the `TxRef`. |
+| TxRef | set | 355 | 450 | Sets the value of the `TxRef`. |
 | TxSemaphore | TxSemaphore | 19 | 66 | A transactional semaphore that manages permits using Software Transactional Memory (STM) semantics, providing atomic permit acquisition a... |
 | TxSemaphore | make | 67 | 100 | Creates a new TxSemaphore with the specified number of permits. |
 | TxSemaphore | available | 101 | 137 | Gets the current number of available permits in the semaphore. |

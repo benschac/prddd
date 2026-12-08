@@ -18,7 +18,6 @@ import {
   Order,
   Path,
   pipe,
-  Predicate,
   Record,
   Result,
   Runtime,
@@ -111,13 +110,13 @@ const refresh = Effect.fn("refreshEffectApi")(function* ({ check }: { check: boo
     packages: globs,
     catalog,
     catalogs,
-  } = yield* Effect.try({
-    try: () => Yaml.parse(workspaceYaml),
-    catch: (cause) =>
-      new IndexFailed({
-        reason: `pnpm-workspace.yaml is not valid YAML: ${Predicate.isError(cause) ? cause.message : "unknown error"}`,
-      }),
-  }).pipe(Effect.flatMap(decodeWorkspace));
+  } = yield* Effect.fromResult(Yaml.parse(workspaceYaml)).pipe(
+    Effect.mapError(
+      (error) =>
+        new IndexFailed({ reason: `pnpm-workspace.yaml is not valid YAML: ${error.message}` }),
+    ),
+    Effect.flatMap(decodeWorkspace),
+  );
   const nested = yield* Effect.forEach(
     globs,
     Effect.fnUntraced(function* (glob) {
