@@ -9,9 +9,11 @@ import { renderMarkdown } from "../../markdown-renderer.ts";
 import { hostedMessage, type Message } from "../../message.ts";
 import { sectionTitleOf } from "../../trace.ts";
 import {
+  COMPOSER_FIELD_ID,
   Composer,
   DiscussionMessage,
   Threads,
+  authorNameOf,
   isOwnComment,
   kindOfAuthor,
   notePathOf,
@@ -31,22 +33,19 @@ import { pathOfRoute } from "../route.ts";
 // What the detail panel draws for a comment thread, and for the composer of a new one. The
 // markers in the PRD pane are `prdPaneView.ts`'s.
 
-/** The id of the composer's field, which its label names. */
-export const COMPOSER_FIELD_ID = "thread-composer";
-
 /** What a thread's comment is drawn with: markdown that writes no HTML, its headings below the panel's. */
 const COMMENT_HEADING_OFFSET = 3;
 
-/** When a comment was written, as "3 Nov 2026, 10:00" (UTC). */
+/** When a comment was written, as "3 Nov 2026, 10:00 UTC": readers are in every time zone. */
 const timeOf = (comment: Comment): string =>
-  DateTime.formatUtc(comment.at, {
+  `${DateTime.formatUtc(comment.at, {
     day: "numeric",
     hour: "2-digit",
     locale: "en-GB",
     minute: "2-digit",
     month: "short",
     year: "numeric",
-  });
+  })} UTC`;
 
 /** What the panel's views read of the Model, as plain values. */
 interface Context {
@@ -208,7 +207,7 @@ const commentView = (context: Context, comment: Comment) => {
       h.div
         .class("thread-comment-head")
         .children(
-          h.strong.attr("data-comment-author", "").children(comment.author.name),
+          h.strong.attr("data-comment-author", "").children(authorNameOf(comment.author)),
           " ",
           h.span
             .class("chip")
@@ -335,7 +334,7 @@ const threadBodyView = (context: Context, thread: ThreadView): View.Children<Mes
         ? "Open"
         : Option.match(Option.fromNullOr(thread.resolvedBy), {
             onNone: () => "Resolved",
-            onSome: (by) => `Resolved by ${by.name}`,
+            onSome: (by) => `Resolved by ${authorNameOf(by)}`,
           }),
     ),
     anchorView(context, thread),

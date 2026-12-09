@@ -144,6 +144,8 @@ export const DiscussionMessage = UiSchema.TaggedEnum({
   ChangedComposerBody: { body: Schema.String },
   /** "Cancel" under the composer. */
   ClickedCancelComposer: {},
+  /** Focus moved to the composer's field, or back to the button that opened it. */
+  CompletedFocus: {},
   /** "Comment" beside the selected passage of a section. */
   ClickedCommentOnPassage: { section: SectionId },
   /** "Comment" on a heading, for the whole section. */
@@ -419,5 +421,22 @@ export const isOwnComment = (me: Me, author: Author): boolean =>
   author.principal.kind === "user" && author.principal.userId === me.user.id;
 
 /** What the thread says an author is: a person, or an agent acting for one. */
+/** The id of the composer's field: one composer is open at a time. */
+export const COMPOSER_FIELD_ID = "thread-composer";
+
+/** A thread's Reply button, and a comment's Edit button, as selectors. */
+export const REPLY_BUTTON = "[data-thread-reply]";
+export const editButtonOf = (comment: string): string => `[data-edit-comment="${comment}"]`;
+
+/**
+ * Who wrote a comment or resolved a thread, as the panel names them. A person who signed in with an
+ * emailed link has no name until they set one, and the comment keeps the name it was written with.
+ */
+export const authorNameOf = (author: Author): string =>
+  String.isEmpty(String.trim(author.name)) ? UNNAMED_AUTHOR : author.name;
+
+/** What names an author with no name. */
+export const UNNAMED_AUTHOR = "Unnamed person";
+
 export const kindOfAuthor = (author: Author): "agent" | "person" =>
   author.principal.kind === "agent" ? "agent" : "person";
