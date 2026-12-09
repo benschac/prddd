@@ -1240,7 +1240,9 @@ flowchart BT
     t91["t91 · 91-models-switch<br/>Show the model and reasoning each task ran with or is planned for<br/>wt-27"]
     t92["t92 · 92-pane-dividers<br/>Resize the panes by dragging their dividers<br/>wt-27"]
     t93["t93 · 93-detail-trail<br/>Open a task's detail in a panel with a trail<br/>wt-27"]
+    t354["t354 · 354-show-the-reader-one-pane-at-a-time-behind-phone-tabs · GATE<br/>Show the reader one pane at a time behind phone tabs<br/>wt-102"]
     t94["t94 · 94-detail-code<br/>Show a task's stacked diff in its detail<br/>wt-27"]
+    t357["t357 · 357-scroll-wide-tables-code-and-diagrams-inside-their-own-boxes · GATE<br/>Scroll wide tables, code and diagrams inside their own boxes<br/>wt-103"]
     t95["t95 · 95-reader-search<br/>Bring search results into view in the reader<br/>wt-27"]
     t96["t96 · 96-reading-presence<br/>Show who is reading which PRD section<br/>wt-27"]
     t97["t97 · 97-remove-canvas · GATE<br/>Make the reader the viewer and remove the canvas<br/>wt-27"]
@@ -1253,7 +1255,10 @@ flowchart BT
     direction BT
     t99["t99 · 99-design-tokens<br/>Add the design tokens and the base stylesheet<br/>wt-28"]
     t100["t100 · 100-ui-pieces<br/>Build the shared marks and controls on the tokens<br/>wt-28"]
+    t362["t362 · 362-keep-controls-clear-of-the-safe-areas-and-the-browser-s-toolbars · GATE<br/>Keep controls clear of the safe areas and the browser's toolbars<br/>wt-104"]
+    t371["t371 · 371-add-the-phone-head-and-server-stylesheet<br/>Add the phone head and server stylesheet<br/>wt-107"]
     t101["t101 · 101-restyle-code-view<br/>Move the code view, search and code blocks to the design system<br/>wt-28"]
+    t364["t364 · 364-give-every-control-a-44px-tap-target-and-stop-zoom-on-focus<br/>Give every control a 44px tap target and stop zoom on focus<br/>wt-105"]
   end
   subgraph s38["Stack 38 · testing"]
     direction BT
@@ -1986,6 +1991,91 @@ flowchart BT
     direction BT
     t352["t352 · 352-show-the-pull-request-link-in-the-task-detail-and-say-sessions-are-not-read-on-the-hosted-site<br/>Show the pull request link in the task detail and say sessions are not read on the hosted site<br/>wt-98"]
   end
+  subgraph s200["Stack 200 · viewer"]
+    direction BT
+    t353["t353 · 353-add-the-phone-browser-harness-with-playwright · GATE<br/>Add the phone browser harness with Playwright<br/>wt-92"]
+  end
+  subgraph s201["Stack 201 · viewer"]
+    direction BT
+    t355["t355 · 355-switch-the-phone-pane-to-where-a-message-or-link-leads · GATE<br/>Switch the phone pane to where a message or link leads<br/>wt-102"]
+  end
+  subgraph s202["Stack 202 · viewer"]
+    direction BT
+    t356["t356 · 356-show-the-code-view-s-files-diff-and-session-as-phone-tabs · GATE<br/>Show the code view's files, diff and session as phone tabs<br/>wt-102"]
+  end
+  subgraph s203["Stack 203 · viewer"]
+    direction BT
+    t358["t358 · 358-add-topbar-menu-state-and-the-sheet-view · GATE<br/>Add topbar menu state and the sheet view<br/>wt-49"]
+  end
+  subgraph s204["Stack 204 · viewer"]
+    direction BT
+    t359["t359 · 359-fit-the-top-bar-on-one-row-and-wire-the-menu-button · GATE<br/>Fit the top bar on one row and wire the menu button<br/>wt-49"]
+  end
+  subgraph s205["Stack 205 · viewer"]
+    direction BT
+    t360["t360 · 360-fill-the-screen-with-the-detail-panel-and-command-menu-on-a-phone · GATE<br/>Fill the screen with the detail panel and command menu on a phone<br/>wt-49"]
+  end
+  subgraph s206["Stack 206 · viewer"]
+    direction BT
+    t361["t361 · 361-fill-the-screen-with-the-sharing-comment-history-and-workspace-dialogs-on-a-phone · GATE<br/>Fill the screen with the sharing, comment, history and workspace dialogs on a phone<br/>wt-49"]
+  end
+  subgraph s207["Stack 207 · viewer"]
+    direction BT
+    t363["t363 · 363-keep-the-prd-on-the-same-section-when-the-phone-turns · GATE<br/>Keep the PRD on the same section when the phone turns<br/>wt-49"]
+  end
+  subgraph s208["Stack 208 · viewer"]
+    direction BT
+    t365["t365 · 365-track-tapped-revealable-state-when-hover-is-unavailable<br/>Track tapped revealable state when hover is unavailable<br/>wt-106"]
+  end
+  subgraph s209["Stack 209 · viewer"]
+    direction BT
+    t366["t366 · 366-draw-stack-labels-and-open-chip-details-on-tap<br/>Draw stack labels and open chip details on tap<br/>wt-106"]
+  end
+  subgraph s210["Stack 210 · viewer"]
+    direction BT
+    t367["t367 · 367-reveal-ids-and-copy-link-on-tap-in-the-prd-pane<br/>Reveal IDs and Copy link on tap in the PRD pane<br/>wt-106"]
+  end
+  subgraph s211["Stack 211 · viewer"]
+    direction BT
+    t368["t368 · 368-open-search-from-an-always-visible-button-that-focuses-the-menu-query<br/>Open search from an always-visible button that focuses the menu query<br/>wt-106"]
+  end
+  subgraph s212["Stack 212 · viewer"]
+    direction BT
+    t369["t369 · 369-test-tap-targets-tap-to-reveal-zoom-and-search-on-phones<br/>Test tap targets, tap to reveal, zoom and search on phones<br/>wt-106"]
+  end
+  subgraph s213["Stack 213 · viewer"]
+    direction BT
+    t370["t370 · 370-comment-on-a-passage-from-a-bottom-bar-using-the-phone-s-selection<br/>Comment on a passage from a bottom bar using the phone's selection<br/>wt-104"]
+  end
+  subgraph s214["Stack 214 · viewer"]
+    direction BT
+    t372["t372 · 372-use-the-phone-head-on-the-server-s-pages<br/>Use the phone head on the server's pages<br/>wt-107"]
+  end
+  subgraph s215["Stack 215 · viewer"]
+    direction BT
+    t373["t373 · 373-add-viewport-and-colour-scheme-tags-to-every-docs-page<br/>Add viewport and colour-scheme tags to every docs page<br/>wt-94"]
+    t374["t374 · 374-fold-the-docs-sidebar-into-a-contents-button-on-phones<br/>Fold the docs sidebar into a Contents button on phones<br/>wt-94"]
+  end
+  subgraph s216["Stack 216 · viewer"]
+    direction BT
+    t375["t375 · 375-check-every-screen-fits-a-phone-without-sideways-scroll · GATE<br/>Check every screen fits a phone without sideways scroll<br/>wt-94"]
+  end
+  subgraph s217["Stack 217 · viewer"]
+    direction BT
+    t376["t376 · 376-check-explore-and-the-public-prd-page-at-phone-width-in-webkit-and-chromium<br/>Check Explore and the public PRD page at phone width in WebKit and Chromium<br/>wt-107"]
+  end
+  subgraph s218["Stack 218 · viewer"]
+    direction BT
+    t377["t377 · 377-check-the-unavailable-page-device-sign-in-page-and-docs-at-phone-width<br/>Check the unavailable page, device sign-in page and docs at phone width<br/>wt-107"]
+  end
+  subgraph s219["Stack 219 · viewer"]
+    direction BT
+    t378["t378 · 378-test-signing-in-reading-stacks-and-commenting-on-a-phone-and-turning-it<br/>Test signing in, reading, stacks and commenting on a phone, and turning it<br/>wt-104"]
+  end
+  subgraph s220["Stack 220 · viewer"]
+    direction BT
+    t379["t379 · 379-test-editing-a-prd-and-reading-a-diff-on-a-phone<br/>Test editing a PRD and reading a diff on a phone<br/>wt-104"]
+  end
   main --> t1
   main --> t2
   t1 --> t3
@@ -2648,10 +2738,98 @@ flowchart BT
   t349 -.-> t351
   t98 -.-> t352
   t351 -.-> t352
+  t41 -.-> t353
+  t271 -.-> t353
+  t272 -.-> t353
+  t275 -.-> t353
+  t320 -.-> t353
+  t92 --> t354
+  t90 -.-> t354
+  t121 -.-> t355
+  t354 -.-> t355
+  t354 -.-> t356
+  t355 -.-> t356
+  t354 --> t357
+  t169 -.-> t358
+  t354 -.-> t358
+  t217 -.-> t359
+  t358 -.-> t359
+  t93 -.-> t360
+  t358 -.-> t360
+  t359 -.-> t360
+  t223 -.-> t361
+  t224 -.-> t361
+  t360 -.-> t361
+  t99 --> t362
+  t353 -.-> t363
+  t354 -.-> t363
+  t360 -.-> t363
+  t361 -.-> t363
+  t100 --> t364
+  t124 -.-> t365
+  t284 -.-> t365
+  t354 -.-> t365
+  t364 -.-> t366
+  t365 -.-> t366
+  t165 -.-> t367
+  t365 -.-> t367
+  t366 -.-> t367
+  t360 -.-> t368
+  t361 -.-> t368
+  t365 -.-> t368
+  t366 -.-> t368
+  t367 -.-> t368
+  t353 -.-> t369
+  t364 -.-> t369
+  t365 -.-> t369
+  t366 -.-> t369
+  t367 -.-> t369
+  t368 -.-> t369
+  t125 -.-> t370
+  t224 -.-> t370
+  t353 -.-> t370
+  t354 -.-> t370
+  t362 -.-> t370
+  t99 --> t371
+  t215 -.-> t372
+  t227 -.-> t372
+  t315 -.-> t372
+  t371 -.-> t372
+  t162 -.-> t373
+  t325 -.-> t373
+  t373 --> t374
+  t353 -.-> t375
+  t356 -.-> t375
+  t357 -.-> t375
+  t360 -.-> t375
+  t361 -.-> t375
+  t362 -.-> t375
+  t368 -.-> t375
+  t371 -.-> t375
+  t372 -.-> t375
+  t373 -.-> t375
+  t374 -.-> t375
+  t353 -.-> t376
+  t371 -.-> t376
+  t372 -.-> t376
+  t373 -.-> t377
+  t374 -.-> t377
+  t376 -.-> t377
+  t321 -.-> t378
+  t353 -.-> t378
+  t360 -.-> t378
+  t361 -.-> t378
+  t363 -.-> t378
+  t370 -.-> t378
+  t371 -.-> t378
+  t372 -.-> t378
+  t356 -.-> t379
+  t357 -.-> t379
+  t378 -.-> t379
   class t1,t3,t20,t31,t32,t58,t60,t62,t80,t105,t111,t112,t116,t118,t120,t121,t122,t138,t139,t140,t142,t144,t145,t148,t149,t150,t152,t154,t155,t158,t171,t175,t176,t179,t196,t198,t199,t200,t201,t203,t205,t206,t207,t208,t209,t212,t228,t231,t237,t238,t246,t247,t248,t249,t253,t257,t258,t281,t299,t306,t307,t318,t320 opus
-  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316,t317,t319,t321,t322,t323,t324,t325,t326,t327,t328,t330,t331,t332,t334,t335,t336,t337,t338,t339,t340,t341,t342,t343,t344,t345,t346,t347,t348,t349,t350,t351,t352 sonnet
+  class t2,t5,t6,t7,t8,t9,t10,t12,t13,t14,t15,t16,t17,t18,t19,t21,t22,t23,t25,t26,t28,t29,t30,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t45,t46,t47,t48,t49,t50,t51,t52,t53,t54,t55,t57,t59,t61,t63,t64,t65,t67,t68,t69,t70,t71,t72,t73,t74,t75,t76,t77,t79,t81,t82,t83,t84,t85,t86,t87,t88,t89,t90,t91,t92,t93,t94,t95,t96,t97,t98,t99,t100,t101,t103,t104,t106,t108,t109,t110,t113,t114,t115,t117,t119,t123,t124,t125,t126,t127,t128,t129,t130,t131,t132,t133,t134,t135,t136,t137,t141,t143,t146,t147,t151,t153,t156,t157,t159,t160,t161,t162,t163,t164,t165,t166,t167,t168,t169,t170,t172,t173,t174,t177,t178,t180,t181,t182,t183,t184,t185,t186,t187,t188,t189,t190,t191,t192,t193,t194,t195,t197,t202,t204,t211,t213,t214,t215,t216,t217,t218,t219,t220,t221,t222,t223,t224,t225,t226,t227,t229,t230,t232,t233,t234,t235,t236,t239,t240,t241,t242,t243,t244,t245,t250,t251,t252,t254,t255,t256,t259,t260,t261,t262,t263,t264,t265,t266,t267,t268,t269,t270,t271,t272,t273,t274,t275,t276,t277,t278,t279,t280,t282,t283,t284,t285,t286,t287,t288,t289,t290,t291,t292,t293,t294,t295,t296,t297,t298,t300,t301,t302,t303,t304,t305,t308,t309,t310,t311,t313,t314,t315,t316,t317,t319,t321,t322,t323,t324,t325,t326,t327,t328,t330,t331,t332,t334,t335,t336,t337,t338,t339,t340,t341,t342,t343,t344,t345,t346,t347,t348,t349,t350,t351,t352,t353,t354,t355,t356,t357,t358,t359,t360,t361,t362,t363,t364,t365,t366,t367,t368,t369,t370,t371,t372,t373,t374,t375,t376,t377,t378,t379 sonnet
   class t11,t24,t27,t44,t56,t66,t102,t107,t210,t329,t333 haiku
-  class t1,t2,t3,t81,t97,t126,t144,t147,t153,t155,t162,t175,t176,t194,t195,t200,t202,t205,t206,t214,t232,t237,t259,t276,t286,t287,t288,t289,t297,t309,t318,t335,t336,t337,t338 gate
+  class t1,t2,t3,t81,t97,t126,t144,t147,t153,t155,t162,t175,t176,t194,t195,t200,t202,t205,t206,t214,t232,t237,t259,t276,t286,t287,t288,t289,t297,t309,t318,t335,t336,t337,t338,t353,t354,t355,t356,t357,t358,t359,t360,t361,t362,t363,t375 gate
   classDef opus fill:#7c3aed,color:#ffffff,stroke:#4c1d95
   classDef sonnet fill:#2563eb,color:#ffffff,stroke:#1e3a8a
   classDef haiku fill:#facc15,color:#111111,stroke:#a16207
@@ -7284,6 +7462,375 @@ Tests: `pnpm check` passes. `rg -l "foldkit" apps packages scripts lint` finds n
 - A Message moves to the pane that handles it and keeps its name.
 
 Tests: each pane gets `Story` tests for the Messages it now owns, including the ones it must ignore. The Scene tests on `Viewer` pass unchanged.
+
+### Viewport and harness {#spec.viewer.viewport-and-harness}
+
+- Implements: `prd.mobile-web`
+
+The viewer, the hosted workspace and the docs work in a phone's browser, at 360px wide and up, in portrait and in landscape. This section does not cover the phone app, which is a separate reader. It builds the definition of "a phone" and the browser harness that the other mobile sections are tested with.
+
+`viewportOf(matchMedia)` in `apps/viewer/src/viewport.ts` is pure over the answers of two media queries and returns `Viewport = { isNarrow: boolean; canHover: boolean }`:
+
+- `isNarrow` is true for `(max-width: 719px), (pointer: coarse) and (max-height: 500px)`. 719px is below the narrowest two panes plus a divider (300 + 76 + 260 = 636px, see `spec.viewer.panes`), rounded up. The second query catches a phone held in landscape, which is wide enough for two panes but too short to read them. Both numbers are my choice; the PRD gives none.
+- `canHover` is true for `(hover: hover)`.
+
+Every screen reads these two flags and nothing else about the device. The browser harness opens the real screens at phone sizes (360px wide and up, portrait and landscape), so the other mobile sections can be tested against real screens.
+
+Editing a long PRD and reviewing a diff line by line keep their desktop layout, squeezed to fit. They are not reshaped for a phone.
+
+Tests: `viewportOf` is tested with stubbed `matchMedia` answers for each query. The harness is checked by opening a real screen at a portrait and a landscape phone size. The statements of this section are proved in `spec.viewer.mobile-web.whole-flow.sign-in-and-comment`.
+
+#### Phone browser harness {#spec.viewer.mobile-web.phone-harness}
+
+- Implements: `prd.mobile-web`
+- Files: `scripts/phone/harness.ts`, `scripts/phone/vitest.config.ts`, `scripts/phone/fixtures/`, `scripts/phone/harness.test.ts`, `package.json`, `.github/workflows/ci.yml`
+- Depends on: `spec.hosted-launch.local-development.pnpm-dev-hosted`, `spec.hosted-launch.local-development.sign-in-and-seed-data`, `spec.hosted-launch.whole-plan.syncing`, `spec.server`
+
+Layout, scrolling and focus need a real browser engine, which Scene tests do not run. I chose Playwright's library, `playwright` (Apache-2.0), driven from Vitest as the other script tests are, pinned exactly at the version current on the day. It runs Chromium for Android and WebKit for iPhone.
+
+`harness.ts` exports, each scoped:
+
+- `phoneOf(engine, { width, height })` opens a browser context with `isMobile: true`, `hasTouch: true`, `deviceScaleFactor: 3` and the given size. `engine` is `"chromium"` or `"webkit"`. The default size is 360 × 740.
+- `hostedStack()` starts the local stack through `startedStack` from `scripts/dev-hosted/harness.ts` on a temporary data directory, and returns it with `linkFor` and `signedIn`.
+- `withPlan(stack, prd)` runs `prd connect` and `prd connect sync` from a temporary copy of `fixtures/plan-repo/`, a repository with a `.prddd/` plan of three tasks, one of them landed with two commits, against the seeded PRD named `prd`. It approves the device code with the owner's session.
+- `servedRepo(dir)` runs `prd serve` in a temporary copy of `fixtures/plan-repo/`, or in this checkout when `dir` is `"."`, and returns its address.
+- `noSidewaysScroll(page)` returns `document.documentElement.scrollWidth - window.innerWidth`, and the selector of the widest element that sticks out when it is above 0.
+- `tapTargetOf(page, selector)` returns the element that `document.elementFromPoint` finds at the four points 22px left, right, above and below the control's centre.
+
+The root `package.json` gains `test:phone`, which runs `scripts/phone/vitest.config.ts`. It is not part of `pnpm check`, because it starts processes and browsers. `.github/workflows/ci.yml` gains a `phone` job that installs Chromium and WebKit with Playwright's installer and runs it. The job sets no secret.
+
+Tests, in `harness.test.ts`:
+
+- `phoneOf("webkit")` opens `about:blank` with `window.innerWidth` 360 and `navigator.maxTouchPoints` above 0.
+- `noSidewaysScroll` gives 0 on a fixture page of 300px and 40 on one of 400px, naming the wide element.
+
+#### The whole flow on a phone: sign-in, stacks and comments {#spec.viewer.mobile-web.whole-flow.sign-in-and-comment}
+
+- Implements: `prd.mobile-web`
+- Files: `scripts/phone/flow.test.ts`
+- Depends on: `spec.viewer.mobile-web.phone-harness`, `spec.viewer.single-pane`, `spec.viewer.screen-fit`, `spec.viewer.touch`, `spec.viewer.mobile-web.passage-comments`, `spec.viewer.mobile-web.server-pages`, `spec.hosted-launch.route-guard`, `spec.hosted-launch.whole-plan.reader`, `spec.hosted-launch.workspace-screens`, `spec.viewer.diff-view`
+
+The statements of `prd.mobile-web` are end-to-end, so they are tested here on the real screens. This section builds the first part of `flow.test.ts`: the test of the link-from-chat journey and the test of rotating the phone. It defines no interfaces of its own and adds no features. The edit and diff test is in `spec.viewer.mobile-web.whole-flow.edit-and-diff`, which adds to the same file.
+
+Each test runs in WebKit and in Chromium against `hostedStack()` with `withPlan(stack, "launch-plan")`, starting from a fresh context as a link opened from a chat does.
+
+Tests, in `flow.test.ts`:
+
+- At 360 × 740: open the seeded workspace's "Launch plan" address signed out, which shows `Not available` with "Sign in". Tap "Sign in", enter `member@prddd.test`, and open the link `linkFor` reads from the terminal in the same page. The PRD is back with its text in the PRD tab. Tap Stacks, then a task chip: the detail opens across the screen. Close it, tap a heading's "Comment", type and post: the thread is listed by `GET /api/documents/:id/threads`. `noSidewaysScroll` is 0 at every step. (proves prd.mobile-web#v1)
+- At 360 × 740, signed in, scroll the PRD until a section deep in the document is at the top, then set the size to 740 × 360. The same section's heading is still the one at the top of the PRD pane, within the 140px line, and the reader is still one pane at a time. Tap Stacks, a chip, and the task's detail opens; close it and post a comment on that section. (proves prd.mobile-web#v2)
+
+Left out: editing the PRD and the diff view on a phone, which are tested in `spec.viewer.mobile-web.whole-flow.edit-and-diff`.
+
+#### The whole flow on a phone: editing and the diff {#spec.viewer.mobile-web.whole-flow.edit-and-diff}
+
+- Implements: `prd.mobile-web`
+- Files: `scripts/phone/flow-edit-diff.test.ts`
+- Depends on: `spec.viewer.mobile-web.whole-flow.sign-in-and-comment`, `spec.viewer.mobile-web.phone-harness`, `spec.viewer.single-pane`, `spec.viewer.screen-fit`, `spec.viewer.touch`, `spec.viewer.mobile-web.server-pages`, `spec.hosted-launch.route-guard`, `spec.hosted-launch.whole-plan.reader`, `spec.hosted-launch.workspace-screens`, `spec.viewer.diff-view`
+
+The statements of `prd.mobile-web` are end-to-end, so they are tested here on the real screens. This section builds the last test of the whole flow: editing the PRD and reading a diff on a phone. It defines no interfaces of its own and adds no features. It reuses the setup of the tests in `spec.viewer.mobile-web.whole-flow.sign-in-and-comment` and is a separate file so that each file has one owner.
+
+The test runs in WebKit and in Chromium against `hostedStack()` with `withPlan(stack, "launch-plan")`, starting from a fresh context as a link opened from a chat does.
+
+Test, in `flow-edit-diff.test.ts`:
+
+- At 360 × 740, signed in: open the menu, tap Edit, type a line at the end of the textarea and tap Save. `GET /api/documents/:id/revisions?kind=prd` lists one more revision, holding the line. Then, on `servedRepo` of the fixture repository at the same size, open the landed task, then "Open in code view": the Diff tab shows the diff, every added line of the task's two commits is in the mount's text, the diff scrolls inside itself, and `noSidewaysScroll` is 0. (proves prd.mobile-web#v3)
+
+### Single pane {#spec.viewer.single-pane}
+
+- Implements: `prd.mobile-web`
+- Depends on: `spec.viewer.viewport-and-harness`
+
+The reader and the code view show one pane at a time when `Viewport.isNarrow` is true. The layout reads only the `isNarrow` flag from `spec.viewer.viewport-and-harness`; when it is false, the two-pane layout of `spec.viewer.panes` is unchanged.
+
+This section does not reshape the editing of a long PRD or the line-by-line diff review; they keep their desktop layout, squeezed to fit.
+
+Tests: in the harness, at phone sizes in portrait and landscape, the reader and the code view show one pane. At a wide size they show two. The statements of this section are proved in `spec.viewer.mobile-web.whole-flow.sign-in-and-comment`.
+
+#### Phone reader panes {#spec.viewer.mobile-web.phone-reader-panes}
+
+- Implements: `prd.mobile-web.layout`
+- Files: `apps/viewer/src/viewport.ts`, `apps/viewer/src/subscription/viewport.ts`, `apps/viewer/src/subscription/subscription.ts`, `apps/viewer/src/model.ts`, `apps/viewer/src/init.ts`, `apps/viewer/src/message.ts`, `apps/viewer/src/update.ts`, `apps/viewer/src/view/readerView.ts`, `apps/viewer/src/view/phoneTabsView.ts`, `apps/viewer/src/ui/components.css`, `apps/viewer/test/viewport.test.ts`
+- Depends on: `spec.viewer.mobile-web.phone-harness`, `spec.viewer.reader`, `spec.viewer.panes`, `spec.viewer.curves`, `spec.viewer.spec-cards`, `spec.viewer.stacks`, `spec.viewer.detail-panel`, `spec.viewer.code-view`, `spec.viewer.search-interaction`, `spec.viewer.deep-links.opening-a-link`
+
+Model:
+
+```ts
+model.viewport: Viewport // from spec.viewer.viewport-and-harness; init reads it once
+reader.phonePane: "prd" | "spec" | "stacks" // starts "prd"
+```
+
+`subscription/viewport.ts` listens to the two media queries' `change` events and sends `ChangedViewport` with the new `Viewport`. Nothing else in the model changes when it does, so turning a phone keeps the pin, the trail and the search.
+
+The reader, narrow. `readerView` lays out the top bar, then `phoneTabsView`, then the panes in one column the height that is left:
+
+- `phoneTabsView` is a `role="tablist"` of three native buttons, "PRD", "Spec" and "Stacks", each `role="tab"` with `aria-selected` and `aria-controls` naming its pane. `ClickedPhoneTab({ pane })` sets `reader.phonePane`.
+- All three panes stay rendered. The two not selected carry `hidden`, so each keeps its own scroll while another is shown.
+- No `dividerView` and no `wiresView` is rendered, and the `MeasureWires` mount is not mounted. The chain shows by what each pane lights: the spec pane shows the current section's cards and the stacks pane marks its chips current, as they do now.
+- The current section carries across, since `currentOf` does not read the pane. Picking a section in the PRD, by its status line or by scrolling it to the top, and then the Spec tab shows that section's cards.
+
+On a wide window `phonePane` is kept and not read.
+
+Leaves out: which pane a message or link opens, the scroll tracking across a turn, and the code view tabs (see `spec.viewer.mobile-web.one-pane.going-where-the-work-is`, `spec.viewer.mobile-web.one-pane.keeping-the-section` and `spec.viewer.mobile-web.one-pane.code-view-tabs`).
+
+Tests:
+
+- Property in `viewport.test.ts`: `viewportOf` is narrow at every width below 720 and for a coarse pointer under 500px high.
+
+#### Going where the work is {#spec.viewer.mobile-web.one-pane.going-where-the-work-is}
+
+- Implements: `prd.mobile-web.layout`
+- Files: `apps/viewer/src/links.ts`, `apps/viewer/src/view/prdPaneView.ts`, `apps/viewer/test/phone-panes.scene.test.ts`
+- Depends on: `spec.viewer.mobile-web.phone-reader-panes`
+
+A few messages pick the pane that shows their result:
+
+- `ClickedImplementsChip`, `ClickedPrdReference`, `ClickedLinkedSection` and `ClickedTraceSection` set `phonePane` to `"prd"`.
+- A search result, or a link opened by `openLink`, sets the pane of its last reader step: `"prd"` for a PRD section, passage, statement or item; `"spec"` for a spec section or passage that has a card; `"stacks"` for a stack or segment. `paneOfStep` in `links.ts` is pure and gives it.
+- Tapping a task row or a chip opens the detail panel, which fills the screen (see `spec.viewer.screen-fit`), and leaves the pane as it was.
+
+Leaves out: the tab strip and pane layout (in `spec.viewer.mobile-web.phone-reader-panes`).
+
+Tests:
+
+- Property in `viewport.test.ts`: `paneOfStep` of a PRD section is always `"prd"`.
+- Scene tests in `phone-panes.scene.test.ts` on the demo trace with `isNarrow: true`: pinning `prd.viewer` and clicking Spec shows its cards and hides the PRD pane; clicking Stacks shows the stacks pane with `prd.viewer`'s chips current; clicking an `Implements` chip in a card switches back to PRD.
+
+#### Keeping the section {#spec.viewer.mobile-web.one-pane.keeping-the-section}
+
+- Implements: `prd.mobile-web.layout`
+- Files: `apps/viewer/src/view/prdPaneView.ts`, `scripts/phone/layout.test.ts`
+- Depends on: `spec.viewer.mobile-web.phone-reader-panes`
+
+The PRD wraps at a new width when the phone turns, which moves every heading. `TrackPrdScroll` keeps the last section it reported. When a `ResizeObserver` on the pane sees its width change, it first scrolls that section's heading back to the 140px line, then measures as before. So `ScrolledPrd` reports the same section after the turn.
+
+`TrackPrdScroll` also ignores a measurement taken while its pane has no height, which is the case when the PRD pane is `hidden`.
+
+Leaves out: the tabs and the pane choice (in the sibling sections).
+
+Tests:
+
+- In `scripts/phone/layout.test.ts`, on `servedRepo(".")` at 360 × 740 in WebKit and in Chromium: the reader shows the PRD alone with tabs for Spec and Stacks. Tapping a section's status line and then Spec shows that section's spec cards. Tapping Stacks and then a task chip opens its detail, whose panel's width equals `window.innerWidth`. (proves prd.mobile-web.layout#v1)
+
+#### Code view tabs {#spec.viewer.mobile-web.one-pane.code-view-tabs}
+
+- Implements: `prd.mobile-web.layout`
+- Files: `apps/viewer/src/view/codeView.ts`, `apps/viewer/test/phone-panes.scene.test.ts`
+- Depends on: `spec.viewer.mobile-web.phone-reader-panes`
+
+Model:
+
+```ts
+Code += { phonePane: "files" | "diff" | "session" }; // starts "diff"
+```
+
+The code view, narrow. Its three panes become three tabs, "Files", "Diff" and "Session", drawn by `phoneTabsView` and set by `ClickedCodeTab({ pane })`. It opens on "Diff". `ClickedTreeFile` and `ClickedTreeCommit` switch to "Diff", and `ClickedHunkMark` switches to "Session". I chose tabs over stacking the panes, since a diff and a session are each longer than a phone's screen.
+
+Tests:
+
+- Scene tests in `phone-panes.scene.test.ts` on the demo trace with `isNarrow: true`: the reader has a tablist with PRD selected and no `role="separator"` and no wires; the code view opens on Diff, and a file in Files switches to Diff.
+
+### Screen fit {#spec.viewer.screen-fit}
+
+- Implements: `prd.mobile-web`
+- Depends on: `spec.viewer.viewport-and-harness`
+
+The screens fit a phone: nothing overflows the width from 360px up. Panels and dialogs go full-screen when `Viewport.isNarrow` is true, and respect the safe areas of the device.
+
+This section does not change touch behaviour, which is in `spec.viewer.touch`, or the pages the server draws.
+
+Tests: in the harness at 360px wide, in portrait and landscape, no screen scrolls sideways, panels and dialogs fill the screen, and content stays clear of the safe areas. The statements of this section are proved in `spec.viewer.mobile-web.whole-flow.sign-in-and-comment`.
+
+#### No sideways scroll {#spec.viewer.mobile-web.no-sideways-scroll}
+
+- Implements: `prd.mobile-web.layout`
+- Files: `apps/viewer/src/markdown.ts`, `apps/viewer/src/ui/base.css`, `apps/viewer/src/view/readerView.ts`, `apps/viewer/src/view/codeView.ts`, `apps/viewer/test/markdown.test.ts`
+- Depends on: `spec.viewer.single-pane`, `spec.viewer.mobile-web.server-pages`, `spec.viewer.design-system`, `spec.viewer.markdown-rendering`, `spec.viewer.detail-panel`, `spec.viewer.command-menu`, `spec.hosted-launch.workspace-screens`, `spec.hosted-launch.sharing-dialog`, `spec.hosted-launch.comments-in-the-reader`, `spec.hosted-launch.workspace-settings`
+
+The page never scrolls sideways. Anything wider than the screen scrolls inside a box of its own:
+
+- `renderMarkdown` wraps every table in `div.scroll-x`. A code block's `pre` and a drawn diagram's container are `scroll-x` too.
+- `.scroll-x` is `overflow-x: auto` with `max-width: 100%`. The stacks list already scrolls in its pane, and the diff's list already owns its scroll.
+- Prose, IDs, branch names, file paths and email addresses take `overflow-wrap: anywhere`, so a long word breaks instead of widening its line.
+- The reader's grid of chosen widths, and its sideways scroll (see `spec.viewer.panes`), applies only while `isNarrow` is false.
+
+This section leaves out the top bar, the full-screen dialogs and the safe areas.
+
+Test: in `markdown.test.ts`, a table renders inside `div.scroll-x`. The browser checks that the page does not scroll sideways are in `spec.viewer.mobile-web.phone-fit-checks`.
+
+#### Top bar and full screen {#spec.viewer.mobile-web.top-bar-and-full-screen}
+
+- Implements: `prd.mobile-web.layout`
+- Files: `apps/viewer/src/ui/components.css`, `apps/viewer/src/view/view.ts`, `apps/viewer/src/view/topbarMenuView.ts`, `apps/viewer/src/view/detailView.ts`, `apps/viewer/src/view/menuView.ts`, `apps/viewer/src/hosted/view/topbarView.ts`, `apps/viewer/src/hosted/view/documentView.ts`, `apps/viewer/src/hosted/view/sharingView.ts`, `apps/viewer/src/hosted/view/threadView.ts`, `apps/viewer/src/model.ts`, `apps/viewer/src/message.ts`, `apps/viewer/src/update.ts`
+- Depends on: `spec.viewer.single-pane`, `spec.viewer.mobile-web.server-pages`, `spec.viewer.design-system`, `spec.viewer.markdown-rendering`, `spec.viewer.detail-panel`, `spec.viewer.command-menu`, `spec.hosted-launch.workspace-screens`, `spec.hosted-launch.sharing-dialog`, `spec.hosted-launch.comments-in-the-reader`, `spec.hosted-launch.workspace-settings`
+
+The top bar on a phone is one row: "prddd", the view (`Plan`, `Code` or the hosted screen's name), the search button (see `spec.viewer.touch`) and a menu button. The menu button, `aria-haspopup="menu"` and `aria-expanded`, opens `topbarMenuView`, a sheet under the bar holding the rest: the feature name, the models and reasoning switch, "Here now", and on the hosted app the workspace switcher, the document's Edit, History, Share and Export as the reader's access allows, and who is signed in with "Sign out" or "Sign in". `ClickedTopbarMenu` toggles `isTopbarMenuOpen`, and choosing an item or pressing Escape closes it. On a wide window the bar is drawn as now and the menu button is not.
+
+Full screen. While `isNarrow`:
+
+- The detail panel is `inset: 0`, with no divider. Its trail's first line starts with a "Close" button that sends `ClickedCloseDetail`.
+- The command menu is a dialog that fills the screen, with "Close" at its top.
+- Every other dialog takes the class `dialog`, which fills the screen and starts with "Close": the sharing dialog, the comment composer and a thread, the history restore question, the new-workspace and invitation forms.
+
+This section leaves out the safe-area padding and the sideways scroll. It is tested by the scene tests in `spec.viewer.mobile-web.phone-fit-checks`.
+
+#### Safe areas {#spec.viewer.mobile-web.safe-areas}
+
+- Implements: `prd.mobile-web.layout`
+- Files: `apps/viewer/index.html`, `apps/viewer/src/ui/tokens.css`, `apps/viewer/src/subscription/visualViewport.ts`
+- Depends on: `spec.viewer.single-pane`, `spec.viewer.design-system`
+
+`index.html`'s viewport is `width=device-width, initial-scale=1, viewport-fit=cover`. Zoom is not disabled. The page's height is `100dvh`. The top bar pads its top and sides with `env(safe-area-inset-top)`, `env(safe-area-inset-left)` and `env(safe-area-inset-right)`. Anything fixed to the bottom pads with `env(safe-area-inset-bottom)` and sits on `--vv-bottom`, the distance from the window's bottom to the visual viewport's.
+
+`subscription/visualViewport.ts` sets `--vv-bottom` on the root from `visualViewport`'s `resize` and `scroll` events, at most once per animation frame. It sends no Message: it only writes a CSS property. So the browser's toolbars, the notch, the home indicator and the keyboard never cover a control.
+
+This section leaves out the top bar's contents, the dialogs and the sideways scroll. It is checked on real devices (`prd.mobile-web.layout#v3`, no test) and in the browser run of `spec.viewer.mobile-web.phone-fit-checks`.
+
+#### Phone fit checks {#spec.viewer.mobile-web.phone-fit-checks}
+
+- Implements: `prd.mobile-web.layout`
+- Files: `apps/viewer/test/phone-fit.scene.test.ts`, `scripts/phone/fit.test.ts`
+- Depends on: `spec.viewer.mobile-web.no-sideways-scroll`, `spec.viewer.mobile-web.top-bar-and-full-screen`, `spec.viewer.mobile-web.safe-areas`
+
+Tests only; no feature code.
+
+- Scene tests in `phone-fit.scene.test.ts` with `isNarrow: true`: the top bar holds the name, the view, the search button and the menu button and nothing else; the menu opens and holds the models switch; the detail panel has "Close" as its first control; the share dialog and the command menu carry `dialog` and "Close".
+- In `scripts/phone/fit.test.ts`, at 360 × 740 in WebKit and in Chromium, signed in as the seeded member with a plan synced: `noSidewaysScroll` is 0 on each of the reader's three tabs, the detail panel, the code view's three tabs, the command menu, the PRD list, the editor, history, the share dialog, a thread, members settings, the sign-in screen, Explore, the unavailable page, a signed-out public PRD, and the docs home and a docs page with a table. A fixture PRD section with a table of eight columns scrolls inside its `scroll-x`, whose `scrollWidth` exceeds its `clientWidth`, and scrolling it moves the table and not the page. (proves prd.mobile-web.layout#v2)
+
+`prd.mobile-web.layout#v3` is checked by a person on an iPhone and an Android phone and has no test.
+
+### Touch {#spec.viewer.touch}
+
+- Implements: `prd.mobile-web`
+- Depends on: `spec.viewer.viewport-and-harness`
+
+The screens work with a finger. Tap targets are large enough to hit. Where a screen shows something on hover, a tap does it when `Viewport.canHover` is false. A search button is available on a phone. Focusing a field does not make the browser zoom.
+
+This section does not cover selecting a passage to comment on, which is in `spec.viewer.passage-comments`.
+
+Tests: in the harness with a coarse pointer and no hover, taps reach what hover reaches on desktop, the search button opens search, and focusing a field leaves the zoom unchanged. The statements of this section are proved in `spec.viewer.mobile-web.whole-flow.sign-in-and-comment`.
+
+#### Tap Targets {#spec.viewer.mobile-web.tap-targets}
+
+- Implements: `prd.mobile-web.touch`
+- Files: `apps/viewer/src/ui/tokens.css`, `apps/viewer/src/ui/base.css`, `apps/viewer/src/ui/components.css`
+- Depends on: `spec.viewer.screen-fit`, `spec.viewer.list-items`, `spec.viewer.deep-links.statement-links`, `spec.viewer.deep-links.copying-a-link`, `spec.viewer.command-menu`, `spec.viewer.stacks`
+
+Thumb-sized targets. `tokens.css` gains `--tap: 44px`. Under `(pointer: coarse)`, every `btn`, `row`, `chip`, tab, `[role="switch"]`, link in the interface, and the ID and copy buttons get a hit area of at least 44 × 44px. A control drawn smaller keeps its look and gets a transparent `::before`, centred on it and `min(--tap)` in each direction, which takes the tap. Neighbouring chips and buttons are spaced so two hit areas never overlap.
+
+No zoom on focus. iOS zooms the page when it focuses a field whose text is under 16px. Under `(pointer: coarse)`, every `input`, `textarea` and `select` takes `font-size: max(16px, 1em)`: the editor, the comment composer, the command menu's query, the PRD list's filter and every form field. The viewport still allows pinch zoom.
+
+This section leaves out the tap-to-reveal behaviour and the always-present search button, which are in the sibling sections `spec.viewer.mobile-web.touch.tap-to-reveal` and `spec.viewer.mobile-web.touch.search-button`. It changes only stylesheets, so it has no scene tests of its own. The browser tests for it are in `spec.viewer.mobile-web.touch.touch-browser-tests`.
+
+#### Tap to Reveal {#spec.viewer.mobile-web.touch.tap-to-reveal}
+
+- Implements: `prd.mobile-web.touch`
+- Files: `apps/viewer/src/markdown.ts`, `apps/viewer/src/view/prdPaneView.ts`, `apps/viewer/src/view/stackChipsView.ts`, `apps/viewer/src/model.ts`, `apps/viewer/src/message.ts`, `apps/viewer/src/update.ts`, `apps/viewer/test/touch.scene.test.ts`
+- Depends on: `spec.viewer.mobile-web.tap-targets`
+
+Tap in place of hover. While `canHover` is false:
+
+- A list item's, a statement's and a heading's ID and its "Copy link" show on a tap. The item's own text (`[data-item-text]`, `[data-statement-text]`) sends `TappedRevealable({ id })`, which sets `reader.maybeRevealed` to that ID, or clears it when it is already set. The element gets `data-revealed`, and its reveal shows the ID button and a `copyLinkView` for `/section/<id>`, or `/statement/<id>` for a statement. A link inside the text still follows, since the handler is on the text and not the link. A tap elsewhere, or Escape, clears it. With `canHover` true the update ignores the message.
+- With a pointer, hovering shows the same two buttons, so the ID and "Copy link" come together on both.
+- A stack box's label, `Stack N · area`, is drawn visibly in its corner, since its `title` cannot show. A chip's title, branch, worktree and status are in its detail panel, which a tap opens.
+
+This section leaves out the hit-area and font-size rules, and the search button.
+
+Tests, in `touch.scene.test.ts` on the demo trace with `prd.cli`'s items given IDs and `canHover: false`:
+
+- Clicking `prd.cli.lint`'s text sets `data-revealed`, shows its ID and "Copy link", and "Copy link" sends `ClickedCopyLink` with `/section/prd.cli.lint`.
+- With `canHover: true` the same click reveals nothing.
+- Clicking a statement's text reveals `/statement/<id>`.
+
+#### Search Button {#spec.viewer.mobile-web.touch.search-button}
+
+- Implements: `prd.mobile-web.touch`
+- Files: `apps/viewer/src/view/searchView.ts`, `apps/viewer/src/view/menuView.ts`
+- Depends on: `spec.viewer.mobile-web.tap-targets`, `spec.viewer.mobile-web.touch.tap-to-reveal`
+
+Search that is always there. The top bar has a "Search" button, a magnifier with a visible label on wide windows and the magnifier alone, labelled for screen readers, on a phone. iOS raises the keyboard only for a focus made during the tap itself, and a view rendered after the tap is too late. So the button is a `<label for="menu-query">`, and the command menu's query input is always rendered: off screen and `aria-hidden` while the menu is closed. Tapping the label focuses the input at once. The input's `focus` sends `FocusedMenuQuery`, which opens the menu around it, on a phone across the whole screen. ⌘K and `/` keep working as before.
+
+`FocusedMenuQuery` is added to the message type and handled in the update by the code of the sibling section `spec.viewer.mobile-web.touch.tap-to-reveal`, which owns `message.ts`, `update.ts` and `model.ts`; this section adds only the views that send it. It leaves out tap-to-reveal and the stylesheet rules. It is tested in `spec.viewer.mobile-web.touch.touch-browser-tests`.
+
+#### Touch Browser Tests {#spec.viewer.mobile-web.touch.touch-browser-tests}
+
+- Implements: `prd.mobile-web.touch`
+- Files: `scripts/phone/touch.test.ts`
+- Depends on: `spec.viewer.mobile-web.tap-targets`, `spec.viewer.mobile-web.touch.tap-to-reveal`, `spec.viewer.mobile-web.touch.search-button`
+
+Browser tests in `scripts/phone/touch.test.ts`, at 360 × 740 with touch in WebKit and Chromium. This section adds no behaviour of its own:
+
+- Tapping a list item in the PRD makes its ID button and its "Copy link" button visible, and tapping "Copy link" writes the item's link to the clipboard. (proves prd.mobile-web.touch#v1)
+- In WebKit, tapping into the editor, a comment box and the search box each leaves `visualViewport.scale` at 1, and each field's computed font size is at least 16px. (proves prd.mobile-web.touch#v2)
+- For every visible control on the reader, the detail panel and the PRD list, `tapTargetOf` finds the control or something inside it at all four points.
+- Tapping "Search" opens the menu with its query focused.
+
+### Passage comments {#spec.viewer.passage-comments}
+
+- Implements: `prd.mobile-web`
+- Depends on: `spec.viewer.viewport-and-harness`, `spec.viewer.touch`
+
+A reader comments on a passage using the phone's own selection. The commenting flow starts from the text the phone has selected, and works with touch as set up in `spec.viewer.touch`.
+
+This section does not build a separate selection mechanism.
+
+Tests: in the harness, selecting a passage with the phone's selection lets the reader start a comment on that passage. The statements of this section are proved in `spec.viewer.mobile-web.whole-flow.sign-in-and-comment`.
+
+#### Commenting on a passage by touch {#spec.viewer.mobile-web.passage-comments}
+
+- Implements: `prd.mobile-web.touch`
+- Files: `apps/viewer/src/subscription/selection.ts`, `apps/viewer/src/view/passageBarView.ts`, `apps/viewer/src/view/prdPaneView.ts`, `apps/viewer/src/view/specPaneView.ts`, `apps/viewer/src/hosted/view/threadView.ts`, `apps/viewer/src/ui/components.css`, `apps/viewer/test/passage-bar.scene.test.ts`, `scripts/phone/passage.test.ts`
+- Depends on: `spec.viewer.touch`, `spec.hosted-launch.comments-in-the-reader`, `spec.viewer.deep-links.copying-a-link`
+
+A person selects a passage with the phone's own handles. prddd draws no handles of its own. `TrackSelection` already sends `SelectedPassage` on `selectionchange`, which the system's handles fire as they move.
+
+Where the buttons go. On a wide window, "Comment" and "Copy link to passage" stay beside the section's status line, as now. While `isNarrow`, they move into `passageBarView`, a bar fixed to the bottom of the visual viewport (on `--vv-bottom`, above the safe area). iOS draws its copy menu above a selection and Android its toolbar above or beside it, so the bottom of the screen is the place neither covers. I chose the bottom bar for both systems.
+
+Keeping the selection. On a phone, a tap on a button can clear the selection before the button's `click`, and the bar would go with it. The bar's buttons handle `pointerdown` with `preventDefault`, so the tap does not move the selection, and the bar is `user-select: none`. "Comment" then opens the composer with the passage as its anchor, as it does on a wide window, filling the screen. The selection is cleared once the composer opens.
+
+Over 500 characters, the bar's buttons are disabled with the same message as now.
+
+Tests:
+
+- A Scene test with `isNarrow: true` sends `SelectedPassage` and finds the bar with "Comment" and "Copy link to passage", and no such buttons beside the status line.
+- In `scripts/phone/passage.test.ts`, at 360 × 740 with touch in WebKit and Chromium, signed in as the seeded member on "Roadmap": a passage is selected with a `Range` set through the page's `Selection`, which fires `selectionchange` as the handles do. The bar appears, its bounding box lies inside the visual viewport and does not overlap the selection's rectangles. Tapping "Comment" opens the composer with the quote; typing and posting creates a thread whose anchor holds that quote, as `GET /api/documents/:id/threads` shows. (proves prd.mobile-web.touch#v3)
+
+### Server pages {#spec.viewer.server-pages}
+
+- Implements: `prd.mobile-web`
+- Depends on: `spec.viewer.viewport-and-harness`
+
+The pages the server draws, including the hosted workspace and the docs, work in a phone's browser from 360px wide, in portrait and in landscape.
+
+This section does not cover the phone app, which is a separate reader.
+
+Tests: the harness opens the server-drawn pages at phone sizes in portrait and landscape and checks they are readable and usable. The statements of this section are proved in `spec.viewer.mobile-web.whole-flow.sign-in-and-comment`.
+
+#### Pages the server draws {#spec.viewer.mobile-web.server-pages}
+
+- Implements: `prd.mobile-web.server-pages`
+- Files: `apps/hosted/src/render/head.ts`, `apps/hosted/src/render/page.ts`, `apps/hosted/src/render/server.css`, `apps/hosted/src/http/public.ts`, `apps/hosted/src/http/`, `apps/docs/src/`, `apps/docs/scripts/build.ts`, `apps/hosted/test/server-pages.test.ts`, `apps/docs/test/phone.test.ts`, `scripts/phone/server-pages.test.ts`
+- Depends on: `spec.viewer.mobile-web.phone-harness`, `spec.hosted-launch.visibility`, `spec.hosted-launch.addresses.unavailable-page`, `spec.hosted-launch.accounts-and-workspaces`, `spec.hosted-launch.prd-connect`, `spec.cli.documentation.docs-site`, `spec.cli.documentation.docs-site-serving`, `spec.viewer.design-system`
+
+Every page the server draws before or without the viewer fits a phone. These are:
+
+- the public PRD page before the viewer takes over;
+- Explore;
+- the unavailable page;
+- the device sign-in page that `prd connect` sends a person to;
+- the docs.
+
+One head. `phoneHeadOf({ title })` in `render/head.ts` returns the head every server page starts with: `<meta charset>`, `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`, `<meta name="color-scheme" content="light dark">` and a link to `server.css`. `page.ts`, Explore's page in `public.ts` and the device sign-in page build their heads with it.
+
+One stylesheet. The hosted build writes `server.css` from the viewer's `tokens.css` and `base.css` and a short `server.css` of its own for these pages: the article and lists in `--prose` at `--t-prose`, the interface in `--mono`, a column of at most 720px with 16px padding and the safe-area insets, tables in `scroll-x`, and fields at 16px or more. So the server's pages use the reader's type, light and dark.
+
+The docs. The docs build's page template gets the same viewport and colour-scheme tags. Below 720px its sidebar folds into a "Contents" button at the top of the page, which opens the page list over the page, and its search sits beside it. Its pages already render through `renderMarkdown`, so tables and code scroll inside their boxes.
+
+Tests:
+
+- In `server-pages.test.ts`, in the Workers test pool: the public PRD page, `/explore`, the unavailable page and the device sign-in page each hold the viewport tag with `width=device-width` and link `server.css`.
+- In `apps/docs/test/phone.test.ts`: every page the docs build writes holds the viewport tag.
+- In `scripts/phone/server-pages.test.ts`, at 360 × 740 in WebKit and Chromium against the local stack: `/explore` has `window.innerWidth` 360, not the 980px a page without the tag is laid out at; `noSidewaysScroll` is 0; and the list's computed `font-family` is the value of the root's `--prose`. (proves prd.mobile-web.server-pages#v1)
+- The same checks of width and font hold for a signed-out public PRD, the unavailable page, the device sign-in page and a docs page.
 
 ## Testing {#spec.testing}
 

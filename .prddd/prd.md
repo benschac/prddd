@@ -1417,6 +1417,12 @@ Done when:
 
 A link to prddd is often opened on a phone: from a chat, an email or a pull request. The viewer and the hosted workspace work in a phone's browser, at 360px wide and up, in portrait and landscape, so that a person can read a PRD, follow its stacks, open a task, comment and sign in without reaching for a laptop. Editing a long PRD and reviewing a diff line by line still work on a phone, but are not shaped for it. The phone app (see Mobile app) is a separate reader with notifications of its own; this section is about the browser.
 
+Done when:
+
+- On a 360px-wide phone in portrait, a person opens a PRD's link from a chat, signs in, reads the PRD, follows its stacks, opens a task and posts a comment, all in the phone's browser. {#prd.mobile-web#v1}
+- Turning the same phone to landscape while reading a PRD keeps the person on the same section, and they can still open a task and comment. {#prd.mobile-web#v2}
+- On a phone, a person can edit a PRD and save the change, and can open a task's diff and read it line by line, even though neither screen is laid out for a phone. {#prd.mobile-web#v3}
+
 ### Fitting a phone {#prd.mobile-web.layout}
 
 - When the window is too narrow for two panes side by side, "View stacks" shows one pane at a time: the PRD, the spec or the stacks, picked from tabs under the top bar. The current section carries across, so picking a section in the PRD and then the Spec tab shows that section's cards, and the Stacks tab lights its chain.
@@ -1428,9 +1434,9 @@ A link to prddd is often opened on a phone: from a chat, an email or a pull requ
 
 Done when:
 
-- Draft: On a phone, "View stacks" on this repo shows the PRD alone with tabs for Spec and Stacks. Picking a section and then the Spec tab shows that section's spec cards, and tapping a task in Stacks opens its detail across the whole screen. {#prd.mobile-web.layout#v1}
-- Draft: On a 360px-wide phone, no screen of the viewer, the hosted workspace or the docs scrolls sideways, and a wide table in the PRD scrolls inside itself. {#prd.mobile-web.layout#v2}
-- Draft: Reading a PRD and its stacks on an iPhone and on an Android phone feels at home: the type reads without zooming, the top bar takes one row, and nothing sits under the browser's toolbars or the notch. <!-- human --> {#prd.mobile-web.layout#v3}
+- On a phone, "View stacks" on this repo shows the PRD alone with tabs for Spec and Stacks. Picking a section and then the Spec tab shows that section's spec cards, and tapping a task in Stacks opens its detail across the whole screen. {#prd.mobile-web.layout#v1}
+- On a 360px-wide phone, no screen of the viewer, the hosted workspace or the docs scrolls sideways, and a wide table in the PRD scrolls inside itself. {#prd.mobile-web.layout#v2}
+- Reading a PRD and its stacks on an iPhone and on an Android phone feels at home: the type reads without zooming, the top bar takes one row, and nothing sits under the browser's toolbars or the notch. <!-- human --> {#prd.mobile-web.layout#v3}
 
 ### Touch {#prd.mobile-web.touch}
 
@@ -1442,9 +1448,9 @@ Done when:
 
 Done when:
 
-- Draft: On a phone, tapping a list item in the PRD shows its ID and a way to copy its link, as hovering it does with a pointer. {#prd.mobile-web.touch#v1}
-- Draft: On an iPhone, tapping into the editor, a comment box or the find box leaves the page at the same zoom. {#prd.mobile-web.touch#v2}
-- Draft: On a phone, a signed-in commenter selects a passage with the system's handles, taps Comment and starts a thread on that passage. {#prd.mobile-web.touch#v3}
+- On a phone, tapping a list item in the PRD shows its ID and a way to copy its link, as hovering it does with a pointer. {#prd.mobile-web.touch#v1}
+- On an iPhone, tapping into the editor, a comment box or the find box leaves the page at the same zoom. {#prd.mobile-web.touch#v2}
+- On a phone, a signed-in commenter selects a passage with the system's handles, taps Comment and starts a thread on that passage. {#prd.mobile-web.touch#v3}
 
 ### Pages the server draws {#prd.mobile-web.server-pages}
 
@@ -1452,7 +1458,7 @@ Done when:
 
 Done when:
 
-- Draft: Opening prddd.com/explore on a phone shows the list of public PRDs at the phone's width in the reader's type, not a desktop page shrunk to fit. {#prd.mobile-web.server-pages#v1}
+- Opening prddd.com/explore on a phone shows the list of public PRDs at the phone's width in the reader's type, not a desktop page shrunk to fit. {#prd.mobile-web.server-pages#v1}
 
 ## Mobile app {#prd.mobile}
 
