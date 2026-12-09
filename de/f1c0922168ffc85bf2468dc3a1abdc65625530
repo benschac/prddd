@@ -1,0 +1,36 @@
+apps/viewer/src/ui/components.css
+  s_b72caabdcc0af1::t_0cbbfb73d08b99 2874,2876-2878,2886-2887
+  s_b72caabdcc0af1::t_7f822b58a76ec0 3093
+apps/viewer/test/cost.scene.test.ts
+  s_b72caabdcc0af1::t_83aa5ce406a409 220
+  s_b72caabdcc0af1::t_717bf45fd21e35 240-252
+apps/viewer/test/reading.scene.test.ts
+  s_b72caabdcc0af1::t_7a62fb06d76aa0 143-145
+  s_b72caabdcc0af1::t_941e8c27e427e9 137-142,146-158
+apps/viewer/src/cost.ts
+  s_b72caabdcc0af1::t_57327f278ce4ee 46-61
+apps/viewer/src/view/ledgerView.ts
+  s_b72caabdcc0af1::t_df8b8de6ca0942 238
+  s_b72caabdcc0af1::t_a2731f721a51b1 237,239
+apps/viewer/src/view/costView.ts
+  s_b72caabdcc0af1::t_c08c5bcdf5b4f5 3
+  s_b72caabdcc0af1::t_226d32b91d7506 12,16,53-57,59-61,63,103,127,145,206
+  s_b72caabdcc0af1::t_6dfc188e7abd5d 58
+  s_b72caabdcc0af1::t_f8f9a3b6d71813 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "def1c0922168ffc85bf2468dc3a1abdc65625530",
+  "prompts": {},
+  "sessions": {
+    "s_b72caabdcc0af1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83df86d-f74f-415a-8c68-52284b4078e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
