@@ -18,7 +18,7 @@ import {
 } from "../settings.ts";
 import { memberLimitText, settingsMessage } from "../settingsUpdate.ts";
 import { hasName, shownName } from "./names.ts";
-import { settingsNavView, unavailableView } from "./settingsNavView.ts";
+import { loadFailedView, loadingView, refusedView, settingsScreenView } from "./settingsNavView.ts";
 import { billingPathOf } from "./documentListView.ts";
 
 const INVITE_FIELD_ID = "invite-email";
@@ -70,9 +70,7 @@ const noticeView = (
           dismissView(h),
         ),
     Refused: ({ message }) =>
-      h.div
-        .attr("data-refused", "")
-        .children(h.p.attr("role", "alert").children(message), dismissView(h)),
+      refusedView(h, message, settingsMessage(SettingsMessage.ClickedDismissMembersNotice())),
     Working: ({ label }) => h.p.attr("role", "status").attr("data-working", "").children(label),
   });
 
@@ -305,31 +303,18 @@ const listedView = (
  * available".
  */
 export const membersScreenView = (h: Html.H<Message>, me: Me, id: string, members: MembersModel) =>
-  Option.match(
-    Array.findFirst(me.workspaces, (workspace) => workspace.id === id),
-    {
-      onNone: () => unavailableView(h, "members"),
-      onSome: (workspace) =>
-        MembersLoad.guards.Unavailable(members.load)
-          ? unavailableView(h, "members")
-          : h.section
-              .class("hosted-screen")
-              .attr("data-screen", "members")
-              .children(
-                h.h2.children("Members"),
-                settingsNavView(h, workspace, "members"),
-                MembersLoad.match(members.load, {
-                  Failed: ({ error }) =>
-                    h.p.attr("role", "alert").children(`The members did not load: ${error}`),
-                  Idle: () => null,
-                  Listed: ({ roster }) => listedView(h, me, workspace, members, roster),
-                  Loading: () =>
-                    h.p
-                      .attr("role", "status")
-                      .attr("data-loading", "")
-                      .children("Loading the members…"),
-                  Unavailable: () => null,
-                }),
-              ),
-    },
+  settingsScreenView(
+    h,
+    me,
+    id,
+    "members",
+    MembersLoad.guards.Unavailable(members.load),
+    (workspace) =>
+      MembersLoad.match(members.load, {
+        Failed: ({ error }) => loadFailedView(h, "The members", error),
+        Idle: () => null,
+        Listed: ({ roster }) => listedView(h, me, workspace, members, roster),
+        Loading: () => loadingView(h, "the members"),
+        Unavailable: () => null,
+      }),
   );

@@ -1,4 +1,7 @@
+import type { MyWorkspace, Me } from "@prddd/contract/hosted";
+import type { View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
+import { Array, Option } from "effect";
 
 import type { Message } from "../../message.ts";
 import { agentsRoute, billingRoute, membersRoute, pathOfRoute, workspaceRoute } from "../route.ts";
@@ -41,3 +44,56 @@ export const unavailableView = (h: Html.H<Message>, screen: string) =>
     .attr("data-screen", screen)
     .attr("data-unavailable", "")
     .children(h.h2.children("Not available"));
+
+const TITLES: Record<SettingsPage, string> = {
+  agents: "Agents",
+  billing: "Billing",
+  members: "Members",
+};
+
+/**
+ * A workspace settings page: "Not available" when the person has no such workspace or its load
+ * says so, else its title, the settings strip and `body` for the workspace.
+ */
+export const settingsScreenView = (
+  h: Html.H<Message>,
+  me: Me,
+  id: string,
+  page: SettingsPage,
+  isUnavailable: boolean,
+  body: (workspace: MyWorkspace) => View.Content<Message> | View.Children<Message, never> | null,
+) =>
+  Option.match(
+    Array.findFirst(me.workspaces, (workspace) => workspace.id === id),
+    {
+      onNone: () => unavailableView(h, page),
+      onSome: (workspace) =>
+        isUnavailable
+          ? unavailableView(h, page)
+          : h.section
+              .class("hosted-screen")
+              .attr("data-screen", page)
+              .children(
+                h.h2.children(TITLES[page]),
+                settingsNavView(h, workspace, page),
+                body(workspace),
+              ),
+    },
+  );
+
+/** What a settings page says when its load failed: `what` names what it lists, as "The agents". */
+export const loadFailedView = (h: Html.H<Message>, what: string, error: string) =>
+  h.p.attr("role", "alert").children(`${what} did not load: ${error}`);
+
+/** What a settings page says while it loads: `what` names what it lists, as "the agents". */
+export const loadingView = (h: Html.H<Message>, what: string) =>
+  h.p.attr("role", "status").attr("data-loading", "").children(`Loading ${what}…`);
+
+/** The reason a settings request was refused, with "Dismiss", which sends `dismiss`. */
+export const refusedView = (h: Html.H<Message>, message: string, dismiss: Message) =>
+  h.div
+    .attr("data-refused", "")
+    .children(
+      h.p.attr("role", "alert").children(message),
+      h.button.class("btn").attr("type", "button").on("click", dismiss).children("Dismiss"),
+    );
