@@ -17,7 +17,7 @@ import {
 } from "../settings.ts";
 import { settingsMessage } from "../settingsUpdate.ts";
 import { shownName } from "./names.ts";
-import { settingsNavView, unavailableView } from "./settingsNavView.ts";
+import { loadFailedView, loadingView, refusedView, settingsScreenView } from "./settingsNavView.ts";
 
 const NAME_FIELD_ID = "agent-name";
 
@@ -280,16 +280,7 @@ const noticeView = (h: Html.H<Message>, notice: AgentsNotice) =>
     ConfirmingRevoke: () => null,
     Idle: () => null,
     Refused: ({ message }) =>
-      h.div
-        .attr("data-refused", "")
-        .children(
-          h.p.attr("role", "alert").children(message),
-          h.button
-            .class("btn")
-            .attr("type", "button")
-            .on("click", settingsMessage(SettingsMessage.ClickedDismissAgentsNotice()))
-            .children("Dismiss"),
-        ),
+      refusedView(h, message, settingsMessage(SettingsMessage.ClickedDismissAgentsNotice())),
     Working: ({ label }) => h.p.attr("role", "status").attr("data-working", "").children(label),
   });
 
@@ -333,31 +324,12 @@ const listedView = (
  * name, the PRDs and the actions, and shows the token once.
  */
 export const agentsScreenView = (h: Html.H<Message>, me: Me, id: string, agents: AgentsModel) =>
-  Option.match(
-    Array.findFirst(me.workspaces, (workspace) => workspace.id === id),
-    {
-      onNone: () => unavailableView(h, "agents"),
-      onSome: (workspace) =>
-        AgentsLoad.guards.Unavailable(agents.load)
-          ? unavailableView(h, "agents")
-          : h.section
-              .class("hosted-screen")
-              .attr("data-screen", "agents")
-              .children(
-                h.h2.children("Agents"),
-                settingsNavView(h, workspace, "agents"),
-                AgentsLoad.match(agents.load, {
-                  Failed: ({ error }) =>
-                    h.p.attr("role", "alert").children(`The agents did not load: ${error}`),
-                  Idle: () => null,
-                  Listed: ({ fleet }) => listedView(h, me, workspace, agents, fleet),
-                  Loading: () =>
-                    h.p
-                      .attr("role", "status")
-                      .attr("data-loading", "")
-                      .children("Loading the agents…"),
-                  Unavailable: () => null,
-                }),
-              ),
-    },
+  settingsScreenView(h, me, id, "agents", AgentsLoad.guards.Unavailable(agents.load), (workspace) =>
+    AgentsLoad.match(agents.load, {
+      Failed: ({ error }) => loadFailedView(h, "The agents", error),
+      Idle: () => null,
+      Listed: ({ fleet }) => listedView(h, me, workspace, agents, fleet),
+      Loading: () => loadingView(h, "the agents"),
+      Unavailable: () => null,
+    }),
   );

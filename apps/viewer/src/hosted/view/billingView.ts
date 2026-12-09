@@ -17,7 +17,7 @@ import {
   type Standing,
 } from "../billing.ts";
 import { billingMessage } from "../billingUpdate.ts";
-import { settingsNavView, unavailableView } from "./settingsNavView.ts";
+import { loadFailedView, loadingView, refusedView, settingsScreenView } from "./settingsNavView.ts";
 
 const SEATS_FIELD_ID = "billing-seats";
 
@@ -103,16 +103,7 @@ const noticeView = (h: Html.H<Message>, action: BillingAction) =>
   BillingAction.match(action, {
     Idle: () => null,
     Refused: ({ message }) =>
-      h.div
-        .attr("data-refused", "")
-        .children(
-          h.p.attr("role", "alert").children(message),
-          h.button
-            .class("btn")
-            .attr("type", "button")
-            .on("click", billingMessage(BillingMessage.ClickedDismissRefusal()))
-            .children("Dismiss"),
-        ),
+      refusedView(h, message, billingMessage(BillingMessage.ClickedDismissRefusal())),
     Working: ({ label }) => h.p.attr("role", "status").attr("data-working", "").children(label),
   });
 
@@ -211,31 +202,18 @@ const listedView = (
  * portal. A person outside the workspace, whom the API gives a `404`, sees "Not available".
  */
 export const billingScreenView = (h: Html.H<Message>, me: Me, id: string, billing: BillingModel) =>
-  Option.match(
-    Array.findFirst(me.workspaces, (workspace) => workspace.id === id),
-    {
-      onNone: () => unavailableView(h, "billing"),
-      onSome: (workspace) =>
-        BillingLoad.guards.Unavailable(billing.load)
-          ? unavailableView(h, "billing")
-          : h.section
-              .class("hosted-screen")
-              .attr("data-screen", "billing")
-              .children(
-                h.h2.children("Billing"),
-                settingsNavView(h, workspace, "billing"),
-                BillingLoad.match(billing.load, {
-                  Failed: ({ error }) =>
-                    h.p.attr("role", "alert").children(`The plan did not load: ${error}`),
-                  Idle: () => null,
-                  Listed: ({ standing }) => listedView(h, workspace, billing, standing),
-                  Loading: () =>
-                    h.p
-                      .attr("role", "status")
-                      .attr("data-loading", "")
-                      .children("Loading the plan…"),
-                  Unavailable: () => null,
-                }),
-              ),
-    },
+  settingsScreenView(
+    h,
+    me,
+    id,
+    "billing",
+    BillingLoad.guards.Unavailable(billing.load),
+    (workspace) =>
+      BillingLoad.match(billing.load, {
+        Failed: ({ error }) => loadFailedView(h, "The plan", error),
+        Idle: () => null,
+        Listed: ({ standing }) => listedView(h, workspace, billing, standing),
+        Loading: () => loadingView(h, "the plan"),
+        Unavailable: () => null,
+      }),
   );
