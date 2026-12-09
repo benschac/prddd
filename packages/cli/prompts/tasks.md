@@ -51,6 +51,12 @@ You do not choose task IDs, branch names, parent branches, the order of the stac
 
 Reply with the structured output that was requested: an object with one key, `drafts`, whose value is the array of tasks. Add no other fields to the object or to a task.
 
+## The project
+
+These files describe the project the tasks are for: its stack, its dependencies, its conventions and where its code goes. Use them to name the files a task changes, tests included, where the spec leaves a file out, and to size a task as this codebase's reviewers would.
+
+{{project}}
+
 ## The PRD
 
 These are the PRD sections that the spec sections you draft for implement, defer or name as context. The rest of the PRD is not shown.

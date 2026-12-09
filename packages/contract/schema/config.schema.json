@@ -429,6 +429,14 @@
           "enum": ["claude", "codex"],
           "description": "The agent CLI that plans when `source` is `cli`."
         },
+        "context": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\.?[\\w-][\\w.-]*(?:\\/\\.?[\\w-][\\w.-]*)*$"
+          },
+          "description": "Files the planner reads before it writes the spec and drafts tasks, such as AGENTS.md or a stack's docs, each from the repository root. They tell it the project's stack, dependencies, conventions and where code goes. Each must exist when a plan calls the model."
+        },
         "effort": {
           "type": "object",
           "properties": {

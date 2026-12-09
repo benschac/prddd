@@ -43,6 +43,12 @@ A section writes a test for every statement of the PRD sections and items it imp
 
 Draw a Mermaid diagram in a section when it says more than the prose around it, and only then. Put it in a fenced block tagged `mermaid`, inside the section it explains, with a sentence before it that says what it shows: a `stateDiagram-v2` for a machine's states and events, a `sequenceDiagram` for messages between two processes, a `flowchart` for data that passes through three or more steps. Do not draw one for anything a list already says, and do not draw the stack of tasks: code draws it. A block that does not draw is sent back to you once and then left out.
 
+## The project
+
+These files describe the project the spec is for: its stack, its dependencies, its conventions and where its code goes. Follow them, as the spec that exists does: the `Files` keys name the paths this project uses, and each section builds with the libraries and patterns they name.
+
+{{project}}
+
 ## The PRD
 
 <prd>

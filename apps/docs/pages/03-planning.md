@@ -11,4 +11,15 @@ The dry run plans in memory and prints totals. It can still invoke the configure
 
 Set the planner source in `.prddd/config.json`. A CLI source uses your configured Claude or Codex executable. An API source uses the configured provider and its credentials. The flags `--source`, `--provider`, and `--model` override settings for one run.
 
+Tell the planner about your project with `planner.context`: a list of files, each from the repository root, that it reads before writing the spec and drafting tasks. Use it for the files that say what you build with and where code goes, such as `AGENTS.md` or your framework's agent docs. Without them, the planner takes the stack from the PRD alone.
+
+```json
+{
+  "version": 1,
+  "planner": { "context": ["AGENTS.md", ".one/docs/README.md"] }
+}
+```
+
+Every file must exist when `prd plan` calls the model, and a path cannot start with `/` or `~` or contain `..`, because the files are sent to the planner's model.
+
 When planning again, review new coverage and the updated stack diagram in `.prddd/spec.md`. Existing tasks keep their identities. To explicitly rebuild the spec and plan from scratch, use `prd plan --respec` while all tasks are still pending. Regenerate diagrams from the plan when the dependency graph changes.

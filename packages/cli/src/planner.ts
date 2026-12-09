@@ -324,6 +324,60 @@ const readText = Effect.fn("readText")(
     Effect.mapError(effect, (error) => new PromptError({ prompt, reason: error.message })),
 );
 
+/**
+ * A file of the project being planned, such as its `AGENTS.md`, by its path from the repository
+ * root (`planner.context`). The `spec`, `sections` and `tasks` prompts carry each one whole, so
+ * the model names this project's paths and builds with its stack rather than the worked example's.
+ */
+export interface ProjectFile {
+  readonly path: string;
+  readonly text: string;
+}
+
+/**
+ * Reads the files `planner.context` names, from `root`, in the order it names them. A file that
+ * cannot be read fails with a `PromptError` naming it: a plan that silently left out the project's
+ * conventions would draft against the wrong stack.
+ */
+export const readProjectFiles = Effect.fn("readProjectFiles")(function* (
+  root: string,
+  paths: ReadonlyArray<string>,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  return yield* Effect.forEach(paths, (file) =>
+    fs.readFileString(path.join(root, file)).pipe(
+      Effect.map((text): ProjectFile => ({ path: file, text })),
+      Effect.mapError(
+        (error) =>
+          new PromptError({
+            prompt: "project context",
+            reason: `planner.context names ${file}, which could not be read: ${error.message}`,
+          }),
+      ),
+    ),
+  );
+});
+
+/** Said in place of the project's files when `planner.context` names none. */
+export const NO_PROJECT_FILES =
+  "No project files were given. Take the stack, the names and the paths from the PRD and the spec, and where they are silent, choose the simplest option that works and say that you chose it.";
+
+/** The project's files, each whole in a tag that names its path, for the `{{project}}` placeholder. */
+const projectBlock = (files: ReadonlyArray<ProjectFile>) =>
+  Array.match(files, {
+    onEmpty: () => NO_PROJECT_FILES,
+    onNonEmpty: (some) =>
+      Array.join(
+        Array.map(
+          some,
+          ({ path, text }) =>
+            `<project-file path="${path}">\n${String.trimEnd(text)}\n</project-file>`,
+        ),
+        "\n\n",
+      ),
+  });
+
 /** The prompts, each a function of what its call knows. */
 export interface Prompts {
   /**
@@ -450,12 +504,15 @@ const partRule = (prompt: string, template: string, part: PartIds | undefined) =
 /**
  * Reads the prompt files and the worked example once, then makes the prompts. `models` is the
  * runner's model table and `categories` its category list, which the `tasks` and
- * `splitTask` prompts show the model.
+ * `splitTask` prompts show the model. `project` is the files `planner.context` names, which the
+ * `spec`, `sections` and `tasks` prompts carry.
  */
 export const loadPrompts = Effect.fn("loadPrompts")(function* (
   models: Readonly<Record<string, string>>,
   categories: ReadonlyArray<Category>,
+  project: ReadonlyArray<ProjectFile> = [],
 ) {
+  const projectText = projectBlock(project);
   const [
     retry,
     spec,
@@ -488,12 +545,13 @@ export const loadPrompts = Effect.fn("loadPrompts")(function* (
   );
   return {
     retry: (error) => fillPrompt("retry", retry, { error }),
-    spec: (prd) => fillPrompt("spec", spec, { example, prd }),
+    spec: (prd) => fillPrompt("spec", spec, { example, prd, project: projectText }),
     sections: (prd, specText, prdSections, rewrite, part?: PartIds) =>
       Effect.gen(function* () {
         return yield* fillPrompt("sections", sections, {
           part: yield* partRule("part-sections", partSections, part),
           prd,
+          project: projectText,
           rewrite: idList(rewrite),
           sections: idList(prdSections),
           spec: specText,
@@ -507,6 +565,7 @@ export const loadPrompts = Effect.fn("loadPrompts")(function* (
           models: modelTable(models),
           part: yield* partRule("part-tasks", partTasks, part),
           prd,
+          project: projectText,
           sections: idList(specSections),
           spec: specText,
         });
@@ -896,10 +955,12 @@ export class Planner extends Context.Service<
   /**
    * Plans with whichever `LanguageModel` the environment provides, and prompts that show the
    * model the runner's eligible choices. It reads the prompt files when it is built, so a missing or
-   * broken file fails there, before any call.
+   * broken file fails there, before any call. `project` is the files `planner.context` names, read
+   * with `readProjectFiles`.
    */
   static readonly layerWith = (
     config: Pick<Config, "categories" | "judge" | "planner"> & Partial<Pick<Config, "routing">>,
+    project: ReadonlyArray<ProjectFile> = [],
   ) =>
     Layer.effect(
       Planner,
@@ -933,7 +994,7 @@ export class Planner extends Context.Service<
               `${candidate.description}. Supported reasoning: ${Array.join(candidate.reasoning, ", ")}`,
             ])
           : config.judge.models;
-        const prompts = yield* loadPrompts(models, config.categories);
+        const prompts = yield* loadPrompts(models, config.categories, project);
         const checkRoute = Schema.makeFilter<{ readonly drafts: ReadonlyArray<TaskDraft> }>(
           ({ drafts }) => {
             if (!explicit) return undefined;

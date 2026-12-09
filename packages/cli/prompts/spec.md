@@ -62,11 +62,17 @@ Do not draw one for anything a list already says: a list of files, of keys, of o
 
 ## A worked example
 
-The spec below is the spec of prddd itself, written by hand in this format. Use it for the shape: how sections are cut, how keys are filled in, how much detail a section carries and how the tests are described. Do not copy its content or its names; your spec is for the PRD that follows it.
+The spec below is the spec of prddd itself, written by hand in this format. Use it for the shape: how sections are cut, how keys are filled in, how much detail a section carries and how the tests are described. Do not copy its content, its names or its stack: Effect, XState and Cloudflare are prddd's choices, not this project's. Your spec is for the PRD that follows it, in the project described after the example.
 
 <worked-example>
 {{example}}
 </worked-example>
+
+## The project
+
+These files describe the project the spec is for: its stack, its dependencies, its conventions and where its code goes. Follow them: the `Files` keys name the paths this project uses, and each section builds with the libraries and patterns they name. Where they and the PRD disagree about what to build, the PRD wins; where they say how to build it, they win.
+
+{{project}}
 
 ## The PRD to write the spec for
 

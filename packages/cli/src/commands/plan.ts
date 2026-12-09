@@ -131,7 +131,7 @@ import { RunLog } from "../run-log.ts";
 import { MainCheckout } from "../main-checkout.ts";
 import { effortFor, livePlannerModels } from "../models.ts";
 import { planDocuments, type PlanDocuments } from "../plan-documents.ts";
-import { Planner, PlannerError } from "../planner.ts";
+import { Planner, PlannerError, readProjectFiles } from "../planner.ts";
 import { breakdownLines, breakdownOf } from "../print-run.ts";
 import { changeLines, flagsOf, reportLines, targetName } from "../print-judgments.ts";
 import { stackLines, totalsLine } from "../print-stack.ts";
@@ -2855,7 +2855,16 @@ export const withLivePlanning = <A, E, R>(
       ).pipe(
         Effect.map((needed) =>
           needed
-            ? Planner.layerWith(config).pipe(Layer.provide(livePlannerModels(config)))
+            ? Layer.unwrap(
+                Effect.gen(function* () {
+                  // The project's own files, so the spec and tasks follow its stack (`planner.context`).
+                  const root = yield* (yield* MainCheckout).root;
+                  const project = yield* readProjectFiles(root, config.planner.context);
+                  return Planner.layerWith(config, project).pipe(
+                    Layer.provide(livePlannerModels(config)),
+                  );
+                }),
+              )
             : unusedPlanner,
         ),
       ),

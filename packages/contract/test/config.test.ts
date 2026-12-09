@@ -38,7 +38,12 @@ it('{"version":1} decodes to the full defaults', () => {
   expect(defaultConfig.humanPaths).toContain("**/migrate/**");
   expect(defaultConfig.humanPaths).not.toContain("*.sql");
   expect(defaultConfig.redact.deny).toEqual([]);
-  expect(defaultConfig.planner).toEqual({ cli: "claude", provider: "anthropic", source: "cli" });
+  expect(defaultConfig.planner).toEqual({
+    cli: "claude",
+    context: [],
+    provider: "anthropic",
+    source: "cli",
+  });
   expect(defaultConfig.planner.model).toBeUndefined();
   expect(defaultConfig.judge).toMatchObject({
     flag: 0.3,
@@ -291,3 +296,31 @@ it.prop(
     expect(refused(withPlanner({ provider }))).toBe(true);
   },
 );
+
+it("planner.context defaults to no files, and takes paths from the repository root in order", () => {
+  expect(defaultConfig.planner.context).toEqual([]);
+  expect(
+    decode(withPlanner({ context: ["AGENTS.md", ".one/docs/README.md", "docs/stack..md"] })).planner
+      .context,
+  ).toEqual(["AGENTS.md", ".one/docs/README.md", "docs/stack..md"]);
+});
+
+it("a planner.context path that could reach outside the repository is refused, naming where it is", () => {
+  Array.forEach(
+    [
+      "",
+      "/etc/passwd",
+      "~/.ssh/id_ed25519",
+      "../secrets.md",
+      "docs/../../x.md",
+      "docs\\x.md",
+      "a//b",
+    ],
+    (path) => {
+      expect(refused(withPlanner({ context: [path] }))).toBe(true);
+    },
+  );
+  const message = refusal(withPlanner({ context: ["../secrets.md"] }));
+  expect(message).toContain("a path inside the repository");
+  expect(message).toContain('["planner"]["context"][0]');
+});

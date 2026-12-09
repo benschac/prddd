@@ -32,7 +32,15 @@ import {
   modelNameFor,
   plannerKeyVariable,
 } from "../src/models.ts";
-import { Planner, PlannerError, PromptError, fillPrompt, loadPrompts } from "../src/planner.ts";
+import {
+  NO_PROJECT_FILES,
+  Planner,
+  PlannerError,
+  PromptError,
+  fillPrompt,
+  loadPrompts,
+  readProjectFiles,
+} from "../src/planner.ts";
 import { Wire } from "./fixtures/recording-client.ts";
 import type { Answer } from "./fixtures/recording-client.ts";
 import { scripted } from "./fixtures/scripted-language-model.ts";
@@ -746,4 +754,74 @@ it.effect("a prompt file that cannot be read fails the layer with a PromptError"
       ),
     ),
   ),
+);
+
+/** Two project files, the second with trailing blank lines the prompt drops. */
+const PROJECT = [
+  { path: "AGENTS.md", text: "Write semantic HTML and style() from one." },
+  { path: ".one/docs/README.md", text: "Routes live in routes/.\n\n" },
+];
+
+it.effect(
+  "the spec, sections and tasks prompts carry each project file whole, by its path, in order",
+  () =>
+    Effect.gen(function* () {
+      const prompts = yield* loadPrompts(
+        defaultConfig.judge.models,
+        defaultConfig.categories,
+        PROJECT,
+      );
+      const filled = [
+        yield* prompts.spec("the prd"),
+        yield* prompts.sections("the prd", "the spec", [], []),
+        yield* prompts.tasks("the prd", "the spec", [], []),
+      ];
+      Array.forEach(filled, (prompt) => {
+        const agents = String.indexOf(
+          '<project-file path="AGENTS.md">\nWrite semantic HTML and style() from one.\n</project-file>',
+        )(prompt);
+        const docs = String.indexOf(
+          '<project-file path=".one/docs/README.md">\nRoutes live in routes/.\n</project-file>',
+        )(prompt);
+        expect(Option.isSome(agents)).toBe(true);
+        expect(Option.isSome(docs)).toBe(true);
+        expect(Option.getOrThrow(agents)).toBeLessThan(Option.getOrThrow(docs));
+        expect(prompt).not.toContain(NO_PROJECT_FILES);
+      });
+    }).pipe(Effect.provide(NodeServices.layer)),
+);
+
+it.effect("with no project files, the prompts say so and carry no project file", () =>
+  Effect.gen(function* () {
+    const prompts = yield* loadPrompts(defaultConfig.judge.models, defaultConfig.categories);
+    const filled = [
+      yield* prompts.spec("the prd"),
+      yield* prompts.sections("the prd", "the spec", [], []),
+      yield* prompts.tasks("the prd", "the spec", [], []),
+    ];
+    Array.forEach(filled, (prompt) => {
+      expect(prompt).toContain(NO_PROJECT_FILES);
+      expect(prompt).not.toContain("<project-file");
+    });
+  }).pipe(Effect.provide(NodeServices.layer)),
+);
+
+it.effect(
+  "readProjectFiles reads the named files from the root in order, and a missing one fails naming it",
+  () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const root = yield* fs.makeTempDirectoryScoped();
+      yield* fs.makeDirectory(`${root}/docs`);
+      yield* fs.writeFileString(`${root}/AGENTS.md`, "agents");
+      yield* fs.writeFileString(`${root}/docs/stack.md`, "stack");
+      const read = yield* readProjectFiles(root, ["docs/stack.md", "AGENTS.md"]);
+      expect(read).toEqual([
+        { path: "docs/stack.md", text: "stack" },
+        { path: "AGENTS.md", text: "agents" },
+      ]);
+      const failure = yield* Effect.flip(readProjectFiles(root, ["AGENTS.md", "missing.md"]));
+      expect(failure).toBeInstanceOf(PromptError);
+      expect(failure.message).toContain("planner.context names missing.md");
+    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );

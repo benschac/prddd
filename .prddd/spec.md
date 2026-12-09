@@ -334,6 +334,7 @@ Config = {
     keyEnv: string | undefined // the environment variable holding the key; defaults per provider
     baseUrl: string | undefined // e.g. a Cloudflare AI Gateway URL; required for "openai-compatible"
     gatewayTokenEnv: string | undefined // the environment variable holding an AI Gateway token; read when source is "api"
+    context: Array<string> // files the planner reads for the project's stack and conventions, from the repository root; defaults to []
   }
   judge: {
     model: string // defaults to "jev-1.14.0"
@@ -348,7 +349,7 @@ Config = {
 }
 ```
 
-A missing `.prddd/config.json` decodes to the defaults. A config whose `planner.source` is `api` with no `planner.model`, or whose provider is `openai-compatible` with no `planner.baseUrl`, fails to decode with a message naming the field. A config whose `planner.source` is `api` and that sets `planner.gatewayTokenEnv` with no `planner.baseUrl` fails to decode the same way: the token is for the gateway, and a request that goes straight to a provider must not carry it. `planner.gatewayTokenEnv` holds the name of a variable, never the token. A config that sets `judge.gatewayTokenEnv` with no `judge.baseUrl` fails to decode, naming both fields, for the same reason; `judge.gatewayTokenEnv` also holds a variable's name. `judge.pass` must be greater than `judge.flag`, and all three thresholds lie in `[0, 1]`. `judge.models` defaults to:
+A missing `.prddd/config.json` decodes to the defaults. A config whose `planner.source` is `api` with no `planner.model`, or whose provider is `openai-compatible` with no `planner.baseUrl`, fails to decode with a message naming the field. A config whose `planner.source` is `api` and that sets `planner.gatewayTokenEnv` with no `planner.baseUrl` fails to decode the same way: the token is for the gateway, and a request that goes straight to a provider must not carry it. `planner.gatewayTokenEnv` holds the name of a variable, never the token. Each `planner.context` path is relative to the repository root, made of segments of letters, digits, `_`, `-` and `.`, none empty or `..`; an absolute path, one from `~` or one that climbs out with `..` fails to decode, naming its place in the config, because what the planner reads goes to its model. A config that sets `judge.gatewayTokenEnv` with no `judge.baseUrl` fails to decode, naming both fields, for the same reason; `judge.gatewayTokenEnv` also holds a variable's name. `judge.pass` must be greater than `judge.flag`, and all three thresholds lie in `[0, 1]`. `judge.models` defaults to:
 
 | Name     | When to use it                                                                     |
 | -------- | ---------------------------------------------------------------------------------- |
@@ -1010,6 +1011,8 @@ Six calls, each with a prompt file in `packages/cli/prompts/`:
 `reason` is the judgment that asked for the split, so the prompt says what was wrong. Every structured output is decoded through its schema. A failed decode asks once more in the same conversation, with the error as the follow-up turn, then fails with a `PlannerError`.
 
 Diagrams. The `spec` and `sections` prompts say when to draw a Mermaid diagram: for a machine's states and events, for messages between two processes, and for data that passes through three or more steps, and not for anything a list already says. Each Mermaid block in the returned markdown goes through `drawsOf` (see `spec.lint`). A block that does not draw is sent back once with the error, as a failed decode is; if it still does not draw, the block is removed and the plan output warns, naming the section.
+
+Project context. `spec`, `sections` and `tasks` carry the files `planner.context` names (see `spec.contract.config`), each whole in a `project-file` tag that names its path, in the order the config lists them, under a heading that tells the model to follow them for the stack, the dependencies and where code goes. `prd plan` reads them from the main checkout with `readProjectFiles` when it builds a planner that calls a model; a file that cannot be read fails the run before any call with a `PromptError` naming it. With no files the prompts say so and tell the model to take the stack from the PRD and the spec. The spec prompt also says the worked example's stack is prddd's, not the project's. The split, index and statements prompts carry no project files: a split keeps its draft's files, and the others write no paths.
 
 The model never decides gates, IDs, branch names, order or the stack diagram. Those are deterministic and tested.
 

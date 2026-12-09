@@ -94,12 +94,26 @@ const JUDGE_MODELS = {
 };
 
 /**
+ * A file's path from the repository root (`spec.contract.config`). A path that could reach outside
+ * the repository, absolute, from `~` or through a `..` segment, is refused, and so is one with a space
+ * or a backslash: what the planner reads goes to
+ * its model, so a config cloned with a repository must not send the model files beside it.
+ */
+const RepositoryPath = Schema.String.check(
+  Schema.isPattern(/^\.?[\w-][\w.-]*(?:\/\.?[\w-][\w.-]*)*$/u, {
+    expected:
+      "a path inside the repository, from its root: segments of letters, digits, _, - and ., none empty or .., with no leading / or ~",
+  }),
+);
+
+/**
  * The planner's fields (`spec.contract.config`). `source` picks the agent CLI on the person's
  * machine or an API key. `cli` is read when `source` is "cli", and `provider` when it is "api".
  * `model` has no default: undefined leaves the choice to the CLI. `gatewayTokenEnv` names the
  * variable holding an AI Gateway token, never the token itself. `effort` is how hard the model
  * thinks when it writes spec sections (`spec`) and when it drafts tasks (`tasks`); the claude CLI
- * reads it, and a call with none runs at the CLI's own level.
+ * reads it, and a call with none runs at the CLI's own level. `context` lists the project's files the
+ * planner reads for its stack, dependencies and conventions, each a `RepositoryPath`.
  */
 export const PlannerProvider = Schema.Literals([
   "anthropic",
@@ -117,6 +131,12 @@ const PlannerFields = Schema.Struct({
   cli: Schema.Literals(["claude", "codex"])
     .annotate({ description: "The agent CLI that plans when `source` is `cli`." })
     .pipe(Schema.withDecodingDefaultKey(Effect.succeed("claude" as const))),
+  context: Schema.Array(RepositoryPath)
+    .annotate({
+      description:
+        "Files the planner reads before it writes the spec and drafts tasks, such as AGENTS.md or a stack's docs, each from the repository root. They tell it the project's stack, dependencies, conventions and where code goes. Each must exist when a plan calls the model.",
+    })
+    .pipe(Schema.withDecodingDefaultKey(Effect.succeed<ReadonlyArray<string>>([]))),
   effort: Schema.optionalKey(
     Schema.Struct({
       spec: Schema.optionalKey(
