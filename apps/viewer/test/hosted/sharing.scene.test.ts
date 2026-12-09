@@ -39,7 +39,7 @@ import {
   PUBLIC_EXPOSES,
   PUBLIC_LINE,
   PUBLIC_STAYS_PRIVATE,
-  REMOVE_GUEST_QUESTION,
+  REMOVE_GRANT_QUESTION,
   memberLineOf,
 } from "../../src/hosted/view/sharingView.ts";
 import { init } from "../../src/init.ts";
@@ -560,7 +560,7 @@ it.effect(
 
         // "Remove" asks first, and sends nothing until it is confirmed.
         s.click(byRole("button", { name: "Remove Gus" }));
-        s.expect(data("remove-question")).toHaveText(new RegExp(REMOVE_GUEST_QUESTION, "u"));
+        s.expect(data("remove-question")).toHaveText(new RegExp(REMOVE_GRANT_QUESTION, "u"));
         s.expectNone();
         s.click(byRole("button", { name: "Cancel" }));
         s.expect(data("remove-question")).toBeAbsent();

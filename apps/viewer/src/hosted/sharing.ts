@@ -116,7 +116,7 @@ export type Subject = typeof Subject.Type;
 export const Step = UiSchema.TaggedEnum({
   ConfirmingPrivate: {},
   ConfirmingPublic: {},
-  /** "Remove" on a guest asked first: nothing is sent until it is confirmed. */
+  /** "Remove" on a person's grant asked first: nothing is sent until it is confirmed. */
   ConfirmingRemove: { userId: Schema.String },
   Idle: {},
   /** A request the server refused, in its own words. */
@@ -185,13 +185,13 @@ export const SharingMessage = UiSchema.TaggedEnum({
   ChangedMemberAccess: { memberAccess: MemberAccess },
   /** A person's level menu chose a level. */
   ChangedPersonAccess: { access: Access, userId: Schema.String },
-  /** "Cancel" in a step of changing visibility or of removing a guest. */
+  /** "Cancel" in a step of changing visibility or of removing a grant. */
   ClickedCancelStep: {},
   /** "Close". */
   ClickedClose: {},
   /** "Make private" in the second step. */
   ClickedConfirmPrivate: {},
-  /** "Remove" beside the question "Remove" asked on a guest. */
+  /** "Remove access" beside the question "Remove" asked on a person. */
   ClickedConfirmRemovePerson: {},
   /** "Make public" in the second step. */
   ClickedConfirmPublic: {},
