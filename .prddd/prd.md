@@ -1186,6 +1186,7 @@ A person should be able to see which model did what. Each task has the model and
 - Each pane has a least and a greatest width, so none can be dragged shut or over the others.
 - Curves stay attached to their ends while a pane is resized or scrolled. A curve whose end is scrolled out of its pane runs to that pane's top or bottom edge and is drawn faded.
 - Widths last until the window is reloaded.
+- A window too narrow for two panes, such as a phone, shows one pane at a time and has no dividers (see Mobile web).
 
 ### Task detail {#prd.viewer.task-detail}
 
@@ -1412,11 +1413,52 @@ Done when:
 - `prd watch` piped to a file writes no escape sequence and exits non-zero.
 - Draft: On Node 26, running `prd watch` with no flag of the person's own shows the tree, and no experimental warning is printed.
 
+## Mobile web {#prd.mobile-web}
+
+A link to prddd is often opened on a phone: from a chat, an email or a pull request. The viewer and the hosted workspace work in a phone's browser, at 360px wide and up, in portrait and landscape, so that a person can read a PRD, follow its stacks, open a task, comment and sign in without reaching for a laptop. Editing a long PRD and reviewing a diff line by line still work on a phone, but are not shaped for it. The phone app (see Mobile app) is a separate reader with notifications of its own; this section is about the browser.
+
+### Fitting a phone {#prd.mobile-web.layout}
+
+- When the window is too narrow for two panes side by side, "View stacks" shows one pane at a time: the PRD, the spec or the stacks, picked from tabs under the top bar. The current section carries across, so picking a section in the PRD and then the Spec tab shows that section's cards, and the Stacks tab lights its chain.
+- In that layout there are no dividers and no curves. Panes are not resized on a phone, and the chain is shown by what each pane lights.
+- The page never scrolls sideways. Anything wider than the screen, such as a table, a code block, a diagram or the stacks, scrolls inside its own box.
+- The top bar fits on one row: the name, the view and a menu button holding the rest.
+- The task detail panel, the command menu and every dialog fill the screen, with Close at the top.
+- The screen follows the part of the window the browser leaves visible, so its toolbars, the notch and the home indicator never cover a control.
+
+Done when:
+
+- Draft: On a phone, "View stacks" on this repo shows the PRD alone with tabs for Spec and Stacks. Picking a section and then the Spec tab shows that section's spec cards, and tapping a task in Stacks opens its detail across the whole screen. {#prd.mobile-web.layout#v1}
+- Draft: On a 360px-wide phone, no screen of the viewer, the hosted workspace or the docs scrolls sideways, and a wide table in the PRD scrolls inside itself. {#prd.mobile-web.layout#v2}
+- Draft: Reading a PRD and its stacks on an iPhone and on an Android phone feels at home: the type reads without zooming, the top bar takes one row, and nothing sits under the browser's toolbars or the notch. <!-- human --> {#prd.mobile-web.layout#v3}
+
+### Touch {#prd.mobile-web.touch}
+
+- Every control can be tapped with a thumb: its target is at least 44 by 44 points, even where it is drawn smaller.
+- Nothing is shown only on hover. What a pointer reveals by hovering, such as a list item's or a statement's ID and its copy-link button, a tap reveals on a phone.
+- Search opens from a button that is always visible, not only from ⌘K or `/`. On a phone the command menu opens across the screen with the keyboard up.
+- Tapping a text field, such as the editor, a comment or the find box, does not zoom the page.
+- Selecting a passage to comment on uses the phone's own selection handles, and the Comment button sits where the system's copy menu does not cover it.
+
+Done when:
+
+- Draft: On a phone, tapping a list item in the PRD shows its ID and a way to copy its link, as hovering it does with a pointer. {#prd.mobile-web.touch#v1}
+- Draft: On an iPhone, tapping into the editor, a comment box or the find box leaves the page at the same zoom. {#prd.mobile-web.touch#v2}
+- Draft: On a phone, a signed-in commenter selects a passage with the system's handles, taps Comment and starts a thread on that passage. {#prd.mobile-web.touch#v3}
+
+### Pages the server draws {#prd.mobile-web.server-pages}
+
+- Every page the server draws before or without the viewer fits a phone: the public PRD before the viewer takes over, Explore, the not-available page, the device sign-in page and the docs. Each sets the phone's width as its own and uses the reader's type.
+
+Done when:
+
+- Draft: Opening prddd.com/explore on a phone shows the list of public PRDs at the phone's width in the reader's type, not a desktop page shrunk to fit. {#prd.mobile-web.server-pages#v1}
+
 ## Mobile app {#prd.mobile}
 
 The phone app is for following a run and answering it away from the desk: where each stack stands, what is waiting on a person, and approving it. It is a third reader of the Trace, after the viewer and the terminal view, and like them it holds no state of its own. It runs natively on iOS and Android, with no WebView.
 
-Reading the plan side by side stays in the browser. The phone does not draw the panes, the curves between sections, the diagrams or the code view, and a link to any of those opens in the browser.
+Reading the plan side by side stays in the browser, which on a phone shows one pane at a time (see Mobile web). The app does not draw the panes, the curves between sections, the diagrams or the code view, and a link to any of those opens in the browser.
 
 ### What it shows {#prd.mobile.screens}
 
