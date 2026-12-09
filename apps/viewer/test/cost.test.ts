@@ -114,7 +114,7 @@ it("a price under a cent is not shown as zero", () => {
   expect(usdText(0.004)).toBe("<$0.01");
   expect(usdText(0.4)).toBe("$0.40");
   expect(usdText(12)).toBe("$12.00");
-  expect(usdText(1234.567)).toBe("$1234.57");
+  expect(usdText(1234.567)).toBe("$1,234.57");
 });
 
 const cents = Schema.Int.check(Schema.isBetween({ maximum: 100000, minimum: 0 }));

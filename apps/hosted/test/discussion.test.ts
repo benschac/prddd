@@ -189,3 +189,45 @@ it.effect(
       );
     }),
 );
+
+it.effect("an agent for a person with no name says so, and their name once they set one", () =>
+  Effect.gen(function* () {
+    yield* migrate;
+    const owner = yield* signIn(address("unnamed-agent-owner"));
+    const nameOwner = (name: string) =>
+      Effect.promise(() =>
+        env.DB.prepare('update "user" set name = ? where id = ?').bind(name, owner.userId).run(),
+      );
+    yield* nameOwner("");
+    const doc = (yield* post(
+      "/api/workspaces/" + owner.workspaceId + "/documents",
+      { title: "Unnamed", markdown: "# Title {#prd.title}\n\nBody.", clientId: "unnamed" },
+      owner.cookie,
+    ).pipe(Effect.flatMap(answerOf(Document)))).body;
+    const agent = (yield* post(
+      "/api/workspaces/" + owner.workspaceId + "/agents",
+      { name: "Writer", scope: { documents: [doc.id], actions: ["read", "comment"] } },
+      owner.cookie,
+    ).pipe(Effect.flatMap(answerOf(Schema.Struct({ token: Schema.String }))))).body;
+    const comment = (clientId: string) =>
+      request(
+        "/api/documents/" + doc.id + "/threads",
+        "POST",
+        {
+          anchor: {
+            document: doc.id,
+            on: "prd",
+            quote: null,
+            revision: doc.current.prd,
+            section: "prd.title",
+          },
+          body: "Checked.",
+          clientId,
+        },
+        { authorization: "Bearer " + agent.token },
+      ).pipe(Effect.flatMap(answerOf(Comment)));
+    expect((yield* comment("first")).body.author.name).toBe("Writer for Unnamed person");
+    yield* nameOwner("Ada");
+    expect((yield* comment("second")).body.author.name).toBe("Writer for Ada");
+  }),
+);

@@ -5,6 +5,7 @@ import {
   HostedApi,
   InvalidInput,
   StaleAuthorization,
+  UNNAMED_PERSON,
   UserId,
   type Author,
   type Principal,
@@ -42,7 +43,8 @@ export const authorOf = Effect.fn("authorOf")(function* (principal: Principal) {
     Request: AgentId,
     Result: NameRow,
     execute: (id) => sql`
-      select a.name || ' for ' || u.name as name
+      select a.name || ' for ' ||
+        case when trim(u.name) = '' then ${UNNAMED_PERSON} else u.name end as name
       from agents a join "user" u on u.id = a.for_user where a.id = ${id}`,
   });
   const personName = SqlSchema.findOne({

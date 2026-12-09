@@ -28,9 +28,14 @@ const centsOf = (amount: number): number =>
     ),
   );
 
+const COUNT_FORMAT = new Intl.NumberFormat("en-GB");
+
+/** A count of tokens or calls with its thousands marked: 1,284,000, not 1284000. */
+export const countText = (count: number): string => COUNT_FORMAT.format(count);
+
 const plainText = (amount: number): string => {
   const cents = centsOf(amount);
-  return `${(cents - (cents % 100)) / 100}.${String.padStart(2, "0")(`${cents % 100}`)}`;
+  return `${countText((cents - (cents % 100)) / 100)}.${String.padStart(2, "0")(`${cents % 100}`)}`;
 };
 
 /** Dollars to the cent. Under a cent it says so: a price that exists is never `$0.00`. */
@@ -42,11 +47,6 @@ export const moneyText = (amount: number, currency: string): string =>
   currency === "USD" ? usdText(amount) : `${plainText(amount)} ${currency}`;
 
 export const percentText = (percent: number): string => `${Number.round(percent, 1)}%`;
-
-const COUNT_FORMAT = new Intl.NumberFormat("en-GB");
-
-/** A count of tokens or calls with its thousands marked: 1,284,000, not 1284000. */
-export const countText = (count: number): string => COUNT_FORMAT.format(count);
 
 /** When an allowance resets, as "5 Dec 2026, 10:00 UTC": readers are in every time zone. */
 export const resetText = (at: DateTime.Utc): string =>
