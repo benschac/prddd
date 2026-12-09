@@ -32,6 +32,11 @@ const ROOM_SOCKET_URL = "https://room/live";
 const isAccess = Schema.is(Access);
 
 const NameRow = Schema.Struct({ name: Schema.String });
+const AgentNameRow = Schema.Struct({ agent: Schema.String, person: Schema.String });
+
+/** A person's name, or what stands for it while they have none: blank, or only whitespace of any kind. */
+const personNameOf = (name: string): string =>
+  String.isEmpty(String.trim(name)) ? UNNAMED_PERSON : name;
 
 /**
  * The name shown for `principal`: a person's, "<agent> for <person>", or none for anonymous, cut
@@ -39,14 +44,18 @@ const NameRow = Schema.Struct({ name: Schema.String });
  */
 export const authorOf = Effect.fn("authorOf")(function* (principal: Principal) {
   const sql = yield* D1Client.D1Client;
-  const agentName = SqlSchema.findOne({
-    Request: AgentId,
-    Result: NameRow,
-    execute: (id) => sql`
-      select a.name || ' for ' ||
-        case when trim(u.name) = '' then ${UNNAMED_PERSON} else u.name end as name
-      from agents a join "user" u on u.id = a.for_user where a.id = ${id}`,
-  });
+  // The label is built here, not in SQL: SQLite's trim() strips only spaces, and a name of tabs
+  // or other whitespace is as blank as an empty one.
+  const agentName = (id: AgentId) =>
+    SqlSchema.findOne({
+      Request: AgentId,
+      Result: AgentNameRow,
+      execute: (agentId) => sql`
+        select a.name as agent, u.name as person
+        from agents a join "user" u on u.id = a.for_user where a.id = ${agentId}`,
+    })(id).pipe(
+      Effect.map(({ agent, person }) => ({ name: `${agent} for ${personNameOf(person)}` })),
+    );
   const personName = SqlSchema.findOne({
     Request: UserId,
     Result: NameRow,
