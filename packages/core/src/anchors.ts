@@ -1,216 +1,30 @@
 import { SectionId } from "@prddd/contract";
 import type { Anchor, AnchorState, RevisionBody } from "@prddd/contract/hosted";
-import {
-  Array,
-  Match,
-  MutableRef,
-  Option,
-  Predicate,
-  Record,
-  Result,
-  Schema,
-  String,
-  Struct,
-  pipe,
-} from "effect";
-import type { ListItem, Nodes, Paragraph, PhrasingContent, RootContent } from "mdast";
+import { Array, Match, MutableRef, Option, Record, Schema, String, pipe } from "effect";
+import type { Nodes, RootContent } from "mdast";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfmFromMarkdown } from "mdast-util-gfm";
 import { gfm } from "micromark-extension-gfm";
 
+import {
+  HEADING_ID_PATTERN,
+  firstGroup,
+  isStatementList,
+  keyRowsAfterHeading,
+  strippedItem,
+  textOf,
+  visibleIn,
+  visibleStatement,
+} from "./markdown-nodes.ts";
 import { headingsOf, linesOf } from "./section-ids.ts";
 
 // How a thread's anchor is matched against a document. The text is the visible text of a
 // section's prose blocks, which the viewer's `passageOf` reads from its own parse of the same
 // markdown; `apps/viewer/test/anchors-agree.test.ts` holds the two to one answer.
 
-const SECTION_KEYS = ["Implements", "Files", "Depends on", "Defers", "Context"];
-
-const HEADING_ID_PATTERN = /\s*\{#([^\s{}]+)\}\s*$/u;
-
-/** A list item's trailing `{#id}`, or `{#}` asking for one. */
-const ITEM_ATTRIBUTE_PATTERN = /\s*\{#([^\s{}]*)\}\s*$/u;
-
-/** A done-when statement's `{#owner#v<n>}` at the end of its text. */
-const STATEMENT_ATTRIBUTE_PATTERN = /\s*\{#prd(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+#v[1-9][0-9]*\}\s*$/u;
-
-/** The line that starts a section's or an item's done-when statements. */
-const DONE_WHEN_PATTERN = /^\s*Done when:\s*$/u;
-
-/** "Key: " with nothing after it but whitespace; the IDs follow as inline code. */
-const KEY_LINE_PATTERN = /^([^:]*): \s*$/u;
-
 const WHITESPACE = /\s+/gu;
 
 const isSectionId = Schema.is(SectionId);
-
-const firstGroup = (pattern: RegExp) => (text: string) =>
-  Option.flatMap(String.match(pattern)(text), (match) => Array.get(match, 1));
-
-/** The text of a node and everything under it. */
-const textOf = (node: Nodes): string => {
-  if (Predicate.hasProperty(node, "value")) {
-    return node.value;
-  } else if (Predicate.hasProperty(node, "children")) {
-    return Array.join(Array.map(node.children, textOf), "");
-  } else {
-    return "";
-  }
-};
-
-/** What a node shows on the page: no markup, HTML or link destination. */
-const visibleOf = (node: Nodes): string =>
-  Match.value(node).pipe(
-    Match.withReturnType<string>(),
-    Match.discriminators("type")({
-      break: () => " ",
-      delete: (parent) => visibleIn(parent.children),
-      emphasis: (parent) => visibleIn(parent.children),
-      image: (image) => Option.getOrElse(Option.fromNullishOr(image.alt), () => ""),
-      inlineCode: (code) => code.value,
-      link: (parent) => visibleIn(parent.children),
-      strong: (parent) => visibleIn(parent.children),
-      text: (text) => text.value,
-    }),
-    Match.orElse(() => ""),
-  );
-
-const visibleIn = (nodes: ReadonlyArray<PhrasingContent>): string =>
-  Array.join(Array.map(nodes, visibleOf), "");
-
-/** Whether a list item reads as "Key: `id`, `id`", which the page shows as chips. */
-const isKeyRow = (item: ListItem): boolean =>
-  Array.matchLeft(item.children, {
-    onEmpty: () => false,
-    onNonEmpty: (paragraph, more) =>
-      paragraph.type === "paragraph" && Array.isReadonlyArrayEmpty(more)
-        ? Array.matchLeft(paragraph.children, {
-            onEmpty: () => false,
-            onNonEmpty: (head, rest) =>
-              head.type === "text" &&
-              Option.exists(firstGroup(KEY_LINE_PATTERN)(head.value), (key) =>
-                Array.contains(SECTION_KEYS, key),
-              ) &&
-              Array.every(
-                rest,
-                (part) =>
-                  part.type === "inlineCode" ||
-                  (part.type === "text" && String.trim(part.value) === ","),
-              ),
-          })
-        : false,
-  });
-
-/** A list right after a heading whose items are all key rows: it holds no prose. */
-const isKeyRowsAfterHeading = (nodes: ReadonlyArray<RootContent>, index: number): boolean =>
-  Option.exists(Array.get(nodes, index - 1), (previous) => previous.type === "heading") &&
-  Option.exists(
-    Array.get(nodes, index),
-    (node) => node.type === "list" && node.ordered !== true && Array.every(node.children, isKeyRow),
-  );
-
-/** A paragraph that is the line `Done when:` as written, one text whose source is that text. */
-const isDoneWhen = (paragraph: Paragraph): boolean =>
-  Array.match(paragraph.children, {
-    onEmpty: () => false,
-    onNonEmpty: ([only, ...rest]) =>
-      Array.isReadonlyArrayEmpty(rest) &&
-      only.type === "text" &&
-      DONE_WHEN_PATTERN.test(only.value) &&
-      Option.exists(
-        Option.fromNullishOr(only.position),
-        ({ end, start }) =>
-          Predicate.isNumber(end.offset) &&
-          Predicate.isNumber(start.offset) &&
-          end.offset - start.offset === String.length(only.value),
-      ),
-  });
-
-/** A list item's own paragraphs: the ones before its first block of another kind or a `Done when:`. */
-const ownParagraphsOf = (node: ListItem): ReadonlyArray<Paragraph> =>
-  Array.filterMap(
-    Array.takeWhile(
-      node.children,
-      (child, index) => child.type === "paragraph" && (index === 0 || !isDoneWhen(child)),
-    ),
-    (child) => (child.type === "paragraph" ? Result.succeed(child) : Result.failVoid),
-  );
-
-/** Whether the end of a list item's own text is an item ID or an empty `{#}`. */
-const hasItemAttribute = (node: ListItem): boolean =>
-  Option.exists(Array.last(ownParagraphsOf(node)), (own) =>
-    Option.exists(Array.last(own.children), (last) =>
-      last.type === "text"
-        ? Option.exists(
-            firstGroup(ITEM_ATTRIBUTE_PATTERN)(last.value),
-            (id) => String.isEmpty(id) || isSectionId(id),
-          )
-        : false,
-    ),
-  );
-
-const stripItemAttribute = (child: PhrasingContent): PhrasingContent =>
-  child.type === "text"
-    ? Struct.evolve(child, { value: String.replace(ITEM_ATTRIBUTE_PATTERN, "") })
-    : child;
-
-/** A list item with the trailing `{#...}` of its child `at` removed, whatever it holds. */
-const withoutAttributeAt = (node: ListItem, at: number): ListItem =>
-  Struct.evolve(node, {
-    children: Array.map((child, index) =>
-      index === at && child.type === "paragraph"
-        ? Struct.evolve(child, {
-            children: (parts) =>
-              Array.match(parts, {
-                onEmpty: () => parts,
-                onNonEmpty: Array.modifyLastNonEmpty(stripItemAttribute),
-              }),
-          })
-        : child,
-    ),
-  });
-
-/** A list item with its trailing `{#id}` or `{#}` removed from the last of its own paragraphs. */
-const strippedItem = (node: ListItem): ListItem =>
-  hasItemAttribute(node) ? withoutAttributeAt(node, Array.length(ownParagraphsOf(node)) - 1) : node;
-
-/**
- * The child of a list item that ends in a statement's `{#owner#v<n>}`: the last paragraph before
- * the item's first block of another kind. A standalone `<!-- human -->` comment between its
- * paragraphs does not end the text. The viewer finds it the same way.
- */
-const statementParagraphOf = (node: ListItem): Option.Option<number> => {
-  const leading = Array.takeWhile(
-    node.children,
-    (child, index) =>
-      child.type === "html" || (child.type === "paragraph" && (index === 0 || !isDoneWhen(child))),
-  );
-  return Option.filter(
-    Array.findLastIndex(leading, (child) => child.type === "paragraph"),
-    (index) =>
-      Option.exists(
-        Array.get(leading, index),
-        (child) =>
-          child.type === "paragraph" &&
-          Option.exists(
-            Array.last(child.children),
-            (last) => last.type === "text" && STATEMENT_ATTRIBUTE_PATTERN.test(last.value),
-          ),
-      ),
-  );
-};
-
-/**
- * A done-when statement as a reader sees it: without its `{#owner#v<n>}`, which the page does not
- * show, so a quote a reader selected matches across it.
- */
-const visibleStatement = (node: ListItem): ListItem =>
-  strippedItem(
-    Option.match(statementParagraphOf(node), {
-      onNone: () => node,
-      onSome: (at) => withoutAttributeAt(node, at),
-    }),
-  );
 
 /**
  * The visible texts of the prose blocks in a node: paragraphs and table cells, through lists and
@@ -232,24 +46,12 @@ const blocksOf = (node: RootContent): ReadonlyArray<string> =>
     Match.orElse(() => []),
   );
 
-/**
- * Whether the node at `index` is a list of done-when statements: the list right after a
- * `Done when:` paragraph, as the line scanner finds them. Its own items are statements; an item
- * anywhere else keeps a statement-shaped `{#...}` as text, as the viewer shows it.
- */
-const isStatementList = (nodes: ReadonlyArray<RootContent>, index: number): boolean =>
-  Option.exists(Array.get(nodes, index), (node) => node.type === "list") &&
-  Option.exists(
-    Array.get(nodes, index - 1),
-    (previous) => previous.type === "paragraph" && isDoneWhen(previous),
-  );
-
 /** The blocks of the node at `index` among its siblings, which say whether it holds key rows or statements. */
 const blocksAt = (nodes: ReadonlyArray<RootContent>, index: number): ReadonlyArray<string> =>
   Option.match(Array.get(nodes, index), {
     onNone: () => [],
     onSome: (node) =>
-      isKeyRowsAfterHeading(nodes, index)
+      Option.isSome(keyRowsAfterHeading(nodes, index))
         ? []
         : node.type === "list" && isStatementList(nodes, index)
           ? Array.flatMap(node.children, (item) => blocksIn(visibleStatement(item).children))

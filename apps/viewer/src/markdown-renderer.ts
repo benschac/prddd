@@ -1,4 +1,20 @@
 import { definitionsOf } from "@prddd/core/doc-links";
+import {
+  HEADING_ID_PATTERN,
+  firstGroup,
+  isStatementList,
+  itemAttributeOf,
+  keyRowsAfterHeading,
+  ownParagraphsOf,
+  statementParagraphOf,
+  strippedItem,
+  textOf,
+  visibleIn,
+  visibleOf,
+  visibleStatement,
+  withoutStatementAttribute,
+  type KeyRow,
+} from "@prddd/core/markdown-nodes";
 import type {
   AlignType,
   Code,
@@ -23,7 +39,6 @@ import {
   Match,
   MutableRef,
   Option,
-  Predicate,
   Record,
   Result,
   Schema,
@@ -38,17 +53,6 @@ import type { codeBlockView } from "./code.ts";
 import { styleText } from "./effect-ui/attributes.ts";
 import { segmentsOf, withinOf, type Range } from "./range.ts";
 
-/** The keys that start a spec section, in the order the format lists them. */
-export const SECTION_KEYS = ["Implements", "Files", "Depends on", "Defers", "Context"] as const;
-
-const HEADING_ID_PATTERN = /\s*\{#([^\s{}]+)\}\s*$/u;
-
-/** A list item's trailing `{#id}`, or `{#}` asking for one. */
-const ITEM_ATTRIBUTE_PATTERN = /\s*\{#([^\s{}]*)\}\s*$/u;
-
-/** The line that starts a section's or an item's done-when statements. */
-const DONE_WHEN_PATTERN = /^\s*Done when:\s*$/u;
-
 /**
  * A PRD ID in plain text, which the `prdReference` hook may turn into a button: a section or list
  * item, with a statement's `#v<n>`. It cannot start or end inside a longer word or ID.
@@ -59,12 +63,6 @@ const PRD_TOKEN_PATTERN =
 /** The same token as a separator that is kept: splitting text on it puts each ID at an odd index. */
 export const PRD_TOKEN_SEPARATOR = new RegExp(`(${PRD_TOKEN_PATTERN.source})`, "u");
 
-/** A statement's `{#<owner>#v<n>}` at the end of its text. */
-const STATEMENT_ATTRIBUTE_PATTERN = /\s*\{#prd(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+#v[1-9][0-9]*\}\s*$/u;
-
-/** "Key: " with nothing after it but whitespace; the IDs follow as inline code. */
-const KEY_LINE_PATTERN = /^([^:]*): \s*$/u;
-
 /** A web link, a mail link or a relative one; not a protocol-relative `//host`, which leaves the site. */
 const SAFE_HREF_PATTERN = /^(?![/\\]{2})(?:https?:|mailto:|[#/.?]|[^:]*$)/iu;
 
@@ -73,91 +71,6 @@ export type Rendered<Message> = View.Children<Message, never>;
 
 /** Attributes a hook adds to an element, by name; `undefined` leaves one off. */
 export type HookAttributes = Record.ReadonlyRecord<string, string | undefined>;
-
-/** The text of a node and everything under it. */
-const textOf = (node: Nodes): string => {
-  if (Predicate.hasProperty(node, "value")) {
-    return node.value;
-  } else if (Predicate.hasProperty(node, "children")) {
-    return Array.join(Array.map(node.children, textOf), "");
-  } else {
-    return "";
-  }
-};
-
-/** What a node shows on the page, and so what a query can match: no markup, HTML or link destination. */
-const visibleOf = (node: Nodes): string =>
-  Match.value(node).pipe(
-    Match.withReturnType<string>(),
-    Match.discriminators("type")({
-      break: () => " ",
-      delete: (parent) => visibleIn(parent.children),
-      emphasis: (parent) => visibleIn(parent.children),
-      image: (image) => Option.getOrElse(Option.fromNullishOr(image.alt), () => ""),
-      inlineCode: (code) => code.value,
-      link: (parent) => visibleIn(parent.children),
-      strong: (parent) => visibleIn(parent.children),
-      text: (text) => text.value,
-    }),
-    Match.orElse(() => ""),
-  );
-
-const visibleIn = (nodes: ReadonlyArray<PhrasingContent>): string =>
-  Array.join(Array.map(nodes, visibleOf), "");
-
-const firstGroup = (pattern: RegExp) => (text: string) =>
-  Option.flatMap(String.match(pattern)(text), (match) => Array.get(match, 1));
-
-type KeyRow = Readonly<{ key: string; ids: ReadonlyArray<string> }>;
-
-const keyOf = (text: string): Option.Option<string> =>
-  Option.filter(firstGroup(KEY_LINE_PATTERN)(text), (key) => Array.contains(SECTION_KEYS, key));
-
-/** An inline code ID, or a comma between IDs; anything else means the line is not a key row. */
-const idsOf = Match.type<PhrasingContent>().pipe(
-  Match.withReturnType<Option.Option<ReadonlyArray<string>>>(),
-  Match.when({ type: "inlineCode" }, (part) => Option.some([part.value])),
-  Match.when({ type: "text", value: (value: string) => String.trim(value) === "," }, () =>
-    Option.some([]),
-  ),
-  Match.orElse(() => Option.none()),
-);
-
-/** Reads "- Key: `id`, `id`" as a key and its IDs. */
-const keyRowOf = (item: ListItem): Option.Option<KeyRow> =>
-  Array.matchLeft(item.children, {
-    onEmpty: () => Option.none(),
-    onNonEmpty: (paragraph, more) =>
-      paragraph.type === "paragraph" && Array.isReadonlyArrayEmpty(more)
-        ? Array.matchLeft(paragraph.children, {
-            onEmpty: () => Option.none(),
-            onNonEmpty: (head, rest) =>
-              head.type === "text"
-                ? Option.all({
-                    ids: Option.map(Option.all(Array.map(rest, idsOf)), Array.flatten),
-                    key: keyOf(head.value),
-                  })
-                : Option.none(),
-          })
-        : Option.none(),
-  });
-
-const keyRowsOf = (node: RootContent): Option.Option<ReadonlyArray<KeyRow>> =>
-  node.type === "list" && node.ordered !== true
-    ? Option.all(Array.map(node.children, keyRowOf))
-    : Option.none();
-
-/** The key rows a list renders as chips: a list right after a heading whose items are all key rows. */
-const keyRowsAfterHeading = (
-  nodes: ReadonlyArray<RootContent>,
-  index: number,
-): Option.Option<ReadonlyArray<KeyRow>> =>
-  Option.flatMap(
-    Option.liftPredicate(index, () =>
-      Option.exists(Array.get(nodes, index - 1), (previous) => previous.type === "heading"),
-    ),
-    () => Option.flatMap(Array.get(nodes, index), keyRowsOf),
-  );
 
 /** A heading's last text without its trailing `{#id}`. */
 const stripId = (child: PhrasingContent): PhrasingContent =>
@@ -175,148 +88,6 @@ const checkbox = (checked: boolean | null | undefined): ReadonlyArray<string> =>
 
 const isSectionId = Schema.is(SectionId);
 const isPrdSectionId = Schema.is(PrdSectionId);
-
-/** A list item's last text without its trailing `{#id}` or `{#}`. */
-const stripItemAttribute = (child: PhrasingContent): PhrasingContent =>
-  child.type === "text"
-    ? Struct.evolve(child, { value: String.replace(ITEM_ATTRIBUTE_PATTERN, "") })
-    : child;
-
-/**
- * The attribute that ends a list item's own text, when it is an item ID or an empty `{#}`: the
- * ID, none for `{#}`. A done-when statement's `{#section#v1}` is not one and is left as written.
- */
-const itemAttributeOf = (node: ListItem): Option.Option<Option.Option<SectionId>> =>
-  Option.flatMap(Array.last(ownParagraphsOf(node)), (own) =>
-    Option.flatMap(Array.last(own.children), (last) =>
-      last.type === "text"
-        ? Option.flatMap(firstGroup(ITEM_ATTRIBUTE_PATTERN)(last.value), (id) =>
-            String.isEmpty(id)
-              ? Option.some(Option.none<SectionId>())
-              : Option.map(Option.liftPredicate(id, isSectionId), Option.some),
-          )
-        : Option.none(),
-    ),
-  );
-
-/**
- * A paragraph that is the line `Done when:` as written, as core matches it on the source line: one
- * text whose source is that text, so a formatted `**Done when:**` or an escaped `Done when\:` is
- * prose.
- */
-const isDoneWhen = (paragraph: Paragraph): boolean =>
-  Array.match(paragraph.children, {
-    onEmpty: () => false,
-    onNonEmpty: ([only, ...rest]) =>
-      Array.isReadonlyArrayEmpty(rest) &&
-      only.type === "text" &&
-      DONE_WHEN_PATTERN.test(only.value) &&
-      Option.exists(
-        Option.fromNullishOr(only.position),
-        ({ end, start }) =>
-          Predicate.isNumber(end.offset) &&
-          Predicate.isNumber(start.offset) &&
-          end.offset - start.offset === String.length(only.value),
-      ),
-  });
-
-/**
- * A list item's own paragraphs: the ones before its first block of another kind, such as a nested
- * list or a fence, or a `Done when:` paragraph. The first is always its own, since it starts on the
- * item's marker line, which core never reads as `Done when:`. Core reads an item's attribute from
- * the end of this text (`itemBlocksOf`).
- */
-const ownParagraphsOf = (node: ListItem): ReadonlyArray<Paragraph> =>
-  Array.filterMap(
-    Array.takeWhile(
-      node.children,
-      (child, index) => child.type === "paragraph" && (index === 0 || !isDoneWhen(child)),
-    ),
-    (child) => (child.type === "paragraph" ? Result.succeed(child) : Result.failVoid),
-  );
-
-/** A list item with the trailing `{#...}` of its child `at` removed, whatever it holds. */
-const withoutAttributeAt = (node: ListItem, at: number): ListItem =>
-  Struct.evolve(node, {
-    children: Array.map((child, index) =>
-      index === at && child.type === "paragraph"
-        ? Struct.evolve(child, {
-            children: (parts) =>
-              Array.match(parts, {
-                onEmpty: () => parts,
-                onNonEmpty: Array.modifyLastNonEmpty(stripItemAttribute),
-              }),
-          })
-        : child,
-    ),
-  });
-
-/** A list item with the trailing `{#...}` of the last of its own paragraphs removed, whatever it holds. */
-const withoutAttribute = (node: ListItem): ListItem =>
-  withoutAttributeAt(node, Array.length(ownParagraphsOf(node)) - 1);
-
-/**
- * The child of a list item that ends in a statement's `{#owner#v<n>}`: the last paragraph before
- * the item's first block of another kind. A standalone `<!-- human -->` comment between its
- * paragraphs does not end the text, as core reads the item to its end.
- */
-const statementParagraphOf = (node: ListItem): Option.Option<number> => {
-  const leading = Array.takeWhile(
-    node.children,
-    (child, index) =>
-      child.type === "html" || (child.type === "paragraph" && (index === 0 || !isDoneWhen(child))),
-  );
-  return Option.filter(
-    Array.findLastIndex(leading, (child) => child.type === "paragraph"),
-    (index) =>
-      Option.exists(
-        Array.get(leading, index),
-        (child) =>
-          child.type === "paragraph" &&
-          Option.exists(
-            Array.last(child.children),
-            (last) => last.type === "text" && STATEMENT_ATTRIBUTE_PATTERN.test(last.value),
-          ),
-      ),
-  );
-};
-
-/** A list item whose text ends in a statement's `{#owner#v<n>}`, shown without it; any other is as it was. */
-const withoutStatementAttribute = (node: ListItem): ListItem =>
-  Option.match(statementParagraphOf(node), {
-    onNone: () => node,
-    onSome: (at) => withoutAttributeAt(node, at),
-  });
-
-/**
- * A list item with its trailing `{#id}` or `{#}` removed from the last of its own paragraphs; an
- * item without one is as it was.
- */
-const strippedItem = (node: ListItem): ListItem =>
-  Option.match(itemAttributeOf(node), {
-    onNone: () => node,
-    onSome: () => withoutAttribute(node),
-  });
-
-/**
- * A done-when statement as search reads it: without its `{#owner#v<n>}`, which the PRD pane does
- * not show, so a query never matches an ID the reader cannot see and a mark's offsets fall on the
- * text the page has.
- */
-const searchedStatement = (node: ListItem): ListItem =>
-  strippedItem(withoutStatementAttribute(node));
-
-/**
- * Whether the node at `index` is a list of done-when statements: the list right after a
- * `Done when:` paragraph, as core's scanner finds the statements the PRD pane is given. Its own
- * items are statements; an item anywhere else keeps a statement-shaped `{#...}` as text.
- */
-const isStatementList = (nodes: ReadonlyArray<RootContent>, index: number): boolean =>
-  Option.exists(Array.get(nodes, index), (node) => node.type === "list") &&
-  Option.exists(
-    Array.get(nodes, index - 1),
-    (previous) => previous.type === "paragraph" && isDoneWhen(previous),
-  );
 
 /**
  * A diagram's identity in the page: its source and the line its fence starts on. A diagram that is
@@ -1061,7 +832,7 @@ const blocksAt = (nodes: ReadonlyArray<RootContent>, index: number): ReadonlyArr
       Option.isSome(keyRowsAfterHeading(nodes, index))
         ? []
         : node.type === "list" && isStatementList(nodes, index)
-          ? Array.flatMap(node.children, (item) => blocksIn(searchedStatement(item).children))
+          ? Array.flatMap(node.children, (item) => blocksIn(visibleStatement(item).children))
           : blocksOf(node),
   });
 
