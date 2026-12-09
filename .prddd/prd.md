@@ -636,6 +636,27 @@ Done when:
 - Draft: A call whose provider reports no cost records its cost as unknown, and the breakdown marks its cost total as partial. {#prd.planning.telemetry#v3}
 - Draft: With an OpenTelemetry endpoint set, each model call of a run is exported as a span under the span of its step, and no span holds prompt text. {#prd.planning.telemetry#v4}
 
+### Changing the plan through prddd {#prd.planning.in-sync}
+
+People and agents change the plan through prddd's commands, not by editing what prddd writes. A person writes `prd.md` and may edit the prose of `spec.md`. prddd alone writes `spec.json`, `manifest.json`, `judgments.json` and the stack diagram in `spec.md`. Every `prd lint` finding names a command that clears it, and running that command clears it. Today some findings have no such command, so agents edit prddd's files by hand, and the hand edits drift from what prddd would write.
+
+- A task that has not started is corrected with `prd task <id>`: its files, the tasks it depends on, its parent, its model and its reasoning. `prd task` checks the result as `prd lint` does and writes nothing when the check fails. It is refused once the task has left `pending`. Planning again still never changes a task (see planning again).
+- After a person edits `spec.md`, `prd plan` brings `spec.json` up to date even when it has nothing to plan: each section's line, parent, children, files and dependencies are worked out again, and a section whose text changed is read again. It says the part is up to date only when `prd lint` would report no drift. Values that depend on the whole document stop being stored once plan files merge (see plan files that merge).
+- `prd plan --accept <id>` also accepts a person's edit to a section prddd wrote: the tasks that build it are no longer reported as edited after they were planned. prddd still does not rewrite a section a person edited.
+- A finished task is never reported stale, since it cannot change. A stale section it built is still reported on the section.
+- Before it writes the spec, `prd plan` checks its draft as `prd lint` would: every `Depends on` and `Implements` names a section that exists, and each detail section sits under the section it details. A draft that fails goes back to the planner once with the findings. If it fails again, nothing is written and the run names what failed, so a run never leaves a spec that `prd lint` rejects.
+- `prd lint` in a worktree checks that worktree's plan files, so a branch that changes the plan can be checked before it lands. Run state, such as events and notes, still comes from the main checkout.
+- The agent files `prd init` writes (see CLI) say which files prddd writes, that an agent never edits them, and which command clears each `prd lint` finding.
+
+Done when:
+
+- Draft: Running `prd task` on a pending task to change its files changes them and `prd lint` reports nothing new, and the same command on a running task is refused with the task's status. {#prd.planning.in-sync#v1}
+- Draft: After a person adds a paragraph to a spec section, `prd plan` on its part leaves `prd lint` reporting no drift in `spec.json`, and makes no model call for any other section. {#prd.planning.in-sync#v2}
+- Draft: After a person edits a spec section prddd wrote and runs `prd plan --accept` on it, `prd lint` no longer reports its tasks as edited after they were planned. {#prd.planning.in-sync#v3}
+- Draft: In a plan whose tasks have all landed, `prd lint` reports no stale task. {#prd.planning.in-sync#v4}
+- Draft: When the planner's spec names a section in `Depends on` that does not exist, the draft is sent back once, and if the second draft has the same fault, `prd plan` writes nothing and names the section. {#prd.planning.in-sync#v5}
+- Draft: In a worktree whose branch edits `spec.md`, `prd lint` reports that branch's findings, not the main checkout's. {#prd.planning.in-sync#v6}
+
 ## Done when {#prd.done-when}
 
 A person and an agent can read the same PRD section and picture different things. A test does not settle that, because the agent writes the test from its own picture. What settles it is a sentence both can read, saying what a person would see when the section works, agreed before anything is built. prddd calls that a done-when statement. It drafts the ones the PRD lacks, asks the person whether each is what they meant, and carries them to the spec's tests, the tasks and the agents that build them.
