@@ -1,0 +1,33 @@
+apps/hosted/test/agents.test.ts
+  s_b72caabdcc0af1::t_898083137eb86a 216-233
+apps/viewer/src/hosted/view/agentsView.ts
+  s_b72caabdcc0af1::t_c7fc261bd39596 192
+  s_b72caabdcc0af1::t_1d4eca63488bf8 1
+packages/contract/src/hosted/api.ts
+  s_b72caabdcc0af1::t_285842ccfb8e67 9
+  s_b72caabdcc0af1::t_cacea06040566c 452
+apps/viewer/src/hosted/settingsUpdate.ts
+  s_b72caabdcc0af1::t_35dc8f542dd8fd 1
+  s_b72caabdcc0af1::t_65f162a4151fb9 947
+apps/viewer/test/hosted/agents.scene.test.ts
+  s_b72caabdcc0af1::t_396eba1f4275bd 198-211
+packages/contract/src/hosted/access.ts
+  s_b72caabdcc0af1::t_ab44f6bbc53d57 71-74,76
+  s_b72caabdcc0af1::t_e6f107701b6add 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d02c33f53e4eaf82a4b03b3672e354b183f0538b",
+  "prompts": {},
+  "sessions": {
+    "s_b72caabdcc0af1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83df86d-f74f-415a-8c68-52284b4078e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
