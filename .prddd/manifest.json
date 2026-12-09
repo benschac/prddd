@@ -3,7 +3,7 @@
   "feature": "prddd-mvp",
   "baseBranch": "main",
   "source": {
-    "prd": "4921a33484bf5d07cfaaeb6b2cfd355c8ba3b3b0e3f1808072c8151612100ad7"
+    "prd": "1bc5b48a870c5387709f8cd114a8bf8081bb7a0f3536f2b6b31d8d9a61550dae"
   },
   "tasks": [
     {
@@ -8007,6 +8007,590 @@
         "reasons": []
       },
       "category": "ui"
+    },
+    {
+      "id": "t353",
+      "title": "Add the phone browser harness with Playwright",
+      "prdSections": ["prd.mobile-web"],
+      "specSections": ["spec.viewer.mobile-web.phone-harness"],
+      "files": [
+        "scripts/phone/harness.ts",
+        "scripts/phone/vitest.config.ts",
+        "scripts/phone/fixtures/",
+        "scripts/phone/harness.test.ts",
+        "package.json",
+        ".github/workflows/ci.yml"
+      ],
+      "branch": "prddd-mvp/353-add-the-phone-browser-harness-with-playwright",
+      "parent": null,
+      "dependsOn": ["t41", "t271", "t272", "t275", "t320"],
+      "worktree": "wt-92",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": true,
+        "reasons": ["path:.github/workflows/**"]
+      },
+      "category": "test"
+    },
+    {
+      "id": "t354",
+      "title": "Show the reader one pane at a time behind phone tabs",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.phone-reader-panes"],
+      "files": [
+        "apps/viewer/src/viewport.ts",
+        "apps/viewer/src/subscription/viewport.ts",
+        "apps/viewer/src/subscription/subscription.ts",
+        "apps/viewer/src/model.ts",
+        "apps/viewer/src/init.ts",
+        "apps/viewer/src/message.ts",
+        "apps/viewer/src/update.ts",
+        "apps/viewer/src/view/readerView.ts",
+        "apps/viewer/src/view/phoneTabsView.ts",
+        "apps/viewer/src/ui/components.css",
+        "apps/viewer/test/viewport.test.ts"
+      ],
+      "branch": "prddd-mvp/354-show-the-reader-one-pane-at-a-time-behind-phone-tabs",
+      "parent": "t92",
+      "dependsOn": ["t90", "t92"],
+      "worktree": "wt-102",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t355",
+      "title": "Switch the phone pane to where a message or link leads",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.one-pane.going-where-the-work-is"],
+      "files": [
+        "apps/viewer/src/links.ts",
+        "apps/viewer/src/view/prdPaneView.ts",
+        "apps/viewer/src/update.ts",
+        "apps/viewer/test/viewport.test.ts",
+        "apps/viewer/test/phone-panes.scene.test.ts"
+      ],
+      "branch": "prddd-mvp/355-switch-the-phone-pane-to-where-a-message-or-link-leads",
+      "parent": null,
+      "dependsOn": ["t121", "t354"],
+      "worktree": "wt-102",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t356",
+      "title": "Show the code view's files, diff and session as phone tabs",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.one-pane.code-view-tabs"],
+      "files": [
+        "apps/viewer/src/view/codeView.ts",
+        "apps/viewer/src/model.ts",
+        "apps/viewer/src/message.ts",
+        "apps/viewer/src/update.ts",
+        "apps/viewer/test/phone-panes.scene.test.ts"
+      ],
+      "branch": "prddd-mvp/356-show-the-code-view-s-files-diff-and-session-as-phone-tabs",
+      "parent": null,
+      "dependsOn": ["t354", "t355"],
+      "worktree": "wt-102",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t357",
+      "title": "Scroll wide tables, code and diagrams inside their own boxes",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.no-sideways-scroll"],
+      "files": [
+        "apps/viewer/src/markdown.ts",
+        "apps/viewer/src/ui/base.css",
+        "apps/viewer/src/view/readerView.ts",
+        "apps/viewer/src/view/codeView.ts",
+        "apps/viewer/test/markdown.test.ts"
+      ],
+      "branch": "prddd-mvp/357-scroll-wide-tables-code-and-diagrams-inside-their-own-boxes",
+      "parent": "t354",
+      "dependsOn": ["t354"],
+      "worktree": "wt-103",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t358",
+      "title": "Add topbar menu state and the sheet view",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.top-bar-and-full-screen"],
+      "files": [
+        "apps/viewer/src/model.ts",
+        "apps/viewer/src/message.ts",
+        "apps/viewer/src/update.ts",
+        "apps/viewer/src/view/topbarMenuView.ts"
+      ],
+      "branch": "prddd-mvp/358-add-topbar-menu-state-and-the-sheet-view",
+      "parent": null,
+      "dependsOn": ["t169", "t354"],
+      "worktree": "wt-49",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t359",
+      "title": "Fit the top bar on one row and wire the menu button",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.top-bar-and-full-screen"],
+      "files": [
+        "apps/viewer/src/view/view.ts",
+        "apps/viewer/src/hosted/view/topbarView.ts",
+        "apps/viewer/src/ui/components.css"
+      ],
+      "branch": "prddd-mvp/359-fit-the-top-bar-on-one-row-and-wire-the-menu-button",
+      "parent": null,
+      "dependsOn": ["t217", "t358"],
+      "worktree": "wt-49",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t360",
+      "title": "Fill the screen with the detail panel and command menu on a phone",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.top-bar-and-full-screen"],
+      "files": [
+        "apps/viewer/src/view/detailView.ts",
+        "apps/viewer/src/view/menuView.ts",
+        "apps/viewer/src/ui/components.css"
+      ],
+      "branch": "prddd-mvp/360-fill-the-screen-with-the-detail-panel-and-command-menu-on-a-phone",
+      "parent": null,
+      "dependsOn": ["t93", "t358", "t359"],
+      "worktree": "wt-49",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t361",
+      "title": "Fill the screen with the sharing, comment, history and workspace dialogs on a phone",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.top-bar-and-full-screen"],
+      "files": [
+        "apps/viewer/src/hosted/view/documentView.ts",
+        "apps/viewer/src/hosted/view/sharingView.ts",
+        "apps/viewer/src/hosted/view/threadView.ts"
+      ],
+      "branch": "prddd-mvp/361-fill-the-screen-with-the-sharing-comment-history-and-workspace-dialogs-on-a-phone",
+      "parent": null,
+      "dependsOn": ["t223", "t224", "t360"],
+      "worktree": "wt-49",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t362",
+      "title": "Keep controls clear of the safe areas and the browser's toolbars",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.safe-areas"],
+      "files": [
+        "apps/viewer/index.html",
+        "apps/viewer/src/ui/tokens.css",
+        "apps/viewer/src/ui/components.css",
+        "apps/viewer/src/subscription/visualViewport.ts",
+        "apps/viewer/src/subscription/subscription.ts"
+      ],
+      "branch": "prddd-mvp/362-keep-controls-clear-of-the-safe-areas-and-the-browser-s-toolbars",
+      "parent": "t99",
+      "dependsOn": ["t99"],
+      "worktree": "wt-104",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t363",
+      "title": "Keep the PRD on the same section when the phone turns",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.one-pane.keeping-the-section"],
+      "files": ["apps/viewer/src/view/prdPaneView.ts", "scripts/phone/layout.test.ts"],
+      "branch": "prddd-mvp/363-keep-the-prd-on-the-same-section-when-the-phone-turns",
+      "parent": null,
+      "dependsOn": ["t353", "t354", "t360", "t361"],
+      "worktree": "wt-49",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t364",
+      "title": "Give every control a 44px tap target and stop zoom on focus",
+      "prdSections": ["prd.mobile-web.touch"],
+      "specSections": ["spec.viewer.mobile-web.tap-targets"],
+      "files": [
+        "apps/viewer/src/ui/tokens.css",
+        "apps/viewer/src/ui/base.css",
+        "apps/viewer/src/ui/components.css"
+      ],
+      "branch": "prddd-mvp/364-give-every-control-a-44px-tap-target-and-stop-zoom-on-focus",
+      "parent": "t100",
+      "dependsOn": ["t100"],
+      "worktree": "wt-105",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t365",
+      "title": "Track tapped revealable state when hover is unavailable",
+      "prdSections": ["prd.mobile-web.touch"],
+      "specSections": ["spec.viewer.mobile-web.touch.tap-to-reveal"],
+      "files": [
+        "apps/viewer/src/model.ts",
+        "apps/viewer/src/message.ts",
+        "apps/viewer/src/update.ts"
+      ],
+      "branch": "prddd-mvp/365-track-tapped-revealable-state-when-hover-is-unavailable",
+      "parent": null,
+      "dependsOn": ["t124", "t284", "t354"],
+      "worktree": "wt-106",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t366",
+      "title": "Draw stack labels and open chip details on tap",
+      "prdSections": ["prd.mobile-web.touch"],
+      "specSections": ["spec.viewer.mobile-web.touch.tap-to-reveal"],
+      "files": ["apps/viewer/src/view/stackChipsView.ts"],
+      "branch": "prddd-mvp/366-draw-stack-labels-and-open-chip-details-on-tap",
+      "parent": null,
+      "dependsOn": ["t364", "t365"],
+      "worktree": "wt-106",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t367",
+      "title": "Reveal IDs and Copy link on tap in the PRD pane",
+      "prdSections": ["prd.mobile-web.touch"],
+      "specSections": ["spec.viewer.mobile-web.touch.tap-to-reveal"],
+      "files": [
+        "apps/viewer/src/markdown.ts",
+        "apps/viewer/src/view/prdPaneView.ts",
+        "apps/viewer/test/touch.scene.test.ts"
+      ],
+      "branch": "prddd-mvp/367-reveal-ids-and-copy-link-on-tap-in-the-prd-pane",
+      "parent": null,
+      "dependsOn": ["t165", "t365", "t366"],
+      "worktree": "wt-106",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t368",
+      "title": "Open search from an always-visible button that focuses the menu query",
+      "prdSections": ["prd.mobile-web.touch"],
+      "specSections": ["spec.viewer.mobile-web.touch.search-button"],
+      "files": ["apps/viewer/src/view/searchView.ts", "apps/viewer/src/view/menuView.ts"],
+      "branch": "prddd-mvp/368-open-search-from-an-always-visible-button-that-focuses-the-menu-query",
+      "parent": null,
+      "dependsOn": ["t360", "t361", "t365", "t366", "t367"],
+      "worktree": "wt-106",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t369",
+      "title": "Test tap targets, tap to reveal, zoom and search on phones",
+      "prdSections": ["prd.mobile-web.touch"],
+      "specSections": ["spec.viewer.mobile-web.touch.touch-browser-tests"],
+      "files": ["scripts/phone/touch.test.ts"],
+      "branch": "prddd-mvp/369-test-tap-targets-tap-to-reveal-zoom-and-search-on-phones",
+      "parent": null,
+      "dependsOn": ["t353", "t364", "t365", "t366", "t367", "t368"],
+      "worktree": "wt-106",
+      "model": "sonnet",
+      "reasoning": "low",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "test"
+    },
+    {
+      "id": "t370",
+      "title": "Comment on a passage from a bottom bar using the phone's selection",
+      "prdSections": ["prd.mobile-web.touch"],
+      "specSections": ["spec.viewer.mobile-web.passage-comments"],
+      "files": [
+        "apps/viewer/src/subscription/selection.ts",
+        "apps/viewer/src/view/passageBarView.ts",
+        "apps/viewer/src/view/prdPaneView.ts",
+        "apps/viewer/src/view/specPaneView.ts",
+        "apps/viewer/src/hosted/view/threadView.ts",
+        "apps/viewer/src/ui/components.css",
+        "apps/viewer/test/passage-bar.scene.test.ts",
+        "scripts/phone/passage.test.ts"
+      ],
+      "branch": "prddd-mvp/370-comment-on-a-passage-from-a-bottom-bar-using-the-phone-s-selection",
+      "parent": null,
+      "dependsOn": ["t125", "t224", "t353", "t354", "t362"],
+      "worktree": "wt-104",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t371",
+      "title": "Add the phone head and server stylesheet",
+      "prdSections": ["prd.mobile-web.server-pages"],
+      "specSections": ["spec.viewer.mobile-web.server-pages"],
+      "files": ["apps/hosted/src/render/head.ts", "apps/hosted/src/render/server.css"],
+      "branch": "prddd-mvp/371-add-the-phone-head-and-server-stylesheet",
+      "parent": "t99",
+      "dependsOn": ["t99"],
+      "worktree": "wt-107",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t372",
+      "title": "Use the phone head on the server's pages",
+      "prdSections": ["prd.mobile-web.server-pages"],
+      "specSections": ["spec.viewer.mobile-web.server-pages"],
+      "files": [
+        "apps/hosted/src/render/page.ts",
+        "apps/hosted/src/http/public.ts",
+        "apps/hosted/src/http/",
+        "apps/hosted/test/server-pages.test.ts"
+      ],
+      "branch": "prddd-mvp/372-use-the-phone-head-on-the-server-s-pages",
+      "parent": null,
+      "dependsOn": ["t215", "t227", "t315", "t371"],
+      "worktree": "wt-107",
+      "model": "sonnet",
+      "reasoning": "high",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t373",
+      "title": "Add viewport and colour-scheme tags to every docs page",
+      "prdSections": ["prd.mobile-web.server-pages"],
+      "specSections": ["spec.viewer.mobile-web.server-pages"],
+      "files": ["apps/docs/scripts/build.ts", "apps/docs/test/phone.test.ts"],
+      "branch": "prddd-mvp/373-add-viewport-and-colour-scheme-tags-to-every-docs-page",
+      "parent": null,
+      "dependsOn": ["t162", "t325"],
+      "worktree": "wt-94",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "feature"
+    },
+    {
+      "id": "t374",
+      "title": "Fold the docs sidebar into a Contents button on phones",
+      "prdSections": ["prd.mobile-web.server-pages"],
+      "specSections": ["spec.viewer.mobile-web.server-pages"],
+      "files": ["apps/docs/src/"],
+      "branch": "prddd-mvp/374-fold-the-docs-sidebar-into-a-contents-button-on-phones",
+      "parent": "t373",
+      "dependsOn": ["t373"],
+      "worktree": "wt-94",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "ui"
+    },
+    {
+      "id": "t375",
+      "title": "Check every screen fits a phone without sideways scroll",
+      "prdSections": ["prd.mobile-web.layout"],
+      "specSections": ["spec.viewer.mobile-web.phone-fit-checks"],
+      "files": ["apps/viewer/test/phone-fit.scene.test.ts", "scripts/phone/fit.test.ts"],
+      "branch": "prddd-mvp/375-check-every-screen-fits-a-phone-without-sideways-scroll",
+      "parent": null,
+      "dependsOn": [
+        "t353",
+        "t356",
+        "t357",
+        "t360",
+        "t361",
+        "t362",
+        "t368",
+        "t371",
+        "t372",
+        "t373",
+        "t374"
+      ],
+      "worktree": "wt-94",
+      "model": "sonnet",
+      "reasoning": "low",
+      "humanGate": {
+        "required": true,
+        "reasons": ["tag:human"]
+      },
+      "category": "test"
+    },
+    {
+      "id": "t376",
+      "title": "Check Explore and the public PRD page at phone width in WebKit and Chromium",
+      "prdSections": ["prd.mobile-web.server-pages"],
+      "specSections": ["spec.viewer.mobile-web.server-pages"],
+      "files": ["scripts/phone/server-pages.test.ts"],
+      "branch": "prddd-mvp/376-check-explore-and-the-public-prd-page-at-phone-width-in-webkit-and-chromium",
+      "parent": null,
+      "dependsOn": ["t353", "t371", "t372"],
+      "worktree": "wt-107",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "test"
+    },
+    {
+      "id": "t377",
+      "title": "Check the unavailable page, device sign-in page and docs at phone width",
+      "prdSections": ["prd.mobile-web.server-pages"],
+      "specSections": ["spec.viewer.mobile-web.server-pages"],
+      "files": [],
+      "branch": "prddd-mvp/377-check-the-unavailable-page-device-sign-in-page-and-docs-at-phone-width",
+      "parent": null,
+      "dependsOn": ["t373", "t374", "t376"],
+      "worktree": "wt-107",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "test"
+    },
+    {
+      "id": "t378",
+      "title": "Test signing in, reading, stacks and commenting on a phone, and turning it",
+      "prdSections": ["prd.mobile-web"],
+      "specSections": ["spec.viewer.mobile-web.whole-flow.sign-in-and-comment"],
+      "files": ["scripts/phone/flow.test.ts"],
+      "branch": "prddd-mvp/378-test-signing-in-reading-stacks-and-commenting-on-a-phone-and-turning-it",
+      "parent": null,
+      "dependsOn": ["t321", "t353", "t360", "t361", "t363", "t370", "t371", "t372"],
+      "worktree": "wt-104",
+      "model": "sonnet",
+      "reasoning": "low",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "test"
+    },
+    {
+      "id": "t379",
+      "title": "Test editing a PRD and reading a diff on a phone",
+      "prdSections": ["prd.mobile-web"],
+      "specSections": ["spec.viewer.mobile-web.whole-flow.edit-and-diff"],
+      "files": ["scripts/phone/flow-edit-diff.test.ts"],
+      "branch": "prddd-mvp/379-test-editing-a-prd-and-reading-a-diff-on-a-phone",
+      "parent": null,
+      "dependsOn": ["t356", "t357", "t378"],
+      "worktree": "wt-104",
+      "model": "sonnet",
+      "reasoning": "low",
+      "humanGate": {
+        "required": false,
+        "reasons": []
+      },
+      "category": "test"
     }
   ]
 }

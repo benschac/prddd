@@ -12944,6 +12944,6467 @@
         "kind": "stack"
       },
       "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.2
+      },
+      "at": "2026-12-09T13:28:42.471Z",
+      "inputHash": "abd4168c46649996170a577d6038da7be60443d639d1f6bb743fefac7c60d8fb",
+      "message": "probability 0.2 is below flag 0.3",
+      "question": "buildable",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.62
+      },
+      "at": "2026-12-09T13:28:42.471Z",
+      "inputHash": "abd4168c46649996170a577d6038da7be60443d639d1f6bb743fefac7c60d8fb",
+      "message": "probability 0.62 is between flag 0.3 and pass 0.7",
+      "question": "faithful",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.26
+      },
+      "at": "2026-12-09T13:28:42.471Z",
+      "inputHash": "abd4168c46649996170a577d6038da7be60443d639d1f6bb743fefac7c60d8fb",
+      "message": "probability 0.26 is below flag 0.3",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.91,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.04,
+          "too_large": 0.95
+        }
+      },
+      "at": "2026-12-09T13:28:42.471Z",
+      "inputHash": "abd4168c46649996170a577d6038da7be60443d639d1f6bb743fefac7c60d8fb",
+      "message": "size is too_large, 0.95; split into spec.viewer.viewport-and-harness, spec.viewer.single-pane, spec.viewer.screen-fit, spec.viewer.touch, spec.viewer.passage-comments, spec.viewer.server-pages",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.36
+      },
+      "at": "2026-12-09T13:28:42.565Z",
+      "inputHash": "17a8a469eb8441d592e6a5dc443b9f5295b746431cfedf8d2e2a1b60bd32bab2",
+      "message": "probability 0.36 is between flag 0.3 and pass 0.7",
+      "question": "buildable",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-harness",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.06
+      },
+      "at": "2026-12-09T13:28:42.565Z",
+      "inputHash": "17a8a469eb8441d592e6a5dc443b9f5295b746431cfedf8d2e2a1b60bd32bab2",
+      "message": "probability 0.06 is below flag 0.3",
+      "question": "faithful",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-harness",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.57
+      },
+      "at": "2026-12-09T13:28:42.565Z",
+      "inputHash": "17a8a469eb8441d592e6a5dc443b9f5295b746431cfedf8d2e2a1b60bd32bab2",
+      "message": "probability 0.57 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-harness",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.27,
+          "right": 0.36,
+          "too_large": 0.37
+        }
+      },
+      "at": "2026-12-09T13:28:42.565Z",
+      "inputHash": "17a8a469eb8441d592e6a5dc443b9f5295b746431cfedf8d2e2a1b60bd32bab2",
+      "message": "too_large has probability 0.37, below minProbability 0.5",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-harness",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.87
+      },
+      "at": "2026-12-09T13:28:42.483Z",
+      "inputHash": "e9c7e2fba4f731bd5adbb8b65dce45829d9c0313bebaebd4b9034bed6eb4dd3d",
+      "message": "probability 0.87 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.19
+      },
+      "at": "2026-12-09T13:28:42.483Z",
+      "inputHash": "e9c7e2fba4f731bd5adbb8b65dce45829d9c0313bebaebd4b9034bed6eb4dd3d",
+      "message": "probability 0.19 is below flag 0.3",
+      "question": "faithful",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.51
+      },
+      "at": "2026-12-09T13:28:42.483Z",
+      "inputHash": "e9c7e2fba4f731bd5adbb8b65dce45829d9c0313bebaebd4b9034bed6eb4dd3d",
+      "message": "probability 0.51 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.44,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.35,
+          "too_large": 0.64
+        }
+      },
+      "at": "2026-12-09T13:28:42.483Z",
+      "inputHash": "e9c7e2fba4f731bd5adbb8b65dce45829d9c0313bebaebd4b9034bed6eb4dd3d",
+      "message": "size is too_large, 0.64; split into spec.viewer.mobile-web.phone-reader-panes, spec.viewer.mobile-web.one-pane.going-where-the-work-is, spec.viewer.mobile-web.one-pane.keeping-the-section, spec.viewer.mobile-web.one-pane.code-view-tabs",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.87
+      },
+      "at": "2026-12-09T13:28:42.474Z",
+      "inputHash": "3275f8bb0bf1484482ff134c4cc87225135e430e14b7ea250c063578b6f24bf7",
+      "message": "probability 0.87 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.fitting-the-screen",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.28
+      },
+      "at": "2026-12-09T13:28:42.474Z",
+      "inputHash": "3275f8bb0bf1484482ff134c4cc87225135e430e14b7ea250c063578b6f24bf7",
+      "message": "probability 0.28 is below flag 0.3",
+      "question": "faithful",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.fitting-the-screen",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.33
+      },
+      "at": "2026-12-09T13:28:42.474Z",
+      "inputHash": "3275f8bb0bf1484482ff134c4cc87225135e430e14b7ea250c063578b6f24bf7",
+      "message": "probability 0.33 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.fitting-the-screen",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.64,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0,
+          "right": 0.24,
+          "too_large": 0.76
+        }
+      },
+      "at": "2026-12-09T13:28:42.474Z",
+      "inputHash": "3275f8bb0bf1484482ff134c4cc87225135e430e14b7ea250c063578b6f24bf7",
+      "message": "size is too_large, 0.76; split into spec.viewer.mobile-web.no-sideways-scroll, spec.viewer.mobile-web.top-bar-and-full-screen, spec.viewer.mobile-web.safe-areas, spec.viewer.mobile-web.phone-fit-checks",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.fitting-the-screen",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.82
+      },
+      "at": "2026-12-09T13:28:42.620Z",
+      "inputHash": "937d4394e505b47129d5091983b0feaa035cc2f5a438f224e240812b1416ad06",
+      "message": "probability 0.82 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.09
+      },
+      "at": "2026-12-09T13:28:42.620Z",
+      "inputHash": "937d4394e505b47129d5091983b0feaa035cc2f5a438f224e240812b1416ad06",
+      "message": "probability 0.09 is below flag 0.3",
+      "question": "faithful",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.6
+      },
+      "at": "2026-12-09T13:28:42.620Z",
+      "inputHash": "937d4394e505b47129d5091983b0feaa035cc2f5a438f224e240812b1416ad06",
+      "message": "probability 0.6 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.62,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0,
+          "right": 0.25,
+          "too_large": 0.75
+        }
+      },
+      "at": "2026-12-09T13:28:42.620Z",
+      "inputHash": "937d4394e505b47129d5091983b0feaa035cc2f5a438f224e240812b1416ad06",
+      "message": "size is too_large, 0.75; split into spec.viewer.mobile-web.tap-targets, spec.viewer.mobile-web.touch.tap-to-reveal, spec.viewer.mobile-web.touch.search-button, spec.viewer.mobile-web.touch.touch-browser-tests",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.85
+      },
+      "at": "2026-12-09T13:28:42.604Z",
+      "inputHash": "04af120c07256321a59742b7d3b414394d7a06198a0f379d52683900cfb7c588",
+      "message": "probability 0.85 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.passage-comments",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.17
+      },
+      "at": "2026-12-09T13:28:42.604Z",
+      "inputHash": "04af120c07256321a59742b7d3b414394d7a06198a0f379d52683900cfb7c588",
+      "message": "probability 0.17 is below flag 0.3",
+      "question": "faithful",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.passage-comments",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.46
+      },
+      "at": "2026-12-09T13:28:42.604Z",
+      "inputHash": "04af120c07256321a59742b7d3b414394d7a06198a0f379d52683900cfb7c588",
+      "message": "probability 0.46 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.passage-comments",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.78,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.03,
+          "right": 0.85,
+          "too_large": 0.12
+        }
+      },
+      "at": "2026-12-09T13:28:42.604Z",
+      "inputHash": "04af120c07256321a59742b7d3b414394d7a06198a0f379d52683900cfb7c588",
+      "message": "size is right, 0.85",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.passage-comments",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.92
+      },
+      "at": "2026-12-09T13:28:42.583Z",
+      "inputHash": "a313d825d935e553b42afe68ab798f9afc740f2cc8267fb620e543873be83d8d",
+      "message": "probability 0.92 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.server-pages",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.17
+      },
+      "at": "2026-12-09T13:28:42.583Z",
+      "inputHash": "a313d825d935e553b42afe68ab798f9afc740f2cc8267fb620e543873be83d8d",
+      "message": "probability 0.17 is below flag 0.3",
+      "question": "faithful",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.server-pages",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.56
+      },
+      "at": "2026-12-09T13:28:42.583Z",
+      "inputHash": "a313d825d935e553b42afe68ab798f9afc740f2cc8267fb620e543873be83d8d",
+      "message": "probability 0.56 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.server-pages",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.76,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.04,
+          "right": 0.84,
+          "too_large": 0.12
+        }
+      },
+      "at": "2026-12-09T13:28:42.583Z",
+      "inputHash": "a313d825d935e553b42afe68ab798f9afc740f2cc8267fb620e543873be83d8d",
+      "message": "size is right, 0.84",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.server-pages",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.61
+      },
+      "at": "2026-12-09T13:28:42.722Z",
+      "inputHash": "83608a00032eb221a08e790ed198c16842b60ee81ca3b7ffad17cd0ae992d0a9",
+      "message": "probability 0.61 is between flag 0.3 and pass 0.7",
+      "question": "buildable",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.65
+      },
+      "at": "2026-12-09T13:28:42.722Z",
+      "inputHash": "83608a00032eb221a08e790ed198c16842b60ee81ca3b7ffad17cd0ae992d0a9",
+      "message": "probability 0.65 is between flag 0.3 and pass 0.7",
+      "question": "faithful",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.66
+      },
+      "at": "2026-12-09T13:28:42.722Z",
+      "inputHash": "83608a00032eb221a08e790ed198c16842b60ee81ca3b7ffad17cd0ae992d0a9",
+      "message": "probability 0.66 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.25,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.48,
+          "too_large": 0.51
+        }
+      },
+      "at": "2026-12-09T13:28:42.722Z",
+      "inputHash": "83608a00032eb221a08e790ed198c16842b60ee81ca3b7ffad17cd0ae992d0a9",
+      "message": "size is too_large, 0.51; split into spec.viewer.mobile-web.whole-flow.sign-in-and-comment, spec.viewer.mobile-web.whole-flow.edit-and-diff",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.85
+      },
+      "at": "2026-12-09T13:29:19.364Z",
+      "inputHash": "1e1a066aa105212b36f7411046c051f620e01bf1913aa137a2e637a06a9e6db3",
+      "message": "probability 0.85 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.viewport-and-harness",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.12
+      },
+      "at": "2026-12-09T13:29:19.364Z",
+      "inputHash": "1e1a066aa105212b36f7411046c051f620e01bf1913aa137a2e637a06a9e6db3",
+      "message": "probability 0.12 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.viewport-and-harness",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.32
+      },
+      "at": "2026-12-09T13:29:19.364Z",
+      "inputHash": "1e1a066aa105212b36f7411046c051f620e01bf1913aa137a2e637a06a9e6db3",
+      "message": "probability 0.32 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.viewport-and-harness",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.74,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.11,
+          "right": 0.83,
+          "too_large": 0.06
+        }
+      },
+      "at": "2026-12-09T13:29:19.364Z",
+      "inputHash": "1e1a066aa105212b36f7411046c051f620e01bf1913aa137a2e637a06a9e6db3",
+      "message": "size is right, 0.83",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.viewport-and-harness",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.33
+      },
+      "at": "2026-12-09T13:29:19.209Z",
+      "inputHash": "c8b72ce99b85fc8341824488882ab54bafbd8526f29e89f57f86c1f47e23485c",
+      "message": "probability 0.33 is between flag 0.3 and pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.single-pane",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.32
+      },
+      "at": "2026-12-09T13:29:19.209Z",
+      "inputHash": "c8b72ce99b85fc8341824488882ab54bafbd8526f29e89f57f86c1f47e23485c",
+      "message": "probability 0.32 is between flag 0.3 and pass 0.7",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.single-pane",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.58
+      },
+      "at": "2026-12-09T13:29:19.209Z",
+      "inputHash": "c8b72ce99b85fc8341824488882ab54bafbd8526f29e89f57f86c1f47e23485c",
+      "message": "probability 0.58 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.single-pane",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.79,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.05,
+          "right": 0.86,
+          "too_large": 0.09
+        }
+      },
+      "at": "2026-12-09T13:29:19.209Z",
+      "inputHash": "c8b72ce99b85fc8341824488882ab54bafbd8526f29e89f57f86c1f47e23485c",
+      "message": "size is right, 0.86",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.single-pane",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.3
+      },
+      "at": "2026-12-09T13:29:19.212Z",
+      "inputHash": "9a9d7f1e1ed9d043bfcc9301efb3dcf94c11a489d87f34cceb5ad4b10f165c8f",
+      "message": "probability 0.3 is between flag 0.3 and pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.screen-fit",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.25
+      },
+      "at": "2026-12-09T13:29:19.212Z",
+      "inputHash": "9a9d7f1e1ed9d043bfcc9301efb3dcf94c11a489d87f34cceb5ad4b10f165c8f",
+      "message": "probability 0.25 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.screen-fit",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.56
+      },
+      "at": "2026-12-09T13:29:19.212Z",
+      "inputHash": "9a9d7f1e1ed9d043bfcc9301efb3dcf94c11a489d87f34cceb5ad4b10f165c8f",
+      "message": "probability 0.56 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.screen-fit",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.56,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.06,
+          "right": 0.71,
+          "too_large": 0.23
+        }
+      },
+      "at": "2026-12-09T13:29:19.212Z",
+      "inputHash": "9a9d7f1e1ed9d043bfcc9301efb3dcf94c11a489d87f34cceb5ad4b10f165c8f",
+      "message": "size is right, 0.71",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.screen-fit",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.25
+      },
+      "at": "2026-12-09T13:29:19.201Z",
+      "inputHash": "53c39e81110c21077e74d01dfd8dcd25d464d20d7c4558b6f7108c3e085593b4",
+      "message": "probability 0.25 is below flag 0.3",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.touch",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.15
+      },
+      "at": "2026-12-09T13:29:19.201Z",
+      "inputHash": "53c39e81110c21077e74d01dfd8dcd25d464d20d7c4558b6f7108c3e085593b4",
+      "message": "probability 0.15 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.touch",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.38
+      },
+      "at": "2026-12-09T13:29:19.201Z",
+      "inputHash": "53c39e81110c21077e74d01dfd8dcd25d464d20d7c4558b6f7108c3e085593b4",
+      "message": "probability 0.38 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.touch",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.5,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.03,
+          "right": 0.27,
+          "too_large": 0.7
+        }
+      },
+      "at": "2026-12-09T13:29:19.201Z",
+      "inputHash": "53c39e81110c21077e74d01dfd8dcd25d464d20d7c4558b6f7108c3e085593b4",
+      "message": "size is too_large, 0.7; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.touch",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.28
+      },
+      "at": "2026-12-09T13:29:19.386Z",
+      "inputHash": "452556c1811d9fb4ce5d2b8c47536e4e6d6723512daac2c098f12aa6c2e114ee",
+      "message": "probability 0.28 is below flag 0.3",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.passage-comments",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.08
+      },
+      "at": "2026-12-09T13:29:19.386Z",
+      "inputHash": "452556c1811d9fb4ce5d2b8c47536e4e6d6723512daac2c098f12aa6c2e114ee",
+      "message": "probability 0.08 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.passage-comments",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.81
+      },
+      "at": "2026-12-09T13:29:19.386Z",
+      "inputHash": "452556c1811d9fb4ce5d2b8c47536e4e6d6723512daac2c098f12aa6c2e114ee",
+      "message": "probability 0.81 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.passage-comments",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.6,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.22,
+          "right": 0.73,
+          "too_large": 0.05
+        }
+      },
+      "at": "2026-12-09T13:29:19.386Z",
+      "inputHash": "452556c1811d9fb4ce5d2b8c47536e4e6d6723512daac2c098f12aa6c2e114ee",
+      "message": "size is right, 0.73",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.passage-comments",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.18
+      },
+      "at": "2026-12-09T13:29:19.346Z",
+      "inputHash": "e770aa00b83a3628b7986e7476a15371dc05bc4e121967238a40da1c9a727f54",
+      "message": "probability 0.18 is below flag 0.3",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.server-pages",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.51
+      },
+      "at": "2026-12-09T13:29:19.346Z",
+      "inputHash": "e770aa00b83a3628b7986e7476a15371dc05bc4e121967238a40da1c9a727f54",
+      "message": "probability 0.51 is between flag 0.3 and pass 0.7",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.server-pages",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.8
+      },
+      "at": "2026-12-09T13:29:19.346Z",
+      "inputHash": "e770aa00b83a3628b7986e7476a15371dc05bc4e121967238a40da1c9a727f54",
+      "message": "probability 0.8 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.server-pages",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.31,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.44,
+          "too_large": 0.55
+        }
+      },
+      "at": "2026-12-09T13:29:19.346Z",
+      "inputHash": "e770aa00b83a3628b7986e7476a15371dc05bc4e121967238a40da1c9a727f54",
+      "message": "size is too_large, 0.55; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.server-pages",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.73
+      },
+      "at": "2026-12-09T13:29:19.353Z",
+      "inputHash": "3c6d4f29220cb96ec4514d732ebdcaaf21699796cdc5938ea5ac8f592a6ad5c2",
+      "message": "probability 0.73 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-reader-panes",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.05
+      },
+      "at": "2026-12-09T13:29:19.353Z",
+      "inputHash": "3c6d4f29220cb96ec4514d732ebdcaaf21699796cdc5938ea5ac8f592a6ad5c2",
+      "message": "probability 0.05 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-reader-panes",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.53
+      },
+      "at": "2026-12-09T13:29:19.353Z",
+      "inputHash": "3c6d4f29220cb96ec4514d732ebdcaaf21699796cdc5938ea5ac8f592a6ad5c2",
+      "message": "probability 0.53 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-reader-panes",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.47,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.65,
+          "too_large": 0.34
+        }
+      },
+      "at": "2026-12-09T13:29:19.353Z",
+      "inputHash": "3c6d4f29220cb96ec4514d732ebdcaaf21699796cdc5938ea5ac8f592a6ad5c2",
+      "message": "size is right, 0.65",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-reader-panes",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.72
+      },
+      "at": "2026-12-09T13:29:19.575Z",
+      "inputHash": "83196bb6a8f887c42d7a53f81d631d1e8529da31eaa3199cf8331f4fe924ccc6",
+      "message": "probability 0.72 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.going-where-the-work-is",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.07
+      },
+      "at": "2026-12-09T13:29:19.575Z",
+      "inputHash": "83196bb6a8f887c42d7a53f81d631d1e8529da31eaa3199cf8331f4fe924ccc6",
+      "message": "probability 0.07 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.going-where-the-work-is",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.63
+      },
+      "at": "2026-12-09T13:29:19.575Z",
+      "inputHash": "83196bb6a8f887c42d7a53f81d631d1e8529da31eaa3199cf8331f4fe924ccc6",
+      "message": "probability 0.63 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.going-where-the-work-is",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.58,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.16,
+          "right": 0.72,
+          "too_large": 0.12
+        }
+      },
+      "at": "2026-12-09T13:29:19.575Z",
+      "inputHash": "83196bb6a8f887c42d7a53f81d631d1e8529da31eaa3199cf8331f4fe924ccc6",
+      "message": "size is right, 0.72",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.going-where-the-work-is",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.73
+      },
+      "at": "2026-12-09T13:29:19.576Z",
+      "inputHash": "f57b27e0cd4ab7fa4b4b8bb756de53dea40afb90ffde68c22f46b55c986e19ed",
+      "message": "probability 0.73 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.keeping-the-section",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.11
+      },
+      "at": "2026-12-09T13:29:19.576Z",
+      "inputHash": "f57b27e0cd4ab7fa4b4b8bb756de53dea40afb90ffde68c22f46b55c986e19ed",
+      "message": "probability 0.11 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.keeping-the-section",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.64
+      },
+      "at": "2026-12-09T13:29:19.576Z",
+      "inputHash": "f57b27e0cd4ab7fa4b4b8bb756de53dea40afb90ffde68c22f46b55c986e19ed",
+      "message": "probability 0.64 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.keeping-the-section",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.67,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.03,
+          "right": 0.78,
+          "too_large": 0.19
+        }
+      },
+      "at": "2026-12-09T13:29:19.576Z",
+      "inputHash": "f57b27e0cd4ab7fa4b4b8bb756de53dea40afb90ffde68c22f46b55c986e19ed",
+      "message": "size is right, 0.78",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.keeping-the-section",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.86
+      },
+      "at": "2026-12-09T13:29:19.606Z",
+      "inputHash": "20d9e95cab081ca0f8047256f868a0dd0f84f02cd36fb8fd301f896e9a30f673",
+      "message": "probability 0.86 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.code-view-tabs",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.22
+      },
+      "at": "2026-12-09T13:29:19.606Z",
+      "inputHash": "20d9e95cab081ca0f8047256f868a0dd0f84f02cd36fb8fd301f896e9a30f673",
+      "message": "probability 0.22 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.code-view-tabs",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.56
+      },
+      "at": "2026-12-09T13:29:19.606Z",
+      "inputHash": "20d9e95cab081ca0f8047256f868a0dd0f84f02cd36fb8fd301f896e9a30f673",
+      "message": "probability 0.56 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.code-view-tabs",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.85,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.07,
+          "right": 0.9,
+          "too_large": 0.03
+        }
+      },
+      "at": "2026-12-09T13:29:19.606Z",
+      "inputHash": "20d9e95cab081ca0f8047256f868a0dd0f84f02cd36fb8fd301f896e9a30f673",
+      "message": "size is right, 0.9",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.one-pane.code-view-tabs",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.84
+      },
+      "at": "2026-12-09T13:29:19.590Z",
+      "inputHash": "04016799607ec3e7b3da06c5c42a14951fbd29afcbbcbd21e77da25c364b4fea",
+      "message": "probability 0.84 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.no-sideways-scroll",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.09
+      },
+      "at": "2026-12-09T13:29:19.590Z",
+      "inputHash": "04016799607ec3e7b3da06c5c42a14951fbd29afcbbcbd21e77da25c364b4fea",
+      "message": "probability 0.09 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.no-sideways-scroll",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.69
+      },
+      "at": "2026-12-09T13:29:19.590Z",
+      "inputHash": "04016799607ec3e7b3da06c5c42a14951fbd29afcbbcbd21e77da25c364b4fea",
+      "message": "probability 0.69 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.no-sideways-scroll",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.56,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.17,
+          "right": 0.71,
+          "too_large": 0.12
+        }
+      },
+      "at": "2026-12-09T13:29:19.590Z",
+      "inputHash": "04016799607ec3e7b3da06c5c42a14951fbd29afcbbcbd21e77da25c364b4fea",
+      "message": "size is right, 0.71",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.no-sideways-scroll",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.6
+      },
+      "at": "2026-12-09T13:29:19.736Z",
+      "inputHash": "af1b4090bfd92830bd619c59806747c94cf12f7f902b28b0b6429235c9992c9b",
+      "message": "probability 0.6 is between flag 0.3 and pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.top-bar-and-full-screen",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.14
+      },
+      "at": "2026-12-09T13:29:19.736Z",
+      "inputHash": "af1b4090bfd92830bd619c59806747c94cf12f7f902b28b0b6429235c9992c9b",
+      "message": "probability 0.14 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.top-bar-and-full-screen",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.37
+      },
+      "at": "2026-12-09T13:29:19.736Z",
+      "inputHash": "af1b4090bfd92830bd619c59806747c94cf12f7f902b28b0b6429235c9992c9b",
+      "message": "probability 0.37 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.top-bar-and-full-screen",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.53,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.02,
+          "right": 0.27,
+          "too_large": 0.71
+        }
+      },
+      "at": "2026-12-09T13:29:19.736Z",
+      "inputHash": "af1b4090bfd92830bd619c59806747c94cf12f7f902b28b0b6429235c9992c9b",
+      "message": "size is too_large, 0.71; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.top-bar-and-full-screen",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.81
+      },
+      "at": "2026-12-09T13:29:19.764Z",
+      "inputHash": "15ee3b8e7af0e815bec788171ba736152e4e4b32aa063de6e0272b3e1a81eb4c",
+      "message": "probability 0.81 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.safe-areas",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.08
+      },
+      "at": "2026-12-09T13:29:19.764Z",
+      "inputHash": "15ee3b8e7af0e815bec788171ba736152e4e4b32aa063de6e0272b3e1a81eb4c",
+      "message": "probability 0.08 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.safe-areas",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.59
+      },
+      "at": "2026-12-09T13:29:19.764Z",
+      "inputHash": "15ee3b8e7af0e815bec788171ba736152e4e4b32aa063de6e0272b3e1a81eb4c",
+      "message": "probability 0.59 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.safe-areas",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.73,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.08,
+          "right": 0.82,
+          "too_large": 0.1
+        }
+      },
+      "at": "2026-12-09T13:29:19.764Z",
+      "inputHash": "15ee3b8e7af0e815bec788171ba736152e4e4b32aa063de6e0272b3e1a81eb4c",
+      "message": "size is right, 0.82",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.safe-areas",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.51
+      },
+      "at": "2026-12-09T13:29:19.754Z",
+      "inputHash": "2f1a224f6b51c6f0a3bf70ab92ff344bdd242011b637f47ee537320dca0635e6",
+      "message": "probability 0.51 is between flag 0.3 and pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-fit-checks",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.08
+      },
+      "at": "2026-12-09T13:29:19.754Z",
+      "inputHash": "2f1a224f6b51c6f0a3bf70ab92ff344bdd242011b637f47ee537320dca0635e6",
+      "message": "probability 0.08 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-fit-checks",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.77
+      },
+      "at": "2026-12-09T13:29:19.754Z",
+      "inputHash": "2f1a224f6b51c6f0a3bf70ab92ff344bdd242011b637f47ee537320dca0635e6",
+      "message": "probability 0.77 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-fit-checks",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.6,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.11,
+          "right": 0.73,
+          "too_large": 0.16
+        }
+      },
+      "at": "2026-12-09T13:29:19.754Z",
+      "inputHash": "2f1a224f6b51c6f0a3bf70ab92ff344bdd242011b637f47ee537320dca0635e6",
+      "message": "size is right, 0.73",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.phone-fit-checks",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.76
+      },
+      "at": "2026-12-09T13:29:19.773Z",
+      "inputHash": "e0d7595c864648737b8f2cafe03406092f44e4fc8500a385ceabf61fb0a19e14",
+      "message": "probability 0.76 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.tap-targets",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.13
+      },
+      "at": "2026-12-09T13:29:19.773Z",
+      "inputHash": "e0d7595c864648737b8f2cafe03406092f44e4fc8500a385ceabf61fb0a19e14",
+      "message": "probability 0.13 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.tap-targets",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.63
+      },
+      "at": "2026-12-09T13:29:19.773Z",
+      "inputHash": "e0d7595c864648737b8f2cafe03406092f44e4fc8500a385ceabf61fb0a19e14",
+      "message": "probability 0.63 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.tap-targets",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.79,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.06,
+          "right": 0.86,
+          "too_large": 0.08
+        }
+      },
+      "at": "2026-12-09T13:29:19.773Z",
+      "inputHash": "e0d7595c864648737b8f2cafe03406092f44e4fc8500a385ceabf61fb0a19e14",
+      "message": "size is right, 0.86",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.tap-targets",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.76
+      },
+      "at": "2026-12-09T13:29:19.832Z",
+      "inputHash": "fb47ab5cda1b435d4599cefc042d317deca6834238e90d1685a13b2e318cb6a2",
+      "message": "probability 0.76 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.tap-to-reveal",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.05
+      },
+      "at": "2026-12-09T13:29:19.832Z",
+      "inputHash": "fb47ab5cda1b435d4599cefc042d317deca6834238e90d1685a13b2e318cb6a2",
+      "message": "probability 0.05 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.tap-to-reveal",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.56
+      },
+      "at": "2026-12-09T13:29:19.832Z",
+      "inputHash": "fb47ab5cda1b435d4599cefc042d317deca6834238e90d1685a13b2e318cb6a2",
+      "message": "probability 0.56 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.tap-to-reveal",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.77,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.05,
+          "right": 0.85,
+          "too_large": 0.1
+        }
+      },
+      "at": "2026-12-09T13:29:19.832Z",
+      "inputHash": "fb47ab5cda1b435d4599cefc042d317deca6834238e90d1685a13b2e318cb6a2",
+      "message": "size is right, 0.85",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.tap-to-reveal",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.69
+      },
+      "at": "2026-12-09T13:29:19.957Z",
+      "inputHash": "b0c5adbfd805d2a2c6b0646b87a02bacf8b49ab1389b13b170ead910c5a7cd1e",
+      "message": "probability 0.69 is between flag 0.3 and pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.search-button",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.09
+      },
+      "at": "2026-12-09T13:29:19.957Z",
+      "inputHash": "b0c5adbfd805d2a2c6b0646b87a02bacf8b49ab1389b13b170ead910c5a7cd1e",
+      "message": "probability 0.09 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.search-button",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.83
+      },
+      "at": "2026-12-09T13:29:19.957Z",
+      "inputHash": "b0c5adbfd805d2a2c6b0646b87a02bacf8b49ab1389b13b170ead910c5a7cd1e",
+      "message": "probability 0.83 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.search-button",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.5,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.31,
+          "right": 0.67,
+          "too_large": 0.02
+        }
+      },
+      "at": "2026-12-09T13:29:19.957Z",
+      "inputHash": "b0c5adbfd805d2a2c6b0646b87a02bacf8b49ab1389b13b170ead910c5a7cd1e",
+      "message": "size is right, 0.67",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.search-button",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.64
+      },
+      "at": "2026-12-09T13:29:19.891Z",
+      "inputHash": "3202d36cc6b6e79343842abcc897d6913646d1c748137d5a7b6e23a7efbbc7b2",
+      "message": "probability 0.64 is between flag 0.3 and pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.touch-browser-tests",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.05
+      },
+      "at": "2026-12-09T13:29:19.891Z",
+      "inputHash": "3202d36cc6b6e79343842abcc897d6913646d1c748137d5a7b6e23a7efbbc7b2",
+      "message": "probability 0.05 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.touch-browser-tests",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.72
+      },
+      "at": "2026-12-09T13:29:19.891Z",
+      "inputHash": "3202d36cc6b6e79343842abcc897d6913646d1c748137d5a7b6e23a7efbbc7b2",
+      "message": "probability 0.72 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.touch-browser-tests",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.17,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.42,
+          "right": 0.45,
+          "too_large": 0.13
+        }
+      },
+      "at": "2026-12-09T13:29:19.891Z",
+      "inputHash": "3202d36cc6b6e79343842abcc897d6913646d1c748137d5a7b6e23a7efbbc7b2",
+      "message": "right has probability 0.45, below minProbability 0.5",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.touch.touch-browser-tests",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.74
+      },
+      "at": "2026-12-09T13:29:19.906Z",
+      "inputHash": "e9ed8cf15e6da00557a826fa13a2e660084e878f866ff83dd5d1ce4f521377e3",
+      "message": "probability 0.74 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow.sign-in-and-comment",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.34
+      },
+      "at": "2026-12-09T13:29:19.906Z",
+      "inputHash": "e9ed8cf15e6da00557a826fa13a2e660084e878f866ff83dd5d1ce4f521377e3",
+      "message": "probability 0.34 is between flag 0.3 and pass 0.7",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow.sign-in-and-comment",
+        "kind": "section"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.92
+      },
+      "at": "2026-12-09T13:29:19.906Z",
+      "inputHash": "e9ed8cf15e6da00557a826fa13a2e660084e878f866ff83dd5d1ce4f521377e3",
+      "message": "probability 0.92 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow.sign-in-and-comment",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.58,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.13,
+          "right": 0.72,
+          "too_large": 0.15
+        }
+      },
+      "at": "2026-12-09T13:29:19.906Z",
+      "inputHash": "e9ed8cf15e6da00557a826fa13a2e660084e878f866ff83dd5d1ce4f521377e3",
+      "message": "size is right, 0.72",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow.sign-in-and-comment",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.78
+      },
+      "at": "2026-12-09T13:29:19.944Z",
+      "inputHash": "a090a8e28b4df8bd85ddb8e2eb7a1326eef077acc96eb4abd2d2f1a280377050",
+      "message": "probability 0.78 is at or above pass 0.7",
+      "question": "buildable",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow.edit-and-diff",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.22
+      },
+      "at": "2026-12-09T13:29:19.944Z",
+      "inputHash": "a090a8e28b4df8bd85ddb8e2eb7a1326eef077acc96eb4abd2d2f1a280377050",
+      "message": "probability 0.22 is below flag 0.3",
+      "question": "faithful",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow.edit-and-diff",
+        "kind": "section"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.91
+      },
+      "at": "2026-12-09T13:29:19.944Z",
+      "inputHash": "a090a8e28b4df8bd85ddb8e2eb7a1326eef077acc96eb4abd2d2f1a280377050",
+      "message": "probability 0.91 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow.edit-and-diff",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.4,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.31,
+          "right": 0.6,
+          "too_large": 0.09
+        }
+      },
+      "at": "2026-12-09T13:29:19.944Z",
+      "inputHash": "a090a8e28b4df8bd85ddb8e2eb7a1326eef077acc96eb4abd2d2f1a280377050",
+      "message": "size is right, 0.6",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "spec.viewer.mobile-web.whole-flow.edit-and-diff",
+        "kind": "section"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.63
+      },
+      "at": "2026-12-09T14:10:58.472Z",
+      "inputHash": "5a771c6e2d60b6d1f7278bf78385e8b9004efd91061d1cb9a09ea04c6bc108d5",
+      "message": "probability 0.63 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the top bar on one row with a menu sheet for the rest"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.09
+      },
+      "at": "2026-12-09T14:10:58.472Z",
+      "inputHash": "5a771c6e2d60b6d1f7278bf78385e8b9004efd91061d1cb9a09ea04c6bc108d5",
+      "message": "probability 0.09 is below flag 0.3",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the top bar on one row with a menu sheet for the rest"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.68,
+        "label": "high",
+        "probabilities": {
+          "low": 0.06,
+          "medium": 0.24,
+          "high": 0.67,
+          "xhigh": 0.03,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.472Z",
+      "inputHash": "5a771c6e2d60b6d1f7278bf78385e8b9004efd91061d1cb9a09ea04c6bc108d5",
+      "message": "reasoning high, 0.67",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the top bar on one row with a menu sheet for the rest"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.6,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.25,
+          "too_large": 0.74
+        }
+      },
+      "at": "2026-12-09T14:10:58.472Z",
+      "inputHash": "5a771c6e2d60b6d1f7278bf78385e8b9004efd91061d1cb9a09ea04c6bc108d5",
+      "message": "size is too_large, 0.74; split into 2 drafts: \"Add topbar menu state and the sheet view\", \"Fit the top bar on one row and wire the menu button\"",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the top bar on one row with a menu sheet for the rest"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.66,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.3,
+          "ui": 0.7,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.472Z",
+      "inputHash": "5a771c6e2d60b6d1f7278bf78385e8b9004efd91061d1cb9a09ea04c6bc108d5",
+      "message": "category ui, 0.7",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the top bar on one row with a menu sheet for the rest"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.97,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.01,
+          "sonnet": 0.98,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:58.472Z",
+      "inputHash": "5a771c6e2d60b6d1f7278bf78385e8b9004efd91061d1cb9a09ea04c6bc108d5",
+      "message": "model sonnet, 0.98",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the top bar on one row with a menu sheet for the rest"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.65
+      },
+      "at": "2026-12-09T14:10:58.451Z",
+      "inputHash": "0e26cbf803cb7243df3c8bb17135df22cd6c2d98b04c304eb8e93943fb8b191f",
+      "message": "probability 0.65 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fill the screen with the detail panel, command menu and dialogs on a phone"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.08
+      },
+      "at": "2026-12-09T14:10:58.451Z",
+      "inputHash": "0e26cbf803cb7243df3c8bb17135df22cd6c2d98b04c304eb8e93943fb8b191f",
+      "message": "probability 0.08 is below flag 0.3",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fill the screen with the detail panel, command menu and dialogs on a phone"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.48,
+        "label": "high",
+        "probabilities": {
+          "low": 0.17,
+          "medium": 0.27,
+          "high": 0.54,
+          "xhigh": 0.02,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.451Z",
+      "inputHash": "0e26cbf803cb7243df3c8bb17135df22cd6c2d98b04c304eb8e93943fb8b191f",
+      "message": "reasoning high, 0.54",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fill the screen with the detail panel, command menu and dialogs on a phone"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.25,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.03,
+          "right": 0.44,
+          "too_large": 0.53
+        }
+      },
+      "at": "2026-12-09T14:10:58.451Z",
+      "inputHash": "0e26cbf803cb7243df3c8bb17135df22cd6c2d98b04c304eb8e93943fb8b191f",
+      "message": "size is too_large, 0.53; split into 2 drafts: \"Fill the screen with the detail panel and command menu on a phone\", \"Fill the screen with the sharing, comment, history and workspace dialogs on a phone\"",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fill the screen with the detail panel, command menu and dialogs on a phone"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.83,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.15,
+          "ui": 0.85,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.451Z",
+      "inputHash": "0e26cbf803cb7243df3c8bb17135df22cd6c2d98b04c304eb8e93943fb8b191f",
+      "message": "category ui, 0.85",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fill the screen with the detail panel, command menu and dialogs on a phone"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.96,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.02,
+          "sonnet": 0.97,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:58.451Z",
+      "inputHash": "0e26cbf803cb7243df3c8bb17135df22cd6c2d98b04c304eb8e93943fb8b191f",
+      "message": "model sonnet, 0.97",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fill the screen with the detail panel, command menu and dialogs on a phone"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.33
+      },
+      "at": "2026-12-09T14:10:58.607Z",
+      "inputHash": "4ce3bb9e490a64b3ac3f8c73df195da2b9ffccd8131c26f6f9375b9db3d2fe20",
+      "message": "probability 0.33 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Reveal IDs and Copy link on a tap where there is no hover"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.76
+      },
+      "at": "2026-12-09T14:10:58.607Z",
+      "inputHash": "4ce3bb9e490a64b3ac3f8c73df195da2b9ffccd8131c26f6f9375b9db3d2fe20",
+      "message": "probability 0.76 is at or above pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Reveal IDs and Copy link on a tap where there is no hover"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.68,
+        "label": "high",
+        "probabilities": {
+          "low": 0.07,
+          "medium": 0.23,
+          "high": 0.69,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.607Z",
+      "inputHash": "4ce3bb9e490a64b3ac3f8c73df195da2b9ffccd8131c26f6f9375b9db3d2fe20",
+      "message": "reasoning high, 0.69",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Reveal IDs and Copy link on a tap where there is no hover"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.56,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.27,
+          "too_large": 0.72
+        }
+      },
+      "at": "2026-12-09T14:10:58.607Z",
+      "inputHash": "4ce3bb9e490a64b3ac3f8c73df195da2b9ffccd8131c26f6f9375b9db3d2fe20",
+      "message": "size is too_large, 0.72; split into 3 drafts: \"Track tapped revealable state when hover is unavailable\", \"Draw stack labels and open chip details on tap\", \"Reveal IDs and Copy link on tap in the PRD pane\"",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Reveal IDs and Copy link on a tap where there is no hover"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.63,
+        "label": "feature",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.68,
+          "ui": 0.32,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.607Z",
+      "inputHash": "4ce3bb9e490a64b3ac3f8c73df195da2b9ffccd8131c26f6f9375b9db3d2fe20",
+      "message": "category feature, 0.68",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Reveal IDs and Copy link on a tap where there is no hover"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.94,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.03,
+          "sonnet": 0.96,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:58.607Z",
+      "inputHash": "4ce3bb9e490a64b3ac3f8c73df195da2b9ffccd8131c26f6f9375b9db3d2fe20",
+      "message": "model sonnet, 0.96",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Reveal IDs and Copy link on a tap where there is no hover"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.62
+      },
+      "at": "2026-12-09T14:10:58.826Z",
+      "inputHash": "99d231f5c2e180cf7a50e971ab5fd3859fd1e728d6ee073cc24408fa460965cd",
+      "message": "probability 0.62 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Give the server's pages one phone head and the reader's stylesheet"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.09
+      },
+      "at": "2026-12-09T14:10:58.826Z",
+      "inputHash": "99d231f5c2e180cf7a50e971ab5fd3859fd1e728d6ee073cc24408fa460965cd",
+      "message": "probability 0.09 is below flag 0.3",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Give the server's pages one phone head and the reader's stylesheet"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.42,
+        "label": "high",
+        "probabilities": {
+          "low": 0.13,
+          "medium": 0.42,
+          "high": 0.43,
+          "xhigh": 0.02,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.826Z",
+      "inputHash": "99d231f5c2e180cf7a50e971ab5fd3859fd1e728d6ee073cc24408fa460965cd",
+      "message": "high has probability 0.43, below minProbability 0.5",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Give the server's pages one phone head and the reader's stylesheet"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.37,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.4,
+          "too_large": 0.59
+        }
+      },
+      "at": "2026-12-09T14:10:58.826Z",
+      "inputHash": "99d231f5c2e180cf7a50e971ab5fd3859fd1e728d6ee073cc24408fa460965cd",
+      "message": "size is too_large, 0.59; split into 2 drafts: \"Add the phone head and server stylesheet\", \"Use the phone head on the server's pages\"",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Give the server's pages one phone head and the reader's stylesheet"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.71,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.24,
+          "ui": 0.75,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0.01,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.826Z",
+      "inputHash": "99d231f5c2e180cf7a50e971ab5fd3859fd1e728d6ee073cc24408fa460965cd",
+      "message": "category ui, 0.75",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Give the server's pages one phone head and the reader's stylesheet"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.98,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.01,
+          "sonnet": 0.99,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.826Z",
+      "inputHash": "99d231f5c2e180cf7a50e971ab5fd3859fd1e728d6ee073cc24408fa460965cd",
+      "message": "model sonnet, 0.99",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Give the server's pages one phone head and the reader's stylesheet"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.79
+      },
+      "at": "2026-12-09T14:10:58.827Z",
+      "inputHash": "e345adb44a8df454b4065a99ff41ead5b8865bc1dd1e30825132270cb7165290",
+      "message": "probability 0.79 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the docs to a phone with a Contents button"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.05
+      },
+      "at": "2026-12-09T14:10:58.827Z",
+      "inputHash": "e345adb44a8df454b4065a99ff41ead5b8865bc1dd1e30825132270cb7165290",
+      "message": "probability 0.05 is below flag 0.3",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the docs to a phone with a Contents button"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.51,
+        "label": "medium",
+        "probabilities": {
+          "low": 0.15,
+          "medium": 0.42,
+          "high": 0.42,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.827Z",
+      "inputHash": "e345adb44a8df454b4065a99ff41ead5b8865bc1dd1e30825132270cb7165290",
+      "message": "medium has probability 0.42, below minProbability 0.5",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the docs to a phone with a Contents button"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.43,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.36,
+          "too_large": 0.63
+        }
+      },
+      "at": "2026-12-09T14:10:58.827Z",
+      "inputHash": "e345adb44a8df454b4065a99ff41ead5b8865bc1dd1e30825132270cb7165290",
+      "message": "size is too_large, 0.63; split into 2 drafts: \"Add viewport and colour-scheme tags to every docs page\", \"Fold the docs sidebar into a Contents button on phones\"",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the docs to a phone with a Contents button"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.68,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.27,
+          "ui": 0.72,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0.01,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.827Z",
+      "inputHash": "e345adb44a8df454b4065a99ff41ead5b8865bc1dd1e30825132270cb7165290",
+      "message": "category ui, 0.72",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the docs to a phone with a Contents button"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.97,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.02,
+          "sonnet": 0.98,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.827Z",
+      "inputHash": "e345adb44a8df454b4065a99ff41ead5b8865bc1dd1e30825132270cb7165290",
+      "message": "model sonnet, 0.98",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Fit the docs to a phone with a Contents button"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.89
+      },
+      "at": "2026-12-09T14:10:58.970Z",
+      "inputHash": "7b0dff2d72c43fd65a5ec3817621778c338e1b88e1412f6b1d5bcb8419ff6aed",
+      "message": "probability 0.89 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Check the server's pages at phone width in WebKit and Chromium"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.11
+      },
+      "at": "2026-12-09T14:10:58.970Z",
+      "inputHash": "7b0dff2d72c43fd65a5ec3817621778c338e1b88e1412f6b1d5bcb8419ff6aed",
+      "message": "probability 0.11 is below flag 0.3",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Check the server's pages at phone width in WebKit and Chromium"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.52,
+        "label": "medium",
+        "probabilities": {
+          "low": 0.13,
+          "medium": 0.44,
+          "high": 0.42,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.970Z",
+      "inputHash": "7b0dff2d72c43fd65a5ec3817621778c338e1b88e1412f6b1d5bcb8419ff6aed",
+      "message": "medium has probability 0.44, below minProbability 0.5",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Check the server's pages at phone width in WebKit and Chromium"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "split",
+      "answer": {
+        "confidence": 0.43,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.07,
+          "right": 0.24,
+          "too_large": 0.69
+        }
+      },
+      "at": "2026-12-09T14:10:58.970Z",
+      "inputHash": "7b0dff2d72c43fd65a5ec3817621778c338e1b88e1412f6b1d5bcb8419ff6aed",
+      "message": "size is too_large, 0.69; split into 2 drafts: \"Check Explore and the public PRD page at phone width in WebKit and Chromium\", \"Check the unavailable page, device sign-in page and docs at phone width\"",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Check the server's pages at phone width in WebKit and Chromium"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.52,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.39,
+          "ui": 0.58,
+          "test": 0.03,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.970Z",
+      "inputHash": "7b0dff2d72c43fd65a5ec3817621778c338e1b88e1412f6b1d5bcb8419ff6aed",
+      "message": "category ui differs from the manifest's test, 0.58",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Check the server's pages at phone width in WebKit and Chromium"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.97,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.02,
+          "sonnet": 0.98,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.970Z",
+      "inputHash": "7b0dff2d72c43fd65a5ec3817621778c338e1b88e1412f6b1d5bcb8419ff6aed",
+      "message": "model sonnet, 0.98",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "kind": "draft",
+        "title": "Check the server's pages at phone width in WebKit and Chromium"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.85
+      },
+      "at": "2026-12-09T14:10:58.303Z",
+      "inputHash": "ac4e0e6a031dc5a67279381885affbb087fdf10bb696f13487393bb0aa02745e",
+      "message": "probability 0.85 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t353",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.84
+      },
+      "at": "2026-12-09T14:10:58.303Z",
+      "inputHash": "ac4e0e6a031dc5a67279381885affbb087fdf10bb696f13487393bb0aa02745e",
+      "message": "probability 0.84 is at or above pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t353",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "routed",
+      "answer": {
+        "confidence": 0.74,
+        "label": "medium",
+        "probabilities": {
+          "low": 0.22,
+          "medium": 0.7,
+          "high": 0.07,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.303Z",
+      "inputHash": "ac4e0e6a031dc5a67279381885affbb087fdf10bb696f13487393bb0aa02745e",
+      "message": "reasoning medium, 0.7; routed high to medium",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t353",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.67,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.78,
+          "too_large": 0.21
+        }
+      },
+      "at": "2026-12-09T14:10:58.303Z",
+      "inputHash": "ac4e0e6a031dc5a67279381885affbb087fdf10bb696f13487393bb0aa02745e",
+      "message": "size is right, 0.78",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t353",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.94,
+        "label": "test",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.04,
+          "ui": 0.01,
+          "test": 0.95,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.303Z",
+      "inputHash": "ac4e0e6a031dc5a67279381885affbb087fdf10bb696f13487393bb0aa02745e",
+      "message": "category test, 0.95",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t353",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.89,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.07,
+          "sonnet": 0.93,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.303Z",
+      "inputHash": "ac4e0e6a031dc5a67279381885affbb087fdf10bb696f13487393bb0aa02745e",
+      "message": "model sonnet, 0.93",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t353",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.7
+      },
+      "at": "2026-12-09T14:10:58.305Z",
+      "inputHash": "9ff7fd08a53e2bf4111d3e450a652064f01ef8a08ad790acf7f8958104a772c5",
+      "message": "probability 0.7 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t354",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.88
+      },
+      "at": "2026-12-09T14:10:58.305Z",
+      "inputHash": "9ff7fd08a53e2bf4111d3e450a652064f01ef8a08ad790acf7f8958104a772c5",
+      "message": "probability 0.88 is at or above pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t354",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.64,
+        "label": "high",
+        "probabilities": {
+          "low": 0.07,
+          "medium": 0.26,
+          "high": 0.64,
+          "xhigh": 0.03,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.305Z",
+      "inputHash": "9ff7fd08a53e2bf4111d3e450a652064f01ef8a08ad790acf7f8958104a772c5",
+      "message": "reasoning high, 0.64",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t354",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.36,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.57,
+          "too_large": 0.42
+        }
+      },
+      "at": "2026-12-09T14:10:58.305Z",
+      "inputHash": "9ff7fd08a53e2bf4111d3e450a652064f01ef8a08ad790acf7f8958104a772c5",
+      "message": "size is right, 0.57",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t354",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.59,
+        "label": "feature",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.64,
+          "ui": 0.36,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.305Z",
+      "inputHash": "9ff7fd08a53e2bf4111d3e450a652064f01ef8a08ad790acf7f8958104a772c5",
+      "message": "category feature differs from the manifest's ui, 0.64",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t354",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.96,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.02,
+          "sonnet": 0.97,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:58.305Z",
+      "inputHash": "9ff7fd08a53e2bf4111d3e450a652064f01ef8a08ad790acf7f8958104a772c5",
+      "message": "model sonnet, 0.97",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t354",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.38
+      },
+      "at": "2026-12-09T14:10:58.306Z",
+      "inputHash": "631bd18fc6d098888bfcbaf1be6f6764d681ca6f0067d4e4e5aed26208594b0f",
+      "message": "probability 0.38 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t355",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.69
+      },
+      "at": "2026-12-09T14:10:58.306Z",
+      "inputHash": "631bd18fc6d098888bfcbaf1be6f6764d681ca6f0067d4e4e5aed26208594b0f",
+      "message": "probability 0.69 is between flag 0.3 and pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t355",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.75,
+        "label": "high",
+        "probabilities": {
+          "low": 0.03,
+          "medium": 0.22,
+          "high": 0.73,
+          "xhigh": 0.02,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.306Z",
+      "inputHash": "631bd18fc6d098888bfcbaf1be6f6764d681ca6f0067d4e4e5aed26208594b0f",
+      "message": "reasoning high, 0.73",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t355",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.76,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.03,
+          "right": 0.84,
+          "too_large": 0.13
+        }
+      },
+      "at": "2026-12-09T14:10:58.306Z",
+      "inputHash": "631bd18fc6d098888bfcbaf1be6f6764d681ca6f0067d4e4e5aed26208594b0f",
+      "message": "size is right, 0.84",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t355",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.63,
+        "label": "feature",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.68,
+          "ui": 0.32,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.306Z",
+      "inputHash": "631bd18fc6d098888bfcbaf1be6f6764d681ca6f0067d4e4e5aed26208594b0f",
+      "message": "category feature, 0.68",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t355",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.96,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.02,
+          "sonnet": 0.97,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:58.306Z",
+      "inputHash": "631bd18fc6d098888bfcbaf1be6f6764d681ca6f0067d4e4e5aed26208594b0f",
+      "message": "model sonnet, 0.97",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t355",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.11
+      },
+      "at": "2026-12-09T14:10:58.307Z",
+      "inputHash": "6ae5fea211fa7d6a707761b6e199b46eb6d45a43cdceabe72bc9eea316dc37be",
+      "message": "probability 0.11 is below flag 0.3",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t356",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.6
+      },
+      "at": "2026-12-09T14:10:58.307Z",
+      "inputHash": "6ae5fea211fa7d6a707761b6e199b46eb6d45a43cdceabe72bc9eea316dc37be",
+      "message": "probability 0.6 is between flag 0.3 and pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t356",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.21,
+        "label": "high",
+        "probabilities": {
+          "low": 0.32,
+          "medium": 0.3,
+          "high": 0.37,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.307Z",
+      "inputHash": "6ae5fea211fa7d6a707761b6e199b46eb6d45a43cdceabe72bc9eea316dc37be",
+      "message": "high has probability 0.37, below minProbability 0.5; kept the planner's medium",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t356",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.6,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.02,
+          "right": 0.73,
+          "too_large": 0.25
+        }
+      },
+      "at": "2026-12-09T14:10:58.307Z",
+      "inputHash": "6ae5fea211fa7d6a707761b6e199b46eb6d45a43cdceabe72bc9eea316dc37be",
+      "message": "size is right, 0.73",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t356",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.58,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.37,
+          "ui": 0.63,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.307Z",
+      "inputHash": "6ae5fea211fa7d6a707761b6e199b46eb6d45a43cdceabe72bc9eea316dc37be",
+      "message": "category ui, 0.63",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t356",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.64,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.24,
+          "sonnet": 0.76,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.307Z",
+      "inputHash": "6ae5fea211fa7d6a707761b6e199b46eb6d45a43cdceabe72bc9eea316dc37be",
+      "message": "model sonnet, 0.76",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t356",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.3
+      },
+      "at": "2026-12-09T14:10:58.399Z",
+      "inputHash": "5c71a6e081beee58da382dde86a8a10c4b8ccdbbea863d86eceeaf047b866476",
+      "message": "probability 0.3 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t357",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.48
+      },
+      "at": "2026-12-09T14:10:58.399Z",
+      "inputHash": "5c71a6e081beee58da382dde86a8a10c4b8ccdbbea863d86eceeaf047b866476",
+      "message": "probability 0.48 is between flag 0.3 and pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t357",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "routed",
+      "answer": {
+        "confidence": 0.53,
+        "label": "high",
+        "probabilities": {
+          "low": 0.14,
+          "medium": 0.26,
+          "high": 0.58,
+          "xhigh": 0.02,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.399Z",
+      "inputHash": "5c71a6e081beee58da382dde86a8a10c4b8ccdbbea863d86eceeaf047b866476",
+      "message": "reasoning high, 0.58; routed medium to high",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t357",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.32,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.07,
+          "right": 0.55,
+          "too_large": 0.38
+        }
+      },
+      "at": "2026-12-09T14:10:58.399Z",
+      "inputHash": "5c71a6e081beee58da382dde86a8a10c4b8ccdbbea863d86eceeaf047b866476",
+      "message": "size is right, 0.55",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t357",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.76,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.21,
+          "ui": 0.79,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.399Z",
+      "inputHash": "5c71a6e081beee58da382dde86a8a10c4b8ccdbbea863d86eceeaf047b866476",
+      "message": "category ui, 0.79",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t357",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.96,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.02,
+          "sonnet": 0.97,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:58.399Z",
+      "inputHash": "5c71a6e081beee58da382dde86a8a10c4b8ccdbbea863d86eceeaf047b866476",
+      "message": "model sonnet, 0.97",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t357",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.61
+      },
+      "at": "2026-12-09T14:11:16.800Z",
+      "inputHash": "129fa2575b08b8d0aa5d91a87e88b417b48ba496ebd8c7c839829d0901649c0f",
+      "message": "probability 0.61 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t358",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.06
+      },
+      "at": "2026-12-09T14:11:16.800Z",
+      "inputHash": "129fa2575b08b8d0aa5d91a87e88b417b48ba496ebd8c7c839829d0901649c0f",
+      "message": "probability 0.06 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t358",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.48,
+        "label": "high",
+        "probabilities": {
+          "low": 0.17,
+          "medium": 0.27,
+          "high": 0.54,
+          "xhigh": 0.02,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.800Z",
+      "inputHash": "129fa2575b08b8d0aa5d91a87e88b417b48ba496ebd8c7c839829d0901649c0f",
+      "message": "reasoning high, 0.54",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t358",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.32,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.06,
+          "right": 0.55,
+          "too_large": 0.39
+        }
+      },
+      "at": "2026-12-09T14:11:16.800Z",
+      "inputHash": "129fa2575b08b8d0aa5d91a87e88b417b48ba496ebd8c7c839829d0901649c0f",
+      "message": "size is right, 0.55",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t358",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.66,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.3,
+          "ui": 0.7,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.800Z",
+      "inputHash": "129fa2575b08b8d0aa5d91a87e88b417b48ba496ebd8c7c839829d0901649c0f",
+      "message": "category ui differs from the manifest's feature, 0.7",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t358",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.92,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.04,
+          "sonnet": 0.95,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:11:16.800Z",
+      "inputHash": "129fa2575b08b8d0aa5d91a87e88b417b48ba496ebd8c7c839829d0901649c0f",
+      "message": "model sonnet, 0.95",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t358",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.67
+      },
+      "at": "2026-12-09T14:11:16.824Z",
+      "inputHash": "0c14b748fa1e45446e6d5ba293303709fd7f88a900535b4e7c7cc2abcea74f98",
+      "message": "probability 0.67 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t359",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.04
+      },
+      "at": "2026-12-09T14:11:16.824Z",
+      "inputHash": "0c14b748fa1e45446e6d5ba293303709fd7f88a900535b4e7c7cc2abcea74f98",
+      "message": "probability 0.04 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t359",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.51,
+        "label": "high",
+        "probabilities": {
+          "low": 0.13,
+          "medium": 0.31,
+          "high": 0.54,
+          "xhigh": 0.02,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.824Z",
+      "inputHash": "0c14b748fa1e45446e6d5ba293303709fd7f88a900535b4e7c7cc2abcea74f98",
+      "message": "reasoning high, 0.54",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t359",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.48,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.05,
+          "right": 0.65,
+          "too_large": 0.3
+        }
+      },
+      "at": "2026-12-09T14:11:16.824Z",
+      "inputHash": "0c14b748fa1e45446e6d5ba293303709fd7f88a900535b4e7c7cc2abcea74f98",
+      "message": "size is right, 0.65",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t359",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.7,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.26,
+          "ui": 0.74,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.824Z",
+      "inputHash": "0c14b748fa1e45446e6d5ba293303709fd7f88a900535b4e7c7cc2abcea74f98",
+      "message": "category ui, 0.74",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t359",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.92,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.04,
+          "sonnet": 0.95,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:11:16.824Z",
+      "inputHash": "0c14b748fa1e45446e6d5ba293303709fd7f88a900535b4e7c7cc2abcea74f98",
+      "message": "model sonnet, 0.95",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t359",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.69
+      },
+      "at": "2026-12-09T14:11:16.786Z",
+      "inputHash": "185f48321c29d9669044e2870958aa0abb0eae15f9c26aa480c2d43219fe248a",
+      "message": "probability 0.69 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t360",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.05
+      },
+      "at": "2026-12-09T14:11:16.786Z",
+      "inputHash": "185f48321c29d9669044e2870958aa0abb0eae15f9c26aa480c2d43219fe248a",
+      "message": "probability 0.05 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t360",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "routed",
+      "answer": {
+        "confidence": 0.44,
+        "label": "high",
+        "probabilities": {
+          "low": 0.19,
+          "medium": 0.26,
+          "high": 0.52,
+          "xhigh": 0.03,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.786Z",
+      "inputHash": "185f48321c29d9669044e2870958aa0abb0eae15f9c26aa480c2d43219fe248a",
+      "message": "reasoning high, 0.52; routed medium to high",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t360",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.31,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.09,
+          "right": 0.54,
+          "too_large": 0.37
+        }
+      },
+      "at": "2026-12-09T14:11:16.786Z",
+      "inputHash": "185f48321c29d9669044e2870958aa0abb0eae15f9c26aa480c2d43219fe248a",
+      "message": "size is right, 0.54",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t360",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.75,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.22,
+          "ui": 0.78,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.786Z",
+      "inputHash": "185f48321c29d9669044e2870958aa0abb0eae15f9c26aa480c2d43219fe248a",
+      "message": "category ui, 0.78",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t360",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.92,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.04,
+          "sonnet": 0.95,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:11:16.786Z",
+      "inputHash": "185f48321c29d9669044e2870958aa0abb0eae15f9c26aa480c2d43219fe248a",
+      "message": "model sonnet, 0.95",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t360",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.7
+      },
+      "at": "2026-12-09T14:11:16.784Z",
+      "inputHash": "cdbc8775947e7f8c0d9addccf66975cb0dccaee225c14ae990274126eb2ddcb6",
+      "message": "probability 0.7 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t361",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.08
+      },
+      "at": "2026-12-09T14:11:16.784Z",
+      "inputHash": "cdbc8775947e7f8c0d9addccf66975cb0dccaee225c14ae990274126eb2ddcb6",
+      "message": "probability 0.08 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t361",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.24,
+        "label": "high",
+        "probabilities": {
+          "low": 0.32,
+          "medium": 0.26,
+          "high": 0.41,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.784Z",
+      "inputHash": "cdbc8775947e7f8c0d9addccf66975cb0dccaee225c14ae990274126eb2ddcb6",
+      "message": "high has probability 0.41, below minProbability 0.5; kept the planner's medium",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t361",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.19,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.07,
+          "right": 0.4,
+          "too_large": 0.53
+        }
+      },
+      "at": "2026-12-09T14:11:16.784Z",
+      "inputHash": "cdbc8775947e7f8c0d9addccf66975cb0dccaee225c14ae990274126eb2ddcb6",
+      "message": "size is too_large, 0.53; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t361",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.84,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.14,
+          "ui": 0.86,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.784Z",
+      "inputHash": "cdbc8775947e7f8c0d9addccf66975cb0dccaee225c14ae990274126eb2ddcb6",
+      "message": "category ui, 0.86",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t361",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.91,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.05,
+          "sonnet": 0.94,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:11:16.784Z",
+      "inputHash": "cdbc8775947e7f8c0d9addccf66975cb0dccaee225c14ae990274126eb2ddcb6",
+      "message": "model sonnet, 0.94",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t361",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.04
+      },
+      "at": "2026-12-09T14:10:58.516Z",
+      "inputHash": "ac3cc20452c9fd705bc871fd13e4e51cc747640918dbdd3d2a67b1a3a1a452c3",
+      "message": "probability 0.04 is below flag 0.3",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t362",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.58
+      },
+      "at": "2026-12-09T14:10:58.516Z",
+      "inputHash": "ac3cc20452c9fd705bc871fd13e4e51cc747640918dbdd3d2a67b1a3a1a452c3",
+      "message": "probability 0.58 is between flag 0.3 and pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t362",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.25,
+        "label": "high",
+        "probabilities": {
+          "low": 0.29,
+          "medium": 0.31,
+          "high": 0.39,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.516Z",
+      "inputHash": "ac3cc20452c9fd705bc871fd13e4e51cc747640918dbdd3d2a67b1a3a1a452c3",
+      "message": "high has probability 0.39, below minProbability 0.5; kept the planner's medium",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t362",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.43,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.05,
+          "right": 0.62,
+          "too_large": 0.33
+        }
+      },
+      "at": "2026-12-09T14:10:58.516Z",
+      "inputHash": "ac3cc20452c9fd705bc871fd13e4e51cc747640918dbdd3d2a67b1a3a1a452c3",
+      "message": "size is right, 0.62",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t362",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.82,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.16,
+          "ui": 0.84,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.516Z",
+      "inputHash": "ac3cc20452c9fd705bc871fd13e4e51cc747640918dbdd3d2a67b1a3a1a452c3",
+      "message": "category ui, 0.84",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t362",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.76,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.11,
+          "sonnet": 0.84,
+          "opus": 0.05
+        }
+      },
+      "at": "2026-12-09T14:10:58.516Z",
+      "inputHash": "ac3cc20452c9fd705bc871fd13e4e51cc747640918dbdd3d2a67b1a3a1a452c3",
+      "message": "model sonnet, 0.84",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t362",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.5
+      },
+      "at": "2026-12-09T14:10:58.518Z",
+      "inputHash": "097b4d28ed46c171a957e247b538132293be77af188270f40099f88456122ee4",
+      "message": "probability 0.5 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t363",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.69
+      },
+      "at": "2026-12-09T14:10:58.518Z",
+      "inputHash": "097b4d28ed46c171a957e247b538132293be77af188270f40099f88456122ee4",
+      "message": "probability 0.69 is between flag 0.3 and pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t363",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.77,
+        "label": "high",
+        "probabilities": {
+          "low": 0.02,
+          "medium": 0.14,
+          "high": 0.75,
+          "xhigh": 0.09,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.518Z",
+      "inputHash": "097b4d28ed46c171a957e247b538132293be77af188270f40099f88456122ee4",
+      "message": "reasoning high, 0.75",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t363",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.32,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.08,
+          "right": 0.55,
+          "too_large": 0.37
+        }
+      },
+      "at": "2026-12-09T14:10:58.518Z",
+      "inputHash": "097b4d28ed46c171a957e247b538132293be77af188270f40099f88456122ee4",
+      "message": "size is right, 0.55",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t363",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.57,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.28,
+          "ui": 0.62,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0.1,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.518Z",
+      "inputHash": "097b4d28ed46c171a957e247b538132293be77af188270f40099f88456122ee4",
+      "message": "category ui differs from the manifest's feature, 0.62",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t363",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.82,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.01,
+          "sonnet": 0.88,
+          "opus": 0.11
+        }
+      },
+      "at": "2026-12-09T14:10:58.518Z",
+      "inputHash": "097b4d28ed46c171a957e247b538132293be77af188270f40099f88456122ee4",
+      "message": "model sonnet, 0.88",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t363",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.88
+      },
+      "at": "2026-12-09T14:10:58.611Z",
+      "inputHash": "9412342421dbba5dee5f1380932a15951b9d8332696026143c2884311ef74a3a",
+      "message": "probability 0.88 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t364",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.9
+      },
+      "at": "2026-12-09T14:10:58.611Z",
+      "inputHash": "9412342421dbba5dee5f1380932a15951b9d8332696026143c2884311ef74a3a",
+      "message": "probability 0.9 is at or above pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t364",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.22,
+        "label": "low",
+        "probabilities": {
+          "low": 0.44,
+          "medium": 0.2,
+          "high": 0.35,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.611Z",
+      "inputHash": "9412342421dbba5dee5f1380932a15951b9d8332696026143c2884311ef74a3a",
+      "message": "low has probability 0.44, below minProbability 0.5; kept the planner's medium",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t364",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.73,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.03,
+          "right": 0.82,
+          "too_large": 0.15
+        }
+      },
+      "at": "2026-12-09T14:10:58.611Z",
+      "inputHash": "9412342421dbba5dee5f1380932a15951b9d8332696026143c2884311ef74a3a",
+      "message": "size is right, 0.82",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t364",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.87,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.1,
+          "ui": 0.89,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0.01,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.611Z",
+      "inputHash": "9412342421dbba5dee5f1380932a15951b9d8332696026143c2884311ef74a3a",
+      "message": "category ui, 0.89",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t364",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.7,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.19,
+          "sonnet": 0.8,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:58.611Z",
+      "inputHash": "9412342421dbba5dee5f1380932a15951b9d8332696026143c2884311ef74a3a",
+      "message": "model sonnet, 0.8",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t364",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.55
+      },
+      "at": "2026-12-09T14:11:16.910Z",
+      "inputHash": "7eb417df85296af8880e499f277084ee39e9e6687cfee8d5830e4ac7343f7285",
+      "message": "probability 0.55 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t365",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.06
+      },
+      "at": "2026-12-09T14:11:16.910Z",
+      "inputHash": "7eb417df85296af8880e499f277084ee39e9e6687cfee8d5830e4ac7343f7285",
+      "message": "probability 0.06 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t365",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "routed",
+      "answer": {
+        "confidence": 0.54,
+        "label": "high",
+        "probabilities": {
+          "low": 0.14,
+          "medium": 0.26,
+          "high": 0.59,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.910Z",
+      "inputHash": "7eb417df85296af8880e499f277084ee39e9e6687cfee8d5830e4ac7343f7285",
+      "message": "reasoning high, 0.59; routed medium to high",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t365",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.44,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.05,
+          "right": 0.63,
+          "too_large": 0.32
+        }
+      },
+      "at": "2026-12-09T14:11:16.910Z",
+      "inputHash": "7eb417df85296af8880e499f277084ee39e9e6687cfee8d5830e4ac7343f7285",
+      "message": "size is right, 0.63",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t365",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.67,
+        "label": "feature",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.71,
+          "ui": 0.29,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.910Z",
+      "inputHash": "7eb417df85296af8880e499f277084ee39e9e6687cfee8d5830e4ac7343f7285",
+      "message": "category feature, 0.71",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t365",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.86,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.07,
+          "sonnet": 0.91,
+          "opus": 0.02
+        }
+      },
+      "at": "2026-12-09T14:11:16.910Z",
+      "inputHash": "7eb417df85296af8880e499f277084ee39e9e6687cfee8d5830e4ac7343f7285",
+      "message": "model sonnet, 0.91",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t365",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.77
+      },
+      "at": "2026-12-09T14:11:16.879Z",
+      "inputHash": "aadc8ce42f4873bd66ccb82df42603ac1d88dd14a2f3f59c196a587544ff7766",
+      "message": "probability 0.77 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t366",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.06
+      },
+      "at": "2026-12-09T14:11:16.879Z",
+      "inputHash": "aadc8ce42f4873bd66ccb82df42603ac1d88dd14a2f3f59c196a587544ff7766",
+      "message": "probability 0.06 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t366",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "routed",
+      "answer": {
+        "confidence": 0.65,
+        "label": "high",
+        "probabilities": {
+          "low": 0.08,
+          "medium": 0.25,
+          "high": 0.66,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.879Z",
+      "inputHash": "aadc8ce42f4873bd66ccb82df42603ac1d88dd14a2f3f59c196a587544ff7766",
+      "message": "reasoning high, 0.66; routed medium to high",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t366",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.24,
+          "right": 0.34,
+          "too_large": 0.42
+        }
+      },
+      "at": "2026-12-09T14:11:16.879Z",
+      "inputHash": "aadc8ce42f4873bd66ccb82df42603ac1d88dd14a2f3f59c196a587544ff7766",
+      "message": "too_large has probability 0.42, below minProbability 0.5",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t366",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.63,
+        "label": "feature",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.68,
+          "ui": 0.31,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0.01,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.879Z",
+      "inputHash": "aadc8ce42f4873bd66ccb82df42603ac1d88dd14a2f3f59c196a587544ff7766",
+      "message": "category feature differs from the manifest's ui, 0.68",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t366",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.91,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.05,
+          "sonnet": 0.94,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:11:16.879Z",
+      "inputHash": "aadc8ce42f4873bd66ccb82df42603ac1d88dd14a2f3f59c196a587544ff7766",
+      "message": "model sonnet, 0.94",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t366",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.65
+      },
+      "at": "2026-12-09T14:11:16.949Z",
+      "inputHash": "952abf9fb8063632264245757823932777d20cc294e31e83fd5f9ed239b28e5e",
+      "message": "probability 0.65 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t367",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.1
+      },
+      "at": "2026-12-09T14:11:16.949Z",
+      "inputHash": "952abf9fb8063632264245757823932777d20cc294e31e83fd5f9ed239b28e5e",
+      "message": "probability 0.1 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t367",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.64,
+        "label": "high",
+        "probabilities": {
+          "low": 0.08,
+          "medium": 0.26,
+          "high": 0.65,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.949Z",
+      "inputHash": "952abf9fb8063632264245757823932777d20cc294e31e83fd5f9ed239b28e5e",
+      "message": "reasoning high, 0.65",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t367",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.66,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.02,
+          "right": 0.77,
+          "too_large": 0.21
+        }
+      },
+      "at": "2026-12-09T14:11:16.949Z",
+      "inputHash": "952abf9fb8063632264245757823932777d20cc294e31e83fd5f9ed239b28e5e",
+      "message": "size is right, 0.77",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t367",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.75,
+        "label": "feature",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.78,
+          "ui": 0.22,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:16.949Z",
+      "inputHash": "952abf9fb8063632264245757823932777d20cc294e31e83fd5f9ed239b28e5e",
+      "message": "category feature, 0.78",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t367",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.96,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.02,
+          "sonnet": 0.97,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:11:16.949Z",
+      "inputHash": "952abf9fb8063632264245757823932777d20cc294e31e83fd5f9ed239b28e5e",
+      "message": "model sonnet, 0.97",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t367",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.58
+      },
+      "at": "2026-12-09T14:10:58.621Z",
+      "inputHash": "ab85cd85d92428c339e1a49622da9a3ba41988968da822b154fb3edb0bcbee2f",
+      "message": "probability 0.58 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t368",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.66
+      },
+      "at": "2026-12-09T14:10:58.621Z",
+      "inputHash": "ab85cd85d92428c339e1a49622da9a3ba41988968da822b154fb3edb0bcbee2f",
+      "message": "probability 0.66 is between flag 0.3 and pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t368",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.34,
+        "label": "high",
+        "probabilities": {
+          "low": 0.2,
+          "medium": 0.34,
+          "high": 0.41,
+          "xhigh": 0.05,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.621Z",
+      "inputHash": "ab85cd85d92428c339e1a49622da9a3ba41988968da822b154fb3edb0bcbee2f",
+      "message": "high has probability 0.41, below minProbability 0.5; kept the planner's high",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t368",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.61,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.09,
+          "right": 0.74,
+          "too_large": 0.17
+        }
+      },
+      "at": "2026-12-09T14:10:58.621Z",
+      "inputHash": "ab85cd85d92428c339e1a49622da9a3ba41988968da822b154fb3edb0bcbee2f",
+      "message": "size is right, 0.74",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t368",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.52,
+        "label": "feature",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.58,
+          "ui": 0.42,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.621Z",
+      "inputHash": "ab85cd85d92428c339e1a49622da9a3ba41988968da822b154fb3edb0bcbee2f",
+      "message": "category feature, 0.58",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t368",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.5,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.31,
+          "sonnet": 0.67,
+          "opus": 0.02
+        }
+      },
+      "at": "2026-12-09T14:10:58.621Z",
+      "inputHash": "ab85cd85d92428c339e1a49622da9a3ba41988968da822b154fb3edb0bcbee2f",
+      "message": "model sonnet, 0.67",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t368",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.9
+      },
+      "at": "2026-12-09T14:10:58.714Z",
+      "inputHash": "9b4a20bf121e6bb5c91f569b7bc60ece9ad44993f99f3362fe967ab0b433b6af",
+      "message": "probability 0.9 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t369",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.47
+      },
+      "at": "2026-12-09T14:10:58.714Z",
+      "inputHash": "9b4a20bf121e6bb5c91f569b7bc60ece9ad44993f99f3362fe967ab0b433b6af",
+      "message": "probability 0.47 is between flag 0.3 and pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t369",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "routed",
+      "answer": {
+        "confidence": 0.62,
+        "label": "low",
+        "probabilities": {
+          "low": 0.66,
+          "medium": 0.23,
+          "high": 0.1,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.714Z",
+      "inputHash": "9b4a20bf121e6bb5c91f569b7bc60ece9ad44993f99f3362fe967ab0b433b6af",
+      "message": "reasoning low, 0.66; routed high to low",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t369",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.52,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.13,
+          "right": 0.68,
+          "too_large": 0.19
+        }
+      },
+      "at": "2026-12-09T14:10:58.714Z",
+      "inputHash": "9b4a20bf121e6bb5c91f569b7bc60ece9ad44993f99f3362fe967ab0b433b6af",
+      "message": "size is right, 0.68",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t369",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.94,
+        "label": "test",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.02,
+          "ui": 0.03,
+          "test": 0.95,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.714Z",
+      "inputHash": "9b4a20bf121e6bb5c91f569b7bc60ece9ad44993f99f3362fe967ab0b433b6af",
+      "message": "category test, 0.95",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t369",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.7,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.2,
+          "sonnet": 0.8,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.714Z",
+      "inputHash": "9b4a20bf121e6bb5c91f569b7bc60ece9ad44993f99f3362fe967ab0b433b6af",
+      "message": "model sonnet, 0.8",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t369",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.64
+      },
+      "at": "2026-12-09T14:10:58.821Z",
+      "inputHash": "c641fec9c59314b8024747677fb00a56bf4a7602aa7fa7803a21f724889a80b3",
+      "message": "probability 0.64 is between flag 0.3 and pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t370",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.75
+      },
+      "at": "2026-12-09T14:10:58.821Z",
+      "inputHash": "c641fec9c59314b8024747677fb00a56bf4a7602aa7fa7803a21f724889a80b3",
+      "message": "probability 0.75 is at or above pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t370",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.82,
+        "label": "high",
+        "probabilities": {
+          "low": 0.01,
+          "medium": 0.17,
+          "high": 0.79,
+          "xhigh": 0.03,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.821Z",
+      "inputHash": "c641fec9c59314b8024747677fb00a56bf4a7602aa7fa7803a21f724889a80b3",
+      "message": "reasoning high, 0.79",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t370",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.34,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.56,
+          "too_large": 0.43
+        }
+      },
+      "at": "2026-12-09T14:10:58.821Z",
+      "inputHash": "c641fec9c59314b8024747677fb00a56bf4a7602aa7fa7803a21f724889a80b3",
+      "message": "size is right, 0.56",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t370",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.59,
+        "label": "feature",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.64,
+          "ui": 0.36,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.821Z",
+      "inputHash": "c641fec9c59314b8024747677fb00a56bf4a7602aa7fa7803a21f724889a80b3",
+      "message": "category feature, 0.64",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t370",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.97,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.01,
+          "sonnet": 0.98,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:58.821Z",
+      "inputHash": "c641fec9c59314b8024747677fb00a56bf4a7602aa7fa7803a21f724889a80b3",
+      "message": "model sonnet, 0.98",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t370",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.89
+      },
+      "at": "2026-12-09T14:11:17.004Z",
+      "inputHash": "5333d8cb7356ad973bfe76c9fcac24af9d3dfbdd37b9512aa023dfa78c3ab0a9",
+      "message": "probability 0.89 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t371",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.05
+      },
+      "at": "2026-12-09T14:11:17.004Z",
+      "inputHash": "5333d8cb7356ad973bfe76c9fcac24af9d3dfbdd37b9512aa023dfa78c3ab0a9",
+      "message": "probability 0.05 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t371",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.44,
+        "label": "high",
+        "probabilities": {
+          "low": 0.12,
+          "medium": 0.42,
+          "high": 0.45,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.004Z",
+      "inputHash": "5333d8cb7356ad973bfe76c9fcac24af9d3dfbdd37b9512aa023dfa78c3ab0a9",
+      "message": "high has probability 0.45, below minProbability 0.5; kept the planner's medium",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t371",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.37,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.4,
+          "too_large": 0.59
+        }
+      },
+      "at": "2026-12-09T14:11:17.004Z",
+      "inputHash": "5333d8cb7356ad973bfe76c9fcac24af9d3dfbdd37b9512aa023dfa78c3ab0a9",
+      "message": "size is too_large, 0.59; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t371",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.59,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.36,
+          "ui": 0.64,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.004Z",
+      "inputHash": "5333d8cb7356ad973bfe76c9fcac24af9d3dfbdd37b9512aa023dfa78c3ab0a9",
+      "message": "category ui, 0.64",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t371",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.98,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.01,
+          "sonnet": 0.99,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.004Z",
+      "inputHash": "5333d8cb7356ad973bfe76c9fcac24af9d3dfbdd37b9512aa023dfa78c3ab0a9",
+      "message": "model sonnet, 0.99",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t371",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.76
+      },
+      "at": "2026-12-09T14:11:17.156Z",
+      "inputHash": "a53fa41deb26739577b07a192e629421f4acc7e0b8d37d6d2beb0f772e178db7",
+      "message": "probability 0.76 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t372",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.06
+      },
+      "at": "2026-12-09T14:11:17.156Z",
+      "inputHash": "a53fa41deb26739577b07a192e629421f4acc7e0b8d37d6d2beb0f772e178db7",
+      "message": "probability 0.06 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t372",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.54,
+        "label": "medium",
+        "probabilities": {
+          "low": 0.17,
+          "medium": 0.46,
+          "high": 0.36,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.156Z",
+      "inputHash": "a53fa41deb26739577b07a192e629421f4acc7e0b8d37d6d2beb0f772e178db7",
+      "message": "medium has probability 0.46, below minProbability 0.5; kept the planner's high",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t372",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.5,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.31,
+          "too_large": 0.68
+        }
+      },
+      "at": "2026-12-09T14:11:17.156Z",
+      "inputHash": "a53fa41deb26739577b07a192e629421f4acc7e0b8d37d6d2beb0f772e178db7",
+      "message": "size is too_large, 0.68; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t372",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.57,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.37,
+          "ui": 0.62,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0.01,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.156Z",
+      "inputHash": "a53fa41deb26739577b07a192e629421f4acc7e0b8d37d6d2beb0f772e178db7",
+      "message": "category ui, 0.62",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t372",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.98,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.01,
+          "sonnet": 0.99,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.156Z",
+      "inputHash": "a53fa41deb26739577b07a192e629421f4acc7e0b8d37d6d2beb0f772e178db7",
+      "message": "model sonnet, 0.99",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t372",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.71
+      },
+      "at": "2026-12-09T14:11:17.035Z",
+      "inputHash": "a51d48c694d416659de3698edb68681d3d5d930c86dc035e41d0e5d872ce1411",
+      "message": "probability 0.71 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t373",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.05
+      },
+      "at": "2026-12-09T14:11:17.035Z",
+      "inputHash": "a51d48c694d416659de3698edb68681d3d5d930c86dc035e41d0e5d872ce1411",
+      "message": "probability 0.05 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t373",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.46,
+        "label": "medium",
+        "probabilities": {
+          "low": 0.27,
+          "medium": 0.36,
+          "high": 0.36,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.035Z",
+      "inputHash": "a51d48c694d416659de3698edb68681d3d5d930c86dc035e41d0e5d872ce1411",
+      "message": "medium has probability 0.36, below minProbability 0.5; kept the planner's medium",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t373",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.52,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.3,
+          "too_large": 0.69
+        }
+      },
+      "at": "2026-12-09T14:11:17.035Z",
+      "inputHash": "a51d48c694d416659de3698edb68681d3d5d930c86dc035e41d0e5d872ce1411",
+      "message": "size is too_large, 0.69; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t373",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.6,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.29,
+          "ui": 0.65,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0.06,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.035Z",
+      "inputHash": "a51d48c694d416659de3698edb68681d3d5d930c86dc035e41d0e5d872ce1411",
+      "message": "category ui differs from the manifest's feature, 0.65",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t373",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.96,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.03,
+          "sonnet": 0.97,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.035Z",
+      "inputHash": "a51d48c694d416659de3698edb68681d3d5d930c86dc035e41d0e5d872ce1411",
+      "message": "model sonnet, 0.97",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t373",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.82
+      },
+      "at": "2026-12-09T14:11:17.155Z",
+      "inputHash": "b8fb5c56593b834e7e020574e910491a8953ebac089083c919e949f820cce1b4",
+      "message": "probability 0.82 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t374",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.1
+      },
+      "at": "2026-12-09T14:11:17.155Z",
+      "inputHash": "b8fb5c56593b834e7e020574e910491a8953ebac089083c919e949f820cce1b4",
+      "message": "probability 0.1 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t374",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.48,
+        "label": "medium",
+        "probabilities": {
+          "low": 0.31,
+          "medium": 0.39,
+          "high": 0.29,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.155Z",
+      "inputHash": "b8fb5c56593b834e7e020574e910491a8953ebac089083c919e949f820cce1b4",
+      "message": "medium has probability 0.39, below minProbability 0.5; kept the planner's medium",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t374",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.37,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.4,
+          "too_large": 0.59
+        }
+      },
+      "at": "2026-12-09T14:11:17.155Z",
+      "inputHash": "b8fb5c56593b834e7e020574e910491a8953ebac089083c919e949f820cce1b4",
+      "message": "size is too_large, 0.59; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t374",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.67,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.27,
+          "ui": 0.71,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0.02,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.155Z",
+      "inputHash": "b8fb5c56593b834e7e020574e910491a8953ebac089083c919e949f820cce1b4",
+      "message": "category ui, 0.71",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t374",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.97,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.02,
+          "sonnet": 0.98,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.155Z",
+      "inputHash": "b8fb5c56593b834e7e020574e910491a8953ebac089083c919e949f820cce1b4",
+      "message": "model sonnet, 0.98",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t374",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.92
+      },
+      "at": "2026-12-09T14:11:17.444Z",
+      "inputHash": "ca67b2a417a01b9b6b4b7d0c8edffcc5f9dda58f5044ae6af5e9a665bfb6bbc5",
+      "message": "probability 0.92 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t376",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.12
+      },
+      "at": "2026-12-09T14:11:17.444Z",
+      "inputHash": "ca67b2a417a01b9b6b4b7d0c8edffcc5f9dda58f5044ae6af5e9a665bfb6bbc5",
+      "message": "probability 0.12 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t376",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.49,
+        "label": "medium",
+        "probabilities": {
+          "low": 0.19,
+          "medium": 0.41,
+          "high": 0.38,
+          "xhigh": 0.02,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.444Z",
+      "inputHash": "ca67b2a417a01b9b6b4b7d0c8edffcc5f9dda58f5044ae6af5e9a665bfb6bbc5",
+      "message": "medium has probability 0.41, below minProbability 0.5; kept the planner's medium",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t376",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.08,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.13,
+          "right": 0.35,
+          "too_large": 0.52
+        }
+      },
+      "at": "2026-12-09T14:11:17.444Z",
+      "inputHash": "ca67b2a417a01b9b6b4b7d0c8edffcc5f9dda58f5044ae6af5e9a665bfb6bbc5",
+      "message": "size is too_large, 0.52; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t376",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.38,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.36,
+          "ui": 0.46,
+          "test": 0.18,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.444Z",
+      "inputHash": "ca67b2a417a01b9b6b4b7d0c8edffcc5f9dda58f5044ae6af5e9a665bfb6bbc5",
+      "message": "ui has probability 0.46, below minProbability 0.5",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t376",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.96,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.03,
+          "sonnet": 0.97,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.444Z",
+      "inputHash": "ca67b2a417a01b9b6b4b7d0c8edffcc5f9dda58f5044ae6af5e9a665bfb6bbc5",
+      "message": "model sonnet, 0.97",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t376",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.73
+      },
+      "at": "2026-12-09T14:11:17.173Z",
+      "inputHash": "2ce5a3d1c66b7244f00115ba42cb726b18af1fc022744a0351056a037b0f6e68",
+      "message": "probability 0.73 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t377",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.1
+      },
+      "at": "2026-12-09T14:11:17.173Z",
+      "inputHash": "2ce5a3d1c66b7244f00115ba42cb726b18af1fc022744a0351056a037b0f6e68",
+      "message": "probability 0.1 is below flag 0.3",
+      "question": "matches",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t377",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.52,
+        "label": "medium",
+        "probabilities": {
+          "low": 0.19,
+          "medium": 0.44,
+          "high": 0.36,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.173Z",
+      "inputHash": "2ce5a3d1c66b7244f00115ba42cb726b18af1fc022744a0351056a037b0f6e68",
+      "message": "medium has probability 0.44, below minProbability 0.5; kept the planner's medium",
+      "question": "reasoning",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t377",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.37,
+        "label": "too_large",
+        "probabilities": {
+          "too_small": 0.01,
+          "right": 0.4,
+          "too_large": 0.59
+        }
+      },
+      "at": "2026-12-09T14:11:17.173Z",
+      "inputHash": "2ce5a3d1c66b7244f00115ba42cb726b18af1fc022744a0351056a037b0f6e68",
+      "message": "size is too_large, 0.59; not split: round 2 is judge.maxRounds",
+      "question": "size",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t377",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.55,
+        "label": "ui",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.34,
+          "ui": 0.61,
+          "test": 0,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0.05,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.173Z",
+      "inputHash": "2ce5a3d1c66b7244f00115ba42cb726b18af1fc022744a0351056a037b0f6e68",
+      "message": "category ui differs from the manifest's test, 0.61",
+      "question": "category",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t377",
+        "kind": "task"
+      },
+      "verdict": "flag"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.97,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.02,
+          "sonnet": 0.98,
+          "opus": 0
+        }
+      },
+      "at": "2026-12-09T14:11:17.173Z",
+      "inputHash": "2ce5a3d1c66b7244f00115ba42cb726b18af1fc022744a0351056a037b0f6e68",
+      "message": "model sonnet, 0.98",
+      "question": "model",
+      "round": 2,
+      "side": [],
+      "target": {
+        "id": "t377",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.91
+      },
+      "at": "2026-12-09T14:10:58.925Z",
+      "inputHash": "f2f82ebd61250df4560b15a116ac5984e2282e6a4fcc7fa5169768035bda5d43",
+      "message": "probability 0.91 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t375",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.79
+      },
+      "at": "2026-12-09T14:10:58.925Z",
+      "inputHash": "f2f82ebd61250df4560b15a116ac5984e2282e6a4fcc7fa5169768035bda5d43",
+      "message": "probability 0.79 is at or above pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t375",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "routed",
+      "answer": {
+        "confidence": 0.46,
+        "label": "low",
+        "probabilities": {
+          "low": 0.58,
+          "medium": 0.2,
+          "high": 0.21,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.925Z",
+      "inputHash": "f2f82ebd61250df4560b15a116ac5984e2282e6a4fcc7fa5169768035bda5d43",
+      "message": "reasoning low, 0.58; routed high to low",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t375",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.67,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.05,
+          "right": 0.78,
+          "too_large": 0.17
+        }
+      },
+      "at": "2026-12-09T14:10:58.925Z",
+      "inputHash": "f2f82ebd61250df4560b15a116ac5984e2282e6a4fcc7fa5169768035bda5d43",
+      "message": "size is right, 0.78",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t375",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.91,
+        "label": "test",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.01,
+          "ui": 0.07,
+          "test": 0.92,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:58.925Z",
+      "inputHash": "f2f82ebd61250df4560b15a116ac5984e2282e6a4fcc7fa5169768035bda5d43",
+      "message": "category test, 0.92",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t375",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.79,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.13,
+          "sonnet": 0.86,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:58.925Z",
+      "inputHash": "f2f82ebd61250df4560b15a116ac5984e2282e6a4fcc7fa5169768035bda5d43",
+      "message": "model sonnet, 0.86",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t375",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.89
+      },
+      "at": "2026-12-09T14:10:59.030Z",
+      "inputHash": "092ffc1cd469d8a57e82b078e742acd7175e7d938ff4bb1b13690a442f7bb6ee",
+      "message": "probability 0.89 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t378",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.68
+      },
+      "at": "2026-12-09T14:10:59.030Z",
+      "inputHash": "092ffc1cd469d8a57e82b078e742acd7175e7d938ff4bb1b13690a442f7bb6ee",
+      "message": "probability 0.68 is between flag 0.3 and pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t378",
+        "kind": "task"
+      },
+      "verdict": "unsure"
+    },
+    {
+      "action": "routed",
+      "answer": {
+        "confidence": 0.59,
+        "label": "low",
+        "probabilities": {
+          "low": 0.62,
+          "medium": 0.28,
+          "high": 0.09,
+          "xhigh": 0.01,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:59.030Z",
+      "inputHash": "092ffc1cd469d8a57e82b078e742acd7175e7d938ff4bb1b13690a442f7bb6ee",
+      "message": "reasoning low, 0.62; routed high to low",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t378",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.5,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.07,
+          "right": 0.67,
+          "too_large": 0.26
+        }
+      },
+      "at": "2026-12-09T14:10:59.030Z",
+      "inputHash": "092ffc1cd469d8a57e82b078e742acd7175e7d938ff4bb1b13690a442f7bb6ee",
+      "message": "size is right, 0.67",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t378",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.98,
+        "label": "test",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.01,
+          "ui": 0.01,
+          "test": 0.98,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:59.030Z",
+      "inputHash": "092ffc1cd469d8a57e82b078e742acd7175e7d938ff4bb1b13690a442f7bb6ee",
+      "message": "category test, 0.98",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t378",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.91,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.05,
+          "sonnet": 0.94,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:59.030Z",
+      "inputHash": "092ffc1cd469d8a57e82b078e742acd7175e7d938ff4bb1b13690a442f7bb6ee",
+      "message": "model sonnet, 0.94",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t378",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.93
+      },
+      "at": "2026-12-09T14:10:59.051Z",
+      "inputHash": "0fdbb2a4958d2af029a8a91c83e133afc2a4bef692d9fd1372dde37050e57887",
+      "message": "probability 0.93 is at or above pass 0.7",
+      "question": "inScope",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t379",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "probability": 0.87
+      },
+      "at": "2026-12-09T14:10:59.051Z",
+      "inputHash": "0fdbb2a4958d2af029a8a91c83e133afc2a4bef692d9fd1372dde37050e57887",
+      "message": "probability 0.87 is at or above pass 0.7",
+      "question": "matches",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t379",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "routed",
+      "answer": {
+        "confidence": 0.91,
+        "label": "low",
+        "probabilities": {
+          "low": 0.9,
+          "medium": 0.09,
+          "high": 0.01,
+          "xhigh": 0,
+          "max": 0
+        }
+      },
+      "at": "2026-12-09T14:10:59.051Z",
+      "inputHash": "0fdbb2a4958d2af029a8a91c83e133afc2a4bef692d9fd1372dde37050e57887",
+      "message": "reasoning low, 0.9; routed medium to low",
+      "question": "reasoning",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t379",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.8,
+        "label": "right",
+        "probabilities": {
+          "too_small": 0.09,
+          "right": 0.87,
+          "too_large": 0.04
+        }
+      },
+      "at": "2026-12-09T14:10:59.051Z",
+      "inputHash": "0fdbb2a4958d2af029a8a91c83e133afc2a4bef692d9fd1372dde37050e57887",
+      "message": "size is right, 0.87",
+      "question": "size",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t379",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.98,
+        "label": "test",
+        "probabilities": {
+          "mechanical": 0,
+          "feature": 0.01,
+          "ui": 0.01,
+          "test": 0.98,
+          "schema": 0,
+          "refactor": 0,
+          "bugfix": 0,
+          "docs": 0
+        }
+      },
+      "at": "2026-12-09T14:10:59.051Z",
+      "inputHash": "0fdbb2a4958d2af029a8a91c83e133afc2a4bef692d9fd1372dde37050e57887",
+      "message": "category test, 0.98",
+      "question": "category",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t379",
+        "kind": "task"
+      },
+      "verdict": "pass"
+    },
+    {
+      "action": "none",
+      "answer": {
+        "confidence": 0.6,
+        "label": "sonnet",
+        "probabilities": {
+          "haiku": 0.26,
+          "sonnet": 0.73,
+          "opus": 0.01
+        }
+      },
+      "at": "2026-12-09T14:10:59.051Z",
+      "inputHash": "0fdbb2a4958d2af029a8a91c83e133afc2a4bef692d9fd1372dde37050e57887",
+      "message": "model sonnet, 0.73",
+      "question": "model",
+      "round": 1,
+      "side": [],
+      "target": {
+        "id": "t379",
+        "kind": "task"
+      },
+      "verdict": "pass"
     }
   ],
   "model": "jev-1.14.0",
