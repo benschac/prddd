@@ -1,6 +1,6 @@
 import type { AccountAllowance, SectionId, SessionUsage, Trace, TraceTask } from "@prddd/contract";
 import type { Html } from "@effect/ui/html";
-import { Array, DateTime, Option, String } from "effect";
+import { Array, Option, String } from "effect";
 
 import {
   UNAVAILABLE,
@@ -9,9 +9,11 @@ import {
   cardCostOf,
   cardCostTextOf,
   compactOf,
+  countText,
   moneyText,
   coverageTextOf,
   percentText,
+  resetText,
   sessionCostTextOf,
   shareTextOf,
   summaryOf,
@@ -48,11 +50,17 @@ export const costButtonView = (h: Html.H<Message>, task: TraceTask) =>
 const tokensText = (usage: SessionUsage["byModel"][number]): string =>
   Array.join(
     Array.getSomes([
-      Option.some(`${usage.input} input`),
-      Option.some(`${usage.cachedInput} cached`),
-      Option.some(`${usage.output} output`),
-      Option.map(Option.fromNullOr(usage.reasoningTokens), (tokens) => `${tokens} reasoning`),
-      Option.map(Option.fromNullOr(usage.cacheWrite), (tokens) => `${tokens} cache write`),
+      Option.some(`${countText(usage.input)} input`),
+      Option.some(`${countText(usage.cachedInput)} cached`),
+      Option.some(`${countText(usage.output)} output`),
+      Option.map(
+        Option.fromNullOr(usage.reasoningTokens),
+        (tokens) => `${countText(tokens)} reasoning`,
+      ),
+      Option.map(
+        Option.fromNullOr(usage.cacheWrite),
+        (tokens) => `${countText(tokens)} cache write`,
+      ),
     ]),
     ", ",
   );
@@ -92,7 +100,7 @@ const accountView = (h: Html.H<Message>, account: ReadonlyArray<AccountAllowance
           h.ul(
             Array.map(allowances, (allowance) =>
               h.li.children(
-                `${allowance.allowance}: ${percentText(allowance.usedPercent)} used across every device and product, resets ${DateTime.formatIso(allowance.resetsAt)}`,
+                `${allowance.allowance}: ${percentText(allowance.usedPercent)} used across every device and product, resets ${resetText(allowance.resetsAt)}`,
               ),
             ),
           ),
@@ -116,7 +124,7 @@ const breakdownView = (
         h.p
           .attr("data-cost-billed-total", "")
           .children(
-            `Billed ${usdText(billed)}${usage.billed.unknownAttempts > 0 ? ` · ${usage.billed.unknownAttempts} attempts with no cost reported` : ""}`,
+            `Billed ${usdText(billed)}${usage.billed.unknownAttempts > 0 ? ` · ${usage.billed.unknownAttempts} ${usage.billed.unknownAttempts === 1 ? "attempt" : "attempts"} with no cost reported` : ""}`,
           ),
       ),
     ),
@@ -134,7 +142,7 @@ const breakdownView = (
         Option.match(Option.fromNullOr(share.percent), {
           onNone: () => `${share.label}: not attributable. ${share.note}`,
           onSome: (percent) =>
-            `${allowanceTextOf({ label: share.label, percent })}, resets ${DateTime.formatIso(share.resetsAt)}. ${share.note}`,
+            `${allowanceTextOf({ label: share.label, percent })}, resets ${resetText(share.resetsAt)}. ${share.note}`,
         }),
       ),
     ),
@@ -195,7 +203,7 @@ const allowanceUseView = (h: Html.H<Message>, tasks: ReadonlyArray<TraceTask>) =
   Array.map(allowanceOf(tasks), (use) =>
     h.p
       .attr("data-card-allowance", use.allowance)
-      .children(`${allowanceTextOf(use)}, resets ${DateTime.formatIso(use.resetsAt)}`),
+      .children(`${allowanceTextOf(use)}, resets ${resetText(use.resetsAt)}`),
   );
 
 /**

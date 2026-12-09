@@ -217,7 +217,7 @@ it.effect("a card's disclosure lists its sessions and the allowance they took", 
       .expect(inside(card, data("card-cost-line", `${B}:s_cccccc`)))
       .toHaveText(containing("API est. $0.10"))
       .expect(inside(card, data("card-allowance", "codex-pro")))
-      .toHaveText(containing("3% of codex-pro weekly, resets 2026-12-05"));
+      .toHaveText(containing("3% of codex-pro weekly, resets 5 Dec 2026, 00:00 UTC"));
   }),
 );
 
@@ -234,6 +234,19 @@ it.effect("Tab reaches the estimate, and Enter on it opens the breakdown", () =>
       .toExist()
       .expect(sessions)
       .toHaveCount(2);
+  }),
+);
+
+it.effect("the breakdown marks the thousands in its token counts", () =>
+  Effect.gen(function* () {
+    const s = yield* viewerScene(readingOf(priced));
+    s.pipe(pinned)
+      .keydown(rowCost(A), "Enter")
+      .pipe(opens)
+      .expect(data("cost-model", "sonnet"))
+      .toHaveCount(2)
+      .expect(inside(data("cost-session", "s_aaaaaa"), data("cost-model", "sonnet")))
+      .toHaveText(containing("1,000 input, 4,000 cached, 500 output"));
   }),
 );
 

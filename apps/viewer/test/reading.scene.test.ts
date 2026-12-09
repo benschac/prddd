@@ -134,6 +134,28 @@ it.effect("a task in the evidence opens its detail over the reader", () =>
   }),
 );
 
+it.effect("a section with one task says task, not tasks", () =>
+  Effect.gen(function* () {
+    const single = Option.getOrThrow(
+      Array.findFirst(
+        demoTrace.prd.sections,
+        (section) =>
+          section.level === 2 &&
+          String.startsWith("prd.")(section.id) &&
+          ledgerOf(demoTrace, prd(section.id)).tasks === 1,
+      ),
+    );
+    const { landed } = ledgerOf(demoTrace, prd(single.id));
+    const s = yield* viewerScene(opened);
+    s.pipe(readingMountedAt("prd.goal"))
+      .click(entry(single.id))
+      .pipe(scrolledTo(single.id))
+      .click(layoutButton("ledger"))
+      .expect(data("ledger-count"))
+      .toHaveText(`${landed} of 1 task landed`);
+  }),
+);
+
 it.effect("the ledger keeps the section, filters its rows and opens one to its evidence", () =>
   Effect.gen(function* () {
     const all = ledgerOf(demoTrace, prd(LAUNCH));
