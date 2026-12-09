@@ -227,6 +227,9 @@ it.effect("an agent for a person with no name says so, and their name once they 
         { authorization: "Bearer " + agent.token },
       ).pipe(Effect.flatMap(answerOf(Comment)));
     expect((yield* comment("first")).body.author.name).toBe("Writer for Unnamed person");
+    // A name of tabs and a line break is as blank as an empty one.
+    yield* nameOwner("\t\n ");
+    expect((yield* comment("blank")).body.author.name).toBe("Writer for Unnamed person");
     yield* nameOwner("Ada");
     expect((yield* comment("second")).body.author.name).toBe("Writer for Ada");
   }),
