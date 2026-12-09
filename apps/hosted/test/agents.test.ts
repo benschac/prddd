@@ -213,6 +213,24 @@ it.effect("an agent whose person is removed from the workspace no longer authent
   }),
 );
 
+it.effect("an agent's name is at most 80 characters", () =>
+  Effect.gen(function* () {
+    yield* migrate;
+    const owner = yield* signIn(address("agent-name-owner"));
+    const document = yield* addDocument(owner.workspaceId, owner.userId);
+    const create = (name: string) =>
+      post(
+        "/api/workspaces/" + owner.workspaceId + "/agents",
+        { name, scope: { actions: ["read"], documents: [document] } },
+        owner.cookie,
+      );
+    const longest = yield* create(String.repeat(80)("a"));
+    expect(longest.status).toBe(200);
+    const refused = yield* create(String.repeat(81)("a"));
+    expect(refused.status).toBe(400);
+  }),
+);
+
 it.effect("an agent's scope names at most 100 documents", () =>
   Effect.gen(function* () {
     yield* migrate;

@@ -68,6 +68,12 @@ export const AgentScope = Schema.Struct({
 });
 export type AgentScope = typeof AgentScope.Type;
 
+/** The longest name a person may give a new agent, which shows beside everything the agent writes. */
+export const AGENT_NAME_MAX = 80;
+
+/** The name a person gives a new agent. Agents named before the limit keep their names. */
+export const AgentName = Schema.NonEmptyString.check(Schema.isMaxLength(AGENT_NAME_MAX));
+
 /**
  * An agent, declared once: `agent`, the default, is what the API returns, and `row` is what the
  * store keeps, with the hash of the agent's secret. No variant the API returns has the hash.
