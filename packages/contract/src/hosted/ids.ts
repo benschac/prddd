@@ -90,4 +90,11 @@ export type Principal = typeof Principal.Type;
 
 /** A principal and the name shown for it; an agent shows "<agent name> for <person>". */
 export const Author = Schema.Struct({ name: Schema.String, principal: Principal });
+
+/**
+ * What stands for a person's name while they have none, as someone who signed in with an emailed
+ * link has until they set one. Their address is not shown in its place: every reader of the PRD,
+ * public ones included, would see it.
+ */
+export const UNNAMED_PERSON = "Unnamed person";
 export type Author = typeof Author.Type;

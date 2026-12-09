@@ -3,6 +3,7 @@ import {
   Anchor,
   Comment,
   ThreadView,
+  UNNAMED_PERSON,
   type Author,
   type Me,
   type RevisionKind,
@@ -433,10 +434,7 @@ export const editButtonOf = (comment: string): string => `[data-edit-comment="${
  * emailed link has no name until they set one, and the comment keeps the name it was written with.
  */
 export const authorNameOf = (author: Author): string =>
-  String.isEmpty(String.trim(author.name)) ? UNNAMED_AUTHOR : author.name;
-
-/** What names an author with no name. */
-export const UNNAMED_AUTHOR = "Unnamed person";
+  String.isEmpty(String.trim(author.name)) ? UNNAMED_PERSON : author.name;
 
 export const kindOfAuthor = (author: Author): "agent" | "person" =>
   author.principal.kind === "agent" ? "agent" : "person";
