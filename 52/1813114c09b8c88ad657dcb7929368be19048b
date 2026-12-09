@@ -1,0 +1,22 @@
+.prddd/prd.md
+  s_bdc25ccca53864::t_66e544db1e5f4b 643
+  s_bdc25ccca53864::t_076944e50e4020 644
+apps/viewer/src/demo-trace.json
+  s_bdc25ccca53864::t_ddd7c3976b37f3 369
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "521813114c09b8c88ad657dcb7929368be19048b",
+  "prompts": {},
+  "sessions": {
+    "s_bdc25ccca53864": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39354ea6-db91-442c-87ad-809d91064682",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
