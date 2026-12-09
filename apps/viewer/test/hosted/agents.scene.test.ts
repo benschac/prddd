@@ -195,6 +195,20 @@ it.effect("Done closes the token, and the form can be opened again from nothing"
   ),
 );
 
+it.effect("a name longer than 80 characters creates nothing", () =>
+  inHostedBuild(
+    Effect.gen(function* () {
+      const s = yield* atAgents(ACME_ADMIN, fleetOf([]));
+      s.click(byRole("button", { name: "New agent" }));
+      s.expect(byRole("textbox", { name: "Agent name" })).toHaveAttribute("maxlength", "80");
+      s.type(byRole("textbox", { name: "Agent name" }), String.repeat(81)("a"));
+      s.click(byRole("checkbox", { name: "Roadmap" }));
+      s.click(byRole("button", { name: "Create agent" }));
+      s.expectNone();
+    }),
+  ),
+);
+
 it.effect("a creation the API refuses keeps the form and says why in the API's words", () =>
   inHostedBuild(
     Effect.gen(function* () {

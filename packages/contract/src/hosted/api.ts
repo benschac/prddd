@@ -6,7 +6,7 @@ import { PlanUpload } from "./plan-upload.ts";
 import { TaskId } from "../ids.ts";
 import { Conflict } from "./errors.ts";
 import { GateApproval, PlanRecord, PlanViewRecord } from "./plan.ts";
-import { Agent, AgentScope } from "./access.ts";
+import { Agent, AgentName, AgentScope } from "./access.ts";
 import { AgentId, EventId } from "./ids.ts";
 import {
   AccessReply,
@@ -449,7 +449,7 @@ export class AgentsApi extends HttpApiGroup.make("agents")
   .add(
     HttpApiEndpoint.post("create", "/api/workspaces/:id/agents", {
       params: { id: WorkspaceId },
-      payload: Schema.Struct({ name: Schema.NonEmptyString, scope: AgentScope }),
+      payload: Schema.Struct({ name: AgentName, scope: AgentScope }),
       success: Schema.Struct({ agent: Agent, token: Schema.String }),
       error: [Forbidden, InvalidInput, NotFound, Unauthenticated],
     }),

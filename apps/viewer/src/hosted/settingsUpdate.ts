@@ -1,4 +1,4 @@
-import { Role } from "@prddd/contract/hosted";
+import { AGENT_NAME_MAX, Role } from "@prddd/contract/hosted";
 import { Command, UiStruct } from "@effect/ui";
 import { Array, Effect, Number, Option, Result, Schema, String } from "effect";
 import { FetchHttpClient } from "effect/http";
@@ -944,6 +944,7 @@ export const settingsUpdated = (
           const name = String.trim(form.name);
           return !form.isSaving &&
             String.isNonEmpty(name) &&
+            String.length(name) <= AGENT_NAME_MAX &&
             Array.isReadonlyArrayNonEmpty(form.documents) &&
             Array.isReadonlyArrayNonEmpty(form.actions)
             ? agentsSet(

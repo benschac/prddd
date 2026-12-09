@@ -1,4 +1,4 @@
-import type { Me, MyWorkspace } from "@prddd/contract/hosted";
+import { AGENT_NAME_MAX, type Me, type MyWorkspace } from "@prddd/contract/hosted";
 import { DateTime } from "effect";
 import type { Html } from "@effect/ui/html";
 import { Array, Option, Predicate, String } from "effect";
@@ -189,6 +189,7 @@ const formView = (
           .id(NAME_FIELD_ID)
           .attr("type", "text")
           .attr("autocomplete", "off")
+          .attr("maxlength", `${AGENT_NAME_MAX}`)
           .value(form.name)
           .disabled(form.isSaving)
           .on("input", ({ value }) =>
