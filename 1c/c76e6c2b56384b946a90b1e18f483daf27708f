@@ -1,0 +1,22 @@
+apps/hosted/src/http/live.ts
+  s_b72caabdcc0af1::t_ab15f7365c8e8c 35,37-39,47-58
+  s_b72caabdcc0af1::t_ac154ae2dd113c 36
+apps/hosted/test/discussion.test.ts
+  s_b72caabdcc0af1::t_b9ed6d5b7dc418 230-232
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1cc76e6c2b56384b946a90b1e18f483daf27708f",
+  "prompts": {},
+  "sessions": {
+    "s_b72caabdcc0af1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83df86d-f74f-415a-8c68-52284b4078e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
