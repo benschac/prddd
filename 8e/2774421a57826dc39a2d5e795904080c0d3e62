@@ -13,6 +13,7 @@ apps/viewer/src/hosted/view/settingsNavView.ts
   s_262f39aeaaa192::t_903f08ec8eea63 66
   s_262f39aeaaa192::t_04cccbb4166de9 1-2,4
   s_262f39aeaaa192::t_5409c6f6764ba2 65
+  s_b72caabdcc0af1::t_5a64bb93afbf38 90
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -25,6 +26,14 @@ apps/viewer/src/hosted/view/settingsNavView.ts
         "tool": "claude",
         "id": "19129da1-70b3-4a47-a173-494d6a9cedce",
         "model": "unknown"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    },
+    "s_b72caabdcc0af1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83df86d-f74f-415a-8c68-52284b4078e2",
+        "model": "claude-opus-5-5"
       },
       "human_author": "benjamin <benschac@gmail.com>"
     }
