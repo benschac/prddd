@@ -1,0 +1,48 @@
+apps/viewer/src/hosted/discussionUpdate.ts
+  s_b72caabdcc0af1::t_58eca2750b53cf 15
+  s_b72caabdcc0af1::t_bfca1722ac3893 587
+  s_b72caabdcc0af1::t_9dbe5414e41808 33
+  s_b72caabdcc0af1::t_6ef77f34f1b21c 620
+  s_b72caabdcc0af1::t_c71c153fbc28f6 600
+  s_b72caabdcc0af1::t_d84eca0fb6cce0 22
+  s_b72caabdcc0af1::t_59a1f4b2771776 537-541
+  s_b72caabdcc0af1::t_b1fc0038c3f633 28
+  s_b72caabdcc0af1::t_e1946981ae2152 553-567
+  s_b72caabdcc0af1::t_e0e92434cf0382 632,634
+  s_b72caabdcc0af1::t_bdcfb3e7983209 59-75
+apps/viewer/src/hosted/view/threadView.ts
+  s_b72caabdcc0af1::t_bc30a84f5a4964 210
+  s_b72caabdcc0af1::t_80e0a9c6ed57a2 16
+  s_b72caabdcc0af1::t_34833936174c12 337
+  s_b72caabdcc0af1::t_c9ac47fad27778 39,41
+  s_b72caabdcc0af1::t_0bc6ebec23e557 12
+  s_b72caabdcc0af1::t_275889565018f3 48
+apps/viewer/src/hosted/discussion.ts
+  s_b72caabdcc0af1::t_5a6c1d63927f26 428
+  s_b72caabdcc0af1::t_e27246dbdb8519 424-427,429-440
+  s_b72caabdcc0af1::t_046a951c5190f7 147-148
+apps/viewer/src/view/prdPaneView.ts
+  s_b72caabdcc0af1::t_6f2a65a4760aa7 400
+  s_b72caabdcc0af1::t_96b06f6a903043 49
+  s_b72caabdcc0af1::t_638080a3c54921 395
+apps/viewer/test/hosted/threads.scene.test.ts
+  s_b72caabdcc0af1::t_8b375b240e5895 1416-1452
+  s_b72caabdcc0af1::t_1a9ce09d6c0e26 22,30,234-237,239-243,311,360,393,796,1055,1062-1063,1177,1184,1187,1257,1263,1266
+  s_b72caabdcc0af1::t_7c2d0b57dbc07a 238,1453-1456
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "43e67bdbcbcf81be850ff5721330c591e43f0f3e",
+  "prompts": {},
+  "sessions": {
+    "s_b72caabdcc0af1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83df86d-f74f-415a-8c68-52284b4078e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
