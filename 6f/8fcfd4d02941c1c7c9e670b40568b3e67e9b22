@@ -1,0 +1,27 @@
+packages/core/src/anchors.ts
+  s_262f39aeaaa192::t_7b6bdc5f5d2cbe 9
+  s_262f39aeaaa192::t_17c61f84ed4887 3,14-18
+  s_262f39aeaaa192::t_1282b62067b60e 4,10-13,54
+apps/viewer/src/markdown-renderer.ts
+  s_262f39aeaaa192::t_eb892fc1fca625 9
+  s_262f39aeaaa192::t_2decd8a5b5c478 2-8,10-17,835
+packages/core/src/markdown-nodes.ts
+  s_262f39aeaaa192::t_7e868cf236172c 1-198,200-255
+  s_262f39aeaaa192::t_e483bcb63d7801 199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6f8fcfd4d02941c1c7c9e670b40568b3e67e9b22",
+  "prompts": {},
+  "sessions": {
+    "s_262f39aeaaa192": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19129da1-70b3-4a47-a173-494d6a9cedce",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
