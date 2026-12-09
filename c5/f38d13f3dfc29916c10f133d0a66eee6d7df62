@@ -1,0 +1,81 @@
+apps/viewer/src/hosted/view/membersView.ts
+  s_b72caabdcc0af1::t_8feeecc546fd2a 86
+  s_b72caabdcc0af1::t_bb0e2db3cd82e5 297
+apps/viewer/src/hosted/view/signInView.ts
+  s_b72caabdcc0af1::t_601cbeae7492dd 52
+apps/viewer/src/ui/base.css
+  s_b72caabdcc0af1::t_6207b11d7395d1 27-41
+apps/viewer/src/hosted/view/sharingView.ts
+  s_b72caabdcc0af1::t_481b1f56ccea5e 231
+  s_b72caabdcc0af1::t_9329e3a3ab4fec 319,386
+apps/viewer/src/view/diffView.ts
+  s_b72caabdcc0af1::t_ab3e0a59386bf6 155
+apps/viewer/src/ui/components.css
+  s_b72caabdcc0af1::t_abf1ffc3c6f560 1078,1706,1934,1953,2385,2550,2675
+apps/viewer/src/view/menuView.ts
+  s_b72caabdcc0af1::t_1064957eb7dd73 176
+apps/viewer/src/hosted/billingUpdate.ts
+  s_b72caabdcc0af1::t_c4d8f1f7bdb82c 271,316,325
+apps/viewer/src/hosted/documents.ts
+  s_b72caabdcc0af1::t_6bec8ab8a9a369 410,463
+apps/viewer/src/hosted/settingsUpdate.ts
+  s_b72caabdcc0af1::t_37a3a933b2b8c0 540,577,629,641,859
+apps/viewer/src/hosted/sharingUpdate.ts
+  s_b72caabdcc0af1::t_f2a1e2c180f380 333,350,378,391,425,577
+apps/viewer/src/hosted/view/agentsView.ts
+  s_b72caabdcc0af1::t_fa4e5207873738 332
+apps/viewer/src/hosted/view/billingView.ts
+  s_b72caabdcc0af1::t_e754ed56e61946 236
+apps/viewer/src/hosted/view/documentListView.ts
+  s_b72caabdcc0af1::t_46a093cfba4b74 222
+apps/viewer/src/hosted/view/documentView.ts
+  s_b72caabdcc0af1::t_4c24db9498ba42 119
+apps/viewer/src/hosted/view/editorView.ts
+  s_b72caabdcc0af1::t_029aad2ce5aa9a 216
+apps/viewer/src/hosted/view/historyView.ts
+  s_b72caabdcc0af1::t_a51167237ac402 209
+apps/viewer/src/hosted/view/invitationView.ts
+  s_b72caabdcc0af1::t_720ae491f09e69 46
+apps/viewer/src/hosted/view/shellView.ts
+  s_b72caabdcc0af1::t_f9a99764a19104 105
+apps/viewer/src/hosted/view/threadView.ts
+  s_b72caabdcc0af1::t_d80132635df596 367
+apps/viewer/src/view/view.ts
+  s_b72caabdcc0af1::t_52248354c2123e 45
+apps/viewer/test/hosted/agents.scene.test.ts
+  s_b72caabdcc0af1::t_d0002051e08bfd 287,346
+apps/viewer/test/hosted/billing.scene.test.ts
+  s_b72caabdcc0af1::t_d87c166c7a7df3 272,383
+apps/viewer/test/hosted/documents.scene.test.ts
+  s_b72caabdcc0af1::t_38bd9bbdd6ad7a 122,146,204,299
+apps/viewer/test/hosted/editor.scene.test.ts
+  s_b72caabdcc0af1::t_ff260a015c8abc 158,806
+apps/viewer/test/hosted/history.scene.test.ts
+  s_b72caabdcc0af1::t_14b369fb34bd83 132
+apps/viewer/test/hosted/members.scene.test.ts
+  s_b72caabdcc0af1::t_1fa9226301238e 136,429,510
+apps/viewer/test/hosted/plan-reader.scene.test.ts
+  s_b72caabdcc0af1::t_ba87a7c3d393d3 220
+apps/viewer/test/hosted/sharing.scene.test.ts
+  s_b72caabdcc0af1::t_9328961aef43c0 228,368,476,567
+apps/viewer/test/hosted/shell.scene.test.ts
+  s_b72caabdcc0af1::t_9669e96f625325 84
+apps/viewer/test/hosted/signed-out.scene.test.ts
+  s_b72caabdcc0af1::t_1f5af40cfa5d7c 84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c5f38d13f3dfc29916c10f133d0a66eee6d7df62",
+  "prompts": {},
+  "sessions": {
+    "s_b72caabdcc0af1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83df86d-f74f-415a-8c68-52284b4078e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
