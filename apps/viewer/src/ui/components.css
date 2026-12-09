@@ -452,6 +452,12 @@ li.row:is([data-member], [data-person]) > [data-email] {
 li.row[data-agent] > [data-agent-scope] {
   flex: 1 1 24ch;
   min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+li.row[data-agent] > [data-agent-for] {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 li.row:is([data-member], [data-invitation], [data-person], [data-agent])
