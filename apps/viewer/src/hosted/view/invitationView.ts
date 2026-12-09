@@ -43,7 +43,7 @@ export const invitationScreenView = (h: Html.H<Message>, invitation: InvitationS
           h.p.attr("role", "alert").attr("data-refused", "").children(message),
         Idle: () => null,
         Loading: () =>
-          h.p.attr("role", "status").attr("data-loading", "").children("Loading the invitation..."),
+          h.p.attr("role", "status").attr("data-loading", "").children("Loading the invitation…"),
         Offered: ({ isAccepting, maybeRefusal, offer }) => [
           h.p.attr("data-offer", "").children(offerText(offer)),
           Option.getOrUndefined(

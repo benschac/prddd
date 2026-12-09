@@ -173,7 +173,7 @@ export const menuView = (h: Html.H<Message>, model: Model, menu: Menu) => {
               .attr("type", "text")
               .attr("role", "combobox")
               .attr("aria-label", "Search commands, sections and tasks")
-              .attr("placeholder", "Search sections, tasks and commands")
+              .attr("placeholder", "Search sections, tasks and commands…")
               .attr("autocomplete", "off")
               .attr("aria-autocomplete", "list")
               .attr("aria-expanded", `${hasResults}`)

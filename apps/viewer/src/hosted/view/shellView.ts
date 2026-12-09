@@ -102,7 +102,7 @@ const unknownView = (h: Html.H<Message>, account: Account) =>
         .class("hosted-screen")
         .attr("role", "status")
         .attr("data-loading", "")
-        .children("Checking who is signed in..."),
+        .children("Checking who is signed in…"),
     Failed: ({ error }) => h.p.class("hosted-screen").attr("role", "alert").children(error),
     SignedIn: () => null,
     SignedOut: () => null,

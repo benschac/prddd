@@ -213,7 +213,7 @@ export const editorScreenView = (h: Html.H<Message>, hosted: HostedModel) =>
           ),
         ],
         Loading: () =>
-          h.p.attr("role", "status").attr("data-loading", "").children("Loading the editor..."),
+          h.p.attr("role", "status").attr("data-loading", "").children("Loading the editor…"),
         Open: (open) => openView(h, open),
       }),
     );

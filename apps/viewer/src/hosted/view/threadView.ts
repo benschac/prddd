@@ -364,7 +364,7 @@ const threadView = (context: Context, root: NoteId): View.Children<Message, neve
     Idle: (): View.Children<Message, never> => [headingView(h, "Comment thread")],
     Loading: (): View.Children<Message, never> => [
       headingView(h, "Comment thread"),
-      h.p.attr("role", "status").children("Loading the thread..."),
+      h.p.attr("role", "status").children("Loading the thread…"),
     ],
     Shown: ({ threads: held }): View.Children<Message, never> =>
       Option.match(threadWithRoot(held, root), {

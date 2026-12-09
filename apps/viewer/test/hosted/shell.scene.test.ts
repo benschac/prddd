@@ -81,7 +81,7 @@ it.effect(
       Effect.gen(function* () {
         const s = yield* HtmlScene.make(Viewer, viewerProps);
         // Nothing is known of the person until `GET /api/me` answers.
-        s.expect(byRole("status")).toHaveText("Checking who is signed in...");
+        s.expect(byRole("status")).toHaveText("Checking who is signed in…");
         s.resolve(LoadMe, signedIn(meOf([PERSONAL])));
         // `/` goes on to the personal workspace, replacing itself in the history.
         s.resolve(ReplaceUrl.make({ path: `/w/${PERSONAL.id}` }), completed);

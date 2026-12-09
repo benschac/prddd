@@ -152,7 +152,7 @@ export const patchView = (
             maybeFile,
             marks,
           )
-        : note("Loading the diff."),
+        : note("Loading the diff…"),
     onSome: ({ message }) => note(message, true),
   });
 };

@@ -42,7 +42,7 @@ const codeMessages: CodeMessages = {
 };
 
 const loadingView = (h: Html.H<Message>) =>
-  h.p.attr("role", "status").attr("data-loading", "").children("Loading the trace...");
+  h.p.attr("role", "status").attr("data-loading", "").children("Loading the trace…");
 
 const alertView = (h: Html.H<Message>, error: string) => h.p.attr("role", "alert").children(error);
 

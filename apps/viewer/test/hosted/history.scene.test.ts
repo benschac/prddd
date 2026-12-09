@@ -129,7 +129,7 @@ const historyAt = (
     });
     s.resolve(LoadMe, signedIn(meOf([PERSONAL])));
     remembered(s);
-    s.expect(data("loading")).toHaveText("Loading the history...");
+    s.expect(data("loading")).toHaveText("Loading the history…");
     s.resolve(
       LoadHistory.make({ document: DOC.id, maybeRevision }),
       settledLoad(loaded, maybeRevision),

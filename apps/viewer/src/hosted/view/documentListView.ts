@@ -219,7 +219,7 @@ export const documentListView = (
         Idle: () => null,
         Listed: ({ loaded }) => listedView(h, workspace, documents, loaded),
         Loading: () =>
-          h.p.attr("role", "status").attr("data-loading", "").children("Loading the PRDs..."),
+          h.p.attr("role", "status").attr("data-loading", "").children("Loading the PRDs…"),
       }),
     );
 };

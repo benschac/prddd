@@ -284,7 +284,7 @@ it.effect(
         const s = yield* atAgents(ACME_ADMIN, fleetOf([builder]));
         s.click(byRole("button", { name: "Revoke builder" }));
         s.expectExact(RevokeAgent.make({ id: builder.id, workspace: ACME.id }));
-        s.expect(data("working")).toHaveText("Revoking the agent...");
+        s.expect(data("working")).toHaveText("Revoking the agent…");
         s.expect(byRole("button", { name: "Revoke builder" })).toBeDisabled();
         s.resolve(
           RevokeAgent.make({ id: builder.id, workspace: ACME.id }),
@@ -343,7 +343,7 @@ it.effect("a guest's 404 is Not available, and another failure says why", () =>
       });
       guest.resolve(LoadMe, signedIn(meOf([PERSONAL, ACME_MEMBER])));
       guest.pipe(remembered(ACME.id));
-      guest.expect(data("loading")).toHaveText("Loading the agents...");
+      guest.expect(data("loading")).toHaveText("Loading the agents…");
       guest.resolve(
         LoadAgents.make({ workspace: ACME.id }),
         agentsLoaded(ACME.id, Result.fail(refusal("Not found.", 404))),

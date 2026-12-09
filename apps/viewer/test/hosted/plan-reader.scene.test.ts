@@ -217,7 +217,7 @@ it.effect("signed out, a public PRD's plan in its public form shows the same, wi
       // so the PRD is never drawn alone and then laid out again as the plan.
       s.expect(attr(SCREEN_ATTRIBUTE)).toBeAbsent();
       s.expect(data("unplanned")).toBeAbsent();
-      s.expect(data("loading")).toHaveText("Loading the PRD...");
+      s.expect(data("loading")).toHaveText("Loading the PRD…");
       s.resolve(LoadPlanSource.make({ document: DOCUMENT }), planLoaded(Option.some(PUBLIC)));
       s.expect(data("screen", "reader")).toHaveAttribute("data-planned", "");
       showsThePlan(s);

@@ -269,7 +269,7 @@ it.effect(
         s.type(seats, "5");
         s.click(upgrade);
         s.expectExact(StartCheckout.make({ request: 1, seats: 5, workspace: ACME.id }));
-        s.expect(data("working")).toHaveText("Opening checkout...");
+        s.expect(data("working")).toHaveText("Opening checkout…");
         s.expect(upgrade).toBeDisabled();
         s.expect(seats).toBeDisabled();
         s.resolve(
@@ -380,7 +380,7 @@ it.effect(
           StartCheckout.make({ request: 1, seats: 3, workspace: ACME.id }),
           checkoutAnswered(1, Result.succeed("https://checkout.stripe.test/old")),
         );
-        s.expect(data("working")).toHaveText("Opening checkout...");
+        s.expect(data("working")).toHaveText("Opening checkout…");
         s.resolve(
           StartCheckout.make({ request: 2, seats: 3, workspace: ACME.id }),
           checkoutAnswered(2, Result.succeed("https://checkout.stripe.test/new")),

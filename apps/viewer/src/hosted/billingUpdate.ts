@@ -268,7 +268,7 @@ export const billingUpdated = (
           isFree(hosted.billing) &&
           isBillingOwner(hosted, standing, workspace) &&
           canManage(standing)
-            ? started(model, hosted, "Opening billing...", (request) =>
+            ? started(model, hosted, "Opening billing…", (request) =>
                 OpenPortal.make({ request, workspace }),
               )
             : { model },
@@ -313,7 +313,7 @@ export const billingUpdated = (
             return { model };
           }
           if (isPersonal(hosted, workspace)) {
-            return started(model, hosted, "Opening checkout...", (request) =>
+            return started(model, hosted, "Opening checkout…", (request) =>
               StartCheckout.make({ request, seats: PERSONAL_SEATS, workspace }),
             );
           }
@@ -322,7 +322,7 @@ export const billingUpdated = (
             // Nothing is sent for seats the plan could not hold: no seat is bought without the person choosing it.
             onNone: () => refusedHere(model, hosted, seatsNote(minimum)),
             onSome: (seats) =>
-              started(model, hosted, "Opening checkout...", (request) =>
+              started(model, hosted, "Opening checkout…", (request) =>
                 StartCheckout.make({ request, seats, workspace }),
               ),
           });

@@ -225,7 +225,7 @@ it.effect(
           FocusSharing.make({ target: "dialog" }),
         );
         s.pipe(focused("dialog"));
-        s.expect(byRole("status")).toHaveText("Loading who has access...");
+        s.expect(byRole("status")).toHaveText("Loading who has access…");
         s.resolve(
           LoadAccess.make({ request: 1, document: PRIVATE_DOC.id }),
           accessLoaded(PRIVATE_DOC.id, Result.succeed(ROSTER)),
@@ -365,7 +365,7 @@ it.effect(
         s.click(byRole("button", { name: "Make public…" }));
         s.click(byRole("button", { name: "Make public" }));
         s.expectExact(MakePublic.make({ request: 2, document: PRIVATE_DOC.id }));
-        s.expect(data("working")).toHaveText("Making the PRD public...");
+        s.expect(data("working")).toHaveText("Making the PRD public…");
         s.resolve(
           MakePublic.make({ request: 2, document: PRIVATE_DOC.id }),
           sharingMessage(
@@ -473,7 +473,7 @@ it.effect("inviting a guest sends the address and level, and the invitation show
         email: "ada.l@example.com",
       });
       s.expectExact(asked);
-      s.expect(data("working")).toHaveText("Inviting ada.l@example.com...");
+      s.expect(data("working")).toHaveText("Inviting ada.l@example.com…");
       s.expect(byRole("textbox", { name: "Guest email" })).toBeDisabled();
       const invited = invitationOf("inv_bbbbbbbbbbbb", "ada.l@example.com", "comment");
       s.resolve(
@@ -564,7 +564,7 @@ it.effect(
           userId: "u_gus",
         });
         s.expectExact(removing);
-        s.expect(data("working")).toHaveText("Removing Gus...");
+        s.expect(data("working")).toHaveText("Removing Gus…");
         s.resolve(
           removing,
           sharingMessage(
