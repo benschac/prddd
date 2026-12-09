@@ -46,6 +46,7 @@ import { DocLinkTarget, NO_RESOLVED } from "../hosted/docLinks.ts";
 import {
   DiscussionMessage,
   NO_THREAD_LIST,
+  authorNameOf,
   threadsOn,
   threadsOutside,
 } from "../hosted/discussion.ts";
@@ -391,12 +392,12 @@ const threadButtonView = (h: Html.H<Message>, thread: ThreadView) =>
     .attr("data-thread-changed", thread.anchorState.state === "changed" ? "" : undefined)
     .attr(
       "aria-label",
-      `Open the comment thread by ${Array.headNonEmpty(thread.comments).author.name}, ${thread.status}${
+      `Open the comment thread by ${authorNameOf(Array.headNonEmpty(thread.comments).author)}, ${thread.status}${
         thread.anchorState.state === "changed" ? ", its text has changed" : ""
       }`,
     )
     .on("click", discussionMessage(DiscussionMessage.ClickedThread({ thread: thread.root })))
-    .children(`◆ ${Array.headNonEmpty(thread.comments).author.name}`);
+    .children(`◆ ${authorNameOf(Array.headNonEmpty(thread.comments).author)}`);
 
 /**
  * What a heading offers for comments: a button for each thread about it, and, to a person who may

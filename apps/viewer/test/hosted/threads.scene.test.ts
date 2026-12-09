@@ -19,6 +19,7 @@ import { DocumentsMessage } from "../../src/hosted/directory.ts";
 import { CommentFailure, DiscussionMessage } from "../../src/hosted/discussion.ts";
 import {
   CopyComment,
+  FocusDiscussion,
   LoadThreads,
   PostEdit,
   PostReply,
@@ -26,6 +27,7 @@ import {
   PostThread,
   discussionMessage,
 } from "../../src/hosted/discussionUpdate.ts";
+import { REPLY_BUTTON, editButtonOf } from "../../src/hosted/discussion.ts";
 import type { LinkFacts } from "../../src/hosted/docLinks.ts";
 import { LoadDocLinks } from "../../src/hosted/docLinksUpdate.ts";
 import { LoadDocument, documentsMessage } from "../../src/hosted/documents.ts";
@@ -229,6 +231,16 @@ const settledStart = (comment: ReturnType<typeof commentOf>, submission = 1) =>
     }),
   );
 
+/** Focus moved to `selector`: the composer's field after Reply or Edit, or back to the button on Cancel. */
+const focused = (selector: string) => (s: ViewerSteps) =>
+  s.resolve(
+    FocusDiscussion.make({ selector }),
+    discussionMessage(DiscussionMessage.CompletedFocus()),
+  );
+
+/** The composer's field, which Reply and Edit move focus to. */
+const COMPOSER = "#thread-composer";
+
 it.effect(
   "a commenter selects a passage, starts a thread, and a teammate replies and resolves it",
   () =>
@@ -296,6 +308,7 @@ it.effect("a commenter replies to a teammate's thread and resolves it", () =>
       // Bo's comment is not Ada's: it has no Edit.
       s.expect(byRole("button", { name: "Edit" })).toBeAbsent();
       s.click(byRole("button", { name: "Reply" }));
+      s.pipe(focused(COMPOSER));
       s.type(replyField, "Because of the dates.");
       s.click(byRole("button", { name: "Send" }));
       const reply = commentOf(REPLY, ADA, "Because of the dates.");
@@ -344,6 +357,7 @@ it.effect("a refused reply says why and keeps what was typed", () =>
       const s = yield* reading("comment", [threadOf([commentOf(ROOT, BO, "Why?")])]);
       s.click(thread(ROOT));
       s.click(byRole("button", { name: "Reply" }));
+      s.pipe(focused(COMPOSER));
       s.type(replyField, "Because.");
       s.click(byRole("button", { name: "Send" }));
       s.resolve(
@@ -376,6 +390,7 @@ it.effect("an edit someone else changed first shows their text beside the author
       const s = yield* reading("comment", [threadOf([mine])]);
       s.click(thread(ROOT));
       s.click(byRole("button", { name: "Edit" }));
+      s.pipe(focused(COMPOSER));
       s.type(byRole("textbox", { name: "Your edit" }), "Better.");
       s.click(byRole("button", { name: "Send" }));
       const current = decodeComment(commentOf(ROOT, ADA, "Edited elsewhere.", { version: 2 }));
@@ -778,6 +793,7 @@ it.effect("a reply sent again after its answer was lost goes with the same key",
       const s = yield* reading("comment", [threadOf([commentOf(ROOT, BO, "Why?")])]);
       s.click(thread(ROOT));
       s.click(byRole("button", { name: "Reply" }));
+      s.pipe(focused(COMPOSER));
       s.type(replyField, "Because.");
       s.click(byRole("button", { name: "Send" }));
       const posted = (maybeClientId: Option.Option<string>, submission: number) =>
@@ -1036,12 +1052,15 @@ it.effect(
         stateSent(s);
         s.click(thread(ROOT));
         s.click(byRole("button", { name: "Reply" }));
+        s.pipe(focused(COMPOSER));
         s.type(replyField, "Half written.");
         s.subscription(socket, roomSent({ access: "read", type: "access" }));
         s.expect(replyField).toHaveValue("Half written.");
         s.expect(byRole("button", { name: "Send" })).toBeDisabled();
         s.click(byRole("button", { name: "Cancel" }));
         s.expect(replyField).toBeAbsent();
+        // Reply is gone with the access, so focus has nowhere to go back to, and that is fine.
+        s.pipe(focused(REPLY_BUTTON));
       }),
     ),
 );
@@ -1155,14 +1174,17 @@ it.effect("an answer to an earlier reply does not settle the reply sent after it
         });
       s.click(thread(ROOT));
       s.click(byRole("button", { name: "Reply" }));
+      s.pipe(focused(COMPOSER));
       s.type(replyField, "First.");
       s.click(byRole("button", { name: "Send" }));
       s.keepPending(posted("First.", 1));
       // Ada turns to another thread while it is on its way, then writes a second reply here.
       s.click(thread(OTHER));
       s.click(byRole("button", { name: "Reply" }));
+      s.pipe(focused(COMPOSER));
       s.click(thread(ROOT));
       s.click(byRole("button", { name: "Reply" }));
+      s.pipe(focused(COMPOSER));
       s.type(replyField, "Second.");
       s.click(byRole("button", { name: "Send" }));
       s.keepPending(posted("Second.", 2));
@@ -1232,13 +1254,16 @@ it.effect(
           });
         s.click(thread(ROOT));
         s.click(byRole("button", { name: "Reply" }));
+        s.pipe(focused(COMPOSER));
         s.type(replyField, "First.");
         s.click(byRole("button", { name: "Send" }));
         s.keepPending(posted("First.", 1));
         s.click(thread(OTHER));
         s.click(byRole("button", { name: "Reply" }));
+        s.pipe(focused(COMPOSER));
         s.click(thread(ROOT));
         s.click(byRole("button", { name: "Reply" }));
+        s.pipe(focused(COMPOSER));
         s.type(replyField, "Second.");
         s.click(byRole("button", { name: "Send" }));
         s.keepPending(posted("Second.", 2));
@@ -1385,6 +1410,47 @@ it.effect("a marked passage in a link the reader cannot open still opens its thr
       s.expect(mark).toHaveAttribute("tabindex", "0");
       s.keydown(mark, "Enter");
       s.expect(data("comment", ROOT)).toHaveText(containing("Which version?"));
+    }),
+  ),
+);
+
+it.effect(
+  "a comment by someone with no name says so, in the panel, on its marker and where it was resolved, with the time in UTC",
+  () =>
+    inHostedBuild(
+      Effect.gen(function* () {
+        const unnamed = { name: "", principal: { kind: "user", userId: "u_jo" } };
+        const s = yield* reading("comment", [
+          threadOf([commentOf(ROOT, unnamed, "Why?")], {
+            resolvedAt: "2026-11-03T11:00:00.000Z",
+            resolvedBy: unnamed,
+            status: "resolved",
+          }),
+        ]);
+        s.expect(thread(ROOT)).toHaveText(containing("Unnamed person"));
+        s.expect(
+          byRole("button", { name: "Open the comment thread by Unnamed person, resolved" }),
+        ).toExist();
+        s.click(thread(ROOT));
+        s.expect(data("comment-author")).toHaveText("Unnamed person");
+        s.expect(data("thread-status", "resolved")).toHaveText(
+          containing("Resolved by Unnamed person"),
+        );
+        s.expect(data("comment", ROOT)).toHaveText(containing("UTC"));
+      }),
+    ),
+);
+
+it.effect("Cancel on an edit gives focus back to that comment's Edit", () =>
+  inHostedBuild(
+    Effect.gen(function* () {
+      const s = yield* reading("comment", [threadOf([commentOf(ROOT, ADA, "Draft.")])]);
+      s.click(thread(ROOT));
+      s.click(byRole("button", { name: "Edit" }));
+      s.pipe(focused(COMPOSER));
+      s.click(byRole("button", { name: "Cancel" }));
+      s.expectExact(FocusDiscussion.make({ selector: editButtonOf(ROOT) }));
+      s.pipe(focused(editButtonOf(ROOT)));
     }),
   ),
 );

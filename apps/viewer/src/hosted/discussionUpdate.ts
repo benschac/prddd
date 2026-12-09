@@ -12,21 +12,25 @@ import { FetchHttpClient } from "effect/http";
 
 import type { DetailNode } from "../detail.ts";
 import { foundPassageOf } from "../links.ts";
+import { focusElement } from "../dom.ts";
 import { hostedMessage } from "../message.ts";
 import type { Model } from "../model.ts";
 import type { Return } from "../update.ts";
 import { editComment, fetchThreads, replyToThread, setThreadResolved, startThread } from "./api.ts";
 import { Opened } from "./directory.ts";
 import {
+  COMPOSER_FIELD_ID,
   CommentFailure,
   Composer,
   Discussion,
   DiscussionMessage,
   NO_DISCUSSION,
+  REPLY_BUTTON,
   Threads,
   type SentWith,
   commentAdded,
   commentReplaced,
+  editButtonOf,
   noteOfSteps,
   startedThread,
   threadWithComment,
@@ -51,6 +55,23 @@ export const discussionMessage = (message: DiscussionMessage) =>
   hostedMessage(HostedMessage.Discussion({ message }));
 
 // COMMANDS
+
+/** The composer's field, which Reply and Edit open. */
+const COMPOSER_SELECTOR = `#${COMPOSER_FIELD_ID}`;
+
+/**
+ * Moves focus to what `selector` matches: the composer's field once Reply or Edit opens it, or back
+ * to the button that opened it on Cancel, so a keyboard keeps its place in the thread.
+ */
+export const FocusDiscussion = Command.make(
+  "FocusDiscussion",
+  { args: { selector: Schema.String } },
+  ({ selector }) =>
+    focusElement(selector).pipe(
+      Effect.ignore,
+      Effect.as(discussionMessage(DiscussionMessage.CompletedFocus())),
+    ),
+);
 
 /** Asks for every thread of the PRD, open and resolved. */
 export const LoadThreads = Command.make(
@@ -513,6 +534,11 @@ export const discussionUpdated = (
   const set = (next: Discussion, detail?: Option.Option<ReadonlyArray<DetailNode>>): Return => ({
     model: withDiscussion(model, hosted, next, detail),
   });
+  /** `next`, with focus moved to what `selector` matches once it is drawn. */
+  const setFocusing = (next: Discussion, selector: string): Return => ({
+    commands: [FocusDiscussion.make({ selector })],
+    model: withDiscussion(model, hosted, next),
+  });
   const asking = (
     asked: ReturnType<typeof threadsAsked>,
     detail?: Option.Option<ReadonlyArray<DetailNode>>,
@@ -524,9 +550,21 @@ export const discussionUpdated = (
     ChangedComposerBody: ({ body }) =>
       set(UiStruct.evolve(discussion, { composer: (composer) => bodyChanged(composer, body) })),
     ClickedCancelComposer: () =>
-      Composer.guards.Starting(discussion.composer)
-        ? set(UiStruct.evolve(discussion, { composer: () => Composer.Closed() }), Option.some([]))
-        : set(UiStruct.evolve(discussion, { composer: () => Composer.Closed() })),
+      Composer.match(discussion.composer, {
+        Closed: () => set(discussion),
+        Editing: ({ comment }) =>
+          setFocusing(
+            UiStruct.evolve(discussion, { composer: () => Composer.Closed() }),
+            editButtonOf(comment),
+          ),
+        Replying: () =>
+          setFocusing(
+            UiStruct.evolve(discussion, { composer: () => Composer.Closed() }),
+            REPLY_BUTTON,
+          ),
+        Starting: () =>
+          set(UiStruct.evolve(discussion, { composer: () => Composer.Closed() }), Option.some([])),
+      }),
     ClickedCommentOnPassage: ({ section }) => startedOn(model, hosted, section, true),
     ClickedCommentOnSection: ({ section }) => startedOn(model, hosted, section, false),
     ClickedCopyComment: ({ id, path }) => ({
@@ -546,7 +584,7 @@ export const discussionUpdated = (
         {
           onNone: () => ({ model }),
           onSome: ({ comment: found, thread }) =>
-            set(
+            setFocusing(
               UiStruct.evolve(discussion, {
                 composer: () =>
                   Composer.Editing({
@@ -559,6 +597,7 @@ export const discussionUpdated = (
                     version: found.version,
                   }),
               }),
+              COMPOSER_SELECTOR,
             ),
         },
       ),
@@ -578,7 +617,7 @@ export const discussionUpdated = (
         }),
       }),
     ClickedReply: ({ thread }) =>
-      set(
+      setFocusing(
         UiStruct.evolve(discussion, {
           composer: () =>
             Composer.Replying({
@@ -590,7 +629,9 @@ export const discussionUpdated = (
               thread,
             }),
         }),
+        COMPOSER_SELECTOR,
       ),
+    CompletedFocus: () => ({ model }),
     ClickedResolve: ({ thread }) =>
       Option.match(document, {
         onNone: () => ({ model }),
