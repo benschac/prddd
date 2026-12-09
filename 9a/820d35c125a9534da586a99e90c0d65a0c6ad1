@@ -1,0 +1,32 @@
+apps/viewer/src/hosted/view/billingView.ts
+  s_262f39aeaaa192::t_28d20216472ae6 20,106,205-210
+  s_262f39aeaaa192::t_ed35d93b93aa68 211-218
+apps/viewer/src/hosted/view/membersView.ts
+  s_262f39aeaaa192::t_3184987d6c2cc0 20,68,272-277
+  s_262f39aeaaa192::t_68cf057c054069 278-285
+apps/viewer/src/hosted/view/agentsView.ts
+  s_262f39aeaaa192::t_28f40867086aaf 19,257,301-306
+  s_262f39aeaaa192::t_a8b01d4d5439b8 307-308
+apps/viewer/src/hosted/view/settingsNavView.ts
+  s_262f39aeaaa192::t_e3393ae2d1b4f3 47-63,67-99
+  s_262f39aeaaa192::t_888b7bc5a89dbb 64
+  s_262f39aeaaa192::t_903f08ec8eea63 66
+  s_262f39aeaaa192::t_04cccbb4166de9 1-2,4
+  s_262f39aeaaa192::t_5409c6f6764ba2 65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9a820d35c125a9534da586a99e90c0d65a0c6ad1",
+  "prompts": {},
+  "sessions": {
+    "s_262f39aeaaa192": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19129da1-70b3-4a47-a173-494d6a9cedce",
+        "model": "unknown"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
