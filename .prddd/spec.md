@@ -7488,14 +7488,14 @@ Tests: `viewportOf` is tested with stubbed `matchMedia` answers for each query. 
 
 Layout, scrolling and focus need a real browser engine, which Scene tests do not run. I chose Playwright's library, `playwright` (Apache-2.0), driven from Vitest as the other script tests are, pinned exactly at the version current on the day. It runs Chromium for Android and WebKit for iPhone.
 
-`harness.ts` exports, each scoped:
+`startedStack` is private to `scripts/dev-hosted/dev-hosted.ts` today, so this section also moves it, with `StartedStackOptions` and the helpers only it uses, to `scripts/dev-hosted/harness.ts`, exports it there, and has `dev-hosted.ts` import it and behave as before. `harness.ts` exports, each scoped:
 
 - `phoneOf(engine, { width, height })` opens a browser context with `isMobile: true`, `hasTouch: true`, `deviceScaleFactor: 3` and the given size. `engine` is `"chromium"` or `"webkit"`. The default size is 360 × 740.
-- `hostedStack()` starts the local stack through `startedStack` from `scripts/dev-hosted/harness.ts` on a temporary data directory, and returns it with `linkFor` and `signedIn`.
+- `hostedStack()` starts the local stack through `startedStack` from `scripts/dev-hosted/harness.ts` on a temporary data directory, and returns it with `linkFor` and `signedIn`. The local stack does not serve the docs, which have a Worker of their own only when `PRDDD_SERVE_DOCS` is `on` (see `spec.cli.documentation.docs-site-serving`), so `docsSite()` builds them with `pnpm --filter @prddd/docs build`, serves `apps/docs/dist/` with a static file server on a free port, and returns its address.
 - `withPlan(stack, prd)` runs `prd connect` and `prd connect sync` from a temporary copy of `fixtures/plan-repo/`, a repository with a `.prddd/` plan of three tasks, one of them landed with two commits, against the seeded PRD named `prd`. It approves the device code with the owner's session.
 - `servedRepo(dir)` runs `prd serve` in a temporary copy of `fixtures/plan-repo/`, or in this checkout when `dir` is `"."`, and returns its address.
 - `noSidewaysScroll(page)` returns `document.documentElement.scrollWidth - window.innerWidth`, and the selector of the widest element that sticks out when it is above 0.
-- `tapTargetOf(page, selector)` returns the element that `document.elementFromPoint` finds at the four points 22px left, right, above and below the control's centre.
+- `tapTargetOf(page, selector)` returns the element that `document.elementFromPoint` finds at the four points 21px left, right, above and below the control's centre, one pixel inside the edge of a 44px target, so a control of exactly the least size passes.
 
 The root `package.json` gains `test:phone`, which runs `scripts/phone/vitest.config.ts`. It is not part of `pnpm check`, because it starts processes and browsers. `.github/workflows/ci.yml` gains a `phone` job that installs Chromium and WebKit with Playwright's installer and runs it. The job sets no secret.
 
@@ -7533,7 +7533,7 @@ The test runs in WebKit and in Chromium against `hostedStack()` with `withPlan(s
 
 Test, in `flow-edit-diff.test.ts`:
 
-- At 360 × 740, signed in: open the menu, tap Edit, type a line at the end of the textarea and tap Save. `GET /api/documents/:id/revisions?kind=prd` lists one more revision, holding the line. Then, on `servedRepo` of the fixture repository at the same size, open the landed task, then "Open in code view": the Diff tab shows the diff, every added line of the task's two commits is in the mount's text, the diff scrolls inside itself, and `noSidewaysScroll` is 0. (proves prd.mobile-web#v3)
+- At 360 × 740, signed in: open the menu, tap Edit, type a line at the end of the textarea and tap Save. `GET /api/documents/:id/revisions?kind=prd` lists one more revision, and `GET /api/documents/:id/revisions/:rev` for that revision returns a body holding the line. Then, on `servedRepo` of the fixture repository at the same size, open the landed task, then "Open in code view": the Diff tab shows the diff, every added line of the task's two commits is in the mount's text, the diff scrolls inside itself, and `noSidewaysScroll` is 0. (proves prd.mobile-web#v3)
 
 ### Single pane {#spec.viewer.single-pane}
 
@@ -7821,7 +7821,7 @@ Every page the server draws before or without the viewer fits a phone. These are
 
 One head. `phoneHeadOf({ title })` in `render/head.ts` returns the head every server page starts with: `<meta charset>`, `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`, `<meta name="color-scheme" content="light dark">` and a link to `server.css`. `page.ts`, Explore's page in `public.ts` and the device sign-in page build their heads with it.
 
-One stylesheet. The hosted build writes `server.css` from the viewer's `tokens.css` and `base.css` and a short `server.css` of its own for these pages: the article and lists in `--prose` at `--t-prose`, the interface in `--mono`, a column of at most 720px with 16px padding and the safe-area insets, tables in `scroll-x`, and fields at 16px or more. So the server's pages use the reader's type, light and dark.
+One stylesheet. The hosted build writes `server.css` from the viewer's `tokens.css` and `base.css` and a short `server.css` of its own for these pages: the article and lists in `--prose` at `--t-prose`, the interface in `--mono`, a column of at most 720px with 16px padding and the safe-area insets, tables in `scroll-x`, and fields at 16px or more. So the server's pages use the reader's type, light and dark. The Worker serves its assets from `apps/viewer/dist-hosted/` (see `apps/hosted/alchemy.run.ts`), so this section also changes `apps/viewer/vite.config.ts`: in `hosted` mode only, it writes the built `server.css` there, and a deploy and the local stack both serve it at `/server.css`.
 
 The docs. The docs build's page template gets the same viewport and colour-scheme tags. Below 720px its sidebar folds into a "Contents" button at the top of the page, which opens the page list over the page, and its search sits beside it. Its pages already render through `renderMarkdown`, so tables and code scroll inside their boxes.
 
@@ -7830,7 +7830,7 @@ Tests:
 - In `server-pages.test.ts`, in the Workers test pool: the public PRD page, `/explore`, the unavailable page and the device sign-in page each hold the viewport tag with `width=device-width` and link `server.css`.
 - In `apps/docs/test/phone.test.ts`: every page the docs build writes holds the viewport tag.
 - In `scripts/phone/server-pages.test.ts`, at 360 × 740 in WebKit and Chromium against the local stack: `/explore` has `window.innerWidth` 360, not the 980px a page without the tag is laid out at; `noSidewaysScroll` is 0; and the list's computed `font-family` is the value of the root's `--prose`. (proves prd.mobile-web.server-pages#v1)
-- The same checks of width and font hold for a signed-out public PRD, the unavailable page, the device sign-in page and a docs page.
+- The same checks of width and font hold for a signed-out public PRD, the unavailable page and the device sign-in page on the local stack, and for a docs page on `docsSite()`; and on the local stack `GET /server.css` answers `200` with a `text/css` type.
 
 ## Testing {#spec.testing}
 
