@@ -6,7 +6,11 @@ import { expect } from "vitest";
 import { Viewer } from "../../src/app.ts";
 import { HostedMessage } from "../../src/hosted/message.ts";
 import { AgentForm, SettingsMessage, type Fleet } from "../../src/hosted/settings.ts";
-import { connectCommandOf, shellQuoted } from "../../src/hosted/view/agentsView.ts";
+import {
+  REVOKE_AGENT_QUESTION,
+  connectCommandOf,
+  shellQuoted,
+} from "../../src/hosted/view/agentsView.ts";
 import {
   CreateAgent,
   LoadAgents,
@@ -277,12 +281,21 @@ it.effect("a member is offered Revoke on their own agents only", () =>
 );
 
 it.effect(
-  "Revoke asks the API, shows that it is working, and the list then shows the agent revoked",
+  "Revoke asks first, then asks the API, shows that it is working, and the list then shows the agent revoked",
   () =>
     inHostedBuild(
       Effect.gen(function* () {
         const s = yield* atAgents(ACME_ADMIN, fleetOf([builder]));
+        // "Revoke" asks first, and sends nothing until it is confirmed.
         s.click(byRole("button", { name: "Revoke builder" }));
+        s.expect(data("revoke-question")).toHaveText(new RegExp(REVOKE_AGENT_QUESTION, "u"));
+        s.expectNone();
+        s.click(byRole("button", { name: "Cancel" }));
+        s.expect(data("revoke-question")).toBeAbsent();
+        s.expect(byRole("button", { name: "Revoke builder" })).toExist();
+        s.expectNone();
+        s.click(byRole("button", { name: "Revoke builder" }));
+        s.click(byRole("button", { name: "Revoke agent" }));
         s.expectExact(RevokeAgent.make({ id: builder.id, workspace: ACME.id }));
         s.expect(data("working")).toHaveText("Revoking the agent…");
         s.expect(byRole("button", { name: "Revoke builder" })).toBeDisabled();
@@ -318,6 +331,7 @@ it.effect("a refused revocation says why and Dismiss clears it", () =>
     Effect.gen(function* () {
       const s = yield* atAgents(ACME_ADMIN, fleetOf([builder]));
       s.click(byRole("button", { name: "Revoke builder" }));
+      s.click(byRole("button", { name: "Revoke agent" }));
       s.resolve(
         RevokeAgent.make({ id: builder.id, workspace: ACME.id }),
         settingsMessage(
@@ -408,6 +422,8 @@ const IGNORED: ReadonlyArray<readonly [string, SettingsMessage]> = [
   ["a form cancelled with none open", SettingsMessage.ClickedCancelNewAgent()],
   ["Done with no token shown", SettingsMessage.ClickedDoneWithToken()],
   ["a note dismissed that is not there", SettingsMessage.ClickedDismissAgentsNotice()],
+  ["a revocation confirmed with none asked", SettingsMessage.ClickedConfirmRevokeAgent()],
+  ["a revocation cancelled with none asked", SettingsMessage.ClickedCancelRevokeAgent()],
   [
     "a revocation of an agent not listed",
     SettingsMessage.ClickedRevokeAgent({ id: "agt_zzzzzzzzzzzz" }),

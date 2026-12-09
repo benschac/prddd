@@ -231,6 +231,13 @@ const personOf = (roster: Roster, userId: string) =>
   Array.findFirst(roster.people, (person) => person.userId === userId);
 
 /** The PRD as the roster says the server holds it: what every member has, and whether it is public. */
+/** A person on the list whose grant was given to them alone, which "Remove" takes away. */
+const maybeGuest = (open: Open, userId: string) =>
+  Option.filter(
+    Option.flatMap(open.maybeRoster, (roster) => personOf(roster, userId)),
+    (person) => person.reason === "invited",
+  );
+
 const currentSubject = (subject: Subject, roster: Roster): Subject =>
   UiStruct.evolve(subject, {
     memberAccess: () => roster.memberAccess,
@@ -358,7 +365,9 @@ export const sharingUpdated = (
       Option.match(maybeOpen, {
         onNone: () => ignored,
         onSome: (open) =>
-          Step.guards.ConfirmingPublic(open.step) || Step.guards.ConfirmingPrivate(open.step)
+          Step.guards.ConfirmingPublic(open.step) ||
+          Step.guards.ConfirmingPrivate(open.step) ||
+          Step.guards.ConfirmingRemove(open.step)
             ? stepSet(open, Step.Idle())
             : ignored,
       }),
@@ -414,19 +423,27 @@ export const sharingUpdated = (
       Option.match(maybeFree, {
         onNone: () => ignored,
         onSome: (open) =>
-          Option.match(
-            Option.filter(
-              Option.flatMap(open.maybeRoster, (roster) => personOf(roster, userId)),
-              (person) => person.reason === "invited",
-            ),
-            {
-              onNone: () => ignored,
-              onSome: (person) =>
-                started(open, `Removing ${person.name}…`, (request) =>
-                  RemoveGrant.make({ document: open.subject.id, request, userId }),
-                ),
-            },
-          ),
+          Option.isSome(maybeGuest(open, userId))
+            ? stepSet(open, Step.ConfirmingRemove({ userId }))
+            : ignored,
+      }),
+    ClickedConfirmRemovePerson: () =>
+      Option.match(maybeOpen, {
+        onNone: () => ignored,
+        onSome: (open) =>
+          Step.guards.ConfirmingRemove(open.step) && canManage(open.subject)
+            ? Option.match(maybeGuest(open, open.step.userId), {
+                onNone: () => ignored,
+                onSome: (person) =>
+                  started(open, `Removing ${person.name}…`, (request) =>
+                    RemoveGrant.make({
+                      document: open.subject.id,
+                      request,
+                      userId: person.userId,
+                    }),
+                  ),
+              })
+            : ignored,
       }),
     ClickedShare: () =>
       Option.match(

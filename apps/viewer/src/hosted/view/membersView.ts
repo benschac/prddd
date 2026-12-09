@@ -27,6 +27,9 @@ const INVITE_ROLE_ID = "invite-role";
 export const REMOVE_QUESTION =
   "They lose access to this workspace's PRDs at once, including in tabs they have open.";
 
+/** What a confirmation of "Revoke" on an invitation says. */
+export const REVOKE_INVITATION_QUESTION = "The link in the invitation stops working at once.";
+
 const decodeRole = Schema.decodeUnknownOption(Role);
 const decodeInviteRole = Schema.decodeUnknownOption(InviteRole);
 
@@ -50,6 +53,7 @@ const noticeView = (
 ) =>
   MembersAction.match(action, {
     Confirming: () => null,
+    ConfirmingRevoke: () => null,
     Idle: () => null,
     Limited: (limited) =>
       h.div
@@ -220,18 +224,42 @@ const invitationsView = (h: Html.H<Message>, members: MembersModel, roster: Rost
                         ? `Pending, as ${invitation.role}`
                         : "Pending",
                     ),
-                  h.button
-                    .class("btn")
-                    .attr("type", "button")
-                    .attr("aria-label", `Revoke the invitation to ${invitation.email}`)
-                    .disabled(MembersAction.guards.Working(members.action))
-                    .on(
-                      "click",
-                      settingsMessage(
-                        SettingsMessage.ClickedRevokeInvitation({ id: invitation.id }),
-                      ),
-                    )
-                    .children("Revoke"),
+                  MembersAction.guards.ConfirmingRevoke(members.action) &&
+                    members.action.id === invitation.id
+                    ? h.div
+                        .attr("data-revoke-question", "")
+                        .attr("role", "alert")
+                        .children(
+                          h.p.children(REVOKE_INVITATION_QUESTION),
+                          h.button
+                            .class("btn")
+                            .attr("type", "button")
+                            .on(
+                              "click",
+                              settingsMessage(SettingsMessage.ClickedConfirmRevokeInvitation()),
+                            )
+                            .children("Revoke invitation"),
+                          h.button
+                            .class("btn")
+                            .attr("type", "button")
+                            .on(
+                              "click",
+                              settingsMessage(SettingsMessage.ClickedCancelRevokeInvitation()),
+                            )
+                            .children("Cancel"),
+                        )
+                    : h.button
+                        .class("btn")
+                        .attr("type", "button")
+                        .attr("aria-label", `Revoke the invitation to ${invitation.email}`)
+                        .disabled(MembersAction.guards.Working(members.action))
+                        .on(
+                          "click",
+                          settingsMessage(
+                            SettingsMessage.ClickedRevokeInvitation({ id: invitation.id }),
+                          ),
+                        )
+                        .children("Revoke"),
                 ),
             ),
           ),

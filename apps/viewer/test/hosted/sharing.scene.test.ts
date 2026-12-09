@@ -39,6 +39,7 @@ import {
   PUBLIC_EXPOSES,
   PUBLIC_LINE,
   PUBLIC_STAYS_PRIVATE,
+  REMOVE_GUEST_QUESTION,
   memberLineOf,
 } from "../../src/hosted/view/sharingView.ts";
 import { init } from "../../src/init.ts";
@@ -521,7 +522,7 @@ it.effect("a refused invitation says why in the API's words and keeps what was t
 );
 
 it.effect(
-  "a level menu sets the grant, Remove takes it away, and each asks for the list again",
+  "a level menu sets the grant, Remove takes it away once confirmed, and each asks for the list again",
   () =>
     inHostedBuild(
       Effect.gen(function* () {
@@ -557,7 +558,16 @@ it.effect(
         );
         s.expect(byRole("combobox", { name: "Access of Mia" })).toHaveValue("edit");
 
+        // "Remove" asks first, and sends nothing until it is confirmed.
         s.click(byRole("button", { name: "Remove Gus" }));
+        s.expect(data("remove-question")).toHaveText(new RegExp(REMOVE_GUEST_QUESTION, "u"));
+        s.expectNone();
+        s.click(byRole("button", { name: "Cancel" }));
+        s.expect(data("remove-question")).toBeAbsent();
+        s.expect(data("person", "u_gus")).toExist();
+        s.expectNone();
+        s.click(byRole("button", { name: "Remove Gus" }));
+        s.click(byRole("button", { name: "Remove access" }));
         const removing = RemoveGrant.make({
           request: 4,
           document: PRIVATE_DOC.id,
@@ -966,6 +976,7 @@ it.effect("what the dialog has no use for leaves the Model as it is", () =>
         SharingMessage.ClickedRemovePerson({ userId: NORA.userId }),
       ],
       ["Remove for an admin", model, SharingMessage.ClickedRemovePerson({ userId: ADA.userId })],
+      ["a removal confirmed with none asked", model, SharingMessage.ClickedConfirmRemovePerson()],
       [
         "the members' level it already has",
         model,

@@ -109,6 +109,8 @@ export type MembersLoad = typeof MembersLoad.Type;
 export const MembersAction = UiSchema.TaggedEnum({
   /** "Remove" asked first: nothing is sent until it is confirmed. */
   Confirming: { userId: Schema.String },
+  /** "Revoke" on a pending invitation asked first: nothing is sent until it is confirmed. */
+  ConfirmingRevoke: { id: Schema.String },
   Idle: {},
   /** The note "Invite by email" opened instead of sending a request that would not fit. */
   Limited: { allowed: Schema.Int, plan: Schema.String, used: Schema.Int },
@@ -209,6 +211,8 @@ export type AgentForm = typeof AgentForm.Type;
 
 /** What the Agents page says besides the list: nothing, that a revocation is under way, or why one was refused. */
 export const AgentsNotice = UiSchema.TaggedEnum({
+  /** "Revoke" on an agent asked first: nothing is sent until it is confirmed. */
+  ConfirmingRevoke: { id: Schema.String },
   Idle: {},
   Refused: { message: Schema.String },
   Working: { label: Schema.String },
@@ -282,10 +286,18 @@ export const SettingsMessage = UiSchema.TaggedEnum({
   ClickedCancelRemove: {},
   /** "Cancel" on the "New agent" form. */
   ClickedCancelNewAgent: {},
+  /** "Cancel" beside the question "Revoke" asked on an agent. */
+  ClickedCancelRevokeAgent: {},
+  /** "Cancel" beside the question "Revoke" asked on an invitation. */
+  ClickedCancelRevokeInvitation: {},
   /** "Accept" on the invitation page. */
   ClickedAcceptInvitation: {},
   /** The confirmation of the question "Remove" asked. */
   ClickedConfirmRemove: {},
+  /** The confirmation of the question "Revoke" asked on an agent. */
+  ClickedConfirmRevokeAgent: {},
+  /** The confirmation of the question "Revoke" asked on an invitation. */
+  ClickedConfirmRevokeInvitation: {},
   /** "Dismiss" on a note or a refusal of the Agents page. */
   ClickedDismissAgentsNotice: {},
   /** "Dismiss" on a note or a refusal of the Members page. */
