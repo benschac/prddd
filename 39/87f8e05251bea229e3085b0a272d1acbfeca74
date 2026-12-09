@@ -1,0 +1,19 @@
+apps/viewer/src/ui/components.css
+  s_b72caabdcc0af1::t_307830c4942ea9 496-519
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3987f8e05251bea229e3085b0a272d1acbfeca74",
+  "prompts": {},
+  "sessions": {
+    "s_b72caabdcc0af1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83df86d-f74f-415a-8c68-52284b4078e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
