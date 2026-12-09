@@ -155,7 +155,7 @@ const editing = (loaded: Loaded = loadedPrd()) =>
       RememberWorkspace.make({ id: PERSONAL.id }),
       hostedMessage(HostedMessage.CompletedRememberWorkspace()),
     );
-    s.expect(data("loading")).toHaveText("Loading the editor...");
+    s.expect(data("loading")).toHaveText("Loading the editor…");
     s.resolve(
       LoadEditor.make({ document: DOC.id, kind: "prd" }),
       settledLoad(loaded.kind, Result.succeed(loaded)),
@@ -803,7 +803,7 @@ it.effect(
             ),
           ),
         );
-        s.expect(data("loading")).toHaveText("Loading the editor...");
+        s.expect(data("loading")).toHaveText("Loading the editor…");
         s.resolve(
           LoadEditor.make({ document: DOC.id, kind: "prd" }),
           settledLoad("prd", Result.succeed(loadedPrd())),

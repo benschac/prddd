@@ -329,7 +329,7 @@ export const agentsScreenView = (h: Html.H<Message>, me: Me, id: string, agents:
                     h.p
                       .attr("role", "status")
                       .attr("data-loading", "")
-                      .children("Loading the agents..."),
+                      .children("Loading the agents…"),
                   Unavailable: () => null,
                 }),
               ),

@@ -119,7 +119,7 @@ it.effect("while the PRDs load the screen says so, and a failed load says why", 
       s.resolve(LoadMe, signedIn(meOf([PERSONAL])));
       s.resolve(ReplaceUrl.make({ path: `/w/${PERSONAL.id}` }), completed);
       s.pipe(remembered(PERSONAL.id));
-      s.expect(data("loading")).toHaveText("Loading the PRDs...");
+      s.expect(data("loading")).toHaveText("Loading the PRDs…");
       s.resolve(
         LoadWorkspace.make({ filter: "", workspace: PERSONAL.id }),
         workspaceLoaded(PERSONAL.id, Result.fail("HTTP 500")),
@@ -143,7 +143,7 @@ it.effect(
         const file = markdownFile("roadmap.md", MARKDOWN);
         s.resolve(HtmlFiles.Pick, { files: [file], opened: true });
         s.expectExact(ImportDocument.make({ file, workspace: PERSONAL.id }));
-        s.expect(data("creating")).toHaveText("Importing roadmap.md...");
+        s.expect(data("creating")).toHaveText("Importing roadmap.md…");
         s.resolve(
           ImportDocument.make({ file, workspace: PERSONAL.id }),
           documentsMessage(
@@ -201,7 +201,7 @@ it.effect(
           completed,
         );
         s.pipe(remembered(PERSONAL.id));
-        s.expect(data("loading")).toHaveText("Loading the PRD...");
+        s.expect(data("loading")).toHaveText("Loading the PRD…");
         s.resolve(
           LoadDocument.make({ document: ROADMAP.id }),
           settledDocument(ROADMAP.id, Result.succeed(viewOf(renamed, MARKDOWN))),
@@ -296,7 +296,7 @@ it.effect.prop(
         s.click(byRole("button", { name: "New PRD" }));
         s.expectExact(CreateDocument.make({ workspace: PERSONAL.id }));
         s.expect(data("limit-note")).toBeAbsent();
-        s.expect(data("creating")).toHaveText("Creating the PRD...");
+        s.expect(data("creating")).toHaveText("Creating the PRD…");
         s.resolve(
           CreateDocument.make({ workspace: PERSONAL.id }),
           documentsMessage(

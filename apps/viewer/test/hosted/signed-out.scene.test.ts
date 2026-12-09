@@ -81,7 +81,7 @@ it.effect(
         const s = yield* openedAt(READER_PATH);
         s.resolve(LoadMe, signedOut(KNOWN_WAYS));
         // The server's article stays until the PRD that replaces it has arrived.
-        s.expect(data("loading")).toHaveText("Loading the PRD...");
+        s.expect(data("loading")).toHaveText("Loading the PRD…");
         s.expect(attr(SCREEN_ATTRIBUTE)).toBeAbsent();
         s.resolve(
           LoadDocument.make({ document: PRIVATE.id }),

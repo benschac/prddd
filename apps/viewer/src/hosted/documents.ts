@@ -407,7 +407,7 @@ export const documentsUpdated = (
                   model,
                   hosted,
                   Action.Creating({
-                    label: `Importing ${file.name}...`,
+                    label: `Importing ${file.name}…`,
                     workspace: screen.workspace.id,
                   }),
                 ).model,
@@ -460,7 +460,7 @@ export const documentsUpdated = (
                     model,
                     hosted,
                     Action.Creating({
-                      label: "Creating the PRD...",
+                      label: "Creating the PRD…",
                       workspace: screen.workspace.id,
                     }),
                   ).model,

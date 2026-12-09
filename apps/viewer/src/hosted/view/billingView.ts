@@ -233,7 +233,7 @@ export const billingScreenView = (h: Html.H<Message>, me: Me, id: string, billin
                     h.p
                       .attr("role", "status")
                       .attr("data-loading", "")
-                      .children("Loading the plan..."),
+                      .children("Loading the plan…"),
                   Unavailable: () => null,
                 }),
               ),

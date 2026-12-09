@@ -49,6 +49,7 @@ const emailView = (h: Html.H<Message>, email: string, isAsking: boolean) =>
         .id(EMAIL_FIELD_ID)
         .attr("type", "email")
         .attr("autocomplete", "email")
+        .attr("spellcheck", "false")
         .value(email)
         .disabled(isAsking)
         .on("input", ({ value }) => hostedMessage(HostedMessage.ChangedEmail({ email: value }))),

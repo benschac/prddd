@@ -83,6 +83,7 @@ const inviteFormView = (h: Html.H<Message>, members: MembersModel) =>
         .id(INVITE_FIELD_ID)
         .attr("type", "email")
         .attr("autocomplete", "off")
+        .attr("spellcheck", "false")
         .value(members.email)
         .disabled(MembersAction.guards.Working(members.action))
         .on("input", ({ value }) =>
@@ -293,7 +294,7 @@ export const membersScreenView = (h: Html.H<Message>, me: Me, id: string, member
                     h.p
                       .attr("role", "status")
                       .attr("data-loading", "")
-                      .children("Loading the members..."),
+                      .children("Loading the members…"),
                   Unavailable: () => null,
                 }),
               ),

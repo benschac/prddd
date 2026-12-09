@@ -228,6 +228,7 @@ const guestFormView = (h: Html.H<Message>, open: Open, isEnabled: boolean) =>
         .id(GUEST_EMAIL_ID)
         .attr("type", "email")
         .attr("autocomplete", "off")
+        .attr("spellcheck", "false")
         .value(open.guestEmail)
         .disabled(!isEnabled)
         .on("input", ({ value }) =>
@@ -315,7 +316,7 @@ const stepView = (h: Html.H<Message>, step: Step) =>
           buttonView(h, "Dismiss", SharingMessage.ClickedDismissRefusal()),
         ),
     Refreshing: () =>
-      h.p.attr("role", "status").attr("data-working", "").children("Updating the list..."),
+      h.p.attr("role", "status").attr("data-working", "").children("Updating the list…"),
     Working: ({ label }) => h.p.attr("role", "status").attr("data-working", "").children(label),
   });
 
@@ -382,7 +383,7 @@ export const sharingDialogView = (h: Html.H<Message>, sharing: Sharing) =>
         h,
         subject,
         true,
-        h.p.attr("role", "status").attr("data-loading", "").children("Loading who has access..."),
+        h.p.attr("role", "status").attr("data-loading", "").children("Loading who has access…"),
       ),
     Open: (open) => frameView(h, open.subject, !isBusy(open.step), openView(h, open)),
   });

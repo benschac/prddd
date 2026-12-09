@@ -1075,6 +1075,7 @@ button.chip:active {
 .menu-list {
   padding: 4px 8px 8px;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .menu-list .label {
@@ -1702,6 +1703,7 @@ li[data-item] > p > .links-button {
   padding: 0 18px 0 4px;
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .stacks-top {
@@ -1929,6 +1931,7 @@ li[data-item] > p > .links-button {
   min-height: 0;
   padding: 24px 20px;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .hosted-screen[data-screen="reader"]:has(> [data-reader]) {
@@ -1947,6 +1950,7 @@ li[data-item] > p > .links-button {
 .hosted-screen > [data-reader] {
   flex: 1 1 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .hosted-screen > [data-reader] > [data-prd-column] {
@@ -2378,6 +2382,7 @@ li[data-item] > p > .links-button {
   padding: 28px 16px 48px 24px;
   border-right: var(--line) solid var(--hair);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .outline-find {
@@ -2542,6 +2547,7 @@ li[data-item] > p > .links-button {
   padding: 28px 22px 48px;
   border-left: var(--line) solid var(--hair);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .evidence-title {
@@ -2666,6 +2672,7 @@ li[data-item] > p > .links-button {
   box-sizing: border-box;
   padding: 32px clamp(20px, 3vw, 56px) 64px;
   overflow: auto;
+  overscroll-behavior: contain;
   background-color: var(--bg);
 }
 

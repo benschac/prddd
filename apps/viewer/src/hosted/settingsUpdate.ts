@@ -537,7 +537,7 @@ export const settingsUpdated = (
         onSome: ({ member, screen, viewer }) =>
           !isWorking && role !== member.role && Array.contains(rolesGivenBy(viewer.role), role)
             ? membersSet(
-                withMembersAction(MembersAction.Working({ label: "Changing the role..." })),
+                withMembersAction(MembersAction.Working({ label: "Changing the role…" })),
                 [ChangeMemberRole.make({ role, userId, workspace: screen.workspace.id })],
               )
             : ignored,
@@ -574,7 +574,7 @@ export const settingsUpdated = (
             onNone: () => ignored,
             onSome: ({ screen, member }) =>
               membersSet(
-                withMembersAction(MembersAction.Working({ label: `Removing ${member.name}...` })),
+                withMembersAction(MembersAction.Working({ label: `Removing ${member.name}…` })),
                 [RemoveMember.make({ userId: member.userId, workspace: screen.workspace.id })],
               ),
           })
@@ -626,7 +626,7 @@ export const settingsUpdated = (
           )
             ? agentsSet(
                 UiStruct.evolve(agents, {
-                  notice: () => AgentsNotice.Working({ label: "Revoking the agent..." }),
+                  notice: () => AgentsNotice.Working({ label: "Revoking the agent…" }),
                 }),
                 [RevokeAgent.make({ id, workspace: screen.workspace.id })],
               )
@@ -638,7 +638,7 @@ export const settingsUpdated = (
         onSome: ({ roster, screen }) =>
           !isWorking && Array.some(roster.invitations, (each) => each.id === id)
             ? membersSet(
-                withMembersAction(MembersAction.Working({ label: "Revoking the invitation..." })),
+                withMembersAction(MembersAction.Working({ label: "Revoking the invitation…" })),
                 [RevokeInvitation.make({ id, workspace: screen.workspace.id })],
               )
             : ignored,
@@ -856,7 +856,7 @@ export const settingsUpdated = (
             ? Option.match(memberLimitOf(roster), {
                 onNone: () =>
                   membersSet(
-                    withMembersAction(MembersAction.Working({ label: `Inviting ${email}...` })),
+                    withMembersAction(MembersAction.Working({ label: `Inviting ${email}…` })),
                     [
                       InviteMember.make({
                         email,

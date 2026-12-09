@@ -133,7 +133,7 @@ it.effect(
         s.expectExact(
           InviteMember.make({ email: "grace@example.com", role: "admin", workspace: ACME.id }),
         );
-        s.expect(data("working")).toHaveText("Inviting grace@example.com...");
+        s.expect(data("working")).toHaveText("Inviting grace@example.com…");
         // The draft cannot change while the request is out, so the answer clears what was sent.
         s.expect(byRole("textbox", { name: "Email to invite" })).toBeDisabled();
         const invited = invitationOf("inv_aaaaaaaaaaaa", "grace@example.com", "admin");
@@ -426,7 +426,7 @@ it.effect(
         });
         guest.resolve(LoadMe, signedIn(meOf([PERSONAL, ACME_MEMBER])));
         guest.pipe(remembered(ACME.id));
-        guest.expect(data("loading")).toHaveText("Loading the members...");
+        guest.expect(data("loading")).toHaveText("Loading the members…");
         guest.resolve(
           LoadMembers.make({ isManager: false, workspace: ACME.id }),
           membersLoaded(ACME.id, Result.fail(refusal("Not found.", 404))),
@@ -507,7 +507,7 @@ it.effect(
     inHostedBuild(
       Effect.gen(function* () {
         const s = yield* atInvitation;
-        s.expect(data("loading")).toHaveText("Loading the invitation...");
+        s.expect(data("loading")).toHaveText("Loading the invitation…");
         s.resolve(
           LoadInvitation.make({ token: "tok_abc123" }),
           offered(Result.succeed(WORKSPACE_OFFER)),

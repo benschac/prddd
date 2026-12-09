@@ -330,7 +330,7 @@ export const sharingUpdated = (
         onSome: (open) =>
           memberAccess === open.subject.memberAccess
             ? ignored
-            : started(open, "Changing what members can do...", (request) =>
+            : started(open, "Changing what members can do…", (request) =>
                 SetMemberAccess.make({ document: open.subject.id, memberAccess, request }),
               ),
       }),
@@ -347,7 +347,7 @@ export const sharingUpdated = (
                 mayChangeLevel(person) &&
                 access !== person.access &&
                 Array.contains(levelsFor(person, open.subject.memberAccess), access)
-                  ? started(open, `Changing ${person.name}'s access...`, (request) =>
+                  ? started(open, `Changing ${person.name}'s access…`, (request) =>
                       SetGrant.make({ access, document: open.subject.id, request, userId }),
                     )
                   : ignored,
@@ -375,7 +375,7 @@ export const sharingUpdated = (
           Step.guards.ConfirmingPrivate(open.step) &&
           canManage(open.subject) &&
           open.subject.visibility === "public"
-            ? started(open, "Making the PRD private...", (request) =>
+            ? started(open, "Making the PRD private…", (request) =>
                 MakePrivate.make({ document: open.subject.id, request }),
               )
             : ignored,
@@ -388,7 +388,7 @@ export const sharingUpdated = (
           Step.guards.ConfirmingPublic(open.step) &&
           canManage(open.subject) &&
           open.subject.visibility === "private"
-            ? started(open, "Making the PRD public...", (request) =>
+            ? started(open, "Making the PRD public…", (request) =>
                 MakePublic.make({ document: open.subject.id, request }),
               )
             : ignored,
@@ -422,7 +422,7 @@ export const sharingUpdated = (
             {
               onNone: () => ignored,
               onSome: (person) =>
-                started(open, `Removing ${person.name}...`, (request) =>
+                started(open, `Removing ${person.name}…`, (request) =>
                   RemoveGrant.make({ document: open.subject.id, request, userId }),
                 ),
             },
@@ -574,7 +574,7 @@ export const sharingUpdated = (
         onSome: (open) => {
           const email = String.trim(open.guestEmail);
           return String.isNonEmpty(email)
-            ? started(open, `Inviting ${email}...`, (request) =>
+            ? started(open, `Inviting ${email}…`, (request) =>
                 InviteGuest.make({
                   access: open.guestAccess,
                   document: open.subject.id,

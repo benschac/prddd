@@ -116,10 +116,7 @@ const notAvailableView = (h: Html.H<Message>) =>
  * article stays until the reader that replaces it is ready.
  */
 const loadingScreenView = (h: Html.H<Message>, isVisitor: boolean) => {
-  const loading = h.p
-    .attr("role", "status")
-    .attr("data-loading", "")
-    .children("Loading the PRD...");
+  const loading = h.p.attr("role", "status").attr("data-loading", "").children("Loading the PRD…");
   return isVisitor
     ? h.section.class("hosted-screen").children(loading)
     : h.section.class("hosted-screen").attr("data-screen", "reader").children(loading);
