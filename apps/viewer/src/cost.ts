@@ -43,6 +43,22 @@ export const moneyText = (amount: number, currency: string): string =>
 
 export const percentText = (percent: number): string => `${Number.round(percent, 1)}%`;
 
+const COUNT_FORMAT = new Intl.NumberFormat("en-GB");
+
+/** A count of tokens or calls with its thousands marked: 1,284,000, not 1284000. */
+export const countText = (count: number): string => COUNT_FORMAT.format(count);
+
+/** When an allowance resets, as "5 Dec 2026, 10:00 UTC": readers are in every time zone. */
+export const resetText = (at: DateTime.Utc): string =>
+  `${DateTime.formatUtc(at, {
+    day: "numeric",
+    hour: "2-digit",
+    locale: "en-GB",
+    minute: "2-digit",
+    month: "short",
+    year: "numeric",
+  })} UTC`;
+
 /** The estimate's dollars, when at least one call was priced. */
 const pricedUsdOf = ({ coverage, usd }: UsageEstimate): Option.Option<number> =>
   coverage.priced > 0 ? Option.fromNullOr(usd) : Option.none();

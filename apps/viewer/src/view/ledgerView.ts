@@ -234,7 +234,9 @@ const sectionLedgerView = (
           h.div.class("ledger-progress").children(
             h.span
               .attr("data-ledger-count", "")
-              .children(`${ledger.landed} of ${ledger.tasks} tasks landed`),
+              .children(
+                `${ledger.landed} of ${ledger.tasks} ${ledger.tasks === 1 ? "task" : "tasks"} landed`,
+              ),
             h.div
               .class("meter")
               .attr("role", "meter")

@@ -2871,10 +2871,11 @@ li[data-item] > p > .links-button {
   transform: rotate(90deg);
 }
 
+/* One grid for a row's tasks, so t29 and t106 start their titles in the same place. */
 .ledger-tasks {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 5px 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2882,9 +2883,9 @@ li[data-item] > p > .links-button {
 
 .ledger-tasks > li {
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 8px;
 }
 
 .ledger-task-title {
@@ -3089,6 +3090,7 @@ li[data-item] > p > .links-button {
 
   .ledger-table tbody .ledger-row > th {
     width: auto;
+    border-bottom: 0;
   }
 
   .ledger-row > td:nth-child(2) {
