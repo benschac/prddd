@@ -493,6 +493,30 @@ li.row:is([data-member], [data-invitation], [data-person], [data-agent])
   white-space: nowrap;
 }
 
+/*
+ * The question fades in where Remove or Revoke was, settling down a few pixels, so the row grows
+ * instead of jumping. It leaves at once: after Cancel or the confirmation the person has moved on.
+ */
+:is([data-remove-question], [data-revoke-question]) {
+  transition:
+    opacity var(--d-move) var(--ease),
+    transform var(--d-move) var(--ease);
+}
+
+@starting-style {
+  :is([data-remove-question], [data-revoke-question]) {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* The button that removes or revokes, once asked, is the one red button in the row. */
+.btn[data-confirm-button] {
+  background-color: var(--blocked-ink);
+  color: var(--card);
+  font-weight: 700;
+}
+
 .row-count {
   flex: none;
   color: var(--muted);
