@@ -21,6 +21,7 @@ import {
   type Subject,
 } from "../sharing.ts";
 import { canManage, sharingMessage } from "../sharingUpdate.ts";
+import { hasName, shownName } from "./names.ts";
 
 const MEMBER_ACCESS_ID = "sharing-member-access";
 const GUEST_EMAIL_ID = "sharing-guest-email";
@@ -135,13 +136,13 @@ const personView = (
     .class("row")
     .attr("data-person", person.userId)
     .children(
-      h.span.class("row-title").children(person.name),
-      h.span.attr("data-email", "").children(person.email),
+      h.span.class("row-title").children(shownName(person)),
+      hasName(person) ? h.span.attr("data-email", "").children(person.email) : null,
       h.span.attr("data-kind", "").children(person.kind),
       h.span.attr("data-reason", "").children(REASONS[person.reason]),
       mayChangeLevel(person)
         ? h.select
-            .attr("aria-label", `Access of ${person.name}`)
+            .attr("aria-label", `Access of ${shownName(person)}`)
             .value(person.access)
             .disabled(!isEnabled)
             .on("change", ({ value }) =>
@@ -169,14 +170,20 @@ const personView = (
             .attr("role", "alert")
             .children(
               h.p.children(REMOVE_GRANT_QUESTION),
-              buttonView(h, "Remove access", SharingMessage.ClickedConfirmRemovePerson()),
+              h.button
+                .class("btn")
+                .attr("type", "button")
+                .attr("data-confirm-button", "")
+                .on("click", sharingMessage(SharingMessage.ClickedConfirmRemovePerson()))
+                .children("Remove access"),
               buttonView(h, "Cancel", SharingMessage.ClickedCancelStep()),
             )
         : person.reason === "invited"
           ? h.button
               .class("btn")
               .attr("type", "button")
-              .attr("aria-label", `Remove ${person.name}`)
+              .attr("aria-label", `Remove ${shownName(person)}`)
+              .attr("data-row-action", "")
               .disabled(!isEnabled)
               .on(
                 "click",

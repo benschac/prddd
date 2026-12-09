@@ -3,6 +3,7 @@ import { Command, UiStruct } from "@effect/ui";
 import { Array, Effect, Number, Option, Result, Schema, String } from "effect";
 import { FetchHttpClient } from "effect/http";
 
+import { focusElement } from "../dom.ts";
 import { hostedMessage } from "../message.ts";
 import type { Model } from "../model.ts";
 import { LoadUrl } from "../route.ts";
@@ -27,6 +28,7 @@ import { Guarded, guard, memberWorkspaceOf } from "./guard.ts";
 import { HostedMessage } from "./message.ts";
 import { Account, type HostedModel } from "./model.ts";
 import { HostedRoute, pathOfRoute, workspaceRoute } from "./route.ts";
+import { confirmButtonIn, rowActionIn, shownName } from "./view/names.ts";
 import {
   AGENT_ACTIONS,
   AgentAction,
@@ -61,6 +63,25 @@ export const settingsMessage = (message: SettingsMessage) =>
 type Commands = NonNullable<Return["commands"]>;
 
 // COMMANDS
+
+/** A member's row, an invitation's row and an agent's row, as selectors. */
+export const memberRow = (userId: string) => `[data-member="${userId}"]`;
+export const invitationRow = (id: string) => `[data-invitation="${id}"]`;
+export const agentRow = (id: string) => `[data-agent="${id}"]`;
+
+/**
+ * Moves focus to what `selector` matches: the confirming button of the question Remove or Revoke
+ * asked, or back to the button that asked it, so a keyboard keeps its place.
+ */
+export const FocusSettings = Command.make(
+  "FocusSettings",
+  { args: { selector: Schema.String } },
+  ({ selector }) =>
+    focusElement(selector).pipe(
+      Effect.ignore,
+      Effect.as(settingsMessage(SettingsMessage.CompletedFocus())),
+    ),
+);
 
 /** Asks for the workspace's members, and for a manager its entitlements, which the invite note reads. */
 export const LoadMembers = Command.make(
@@ -587,23 +608,32 @@ export const settingsUpdated = (
         : ignored,
     ClickedCancelRemove: () =>
       MembersAction.guards.Confirming(members.action)
-        ? membersSet(withMembersAction(MembersAction.Idle()))
+        ? membersSet(withMembersAction(MembersAction.Idle()), [
+            FocusSettings.make({ selector: rowActionIn(memberRow(members.action.userId)) }),
+          ])
         : ignored,
     ClickedCancelRevokeAgent: () =>
       AgentsNotice.guards.ConfirmingRevoke(agents.notice)
-        ? agentsSet(UiStruct.evolve(agents, { notice: () => AgentsNotice.Idle() }))
+        ? agentsSet(UiStruct.evolve(agents, { notice: () => AgentsNotice.Idle() }), [
+            FocusSettings.make({ selector: rowActionIn(agentRow(agents.notice.id)) }),
+          ])
         : ignored,
     ClickedCancelRevokeInvitation: () =>
       MembersAction.guards.ConfirmingRevoke(members.action)
-        ? membersSet(withMembersAction(MembersAction.Idle()))
+        ? membersSet(withMembersAction(MembersAction.Idle()), [
+            FocusSettings.make({ selector: rowActionIn(invitationRow(members.action.id)) }),
+          ])
         : ignored,
+    CompletedFocus: () => ignored,
     ClickedConfirmRemove: () =>
       MembersAction.guards.Confirming(members.action)
         ? Option.match(maybeRow(members.action.userId), {
             onNone: () => ignored,
             onSome: ({ screen, member }) =>
               membersSet(
-                withMembersAction(MembersAction.Working({ label: `Removing ${member.name}…` })),
+                withMembersAction(
+                  MembersAction.Working({ label: `Removing ${shownName(member)}…` }),
+                ),
                 [RemoveMember.make({ userId: member.userId, workspace: screen.workspace.id })],
               ),
           })
@@ -663,17 +693,22 @@ export const settingsUpdated = (
         : ignored,
     ClickedRemoveMember: ({ userId }) =>
       Option.isSome(maybeRow(userId)) && !isWorking
-        ? membersSet(withMembersAction(MembersAction.Confirming({ userId })))
+        ? membersSet(withMembersAction(MembersAction.Confirming({ userId })), [
+            FocusSettings.make({ selector: confirmButtonIn(memberRow(userId)) }),
+          ])
         : ignored,
     ClickedRevokeAgent: ({ id }) =>
       Option.isSome(maybeRevocable(id))
         ? agentsSet(
             UiStruct.evolve(agents, { notice: () => AgentsNotice.ConfirmingRevoke({ id }) }),
+            [FocusSettings.make({ selector: confirmButtonIn(agentRow(id)) })],
           )
         : ignored,
     ClickedRevokeInvitation: ({ id }) =>
       Option.isSome(maybeRevocableInvitation(id)) && !isWorking
-        ? membersSet(withMembersAction(MembersAction.ConfirmingRevoke({ id })))
+        ? membersSet(withMembersAction(MembersAction.ConfirmingRevoke({ id })), [
+            FocusSettings.make({ selector: confirmButtonIn(invitationRow(id)) }),
+          ])
         : ignored,
     SettledAcceptInvitation: ({ result, token }) =>
       InvitationScreen.guards.Offered(invitation) &&

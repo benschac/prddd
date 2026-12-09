@@ -23,6 +23,7 @@ import { HostedMessage } from "../../src/hosted/message.ts";
 import { Dialog, SharingMessage, Step, type Roster } from "../../src/hosted/sharing.ts";
 import {
   FocusSharing,
+  FocusSharingControl,
   InviteGuest,
   LoadAccess,
   MakePrivate,
@@ -30,8 +31,10 @@ import {
   RemoveGrant,
   SetGrant,
   SetMemberAccess,
+  personRow,
   sharingMessage,
 } from "../../src/hosted/sharingUpdate.ts";
+import { confirmButtonIn, rowActionIn } from "../../src/hosted/view/names.ts";
 import { LoadMe, RememberWorkspace } from "../../src/hosted/update.ts";
 import {
   PRIVATE_EFFECTS,
@@ -165,6 +168,15 @@ const accessLoaded = (
 /** Focus moved to the dialog or back to "Share". */
 const focused = (target: "dialog" | "share") => (s: ViewerSteps) =>
   s.resolve(FocusSharing.make({ target }), sharingMessage(SharingMessage.CompletedFocus()));
+
+/** Focus moved to `selector` inside the dialog: Remove's confirming button, or back to Remove. */
+const focusedOn = (s: ViewerSteps, selector: string) => {
+  s.expectExact(FocusSharingControl.make({ selector }));
+  s.resolve(
+    FocusSharingControl.make({ selector }),
+    sharingMessage(SharingMessage.CompletedFocus()),
+  );
+};
 
 /** Ada, in Acme with this role, reads the Roadmap PRD with this access to it. */
 const atReader = (document: Document, access: string, workspace = ACME_ADMIN) =>
@@ -561,12 +573,13 @@ it.effect(
         // "Remove" asks first, and sends nothing until it is confirmed.
         s.click(byRole("button", { name: "Remove Gus" }));
         s.expect(data("remove-question")).toHaveText(new RegExp(REMOVE_GRANT_QUESTION, "u"));
-        s.expectNone();
+        focusedOn(s, confirmButtonIn(personRow("u_gus")));
         s.click(byRole("button", { name: "Cancel" }));
         s.expect(data("remove-question")).toBeAbsent();
         s.expect(data("person", "u_gus")).toExist();
-        s.expectNone();
+        focusedOn(s, rowActionIn(personRow("u_gus")));
         s.click(byRole("button", { name: "Remove Gus" }));
+        focusedOn(s, confirmButtonIn(personRow("u_gus")));
         s.click(byRole("button", { name: "Remove access" }));
         const removing = RemoveGrant.make({
           request: 4,
