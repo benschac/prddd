@@ -17,6 +17,7 @@ import {
   type RoleName,
 } from "../settings.ts";
 import { memberLimitText, settingsMessage } from "../settingsUpdate.ts";
+import { hasName, shownName } from "./names.ts";
 import { settingsNavView, unavailableView } from "./settingsNavView.ts";
 import { billingPathOf } from "./documentListView.ts";
 
@@ -127,7 +128,7 @@ const roleView = (
 ) =>
   isChangeable
     ? h.select
-        .attr("aria-label", `Role of ${member.name}`)
+        .attr("aria-label", `Role of ${shownName(member)}`)
         .value(member.role)
         .disabled(isWorking)
         .on("change", ({ value }) =>
@@ -160,8 +161,8 @@ const memberRowView = (
     .class("row")
     .attr("data-member", member.userId)
     .children(
-      h.span.class("row-title").children(member.name),
-      h.span.attr("data-email", "").children(member.email),
+      h.span.class("row-title").children(shownName(member)),
+      hasName(member) ? h.span.attr("data-email", "").children(member.email) : null,
       roleView(h, viewer.role, member, isChangeable, isWorking),
       isConfirming
         ? h.div
@@ -172,6 +173,7 @@ const memberRowView = (
               h.button
                 .class("btn")
                 .attr("type", "button")
+                .attr("data-confirm-button", "")
                 .on("click", settingsMessage(SettingsMessage.ClickedConfirmRemove()))
                 .children("Remove member"),
               h.button
@@ -184,7 +186,8 @@ const memberRowView = (
           ? h.button
               .class("btn")
               .attr("type", "button")
-              .attr("aria-label", `Remove ${member.name}`)
+              .attr("aria-label", `Remove ${shownName(member)}`)
+              .attr("data-row-action", "")
               .disabled(isWorking)
               .on(
                 "click",
@@ -234,6 +237,7 @@ const invitationsView = (h: Html.H<Message>, members: MembersModel, roster: Rost
                           h.button
                             .class("btn")
                             .attr("type", "button")
+                            .attr("data-confirm-button", "")
                             .on(
                               "click",
                               settingsMessage(SettingsMessage.ClickedConfirmRevokeInvitation()),
@@ -252,6 +256,7 @@ const invitationsView = (h: Html.H<Message>, members: MembersModel, roster: Rost
                         .class("btn")
                         .attr("type", "button")
                         .attr("aria-label", `Revoke the invitation to ${invitation.email}`)
+                        .attr("data-row-action", "")
                         .disabled(MembersAction.guards.Working(members.action))
                         .on(
                           "click",

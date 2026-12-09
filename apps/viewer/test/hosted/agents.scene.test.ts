@@ -16,8 +16,11 @@ import {
   LoadAgents,
   LoadMembers,
   RevokeAgent,
+  FocusSettings,
+  agentRow,
   settingsMessage,
 } from "../../src/hosted/settingsUpdate.ts";
+import { confirmButtonIn, rowActionIn } from "../../src/hosted/view/names.ts";
 import { LoadMe, RememberWorkspace } from "../../src/hosted/update.ts";
 import { init } from "../../src/init.ts";
 import { Message, hostedMessage } from "../../src/message.ts";
@@ -37,6 +40,12 @@ import {
   rosterOf,
 } from "./settingsSupport.ts";
 import { ACME, PERSONAL, documentOf, inHostedBuild, meOf, signedIn } from "./support.ts";
+
+/** Focus moved to `selector`: a question's confirming button, or back to the button that asked it. */
+const focusedOn = (s: ViewerSteps, selector: string) => {
+  s.expectExact(FocusSettings.make({ selector }));
+  s.resolve(FocusSettings.make({ selector }), settingsMessage(SettingsMessage.CompletedFocus()));
+};
 
 const completed = Message.CompletedNavigation();
 
@@ -289,12 +298,15 @@ it.effect(
         // "Revoke" asks first, and sends nothing until it is confirmed.
         s.click(byRole("button", { name: "Revoke builder" }));
         s.expect(data("revoke-question")).toHaveText(new RegExp(REVOKE_AGENT_QUESTION, "u"));
-        s.expectNone();
+        // Focus moves to the confirming button, and nothing else is sent.
+        focusedOn(s, confirmButtonIn(agentRow(builder.id)));
         s.click(byRole("button", { name: "Cancel" }));
         s.expect(data("revoke-question")).toBeAbsent();
         s.expect(byRole("button", { name: "Revoke builder" })).toExist();
-        s.expectNone();
+        // Cancel gives focus back to Revoke.
+        focusedOn(s, rowActionIn(agentRow(builder.id)));
         s.click(byRole("button", { name: "Revoke builder" }));
+        focusedOn(s, confirmButtonIn(agentRow(builder.id)));
         s.click(byRole("button", { name: "Revoke agent" }));
         s.expectExact(RevokeAgent.make({ id: builder.id, workspace: ACME.id }));
         s.expect(data("working")).toHaveText("Revoking the agent…");
@@ -331,6 +343,7 @@ it.effect("a refused revocation says why and Dismiss clears it", () =>
     Effect.gen(function* () {
       const s = yield* atAgents(ACME_ADMIN, fleetOf([builder]));
       s.click(byRole("button", { name: "Revoke builder" }));
+      focusedOn(s, confirmButtonIn(agentRow(builder.id)));
       s.click(byRole("button", { name: "Revoke agent" }));
       s.resolve(
         RevokeAgent.make({ id: builder.id, workspace: ACME.id }),

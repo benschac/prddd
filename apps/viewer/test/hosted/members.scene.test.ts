@@ -14,9 +14,13 @@ import {
   LoadInvitation,
   LoadMembers,
   RemoveMember,
+  FocusSettings,
   RevokeInvitation,
+  invitationRow,
+  memberRow,
   settingsMessage,
 } from "../../src/hosted/settingsUpdate.ts";
+import { confirmButtonIn, rowActionIn } from "../../src/hosted/view/names.ts";
 import { HostedMessage } from "../../src/hosted/message.ts";
 import { LoadMe, RememberWorkspace } from "../../src/hosted/update.ts";
 import { init } from "../../src/init.ts";
@@ -38,12 +42,19 @@ import {
   WORKSPACE_OFFER,
   agentsLoaded,
   invitationOf,
+  memberOf,
   membersEntitlements,
   membersLoaded,
   refusal,
   rosterOf,
 } from "./settingsSupport.ts";
 import { ACME, PERSONAL, inHostedBuild, meOf, signedIn, signedOut } from "./support.ts";
+
+/** Focus moved to `selector`: a question's confirming button, or back to the button that asked it. */
+const focusedOn = (s: ViewerSteps, selector: string) => {
+  s.expectExact(FocusSettings.make({ selector }));
+  s.resolve(FocusSettings.make({ selector }), settingsMessage(SettingsMessage.CompletedFocus()));
+};
 
 const completed = Message.CompletedNavigation();
 
@@ -165,12 +176,13 @@ it.effect(
         // "Remove" asks first, and sends nothing until it is confirmed.
         s.click(byRole("button", { name: "Remove Mia" }));
         s.expect(data("remove-question")).toHaveText(new RegExp(REMOVE_QUESTION, "u"));
-        s.expectNone();
+        focusedOn(s, confirmButtonIn(memberRow(MIA.userId)));
         s.click(byRole("button", { name: "Cancel" }));
         s.expect(data("remove-question")).toBeAbsent();
         s.expect(data("member", MIA.userId)).toExist();
-        s.expectNone();
+        focusedOn(s, rowActionIn(memberRow(MIA.userId)));
         s.click(byRole("button", { name: "Remove Mia" }));
+        focusedOn(s, confirmButtonIn(memberRow(MIA.userId)));
         s.click(byRole("button", { name: "Remove member" }));
         s.expectExact(RemoveMember.make({ userId: MIA.userId, workspace: ACME.id }));
         s.resolve(
@@ -247,6 +259,19 @@ it.effect("an owner may change another owner's role and remove them", () =>
   ),
 );
 
+it.effect("a member with no name is shown by their address, in the row and on Remove", () =>
+  inHostedBuild(
+    Effect.gen(function* () {
+      // A person who signed in with an emailed link has no name until they set one.
+      const unnamed = Struct.evolve(memberOf("u_jo", "Jo", "member"), { name: () => "" });
+      const s = yield* atMembers(ACME_ADMIN, rosterOf([ADA, OWEN, unnamed]));
+      s.expect(data("member", "u_jo")).toHaveText(/jo@example\.com/u);
+      s.expect(byRole("button", { name: "Remove jo@example.com" })).toExist();
+      s.expect(byRole("combobox", { name: "Role of jo@example.com" })).toExist();
+    }),
+  ),
+);
+
 it.effect("a pending invitation is revoked with Revoke, once confirmed, and leaves the list", () =>
   inHostedBuild(
     Effect.gen(function* () {
@@ -256,12 +281,13 @@ it.effect("a pending invitation is revoked with Revoke, once confirmed, and leav
       // "Revoke" asks first, and sends nothing until it is confirmed.
       s.click(byRole("button", { name: "Revoke the invitation to grace@example.com" }));
       s.expect(data("revoke-question")).toHaveText(new RegExp(REVOKE_INVITATION_QUESTION, "u"));
-      s.expectNone();
+      focusedOn(s, confirmButtonIn(invitationRow(invited.id)));
       s.click(byRole("button", { name: "Cancel" }));
       s.expect(data("revoke-question")).toBeAbsent();
       s.expect(data("invitation", invited.id)).toExist();
-      s.expectNone();
+      focusedOn(s, rowActionIn(invitationRow(invited.id)));
       s.click(byRole("button", { name: "Revoke the invitation to grace@example.com" }));
+      focusedOn(s, confirmButtonIn(invitationRow(invited.id)));
       s.click(byRole("button", { name: "Revoke invitation" }));
       s.expectExact(RevokeInvitation.make({ id: invited.id, workspace: ACME.id }));
       s.resolve(

@@ -286,6 +286,8 @@ export const SettingsMessage = UiSchema.TaggedEnum({
   ClickedCancelRemove: {},
   /** "Cancel" on the "New agent" form. */
   ClickedCancelNewAgent: {},
+  /** Focus moved to a question's confirming button, or back to the button that asked it. */
+  CompletedFocus: {},
   /** "Cancel" beside the question "Revoke" asked on an agent. */
   ClickedCancelRevokeAgent: {},
   /** "Cancel" beside the question "Revoke" asked on an invitation. */

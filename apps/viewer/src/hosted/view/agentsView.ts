@@ -16,6 +16,7 @@ import {
   type Fleet,
 } from "../settings.ts";
 import { settingsMessage } from "../settingsUpdate.ts";
+import { shownName } from "./names.ts";
 import { settingsNavView, unavailableView } from "./settingsNavView.ts";
 
 const NAME_FIELD_ID = "agent-name";
@@ -62,7 +63,7 @@ const nameOfUser = (fleet: Fleet, me: Me, userId: string): string =>
         Array.findFirst(fleet.members, (member) => member.userId === userId),
         {
           onNone: () => userId,
-          onSome: (member) => member.name,
+          onSome: (member) => shownName(member),
         },
       );
 
@@ -125,6 +126,7 @@ const agentRowView = (
                 h.button
                   .class("btn")
                   .attr("type", "button")
+                  .attr("data-confirm-button", "")
                   .on("click", settingsMessage(SettingsMessage.ClickedConfirmRevokeAgent()))
                   .children("Revoke agent"),
                 h.button
@@ -138,6 +140,7 @@ const agentRowView = (
                 .class("btn")
                 .attr("type", "button")
                 .attr("aria-label", `Revoke ${agent.name}`)
+                .attr("data-row-action", "")
                 .disabled(AgentsNotice.guards.Working(agents.notice))
                 .on("click", settingsMessage(SettingsMessage.ClickedRevokeAgent({ id: agent.id })))
                 .children("Revoke")

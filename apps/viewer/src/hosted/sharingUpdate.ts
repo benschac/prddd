@@ -21,6 +21,7 @@ import { Opened, type DocumentsModel } from "./directory.ts";
 import { LoadDocument } from "./documents.ts";
 import { HostedMessage } from "./message.ts";
 import { Account, type HostedModel } from "./model.ts";
+import { confirmButtonIn, rowActionIn, shownName } from "./view/names.ts";
 import {
   Dialog,
   GuestAccess,
@@ -181,6 +182,23 @@ export const FocusSharing = Command.make(
   { args: { target: FocusTarget } },
   ({ target }) =>
     focusElement(FOCUS_SELECTORS[target]).pipe(
+      Effect.ignore,
+      Effect.as(sharingMessage(SharingMessage.CompletedFocus())),
+    ),
+);
+
+/** A person's row in the dialog, as a selector. */
+export const personRow = (userId: string) => `[data-person="${userId}"]`;
+
+/**
+ * Moves focus to what `selector` matches inside the dialog: the confirming button of the question
+ * Remove asked, or back to Remove when it is cancelled.
+ */
+export const FocusSharingControl = Command.make(
+  "FocusSharingControl",
+  { args: { selector: Schema.String } },
+  ({ selector }) =>
+    focusElement(selector).pipe(
       Effect.ignore,
       Effect.as(sharingMessage(SharingMessage.CompletedFocus())),
     ),
@@ -354,7 +372,7 @@ export const sharingUpdated = (
                 mayChangeLevel(person) &&
                 access !== person.access &&
                 Array.contains(levelsFor(person, open.subject.memberAccess), access)
-                  ? started(open, `Changing ${person.name}'s access…`, (request) =>
+                  ? started(open, `Changing ${shownName(person)}'s access…`, (request) =>
                       SetGrant.make({ access, document: open.subject.id, request, userId }),
                     )
                   : ignored,
@@ -365,11 +383,13 @@ export const sharingUpdated = (
       Option.match(maybeOpen, {
         onNone: () => ignored,
         onSome: (open) =>
-          Step.guards.ConfirmingPublic(open.step) ||
-          Step.guards.ConfirmingPrivate(open.step) ||
           Step.guards.ConfirmingRemove(open.step)
-            ? stepSet(open, Step.Idle())
-            : ignored,
+            ? stepSet(open, Step.Idle(), [
+                FocusSharingControl.make({ selector: rowActionIn(personRow(open.step.userId)) }),
+              ])
+            : Step.guards.ConfirmingPublic(open.step) || Step.guards.ConfirmingPrivate(open.step)
+              ? stepSet(open, Step.Idle())
+              : ignored,
       }),
     // A request that is out, or a list that is on its way, cannot be walked away from: its answer
     // would have nowhere to go, and a refusal of the list says the person lost their access.
@@ -424,7 +444,9 @@ export const sharingUpdated = (
         onNone: () => ignored,
         onSome: (open) =>
           Option.isSome(maybeGranted(open, userId))
-            ? stepSet(open, Step.ConfirmingRemove({ userId }))
+            ? stepSet(open, Step.ConfirmingRemove({ userId }), [
+                FocusSharingControl.make({ selector: confirmButtonIn(personRow(userId)) }),
+              ])
             : ignored,
       }),
     ClickedConfirmRemovePerson: () =>
@@ -435,7 +457,7 @@ export const sharingUpdated = (
             ? Option.match(maybeGranted(open, open.step.userId), {
                 onNone: () => ignored,
                 onSome: (person) =>
-                  started(open, `Removing ${person.name}…`, (request) =>
+                  started(open, `Removing ${shownName(person)}…`, (request) =>
                     RemoveGrant.make({
                       document: open.subject.id,
                       request,
