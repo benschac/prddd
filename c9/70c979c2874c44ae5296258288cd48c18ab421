@@ -1,0 +1,67 @@
+apps/viewer/src/ui/components.css
+  s_b72caabdcc0af1::t_57f6014ef6dbd5 428-489
+apps/viewer/src/hosted/settingsUpdate.ts
+  s_b72caabdcc0af1::t_53a5bce82bbce9 634-636
+  s_b72caabdcc0af1::t_aa7bd51c86e225 67-85
+  s_b72caabdcc0af1::t_8c5639a11eeae7 696-698,704,709-711
+  s_b72caabdcc0af1::t_6a3754c78a251a 611-613,617-619,623-625,627
+  s_b72caabdcc0af1::t_5673330a3adf4b 31
+  s_b72caabdcc0af1::t_7f1b99c8e36cda 6
+apps/viewer/src/hosted/view/agentsView.ts
+  s_b72caabdcc0af1::t_e2a5b3a8fef424 129
+  s_b72caabdcc0af1::t_1b1400004e4c96 143
+  s_b72caabdcc0af1::t_7d2ea0924e46b6 19
+  s_b72caabdcc0af1::t_702917fdd64c2e 66
+apps/viewer/src/hosted/view/sharingView.ts
+  s_b72caabdcc0af1::t_d363725da3d31f 185-186
+  s_b72caabdcc0af1::t_d57a085464ad1e 24
+  s_b72caabdcc0af1::t_c4b53234816ae5 139-140
+  s_b72caabdcc0af1::t_1e8ce84f73c467 145
+  s_b72caabdcc0af1::t_3ca8a16d7c3c13 173-178
+apps/viewer/src/hosted/settings.ts
+  s_b72caabdcc0af1::t_f7ff34b1bc800f 289-290
+apps/viewer/test/hosted/agents.scene.test.ts
+  s_b72caabdcc0af1::t_e1123ec85a5005 19-20,23,44-49,301-302,306-307,309,346
+apps/viewer/src/hosted/view/membersView.ts
+  s_b72caabdcc0af1::t_24b16f8c3cd4d8 176
+  s_b72caabdcc0af1::t_d53a4c3f7cdf20 165
+  s_b72caabdcc0af1::t_7c6385bb2ebda4 259
+  s_b72caabdcc0af1::t_6efa3e3558842e 190
+  s_b72caabdcc0af1::t_a0bdf69612a7fc 20
+  s_b72caabdcc0af1::t_63825602751c6c 131
+  s_b72caabdcc0af1::t_41191102736631 164,189
+  s_b72caabdcc0af1::t_cdbb70e05fe896 240
+apps/viewer/test/hosted/sharing.scene.test.ts
+  s_b72caabdcc0af1::t_9e59fe5224aec6 26,34,37,172-177
+  s_b72caabdcc0af1::t_2591518deb76ef 178-180,576,580,582
+apps/viewer/src/hosted/view/names.ts
+  s_b72caabdcc0af1::t_7c0a9aeb243a0b 1-18
+apps/viewer/src/hosted/sharingUpdate.ts
+  s_b72caabdcc0af1::t_4c07f9dd80cd02 24
+  s_b72caabdcc0af1::t_198944faab8255 387-392
+  s_b72caabdcc0af1::t_f66a1310e663ef 460
+  s_b72caabdcc0af1::t_934d2fa57bb012 190-206
+  s_b72caabdcc0af1::t_319c4ffb0ee2dd 447-449
+  s_b72caabdcc0af1::t_ff1d1bfdba49ff 375
+apps/viewer/test/hosted/members.scene.test.ts
+  s_b72caabdcc0af1::t_a205cb1b6631a0 17,19-20,23,53-58,179,183,185,284,288,290
+  s_b72caabdcc0af1::t_5cfe48e14834ee 45,262-270
+  s_b72caabdcc0af1::t_e95d2feeadc2df 271-273
+  s_b72caabdcc0af1::t_ebd1af3b312630 274
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c970c979c2874c44ae5296258288cd48c18ab421",
+  "prompts": {},
+  "sessions": {
+    "s_b72caabdcc0af1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e83df86d-f74f-415a-8c68-52284b4078e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
