@@ -48,6 +48,9 @@ export const PRIVATE_EFFECTS: ReadonlyArray<string> = [
 ];
 
 /** The level a menu names, and the person's level as text. */
+/** What a confirmation of "Remove" on a guest says. */
+export const REMOVE_GUEST_QUESTION = "They lose access to this PRD at once.";
+
 const LEVELS: Record<Access | "none", string> = {
   comment: "Can comment",
   edit: "Can edit",
@@ -119,6 +122,7 @@ const memberAccessView = (h: Html.H<Message>, subject: Subject, isEnabled: boole
 const personView = (
   h: Html.H<Message>,
   isEnabled: boolean,
+  isConfirmingRemove: boolean,
   memberAccess: Subject["memberAccess"],
   person: Roster["people"][number],
 ) =>
@@ -155,24 +159,34 @@ const personView = (
               ),
             )
         : h.span.attr("data-level", "").children(LEVELS[person.access]),
-      person.reason === "invited"
-        ? h.button
-            .class("btn")
-            .attr("type", "button")
-            .attr("aria-label", `Remove ${person.name}`)
-            .disabled(!isEnabled)
-            .on(
-              "click",
-              sharingMessage(SharingMessage.ClickedRemovePerson({ userId: person.userId })),
+      isConfirmingRemove
+        ? h.div
+            .attr("data-remove-question", "")
+            .attr("role", "alert")
+            .children(
+              h.p.children(REMOVE_GUEST_QUESTION),
+              buttonView(h, "Remove access", SharingMessage.ClickedConfirmRemovePerson()),
+              buttonView(h, "Cancel", SharingMessage.ClickedCancelStep()),
             )
-            .children("Remove")
-        : null,
+        : person.reason === "invited"
+          ? h.button
+              .class("btn")
+              .attr("type", "button")
+              .attr("aria-label", `Remove ${person.name}`)
+              .disabled(!isEnabled)
+              .on(
+                "click",
+                sharingMessage(SharingMessage.ClickedRemovePerson({ userId: person.userId })),
+              )
+              .children("Remove")
+          : null,
     );
 
 /** Each person with a grant, and the guest invitations that wait for an answer. */
 const rosterView = (
   h: Html.H<Message>,
   isEnabled: boolean,
+  step: Step,
   memberAccess: Subject["memberAccess"],
   roster: Roster,
 ) => {
@@ -189,7 +203,15 @@ const rosterView = (
           .children(
             h.h4.children("People with access"),
             h.ul.children(
-              Array.map(people, (person) => personView(h, isEnabled, memberAccess, person)),
+              Array.map(people, (person) =>
+                personView(
+                  h,
+                  isEnabled,
+                  Step.guards.ConfirmingRemove(step) && step.userId === person.userId,
+                  memberAccess,
+                  person,
+                ),
+              ),
             ),
           ),
     }),
@@ -293,6 +315,7 @@ const stepView = (h: Html.H<Message>, step: Step) =>
           buttonView(h, "Make private", SharingMessage.ClickedConfirmPrivate()),
           buttonView(h, "Cancel", SharingMessage.ClickedCancelStep()),
         ),
+    ConfirmingRemove: () => null,
     ConfirmingPublic: () =>
       h.div
         .attr("role", "group")
@@ -335,7 +358,7 @@ const openView = (h: Html.H<Message>, open: Open) => {
     ],
     Option.match(open.maybeRoster, {
       onNone: () => [],
-      onSome: (roster) => rosterView(h, isEnabled, open.subject.memberAccess, roster),
+      onSome: (roster) => rosterView(h, isEnabled, open.step, open.subject.memberAccess, roster),
     }),
     [
       isManager ? guestFormView(h, open, isEnabled) : null,

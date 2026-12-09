@@ -4,7 +4,7 @@ import { Array, Effect, Option, Result, Schema, Struct } from "effect";
 import { expect } from "vitest";
 
 import { Viewer } from "../../src/app.ts";
-import { REMOVE_QUESTION } from "../../src/hosted/view/membersView.ts";
+import { REMOVE_QUESTION, REVOKE_INVITATION_QUESTION } from "../../src/hosted/view/membersView.ts";
 import { SettingsMessage } from "../../src/hosted/settings.ts";
 import {
   AcceptInvitation,
@@ -247,13 +247,22 @@ it.effect("an owner may change another owner's role and remove them", () =>
   ),
 );
 
-it.effect("a pending invitation is revoked with Revoke and leaves the list", () =>
+it.effect("a pending invitation is revoked with Revoke, once confirmed, and leaves the list", () =>
   inHostedBuild(
     Effect.gen(function* () {
       const invited = invitationOf("inv_aaaaaaaaaaaa", "grace@example.com", "member");
       const s = yield* atMembers(ACME_ADMIN, rosterOf([ADA, OWEN, MIA], [invited]));
       s.expect(data("invitation", invited.id)).toHaveText(/Pending, as member/u);
+      // "Revoke" asks first, and sends nothing until it is confirmed.
       s.click(byRole("button", { name: "Revoke the invitation to grace@example.com" }));
+      s.expect(data("revoke-question")).toHaveText(new RegExp(REVOKE_INVITATION_QUESTION, "u"));
+      s.expectNone();
+      s.click(byRole("button", { name: "Cancel" }));
+      s.expect(data("revoke-question")).toBeAbsent();
+      s.expect(data("invitation", invited.id)).toExist();
+      s.expectNone();
+      s.click(byRole("button", { name: "Revoke the invitation to grace@example.com" }));
+      s.click(byRole("button", { name: "Revoke invitation" }));
       s.expectExact(RevokeInvitation.make({ id: invited.id, workspace: ACME.id }));
       s.resolve(
         RevokeInvitation.make({ id: invited.id, workspace: ACME.id }),
@@ -657,6 +666,8 @@ const IGNORED: ReadonlyArray<readonly [string, SettingsMessage]> = [
   ],
   ["a removal confirmed with none asked", SettingsMessage.ClickedConfirmRemove()],
   ["a removal cancelled with none asked", SettingsMessage.ClickedCancelRemove()],
+  ["a revocation confirmed with none asked", SettingsMessage.ClickedConfirmRevokeInvitation()],
+  ["a revocation cancelled with none asked", SettingsMessage.ClickedCancelRevokeInvitation()],
   ["a note dismissed that is not there", SettingsMessage.ClickedDismissMembersNotice()],
   ["an invitation sent with no address", SettingsMessage.SubmittedInvite()],
   [

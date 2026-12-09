@@ -85,6 +85,10 @@ const scopeText = (fleet: Fleet, agent: Fleet["agents"][number]): string =>
     ", ",
   )}`;
 
+/** What a confirmation of "Revoke" on an agent says. */
+export const REVOKE_AGENT_QUESTION =
+  "Its token stops working at once, and a revoked agent cannot be turned back on.";
+
 const agentRowView = (
   h: Html.H<Message>,
   me: Me,
@@ -112,15 +116,32 @@ const agentRowView = (
         ),
       isRevoked
         ? h.span.attr("data-agent-revoked", "").children("Revoked")
-        : mayRevoke
-          ? h.button
-              .class("btn")
-              .attr("type", "button")
-              .attr("aria-label", `Revoke ${agent.name}`)
-              .disabled(AgentsNotice.guards.Working(agents.notice))
-              .on("click", settingsMessage(SettingsMessage.ClickedRevokeAgent({ id: agent.id })))
-              .children("Revoke")
-          : null,
+        : AgentsNotice.guards.ConfirmingRevoke(agents.notice) && agents.notice.id === agent.id
+          ? h.div
+              .attr("data-revoke-question", "")
+              .attr("role", "alert")
+              .children(
+                h.p.children(REVOKE_AGENT_QUESTION),
+                h.button
+                  .class("btn")
+                  .attr("type", "button")
+                  .on("click", settingsMessage(SettingsMessage.ClickedConfirmRevokeAgent()))
+                  .children("Revoke agent"),
+                h.button
+                  .class("btn")
+                  .attr("type", "button")
+                  .on("click", settingsMessage(SettingsMessage.ClickedCancelRevokeAgent()))
+                  .children("Cancel"),
+              )
+          : mayRevoke
+            ? h.button
+                .class("btn")
+                .attr("type", "button")
+                .attr("aria-label", `Revoke ${agent.name}`)
+                .disabled(AgentsNotice.guards.Working(agents.notice))
+                .on("click", settingsMessage(SettingsMessage.ClickedRevokeAgent({ id: agent.id })))
+                .children("Revoke")
+            : null,
     );
 };
 
@@ -252,6 +273,7 @@ const tokenView = (h: Html.H<Message>, created: Extract<AgentForm, { readonly _t
 
 const noticeView = (h: Html.H<Message>, notice: AgentsNotice) =>
   AgentsNotice.match(notice, {
+    ConfirmingRevoke: () => null,
     Idle: () => null,
     Refused: ({ message }) =>
       h.div

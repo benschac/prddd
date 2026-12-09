@@ -505,6 +505,27 @@ export const settingsUpdated = (
       ? Option.some({ roster: members.load.roster, screen })
       : Option.none(),
   );
+  /** An agent on the list the person may revoke, while no request is out, with its screen. */
+  const maybeRevocable = (id: string) =>
+    Option.flatMap(maybeAgents, (screen) =>
+      AgentsLoad.guards.Listed(agents.load) &&
+      !AgentsNotice.guards.Working(agents.notice) &&
+      Array.some(
+        agents.load.fleet.agents,
+        (agent) =>
+          agent.id === id &&
+          mayRevokeAgent({ role: screen.workspace.role, userId: screen.me.user.id }, agent),
+      )
+        ? Option.some({ id, screen })
+        : Option.none(),
+    );
+  /** A pending invitation on the list the person manages, with its screen. */
+  const maybeRevocableInvitation = (id: string) =>
+    Option.flatMap(maybeManaging, ({ roster, screen }) =>
+      Array.some(roster.invitations, (each) => each.id === id)
+        ? Option.some({ id, screen })
+        : Option.none(),
+    );
   /** A member's row the person may change, with the person's own standing. */
   const maybeRow = (userId: string) =>
     Option.flatMap(maybeManaging, ({ roster, screen }) =>
@@ -568,6 +589,14 @@ export const settingsUpdated = (
       MembersAction.guards.Confirming(members.action)
         ? membersSet(withMembersAction(MembersAction.Idle()))
         : ignored,
+    ClickedCancelRevokeAgent: () =>
+      AgentsNotice.guards.ConfirmingRevoke(agents.notice)
+        ? agentsSet(UiStruct.evolve(agents, { notice: () => AgentsNotice.Idle() }))
+        : ignored,
+    ClickedCancelRevokeInvitation: () =>
+      MembersAction.guards.ConfirmingRevoke(members.action)
+        ? membersSet(withMembersAction(MembersAction.Idle()))
+        : ignored,
     ClickedConfirmRemove: () =>
       MembersAction.guards.Confirming(members.action)
         ? Option.match(maybeRow(members.action.userId), {
@@ -576,6 +605,30 @@ export const settingsUpdated = (
               membersSet(
                 withMembersAction(MembersAction.Working({ label: `Removing ${member.name}…` })),
                 [RemoveMember.make({ userId: member.userId, workspace: screen.workspace.id })],
+              ),
+          })
+        : ignored,
+    ClickedConfirmRevokeAgent: () =>
+      AgentsNotice.guards.ConfirmingRevoke(agents.notice)
+        ? Option.match(maybeRevocable(agents.notice.id), {
+            onNone: () => ignored,
+            onSome: ({ id, screen }) =>
+              agentsSet(
+                UiStruct.evolve(agents, {
+                  notice: () => AgentsNotice.Working({ label: "Revoking the agent…" }),
+                }),
+                [RevokeAgent.make({ id, workspace: screen.workspace.id })],
+              ),
+          })
+        : ignored,
+    ClickedConfirmRevokeInvitation: () =>
+      MembersAction.guards.ConfirmingRevoke(members.action)
+        ? Option.match(maybeRevocableInvitation(members.action.id), {
+            onNone: () => ignored,
+            onSome: ({ id, screen }) =>
+              membersSet(
+                withMembersAction(MembersAction.Working({ label: "Revoking the invitation…" })),
+                [RevokeInvitation.make({ id, workspace: screen.workspace.id })],
               ),
           })
         : ignored,
@@ -613,36 +666,15 @@ export const settingsUpdated = (
         ? membersSet(withMembersAction(MembersAction.Confirming({ userId })))
         : ignored,
     ClickedRevokeAgent: ({ id }) =>
-      Option.match(maybeAgents, {
-        onNone: () => ignored,
-        onSome: (screen) =>
-          AgentsLoad.guards.Listed(agents.load) &&
-          !AgentsNotice.guards.Working(agents.notice) &&
-          Array.some(
-            agents.load.fleet.agents,
-            (agent) =>
-              agent.id === id &&
-              mayRevokeAgent({ role: screen.workspace.role, userId: screen.me.user.id }, agent),
+      Option.isSome(maybeRevocable(id))
+        ? agentsSet(
+            UiStruct.evolve(agents, { notice: () => AgentsNotice.ConfirmingRevoke({ id }) }),
           )
-            ? agentsSet(
-                UiStruct.evolve(agents, {
-                  notice: () => AgentsNotice.Working({ label: "Revoking the agent…" }),
-                }),
-                [RevokeAgent.make({ id, workspace: screen.workspace.id })],
-              )
-            : ignored,
-      }),
+        : ignored,
     ClickedRevokeInvitation: ({ id }) =>
-      Option.match(maybeManaging, {
-        onNone: () => ignored,
-        onSome: ({ roster, screen }) =>
-          !isWorking && Array.some(roster.invitations, (each) => each.id === id)
-            ? membersSet(
-                withMembersAction(MembersAction.Working({ label: "Revoking the invitation…" })),
-                [RevokeInvitation.make({ id, workspace: screen.workspace.id })],
-              )
-            : ignored,
-      }),
+      Option.isSome(maybeRevocableInvitation(id)) && !isWorking
+        ? membersSet(withMembersAction(MembersAction.ConfirmingRevoke({ id })))
+        : ignored,
     SettledAcceptInvitation: ({ result, token }) =>
       InvitationScreen.guards.Offered(invitation) &&
       invitation.token === token &&
