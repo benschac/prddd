@@ -48,8 +48,12 @@ export const PRIVATE_EFFECTS: ReadonlyArray<string> = [
 ];
 
 /** The level a menu names, and the person's level as text. */
-/** What a confirmation of "Remove" on a guest says. */
-export const REMOVE_GUEST_QUESTION = "They lose access to this PRD at once.";
+/**
+ * What a confirmation of "Remove" on a person says: their own grant ends, and what the workspace
+ * or a public PRD gives them stays.
+ */
+export const REMOVE_GRANT_QUESTION =
+  "The access given to them on this PRD ends at once. Access they have as a member of the workspace, or because the PRD is public, stays.";
 
 const LEVELS: Record<Access | "none", string> = {
   comment: "Can comment",
@@ -164,7 +168,7 @@ const personView = (
             .attr("data-remove-question", "")
             .attr("role", "alert")
             .children(
-              h.p.children(REMOVE_GUEST_QUESTION),
+              h.p.children(REMOVE_GRANT_QUESTION),
               buttonView(h, "Remove access", SharingMessage.ClickedConfirmRemovePerson()),
               buttonView(h, "Cancel", SharingMessage.ClickedCancelStep()),
             )

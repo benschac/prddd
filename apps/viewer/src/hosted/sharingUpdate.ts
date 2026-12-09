@@ -232,7 +232,7 @@ const personOf = (roster: Roster, userId: string) =>
 
 /** The PRD as the roster says the server holds it: what every member has, and whether it is public. */
 /** A person on the list whose grant was given to them alone, which "Remove" takes away. */
-const maybeGuest = (open: Open, userId: string) =>
+const maybeGranted = (open: Open, userId: string) =>
   Option.filter(
     Option.flatMap(open.maybeRoster, (roster) => personOf(roster, userId)),
     (person) => person.reason === "invited",
@@ -423,7 +423,7 @@ export const sharingUpdated = (
       Option.match(maybeFree, {
         onNone: () => ignored,
         onSome: (open) =>
-          Option.isSome(maybeGuest(open, userId))
+          Option.isSome(maybeGranted(open, userId))
             ? stepSet(open, Step.ConfirmingRemove({ userId }))
             : ignored,
       }),
@@ -432,7 +432,7 @@ export const sharingUpdated = (
         onNone: () => ignored,
         onSome: (open) =>
           Step.guards.ConfirmingRemove(open.step) && canManage(open.subject)
-            ? Option.match(maybeGuest(open, open.step.userId), {
+            ? Option.match(maybeGranted(open, open.step.userId), {
                 onNone: () => ignored,
                 onSome: (person) =>
                   started(open, `Removing ${person.name}…`, (request) =>
