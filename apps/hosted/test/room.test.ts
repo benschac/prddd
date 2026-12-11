@@ -29,6 +29,7 @@ import {
   Struct,
 } from "effect";
 import { SqlClient, SqlSchema } from "effect/sql";
+import { TestClock } from "effect/testing";
 
 import { HostedEnv } from "../src/env.ts";
 import type { PrdRoom, RoomServices } from "../src/room/room.ts";
@@ -559,7 +560,7 @@ it.effect("removing a member tells the rooms of the workspace's documents at onc
                 if (MutableRef.incrementAndGet(arrived) === Array.length(documents))
                   Deferred.doneUnsafe(allArrived, Effect.void);
                 return runPromise(
-                  Deferred.await(allArrived).pipe(Effect.timeout("2 seconds")),
+                  Deferred.await(allArrived).pipe(Effect.timeout("2 seconds"), TestClock.withLive),
                 ).then(() => target.getByName(name).fetch(input, init));
               },
             })
