@@ -8,6 +8,18 @@ hand in the format `prd plan` will produce. For MCP setup, planning
 checkpoints and operation recovery, read the
 [agent guide](apps/docs/pages/10-agents.md).
 
+## Replies to the owner
+
+Write every reply to the owner in about 80% ASD-STE100 (Simplified
+Technical English). Use this voice from the first message of a session.
+
+- Write short sentences: at most 20 words for an instruction, 25 for a
+  description.
+- Give one instruction per sentence, and start it with a verb.
+- Use the active voice, simple tenses, and one word for one meaning.
+- Keep technical names (commands, process names, file paths) unchanged.
+- Use the 20% slack only where strict STE would make the meaning less clear.
+
 ## Look it up before writing it
 
 Ratstack is the reference for this stack (Cloudflare, Alchemy, Effect UI,
