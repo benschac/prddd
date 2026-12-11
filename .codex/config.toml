@@ -1,0 +1,4 @@
+# Codex reads this file in a trusted project. The Traits MCP server; traits.ts says which models it uses.
+[mcp_servers.traits]
+command = "pnpm"
+args = ["--silent", "exec", "traits", "mcp"]

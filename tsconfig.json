@@ -37,5 +37,5 @@
       }
     ]
   },
-  "include": ["scripts", "*.config.ts"]
+  "include": ["scripts", "*.config.ts", "traits.ts"]
 }

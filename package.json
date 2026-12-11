@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "2.0.0-beta.87",
+    "@effect/ai-typesafe": "4.2.1",
     "@effect/platform-node": "4.2.1",
     "@effect/tsgo": "0.73.2",
     "@prddd/contract": "workspace:*",
@@ -44,6 +45,7 @@
     "oxfmt": "0.79.0",
     "oxlint": "1.94.0",
     "oxlint-tsgolint": "7.0.2007",
+    "traits": "0.5.17",
     "turbo": "2.11.13",
     "typescript": "7.0.2"
   },

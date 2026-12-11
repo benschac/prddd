@@ -229,8 +229,15 @@ Checked against `main` at `6e338c58` on 2026-11-30.
 
 ## Adopting traits.sh itself
 
-traits.sh keeps traits in `.agents/traits/`, asks a person to approve each, and checks through MCP
-with a provider chosen at setup. Adopting it adds a second list beside the checklist, a new
-dependency in each agent's setup, and repository text sent to a provider on each check. Ask the
-owner before installing it. The smaller step needs nothing new: when a review finding repeats, add
-the checklist row.
+The owner adopted it on 2026-12-11. It keeps traits in `.agents/traits/` and asks a person to
+approve each. `traits.ts` at the root says which models it uses:
+
+- `check_traits` asks prddd's judge: Jev, through Cloudflare AI Gateway, as `judge` in
+  `.prddd/config.json` sets it. Each check sends the checked files to TypeSafe and costs money.
+- Deriving and reconciling a trait runs the local Claude Code CLI through
+  `packages/cli/src/cli-model.ts`, on the person's own sign-in.
+
+The MCP server is `traits` in `.mcp.json` and `.codex/config.toml`. The skill in
+`.agents/skills/traits` is a copy of the package's: after updating `traits`, run
+`pnpm dlx skills add ./node_modules/traits --skill traits --agent claude-code codex` again. A
+verdict stays feedback, never a gate, as "Where it must not go" says.

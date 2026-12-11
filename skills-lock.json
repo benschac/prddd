@@ -70,6 +70,11 @@
       "sourceType": "github",
       "skillPath": "skills/stately/SKILL.md",
       "computedHash": "e555e06f9abcbe6904999e635417eaae0ace468fc87559baa4884b2c28b62662"
+    },
+    "traits": {
+      "source": "./node_modules/traits",
+      "sourceType": "local",
+      "computedHash": "0feea79a8dfeebf24fd991f608d0ae468d7edc1733d1688157164496121e9d27"
     }
   }
 }

@@ -27,6 +27,11 @@
     "effect-ui-hosted": {
       "type": "http",
       "url": "http://127.0.0.1:4775/mcp"
+    },
+    "traits": {
+      "type": "stdio",
+      "command": "pnpm",
+      "args": ["--silent", "exec", "traits", "mcp"]
     }
   }
 }
