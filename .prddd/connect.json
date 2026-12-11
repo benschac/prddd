@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "origin": "https://prddd.com",
+  "workspaceId": "w_03lz8icwrnhd",
+  "documentId": "doc_3ilsr27uq1ui",
+  "prd": {
+    "revision": "rev_m0w2afg53elo",
+    "hash": "a5661dc1ae0ccf5ab3d7bb57b2c2753dd4b42d9c6a960f3ed53f10fe160cd99f"
+  },
+  "spec": {
+    "revision": "rev_7i1cdvarr0pq",
+    "hash": "0e9f0cfb98dd44384284d6d7a4a843736a5cd2c8b23e75b75aa5c946616a9ebc"
+  },
+  "approvalsSeen": []
+}
