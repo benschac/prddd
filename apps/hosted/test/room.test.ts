@@ -141,9 +141,7 @@ const nextOf = <T extends RoomMessage["type"]>(
 ): Effect.Effect<Extract<RoomMessage, { readonly type: T }>, unknown> => {
   const isOfType = (message: RoomMessage): message is Extract<RoomMessage, { readonly type: T }> =>
     message.type === type;
-  return Effect.flatMap(next(client), (message) =>
-    isOfType(message) ? Effect.succeed(message) : nextOf(client, type),
-  );
+  return next(client).pipe(Effect.filterOrElse(isOfType, () => nextOf(client, type)));
 };
 
 /** What a client holds: the state it fetched, and each message past its `seq` applied. */
@@ -421,9 +419,11 @@ it.effect("a socket whose session has ended is closed with 4401 at the next broa
     const reader = yield* connect(document, owner.cookie);
     yield* nextOf(reader, "reading");
     const ended = DateTime.makeUnsafe("2026-01-01T00:00:00.000Z");
+    const context = yield* Effect.context();
+    const runPromise = Effect.runPromiseWith(context);
     yield* Effect.promise(() =>
       runInDurableObject(env.ROOMS.getByName(document), (_room: PrdRoom, state) =>
-        Effect.runPromise(
+        runPromise(
           Effect.forEach(
             state.getWebSockets(),
             (socket) =>
@@ -547,6 +547,8 @@ it.effect("removing a member tells the rooms of the workspace's documents at onc
     select ${randomId("mem")},${member.userId},organization_id,'member',0 from workspaces where id=${owner.workspaceId}`,
     ).pipe(Effect.provide(bindings));
     // A room answers only once every room has been called; told one after another, the first ones give up.
+    const context = yield* Effect.context();
+    const runPromise = Effect.runPromiseWith(context);
     const arrived = MutableRef.make(0);
     const allArrived = yield* Deferred.make<void>();
     const gathering = new Proxy(env.ROOMS, {
@@ -556,7 +558,7 @@ it.effect("removing a member tells the rooms of the workspace's documents at onc
               fetch: (input: RequestInfo, init?: RequestInit) => {
                 if (MutableRef.incrementAndGet(arrived) === Array.length(documents))
                   Deferred.doneUnsafe(allArrived, Effect.void);
-                return Effect.runPromise(
+                return runPromise(
                   Deferred.await(allArrived).pipe(Effect.timeout("2 seconds")),
                 ).then(() => target.getByName(name).fetch(input, init));
               },

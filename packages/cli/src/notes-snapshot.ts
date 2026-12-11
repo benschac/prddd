@@ -82,56 +82,61 @@ const sameGeneration = (before: ReadonlyArray<SnapshotFile>, after: ReadonlyArra
       : Equal.equals(current, file);
   });
 
-export const watchNotes = Effect.fn("watch.notes")(function* (database: string) {
-  const path = yield* Path.Path;
-  const cached = yield* Ref.make(
-    Option.none<{
-      files: ReadonlyArray<SnapshotFile>;
-      notes: ReadonlyArray<Note>;
-    }>(),
-  );
-  return Effect.gen(function* () {
-    const files = yield* snapshotFiles(database);
-    if (!Array.some(files, (file) => file.suffix === "")) {
-      yield* Ref.set(cached, Option.none());
-      return [];
-    }
-    const previous = yield* Ref.get(cached);
-    if (Option.isSome(previous) && Equal.equals(previous.value.files, files))
-      return previous.value.notes;
-    const notes = yield* Effect.scoped(
+/** Reads the notes once per database generation: the outer Effect makes the cache, the inner one polls. */
+export const watchNotes = (database: string) =>
+  Effect.map(
+    Effect.all([
+      Path.Path,
+      Ref.make(
+        Option.none<{
+          files: ReadonlyArray<SnapshotFile>;
+          notes: ReadonlyArray<Note>;
+        }>(),
+      ),
+    ]),
+    ([path, cached]) =>
       Effect.gen(function* () {
-        const scratch = yield* FileSystem.FileSystem;
-        const dir = yield* scratch.makeTempDirectoryScoped({ prefix: "prddd-watch-" });
-        const local = path.join(dir, "prddd.db");
-        yield* Effect.forEach(files, ({ suffix, size }) =>
-          attempt(() =>
-            copyFile(database + suffix, local + suffix, constants.COPYFILE_FICLONE),
-          ).pipe(
-            Effect.andThen(
-              suffix === "-wal"
-                ? attempt(() => truncate(local + suffix, globalThis.Number(size)))
-                : Effect.void,
-            ),
-            Effect.mapError(
-              () =>
-                new NotesSnapshotError({
-                  message: "Could not snapshot the notes database. Retrying.",
-                }),
-            ),
-          ),
+        const files = yield* snapshotFiles(database);
+        if (!Array.some(files, (file) => file.suffix === "")) {
+          yield* Ref.set(cached, Option.none());
+          return [];
+        }
+        const previous = yield* Ref.get(cached);
+        if (Option.isSome(previous) && Equal.equals(previous.value.files, files))
+          return previous.value.notes;
+        const notes = yield* Effect.scoped(
+          Effect.gen(function* () {
+            const scratch = yield* FileSystem.FileSystem;
+            const dir = yield* scratch.makeTempDirectoryScoped({ prefix: "prddd-watch-" });
+            const local = path.join(dir, "prddd.db");
+            yield* Effect.forEach(files, ({ suffix, size }) =>
+              attempt(() =>
+                copyFile(database + suffix, local + suffix, constants.COPYFILE_FICLONE),
+              ).pipe(
+                Effect.andThen(
+                  suffix === "-wal"
+                    ? attempt(() => truncate(local + suffix, globalThis.Number(size)))
+                    : Effect.void,
+                ),
+                Effect.mapError(
+                  () =>
+                    new NotesSnapshotError({
+                      message: "Could not snapshot the notes database. Retrying.",
+                    }),
+                ),
+              ),
+            );
+            const after = yield* snapshotFiles(database);
+            if (!sameGeneration(files, after))
+              return yield* new NotesSnapshotError({
+                message: "The notes database changed during the snapshot. Retrying.",
+              });
+            return yield* TraceStore.use((store) => store.notes).pipe(
+              Effect.provide(TraceStore.layerAt(local)),
+            );
+          }).pipe(Effect.provide(NodeFileSystem.layer)),
         );
-        const after = yield* snapshotFiles(database);
-        if (!sameGeneration(files, after))
-          return yield* new NotesSnapshotError({
-            message: "The notes database changed during the snapshot. Retrying.",
-          });
-        return yield* TraceStore.use((store) => store.notes).pipe(
-          Effect.provide(TraceStore.layerAt(local)),
-        );
-      }).pipe(Effect.provide(NodeFileSystem.layer)),
-    );
-    yield* Ref.set(cached, Option.some({ files, notes }));
-    return notes;
-  });
-});
+        yield* Ref.set(cached, Option.some({ files, notes }));
+        return notes;
+      }),
+  ).pipe(Effect.withSpan("watch.notes"));

@@ -278,21 +278,18 @@ layer(services)("entitlements", (it) => {
         ),
       );
       const request = (route: string, cookie: string, seats: number = 5, server = handler) =>
-        Effect.promise(() =>
-          server.handler(
-            new Request(`${origin}/api/workspaces/${workspaceId}/billing/${route}`, {
-              method: "POST",
-              headers: { cookie, origin, "content-type": "application/json" },
-              ...(route === "checkout"
-                ? {
-                    body: Schema.encodeSync(Schema.fromJsonString(Schema.Unknown))({
-                      plan: "team",
-                      seats,
-                    }),
-                  }
-                : {}),
-            }),
-          ),
+        Effect.flatMap(
+          Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))({ plan: "team", seats }),
+          (body) =>
+            Effect.promise(() =>
+              server.handler(
+                new Request(`${origin}/api/workspaces/${workspaceId}/billing/${route}`, {
+                  method: "POST",
+                  headers: { cookie, origin, "content-type": "application/json" },
+                  ...(route === "checkout" ? { body } : {}),
+                }),
+              ),
+            ),
         );
       const sql = yield* SqlClient.SqlClient;
       yield* sql`update usage set members=2 where workspace_id=${workspaceId}`;

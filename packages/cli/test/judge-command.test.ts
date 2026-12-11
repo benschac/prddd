@@ -536,7 +536,7 @@ it.effect("reuses answers but refreshes routing policy and concrete model identi
 
 it.effect("legacy model disagreements remain advisory under strict judging", () =>
   Effect.gen(function* () {
-    const config = Schema.decodeSync(PrdddConfig)({ judge: { automaticRouting: false } });
+    const config = yield* Schema.decodeEffect(PrdddConfig)({ judge: { automaticRouting: false } });
     const calls = yield* Ref.make(0);
     const { result } = yield* inCheckout(
       {

@@ -305,7 +305,7 @@ it.effect("resolve changes only the status and when it was resolved", () =>
 it.effect("resolving a note that is not stored fails with NoteNotFound", () =>
   inCheckout(
     Effect.gen(function* () {
-      const id = Schema.decodeSync(NoteId)("n_abc123def456");
+      const id = yield* Schema.decodeEffect(NoteId)("n_abc123def456");
       const error = yield* Effect.flip(noteResolve(id));
       expect(error).toEqual(new NoteNotFound({ id }));
     }),
@@ -438,7 +438,7 @@ it.effect("a database from before labels migrates, and its notes have null label
 it.effect("a judge that cannot be built warns and stores the note without a label", () =>
   inCheckout(
     Effect.gen(function* () {
-      const config = Schema.decodeSync(PrdddConfig)({
+      const config = yield* Schema.decodeEffect(PrdddConfig)({
         judge: { baseUrl: "https://gateway.example", gatewayTokenEnv: "PRDDD_UNSET_TOKEN" },
       });
       const note = yield* noteAdd({ ...options, tokens: DIFF_LINE }).pipe(

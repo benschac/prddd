@@ -8,6 +8,6 @@ export const DraftPromptEvents = {
 export const ManifestReviewEvents = {
   accepted: Schema.Struct({}),
   declined: Schema.Struct({}),
-  undoRequested: Schema.Struct({ number: Schema.Number }),
+  undoRequested: Schema.Struct({ number: Schema.Int }),
   undoFinished: Schema.Struct({}),
 };

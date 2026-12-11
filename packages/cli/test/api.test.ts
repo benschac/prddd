@@ -371,17 +371,16 @@ layer(Server)("trace route", (it) => {
         const other = Option.getOrThrow(
           Array.findFirst(hashes, ({ hash }) => hash !== current.hash),
         );
-        const text = yield* Schema.encodeEffect(Schema.fromJsonString(Judgments))(
-          Schema.decodeSync(Judgments)({
-            judgments: [
-              staleJudgment(current.target, current.hash),
-              staleJudgment(current.target, other.hash),
-              staleJudgment({ kind: "task", id: "t999" }, current.hash),
-            ],
-            model: "m",
-            version: 1,
-          }),
-        );
+        const judgments = yield* Schema.decodeEffect(Judgments)({
+          judgments: [
+            staleJudgment(current.target, current.hash),
+            staleJudgment(current.target, other.hash),
+            staleJudgment({ kind: "task", id: "t999" }, current.hash),
+          ],
+          model: "m",
+          version: 1,
+        });
+        const text = yield* Schema.encodeEffect(Schema.fromJsonString(Judgments))(judgments);
         const file = yield* prdddFile("judgments.json");
         yield* fs.writeFileString(file, text);
         const { text: body } = yield* getWith({}).pipe(

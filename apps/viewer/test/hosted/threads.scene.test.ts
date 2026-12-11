@@ -909,12 +909,13 @@ it.effect("a socket that opens again while the first threads load asks for them 
         Subscription.keyOf("live", [DOC.id, 1]),
         liveMessage(LiveMessage.OpenedSocket({ connection: 1, document: DOC.id })),
       );
+      const roomState = yield* Schema.decodeEffect(RoomState)({ revisions: [], seq: 3 });
       s.resolve(
         LoadRoomState.make({ document: DOC.id }),
         liveMessage(
           LiveMessage.SettledLoadState({
             document: DOC.id,
-            result: Result.succeed(Schema.decodeSync(RoomState)({ revisions: [], seq: 3 })),
+            result: Result.succeed(roomState),
           }),
         ),
       );
@@ -1115,6 +1116,10 @@ it.effect(
         s.pipe(followed(EARLIER_PATH));
         s.resolve(PushUrl.make({ path: EARLIER_PATH }), Message.CompletedNavigation());
         remembered(s);
+        const encodedEarlier = yield* Schema.encodeEffect(RevisionBody)(earlierBody);
+        const earlierRevision = yield* Schema.decodeEffect(Revision)(
+          Struct.omit(encodedEarlier, ["markdown"]),
+        );
         s.resolve(
           LoadHistory.make({ document: DOC.id, maybeRevision: Option.some(EARLIER) }),
           historyMessage(
@@ -1123,11 +1128,7 @@ it.effect(
               maybeRevision: Option.some(EARLIER),
               result: Result.succeed({
                 maybeBody: Option.some(earlierBody),
-                revisions: [
-                  Schema.decodeSync(Revision)(
-                    Struct.omit(Schema.encodeSync(RevisionBody)(earlierBody), ["markdown"]),
-                  ),
-                ],
+                revisions: [earlierRevision],
                 view: viewOf(DOC, MARKDOWN, "comment"),
               }),
             }),

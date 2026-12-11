@@ -51,7 +51,7 @@ export const draftPromptMachine = setupEffect({
 
 /** A manifest can be accepted only after the previous undo has been checked and displayed. */
 export const manifestReviewMachine = setupEffect({
-  schemas: { context: Schema.Struct({ number: Schema.Number }), events: ManifestReviewEvents },
+  schemas: { context: Schema.Struct({ number: Schema.Int }), events: ManifestReviewEvents },
 }).createMachine({
   context: { number: 0 },
   id: "manifestReview",

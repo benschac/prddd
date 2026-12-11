@@ -80,9 +80,10 @@ it.effect.prop(
         );
         const revisions = yield* running(fetchRevisions(DOCUMENT, which));
         expect(Array.map(revisions, ({ number }) => number)).toEqual([2, 1]);
-        expect(revisions[1]).toEqual(
-          Schema.decodeUnknownSync(Revision)(encodedRevision("rev_aaaaaaaaaaaa", 1)),
+        const expected = yield* Schema.decodeUnknownEffect(Revision)(
+          encodedRevision("rev_aaaaaaaaaaaa", 1),
         );
+        expect(revisions[1]).toEqual(expected);
         expect(Array.map(requests, ({ method, url }) => [method, url])).toEqual([
           ["GET", `https://prddd.test/api/documents/${DOCUMENT}/revisions?kind=${which}`],
         ]);
@@ -96,7 +97,7 @@ it.effect.prop(
   ([revision, base]) =>
     unstubbed(
       Effect.gen(function* () {
-        const made = Schema.decodeUnknownSync(RevisionBody)({
+        const made = yield* Schema.decodeUnknownEffect(RevisionBody)({
           ...encodedRevision("rev_dddddddddddd", 4),
           markdown: "Text.",
           restoredFrom: revision,
@@ -107,7 +108,7 @@ it.effect.prop(
         expect(Array.length(requests)).toBe(1);
         expect(requests[0]?.method).toBe("POST");
         expect(requests[0]?.url).toBe(`https://prddd.test/api/documents/${DOCUMENT}/restore`);
-        const body = Schema.decodeUnknownSync(
+        const body = yield* Schema.decodeUnknownEffect(
           Schema.Struct({ base: Schema.String, clientId: Schema.String, revision: Schema.String }),
         )(decodeJson(requests[0]?.body ?? ""));
         expect(body.base).toBe(base);
@@ -122,7 +123,7 @@ it.effect(
   () =>
     unstubbed(
       Effect.gen(function* () {
-        const current = Schema.decodeUnknownSync(RevisionBody)({
+        const current = yield* Schema.decodeUnknownEffect(RevisionBody)({
           ...encodedRevision("rev_eeeeeeeeeeee", 5),
           markdown: "Theirs.",
         });

@@ -48,7 +48,7 @@ class TrailersUnreadable extends Schema.TaggedError<
   TrailersUnreadable,
   { readonly brand: unique symbol }
 >()("TrailersUnreadable", {
-  exitCode: Schema.Number,
+  exitCode: Schema.Int,
 }) {
   override get message() {
     return `git interpret-trailers exited ${this.exitCode}`;

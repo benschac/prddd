@@ -563,12 +563,14 @@ it.effect(
         Effect.provideService(Planner, planner),
       );
       const firstReasons = yield* Ref.getAndSet(reasons, []);
-      const decode = Schema.decodeSync(SpecSectionId);
+      const [s0, s1, s2] = yield* Schema.decodeEffect(
+        Schema.Tuple([SpecSectionId, SpecSectionId, SpecSectionId]),
+      )(["spec.s0", "spec.s1", "spec.s2"]);
       yield* specIndexOf(
         inputOf(manifest, specOf([1, 1, 1, 1]), {
-          changed: [decode("spec.s0"), decode("spec.s2")],
+          changed: [s0, s2],
           previous: Option.some(first),
-          written: [decode("spec.s1"), decode("spec.s2")],
+          written: [s1, s2],
         }),
       ).pipe(Effect.provideService(Planner, planner));
       const secondReasons = yield* Ref.get(reasons);

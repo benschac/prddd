@@ -8,7 +8,7 @@ import { authorOf } from "./live.ts";
 
 export const progress = Effect.fn("progress")(function* (
   id: DocumentId,
-  events: readonly (typeof RoomEvent.Type)[],
+  events: readonly RoomEvent[],
 ) {
   const principal = yield* currentPrincipal;
   const { facts, accessEpoch } = yield* loadFacts(principal, {

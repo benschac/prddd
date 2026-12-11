@@ -288,6 +288,9 @@ it.effect("a creation whose lease ran out cannot take the slot of one saving und
     const saved = yield* Deferred.make<void>();
     const stalledFinished = yield* Deferred.make<void>();
     const leased = yield* Deferred.make<Response>();
+    const services = yield* Effect.context();
+    const runFork = Effect.runForkWith(services);
+    const runPromise = Effect.runPromiseWith(services);
     const racing = webWith((stub, input, init) =>
       new Request(input, init).text().then((body) => {
         if (String.includes('"clientId":"stalled"')(body))
@@ -298,18 +301,18 @@ it.effect("a creation whose lease ran out cannot take the slot of one saving und
             .run()
             .then(() => stub.fetch(input, init))
             .then((answer) => {
-              Effect.runFork(
+              runFork(
                 Deferred.complete(
                   leased,
                   Effect.promise(() => racing.handler(request("leased"))),
                 ),
               );
-              return Effect.runPromise(Deferred.await(saved)).then(() => answer);
+              return runPromise(Deferred.await(saved)).then(() => answer);
             });
         if (String.includes('"clientId":"leased"')(body))
           return stub.fetch(input, init).then((answer) => {
             Deferred.doneUnsafe(saved, Effect.void);
-            return Effect.runPromise(Deferred.await(stalledFinished)).then(() => answer);
+            return runPromise(Deferred.await(stalledFinished)).then(() => answer);
           });
         return stub.fetch(input, init);
       }),

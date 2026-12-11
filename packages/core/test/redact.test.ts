@@ -22,10 +22,11 @@ it.effect("rewrites decoded nested strings, reports counts and preserves unrelat
 );
 it.effect("recognizes all supported credential families", () =>
   Effect.gen(function* () {
-    const encode = Schema.encodeSync(Schema.fromJsonString(Schema.String));
+    const encode = Schema.encodeEffect(Schema.fromJsonString(Schema.String));
     const text =
       "sk-ant-foo sk-proj-foo ghp_foo AKIA1234567890123456 xoxb-foo Bearer abc.def eyJabc.def.ghi -----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----";
-    const clean = yield* redact(encode(text), secrets);
+    const encoded = yield* encode(text);
+    const clean = yield* redact(encoded, secrets);
     expect(clean.redactions).toEqual({
       anthropic: 1,
       openai: 1,
@@ -36,11 +37,10 @@ it.effect("recognizes all supported credential families", () =>
       jwt: 1,
       pem: 1,
     });
-    expect(clean.log).toBe(
-      encode(
-        "[REDACTED:anthropic] [REDACTED:openai] [REDACTED:github] [REDACTED:aws] [REDACTED:slack] [REDACTED:bearer] [REDACTED:jwt] [REDACTED:pem]",
-      ),
+    const expected = yield* encode(
+      "[REDACTED:anthropic] [REDACTED:openai] [REDACTED:github] [REDACTED:aws] [REDACTED:slack] [REDACTED:bearer] [REDACTED:jwt] [REDACTED:pem]",
     );
+    expect(clean.log).toBe(expected);
   }),
 );
 it.effect("fails without returning any session or echoing a secret", () =>

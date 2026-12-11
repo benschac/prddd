@@ -113,7 +113,7 @@ it.effect.prop(
         const request = Option.getOrThrow(Array.head(requests));
         assert(request.method).toBe("POST");
         assert(request.url).toBe(`https://prddd.test/api/documents/${DOCUMENT}/revisions`);
-        const body = Schema.decodeUnknownSync(
+        const body = yield* Schema.decodeUnknownEffect(
           Schema.Struct({
             base: Schema.String,
             clientId: Schema.NonEmptyString,
@@ -261,9 +261,9 @@ it.effect("a revision is read from its own address", () =>
 );
 
 it.effect("the contract's own StaleRevision is what the viewer reads", () =>
-  Effect.sync(() => {
+  Effect.gen(function* () {
     const current = revisionOf("rev_bbbbbbbbbbbb", 7, "Theirs.\n");
-    const stale = Schema.decodeSync(StaleRevision)({
+    const stale = yield* Schema.decodeEffect(StaleRevision)({
       code: "stale-revision",
       current: encodeRevision(current),
       message: "Someone saved first.",

@@ -106,7 +106,7 @@ it.effect.prop(
   [Manifest],
   ([manifest]) =>
     Effect.gen(function* () {
-      const encoded = Schema.encodeSync(Manifest)(manifest);
+      const encoded = yield* Schema.encodeEffect(Manifest)(manifest);
       const [first, ...rest] = encoded.tasks;
       const broken = { ...encoded, tasks: Array.prepend(rest, { ...first, reasoning: "extreme" }) };
       const malformed = yield* malformedOf(

@@ -156,8 +156,9 @@ it.effect(
 it.effect(
   "lint returns findings as data and the CLI exits unsuccessfully for an uncovered requirement",
   () =>
-    Effect.gen(function* () {
-      yield* Effect.forEach([clean[0], `${clean[0]}\n## Orphan {#prd.orphan}\n`], (prd) =>
+    Effect.forEach(
+      [clean[0], `${clean[0]}\n## Orphan {#prd.orphan}\n`],
+      (prd) =>
         Effect.gen(function* () {
           const cli = yield* sandbox;
           const api = yield* sandbox;
@@ -171,8 +172,8 @@ it.effect(
           expect(report.errors > 0).toBe(prd !== clean[0]);
           yield* sameWorkspace(cli, api);
         }),
-      );
-    }).pipe(withPlatform),
+      { discard: true },
+    ).pipe(withPlatform),
 );
 
 it.effect("status --task t1 reads every task and writes nothing to manifest.json", () =>
@@ -265,7 +266,8 @@ it.effect("status shares its trace and unknown-task error across CLI and JSON", 
     const result = yield* invoke('{"task":null}');
     const lines = yield* TestConsole.logLines;
     const printed = Option.getOrThrow(Array.last(lines));
-    expect(json(printed)).toEqual(Schema.encodeSync(TraceShared)(result.trace));
+    const encoded = yield* Schema.encodeEffect(TraceShared)(result.trace);
+    expect(json(printed)).toEqual(encoded);
     const cliError = yield* Effect.flip(
       cliLeg(["status", "unknown"]).pipe(Effect.provide(cli.checkout)),
     );

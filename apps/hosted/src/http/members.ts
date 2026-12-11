@@ -70,7 +70,7 @@ const members = Effect.fn("workspaceMembers")(function* (workspace: WorkspaceId)
 const change = Effect.fn("changeWorkspaceMember")(function* (
   workspace: WorkspaceId,
   user: UserId,
-  to: typeof Role.Type | null,
+  to: Role | null,
 ) {
   const { DB } = yield* HostedEnv;
   const { facts, principal } = yield* membership(workspace);
@@ -85,7 +85,7 @@ const change = Effect.fn("changeWorkspaceMember")(function* (
   yield* authorize(facts, { _tag: "workspace.manageMembers", from: member.role, to });
   if (to === null) {
     yield* revoke({ kind: "member", workspace, user }, principal.userId).pipe(
-      Effect.catch((e) => (Schema.is(Forbidden)(e) ? Effect.fail(e) : Effect.die(e))),
+      Effect.catchIf(Schema.is(Forbidden), Effect.fail, Effect.die),
     );
     return member;
   }
@@ -153,7 +153,7 @@ const getAccess = Effect.fn("documentRoster")(function* (id: DocumentId) {
         name: string;
         email: string;
         userId: UserId;
-        role: typeof Role.Type | null;
+        role: Role | null;
         extra: Access | null;
       }>(),
   );
@@ -208,10 +208,10 @@ const set = Effect.fn("setDocumentGrant")(function* (
   const { document, epoch, principal } = yield* documentManager(id);
   if (level === null)
     return yield* revoke({ kind: "grant", document: id, user }, principal.userId, epoch).pipe(
-      Effect.catch((e) =>
-        Schema.is(Schema.Union([Forbidden, StaleAuthorization]))(e)
-          ? Effect.fail(e)
-          : Effect.die(e),
+      Effect.catchIf(
+        Schema.is(Schema.Union([Forbidden, StaleAuthorization])),
+        Effect.fail,
+        Effect.die,
       ),
     );
   const { DB } = yield* HostedEnv;
