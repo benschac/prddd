@@ -4,7 +4,10 @@ import { Clock, Console, Effect, Option, Redacted, Schema, String } from "effect
 import { HttpApiClient } from "effect/http-api";
 import { HttpClient, HttpClientRequest } from "effect/http";
 
-export class ConnectError extends Schema.TaggedError<ConnectError>()("ConnectError", {
+export class ConnectError extends Schema.TaggedError<
+  ConnectError,
+  { readonly brand: unique symbol }
+>()("ConnectError", {
   message: Schema.String,
 }) {}
 const refuse = (message: string) => new ConnectError({ message });

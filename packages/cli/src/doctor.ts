@@ -57,14 +57,15 @@ const version = Effect.fn("doctor.version")(function* (command: string, missing:
           );
     }),
   ).pipe(
-    Effect.timeout("5 seconds"),
-    Effect.catchTag("TimeoutError", () =>
-      Effect.succeed(
-        Result.fail(
-          `${command} --version timed out after 5 seconds. Run ${command} --version and check why it hangs.`,
+    Effect.timeoutOrElse({
+      duration: "5 seconds",
+      orElse: () =>
+        Effect.succeed(
+          Result.fail(
+            `${command} --version timed out after 5 seconds. Run ${command} --version and check why it hangs.`,
+          ),
         ),
-      ),
-    ),
+    }),
     Effect.catch((error) =>
       Effect.succeed(
         Result.fail(

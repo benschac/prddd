@@ -373,7 +373,7 @@ const setup = (files: Readonly<Record<string, string>>) =>
     /** `prd lint` in this repository: what it printed and whether it passed. */
     const lint = Effect.gen(function* () {
       const before = yield* TestConsole.logLines;
-      const result = yield* Effect.result(lintPlan());
+      const result = yield* Effect.result(lintPlan);
       const after = yield* TestConsole.logLines;
       return {
         lines: Array.filter(Array.drop(after, Array.length(before)), Predicate.isString),

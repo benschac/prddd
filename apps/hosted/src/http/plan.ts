@@ -45,10 +45,10 @@ const read = Effect.fn("readHostedPlan")(function* (id: DocumentId) {
   const encoded = internal
     ? yield* Schema.encodeEffect(SharedTrace)(snapshot).pipe(Effect.orDie)
     : yield* publicTraceOf(snapshot);
-  const json = yield* Schema.decodeUnknownEffect(Schema.Json)(encoded).pipe(Effect.orDie);
+  const json = yield* Schema.decodeEffect(Schema.Json)(encoded).pipe(Effect.orDie);
   const projected = internal
     ? record
-    : yield* Schema.decodeUnknownEffect(Schema.toType(PublicPlanRecord))(record).pipe(Effect.orDie);
+    : yield* Schema.decodeEffect(Schema.toType(PublicPlanRecord))(record).pipe(Effect.orDie);
   return { record: projected, snapshot: json };
 });
 export const PlansLive = HttpApiBuilder.group(HostedApi, "plans", (handlers) =>

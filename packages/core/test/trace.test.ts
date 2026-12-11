@@ -247,7 +247,7 @@ it("lists the items that have an ID under a heading that has one, and rolls each
     ],
     "\n",
   );
-  const trace = Schema.decodeUnknownSync(Trace)(
+  const trace = Schema.decodeSync(Trace)(
     Schema.encodeSync(Trace)(traceOf(inputOf([], { prd, rollup: rollupOf, spec }))),
   );
   expect(trace.prd.items).toEqual([

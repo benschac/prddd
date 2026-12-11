@@ -14,7 +14,7 @@ const line = (fields: Record<string, unknown>) =>
   toJson({ status: "running", taskId: "t1", ts: "2026-01-02T03:04:05.000Z", ...fields });
 
 it.prop("an event survives a round trip through a JSON line", [Event], ([event]) => {
-  expect(Schema.decodeUnknownSync(EventJson)(encode(event))).toEqual(event);
+  expect(Schema.decodeSync(EventJson)(encode(event))).toEqual(event);
 });
 
 it.prop(

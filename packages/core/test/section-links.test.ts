@@ -308,12 +308,8 @@ it("an item's tasks count toward its section's, and a task inside the section is
 const allPending: StatusOf = () => "pending";
 
 it("on this repo's plan, Fuzzy search needs Task detail through t95 needs t94, and the reverse link holds (spec.status.section-links#t2, prd.viewer.dependencies#v1)", () => {
-  const manifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest))(
-    repo(".prddd/manifest.json"),
-  );
-  const specIndex = Schema.decodeUnknownSync(Schema.fromJsonString(SpecIndex))(
-    repo(".prddd/spec.json"),
-  );
+  const manifest = Schema.decodeSync(Schema.fromJsonString(Manifest))(repo(".prddd/manifest.json"));
+  const specIndex = Schema.decodeSync(Schema.fromJsonString(SpecIndex))(repo(".prddd/spec.json"));
   const prd = repo(".prddd/prd.md");
   const sections = sectionsOf(prd);
   const repoTree: SectionTree = {
@@ -431,12 +427,8 @@ it("a task whose spec section implements a heading it does not name links to the
 });
 
 it("on this repo's plan, a task that only builds a spec section implementing Task detail is not one of its own", () => {
-  const manifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest))(
-    repo(".prddd/manifest.json"),
-  );
-  const specIndex = Schema.decodeUnknownSync(Schema.fromJsonString(SpecIndex))(
-    repo(".prddd/spec.json"),
-  );
+  const manifest = Schema.decodeSync(Schema.fromJsonString(Manifest))(repo(".prddd/manifest.json"));
+  const specIndex = Schema.decodeSync(Schema.fromJsonString(SpecIndex))(repo(".prddd/spec.json"));
   const prd = repo(".prddd/prd.md");
   const sections = sectionsOf(prd);
   const index = indexOf({ manifest, prd, specIndex });

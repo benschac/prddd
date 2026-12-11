@@ -90,7 +90,7 @@ it("a size label needs a section or a task", () => {
 });
 
 it("labelQuestionOf names the answer type of each labelled question", () => {
-  const task = Schema.decodeUnknownSync(JudgmentTarget)({ kind: "task", id: "t3" });
+  const task = Schema.decodeSync(JudgmentTarget)({ kind: "task", id: "t3" });
   const type = (question: Parameters<typeof labelQuestionOf>[1]) =>
     Option.map(labelQuestionOf(task, question), (found) => found.answerType);
   expect(type("faithful")).toEqual(Option.some("yesNo"));

@@ -193,8 +193,7 @@ export const BackupRoute = HttpRouter.use((router) =>
         });
         const declared = yield* Option.match(Headers.get(request.headers, "content-length"), {
           onNone: () => Effect.succeedNone,
-          onSome: (value) =>
-            Schema.decodeEffect(ContentLength)(value).pipe(Effect.map(Option.some)),
+          onSome: (value) => Schema.decodeEffect(ContentLength)(value).pipe(Effect.asSome),
         });
         if (Option.exists(declared, (bytes) => bytes > partLimit)) return tooLarge;
         // The body is counted as it is read and refused once it passes the limit or its own length,

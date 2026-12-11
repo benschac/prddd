@@ -23,7 +23,10 @@ const location = Effect.gen(function* () {
   const configDir = platform() === "win32" ? base : path.join(base, ".config");
   return path.join(configDir, "prddd", "credentials.json");
 });
-class InvalidCredentials extends Schema.TaggedError<InvalidCredentials>()("InvalidCredentials", {
+class InvalidCredentials extends Schema.TaggedError<
+  InvalidCredentials,
+  { readonly brand: unique symbol }
+>()("InvalidCredentials", {
   message: Schema.String,
 }) {}
 const read = Effect.fn("credentials.read")(function* (file: string) {

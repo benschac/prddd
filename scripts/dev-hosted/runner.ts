@@ -64,7 +64,10 @@ const BACKLOG = 10_000;
 /** `alchemy dev` prints the cause of a failure after the line that announces it. */
 const CAUSE_FOLLOWS = "300 millis";
 
-export class RunnerFailed extends Schema.TaggedError<RunnerFailed>()("RunnerFailed", {
+export class RunnerFailed extends Schema.TaggedError<
+  RunnerFailed,
+  { readonly brand: unique symbol }
+>()("RunnerFailed", {
   reason: Schema.Literals(["exited", "run-failed", "timed-out"]),
   output: Schema.Array(Schema.String),
 }) {

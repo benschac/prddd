@@ -213,7 +213,7 @@ it("uses the selected harness estimate and the catalog-resolved charge for an un
     usage,
     cost: null,
   });
-  const config = Schema.decodeUnknownSync(Config)({
+  const config = Schema.decodeSync(Config)({
     routing: {
       catalog: {
         version: "test",

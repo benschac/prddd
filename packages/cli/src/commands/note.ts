@@ -182,7 +182,7 @@ export const addAt = Effect.fn("note.addAt")(function* (
   const anchor = yield* Schema.encodeEffect(LinkFromPath)(steps);
   const session = yield* Option.match(options.session, {
     onNone: () => Effect.succeed(Option.none<SessionId>()),
-    onSome: (id) => Effect.map(Schema.decodeUnknownEffect(SessionId)(id), Option.some),
+    onSome: (id) => Effect.asSome(Schema.decodeEffect(SessionId)(id)),
   });
   const task = yield* Option.match(lastTaskOf(steps), {
     onNone: () =>
@@ -242,7 +242,7 @@ export const noteAdd = Effect.fn("noteAdd")(function* (
 /** Resolve the note ID and print its result on the terminal. */
 export const noteResolve = Effect.fn("noteResolve")(function* (id: string) {
   const store = yield* TraceStore;
-  const noteId = yield* Schema.decodeUnknownEffect(NoteId)(id);
+  const noteId = yield* Schema.decodeEffect(NoteId)(id);
   const note = yield* store.resolveNote(noteId);
   yield* Console.log(`${note.id} resolved`);
   return note;

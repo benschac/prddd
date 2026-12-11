@@ -224,7 +224,7 @@ const names = Array.map(config.categories, ({ name }) => name);
 
 /** A manifest of one task, with `category` when given. */
 const categoryManifestOf = (category: string | undefined) =>
-  Schema.decodeUnknownSync(Manifest)({
+  Schema.decodeSync(Manifest)({
     baseBranch: "main",
     feature: "product",
     tasks: [

@@ -172,12 +172,8 @@ it.prop(
 );
 
 it("this repo's manifest with t71 made to depend on t73 fails lint with an error naming t71, t72 and t73 (spec.status.answers-from-the-index#t2, prd.relations.index#v1)", () => {
-  const manifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest))(
-    repo(".prddd/manifest.json"),
-  );
-  const specIndex = Schema.decodeUnknownSync(Schema.fromJsonString(SpecIndex))(
-    repo(".prddd/spec.json"),
-  );
+  const manifest = Schema.decodeSync(Schema.fromJsonString(Manifest))(repo(".prddd/manifest.json"));
+  const specIndex = Schema.decodeSync(Schema.fromJsonString(SpecIndex))(repo(".prddd/spec.json"));
   const t73 = TaskId.make("t73");
   const broken = Struct.evolve(manifest, {
     tasks: (tasks) =>

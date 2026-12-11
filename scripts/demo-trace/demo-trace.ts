@@ -52,18 +52,23 @@ import { eventsOf, firstDifference, latest, LOG_FORMAT, parseLogged, progressOf 
 const OUTPUT = "apps/viewer/src/demo-trace.json";
 const APPROVER = "human:benjamin";
 
-class Stale extends Schema.TaggedError<Stale>()("Stale", { difference: Schema.String }) {
+class Stale extends Schema.TaggedError<Stale, { readonly brand: unique symbol }>()("Stale", {
+  difference: Schema.String,
+}) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return `${OUTPUT} is stale (${this.difference}); run pnpm demo-trace`;
   }
 }
 
-class CommandFailed extends Schema.TaggedError<CommandFailed>()("CommandFailed", {
-  command: Schema.String,
-  exitCode: Schema.Int,
-  stderr: Schema.String,
-}) {
+class CommandFailed extends Schema.TaggedError<CommandFailed, { readonly brand: unique symbol }>()(
+  "CommandFailed",
+  {
+    command: Schema.String,
+    exitCode: Schema.Int,
+    stderr: Schema.String,
+  },
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return `${this.command} exited with ${this.exitCode}: ${this.stderr}`;

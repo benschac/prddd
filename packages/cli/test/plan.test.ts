@@ -1322,7 +1322,7 @@ it.effect(
 
 /** A model choice recorded for task `id`, applied, from `source`. */
 const judgment = (id: string, source: "judge" | "history", model: string) =>
-  Schema.decodeUnknownSync(Judgment)({
+  Schema.decodeSync(Judgment)({
     action: "routed",
     answer: { label: model, probabilities: {} },
     at: "2026-11-30T00:00:00.000Z",

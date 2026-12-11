@@ -43,6 +43,6 @@ it.prop("an old manifest decodes with an empty orderedAfter", [Manifest], ([mani
     ...encoded,
     tasks: Array.map(encoded.tasks, Struct.omit(["orderedAfter"])),
   };
-  const decoded = Schema.decodeUnknownSync(Manifest)(old);
+  const decoded = Schema.decodeSync(Manifest)(old);
   expect(Array.every(decoded.tasks, (t) => Array.isReadonlyArrayEmpty(t.orderedAfter))).toBe(true);
 });

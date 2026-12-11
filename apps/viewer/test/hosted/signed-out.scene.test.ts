@@ -297,7 +297,7 @@ it.effect("the room telling a visitor their access is gone shows Not available",
         liveMessage(
           LiveMessage.SettledLoadState({
             document: PRIVATE.id,
-            result: Result.succeed(Schema.decodeUnknownSync(RoomState)({ revisions: [], seq: 1 })),
+            result: Result.succeed(Schema.decodeSync(RoomState)({ revisions: [], seq: 1 })),
           }),
         ),
       );
@@ -308,7 +308,7 @@ it.effect("the room telling a visitor their access is gone shows Not available",
           LiveMessage.ReceivedRoomMessage({
             connection: 0,
             document: PRIVATE.id,
-            message: Schema.decodeUnknownSync(RoomMessage)({ access: "none", type: "access" }),
+            message: Schema.decodeSync(RoomMessage)({ access: "none", type: "access" }),
           }),
         ),
       );
@@ -359,7 +359,7 @@ it.effect("a socket the room closed with 4410 clears the PRD from the visitor's 
         liveMessage(
           LiveMessage.SettledLoadState({
             document: PRIVATE.id,
-            result: Result.succeed(Schema.decodeUnknownSync(RoomState)({ revisions: [], seq: 1 })),
+            result: Result.succeed(Schema.decodeSync(RoomState)({ revisions: [], seq: 1 })),
           }),
         ),
       );

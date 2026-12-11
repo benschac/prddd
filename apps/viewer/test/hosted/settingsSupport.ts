@@ -23,7 +23,7 @@ export const ACME_MEMBER = Struct.assign(ACME, { role: "member" });
 
 /** A member of Acme, as `GET /api/workspaces/:id/members` sends them. */
 export const memberOf = (userId: string, name: string, role: "admin" | "member" | "owner") =>
-  Schema.decodeUnknownSync(Member)({
+  Schema.decodeSync(Member)({
     email: `${String.toLowerCase(name)}@example.com`,
     joinedAt: "2026-11-01T10:00:00.000Z",
     name,
@@ -43,7 +43,7 @@ export const MIA_ADMIN = memberOf("u_mia", "Mia", "admin");
 
 /** A pending invitation to Acme. */
 export const invitationOf = (id: string, email: string, role: "admin" | "member") =>
-  Schema.decodeUnknownSync(Invitation)({
+  Schema.decodeSync(Invitation)({
     email,
     expiresAt: "2026-12-06T10:00:00.000Z",
     id,
@@ -60,7 +60,7 @@ export const membersEntitlements = (
   used: number,
   billing: "managed" | "off" = "managed",
 ) =>
-  Schema.decodeUnknownSync(Entitlements)({
+  Schema.decodeSync(Entitlements)({
     billing,
     graceEndsAt: null,
     limits: { guestsPerPrd: 5, members: allowed, privatePrds: 3, prds: 3, publicPrds: null },

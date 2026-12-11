@@ -185,7 +185,7 @@ it.prop(
   [Comment],
   ([comment]) => {
     const encoded = Schema.encodeSync(Comment)(comment);
-    expect(Schema.decodeUnknownSync(Comment)(encoded)).toEqual(comment);
+    expect(Schema.decodeSync(Comment)(encoded)).toEqual(comment);
     expect(exits(Comment, { ...encoded, body: String.repeat(20_001)("x") })).toBe(false);
     expect(exits(Comment, { ...encoded, body: String.repeat(20_000)("x") })).toBe(true);
   },
@@ -213,7 +213,7 @@ const errors = (revision: RevisionBody, comment: Comment) => [
 it.prop("every HostedError round-trips", [RevisionBody, Comment], ([revision, comment]) => {
   Array.forEach(errors(revision, comment), (error) => {
     const encoded = Schema.encodeSync(HostedError)(error);
-    const decoded = Schema.decodeUnknownSync(HostedError)(encoded);
+    const decoded = Schema.decodeSync(HostedError)(encoded);
     expect(Schema.is(HostedError)(decoded)).toBe(true);
     expect(Schema.encodeSync(HostedError)(decoded)).toEqual(encoded);
     expect(decoded).toBeInstanceOf(error.constructor);
@@ -264,7 +264,7 @@ it.effect("a NotFound renders its own 404 with its encoded form", () =>
     const response = yield* HttpServerRespondable.toResponse(error);
     expect(response.status).toBe(404);
     const text = yield* Effect.promise(() => HttpServerResponse.toWeb(response).text());
-    const body = Schema.decodeUnknownSync(Schema.fromJsonString(HostedError))(text);
+    const body = Schema.decodeSync(Schema.fromJsonString(HostedError))(text);
     expect(body).toEqual(error);
   }),
 );
@@ -297,7 +297,7 @@ it.prop(
 
 it.prop("every room message round-trips", [RoomMessage], ([message]) => {
   const encoded = Schema.encodeSync(RoomMessage)(message);
-  expect(Schema.decodeUnknownSync(RoomMessage)(encoded)).toEqual(message);
+  expect(Schema.decodeSync(RoomMessage)(encoded)).toEqual(message);
 });
 
 const types = [

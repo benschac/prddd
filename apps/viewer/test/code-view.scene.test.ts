@@ -395,10 +395,10 @@ it.effect(
         fetched(commitPath("a"), Result.succeed(showOf("a", SHARED))),
         fetched(commitPath("b"), Result.succeed(showOf("b", SHARED))),
         drawnDiff,
-      )
         // What the mount sends for a selection in the first commit's occurrence of the file.
-        .pipe((steps) => steps.mounted(RenderDiff, selectedIn(Option.some(sha("a")))))
-        .pipe(pushedUrl)
+        (steps) => steps.mounted(RenderDiff, selectedIn(Option.some(sha("a")))),
+        pushedUrl,
+      )
         .expect(patch)
         .toHaveAttribute("data-lines", "n2")
         .expect(patch)
@@ -406,8 +406,7 @@ it.effect(
         .expect(byRole("button", { name: "Copy link" }))
         .toHaveAttribute("data-copy-link", containing(sharedLink("a")))
         // The same lines in the newest occurrence link to the whole diff, as before.
-        .pipe((steps) => steps.mounted(RenderDiff, selectedIn(Option.none())))
-        .pipe(pushedUrl)
+        .pipe((steps) => steps.mounted(RenderDiff, selectedIn(Option.none())), pushedUrl)
         .expect(patch)
         .toHaveAttribute("data-lines-head", false)
         .expect(byRole("button", { name: "Copy link" }))

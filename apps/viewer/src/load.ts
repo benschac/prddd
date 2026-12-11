@@ -5,12 +5,18 @@ import { FetchHttpClient, HttpClient } from "effect/http";
 import type { Source } from "./source.ts";
 
 /** The trace file could not be read at all. */
-export class TraceNotLoaded extends Schema.TaggedError<TraceNotLoaded>()("TraceNotLoaded", {
+export class TraceNotLoaded extends Schema.TaggedError<
+  TraceNotLoaded,
+  { readonly brand: unique symbol }
+>()("TraceNotLoaded", {
   cause: Schema.Defect(),
 }) {}
 
 /** The trace file was read but does not match the Trace schema. */
-export class TraceNotDecoded extends Schema.TaggedError<TraceNotDecoded>()("TraceNotDecoded", {
+export class TraceNotDecoded extends Schema.TaggedError<
+  TraceNotDecoded,
+  { readonly brand: unique symbol }
+>()("TraceNotDecoded", {
   issue: Schema.String,
 }) {}
 
@@ -149,7 +155,7 @@ export const fetchSession = (id: string): Effect.Effect<Session, string> =>
     Effect.flatMap(textOf),
     Effect.provide(FetchHttpClient.layer),
     Effect.flatMap((text) =>
-      Schema.decodeUnknownEffect(Schema.fromJsonString(Session))(text).pipe(
+      Schema.decodeEffect(Schema.fromJsonString(Session))(text).pipe(
         Effect.mapError((error) => `The session did not decode: ${error.message}`),
       ),
     ),

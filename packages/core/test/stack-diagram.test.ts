@@ -80,9 +80,7 @@ const subgraphsOf = (diagram: string): ReadonlyArray<ReadonlyArray<string>> =>
 const arrowsOf = (diagram: string): ReadonlyArray<string> =>
   Array.filter(String.split(diagram, "\n"), (line) => Option.isSome(String.match(ARROW)(line)));
 
-const manifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest))(
-  repo(".prddd/manifest.json"),
-);
+const manifest = Schema.decodeSync(Schema.fromJsonString(Manifest))(repo(".prddd/manifest.json"));
 
 /** The diagram in `spec.md`: the fenced block between its markers. */
 const drawnInSpec = (markdown: string): string =>

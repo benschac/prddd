@@ -180,9 +180,13 @@ it.effect(
       pinned
         .pipe(readerMounted)
         .click(data("status-line", "prd.viewer.stacks"))
-        .pipe(pushedUrl, clickedChip(FOCUS))
-        // The first Escape closes the panel, the next the chain, and only then is the section unpinned.
-        .pipe(escape, pushedUrl)
+        .pipe(
+          pushedUrl,
+          clickedChip(FOCUS),
+          // The first Escape closes the panel, the next the chain, and only then is the section unpinned.
+          escape,
+          pushedUrl,
+        )
         .expect(data("detail"))
         .toBeAbsent()
         .expect(data("chain"))

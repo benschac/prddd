@@ -4,7 +4,10 @@ import { LinkArgError } from "../link-args.ts";
 import { NoteNotFound, SessionNotFound } from "../trace-store.ts";
 import { MissingFile, UnreadableFile, MalformedFile } from "../workspace.ts";
 
-export class ToolFailure extends Schema.TaggedError<ToolFailure>()("ToolFailure", {
+export class ToolFailure extends Schema.TaggedError<
+  ToolFailure,
+  { readonly brand: unique symbol }
+>()("ToolFailure", {
   code: Schema.String,
   detail: Schema.String,
   hint: Schema.String,

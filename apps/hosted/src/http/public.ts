@@ -53,7 +53,7 @@ export const publicPage = Effect.fn("publicPage")(function* (
   params: Readonly<Record<string, string | undefined>>,
   extra: string,
 ) {
-  const id = Schema.decodeUnknownOption(DocumentId)(
+  const id = Schema.decodeOption(DocumentId)(
     Array.headNonEmpty(String.split(params.doc ?? "", "-")),
   );
   const ws = Schema.decodeUnknownOption(WorkspaceId)(params.ws);

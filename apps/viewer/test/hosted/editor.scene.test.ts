@@ -58,7 +58,7 @@ const revisionId = (letter: string) => `rev_${String.repeat(12)(letter)}`;
 
 /** A revision of the document, as `GET /api/documents/:id/revisions/:rev` and a refused save send it. */
 const revisionOf = (id: string, number: number, markdown: string, kind: "prd" | "spec" = "prd") =>
-  Schema.decodeUnknownSync(RevisionBody)({
+  Schema.decodeSync(RevisionBody)({
     at: "2026-11-04T10:00:00.000Z",
     author: { name: "Grace", principal: { kind: "user", userId: "u_grace" } },
     bytes: markdown.length,
@@ -74,7 +74,7 @@ const revisionOf = (id: string, number: number, markdown: string, kind: "prd" | 
 
 /** The document as `GET /api/documents/:id` answers when it has a spec. */
 const withSpec = (view: DocumentView) =>
-  Schema.decodeUnknownSync(DocumentView)(
+  Schema.decodeSync(DocumentView)(
     Struct.assign(Schema.encodeSync(DocumentView)(view), { current: { prd: BASE, spec: SPEC } }),
   );
 

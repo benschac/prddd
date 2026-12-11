@@ -35,14 +35,20 @@ import { replaceFile } from "../../packages/cli/src/atomic-write.ts";
 import { headingsOf, topicTable } from "./markdown.ts";
 
 // Each expected failure logs its own message once (see the command below), so the runtime is told not to print it again.
-class UsageError extends Schema.TaggedError<UsageError>()("UsageError", {}) {
+class UsageError extends Schema.TaggedError<UsageError, { readonly brand: unique symbol }>()(
+  "UsageError",
+  {},
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return "--from-dir and --fetched-at go together: name the directory and when its files were downloaded";
   }
 }
 
-class UnexpectedDocument extends Schema.TaggedError<UnexpectedDocument>()("UnexpectedDocument", {
+class UnexpectedDocument extends Schema.TaggedError<
+  UnexpectedDocument,
+  { readonly brand: unique symbol }
+>()("UnexpectedDocument", {
   id: Schema.String,
   reason: Schema.String,
 }) {

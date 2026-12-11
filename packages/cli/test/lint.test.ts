@@ -68,7 +68,7 @@ const lintIn = (files: Record<string, string>) =>
       yield* Effect.forEach(Record.toEntries(files), ([name, content]) =>
         fs.writeFileString(path.join(root, ".prddd", name), content),
       );
-      return yield* lintPlan().pipe(Effect.provide(MainCheckout.fixed(root)));
+      return yield* lintPlan.pipe(Effect.provide(MainCheckout.fixed(root)));
     }),
   ).pipe(Effect.provide(NodeServices.layer));
 

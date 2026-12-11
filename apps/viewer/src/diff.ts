@@ -39,7 +39,10 @@ import { labelText } from "./noteText.ts";
 import { DiffStyle, HighlightedTurn } from "./model.ts";
 
 /** The patch text could not be read by `@pierre/diffs`. */
-export class PatchNotParsed extends Schema.TaggedError<PatchNotParsed>()("PatchNotParsed", {
+export class PatchNotParsed extends Schema.TaggedError<
+  PatchNotParsed,
+  { readonly brand: unique symbol }
+>()("PatchNotParsed", {
   cause: Schema.Defect(),
 }) {}
 

@@ -55,7 +55,7 @@ it.prop(
     const encoded = Schema.encodeSync(TraceSection)(section);
     expect(Schema.decodeSync(TraceSection)(encoded).summary).toBe(section.summary);
     const { summary: _summary, ...without } = encoded;
-    expect(Schema.decodeUnknownSync(TraceSection)(without).summary).toBeNull();
+    expect(Schema.decodeSync(TraceSection)(without).summary).toBeNull();
     expect(refused(TraceSection, { ...encoded, summary: 1 })).toBe(true);
   },
 );

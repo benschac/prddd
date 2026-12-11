@@ -101,7 +101,7 @@ it("a statement that follows a passage of its own section replaces it in the lin
   const quote = "After signing up, a person sees their personal workspace";
   const link: Link = Array.prepend(
     linkToStatement,
-    Schema.decodeUnknownSync(Step)({ kind: "passage", quote, section: OWNER }),
+    Schema.decodeSync(Step)({ kind: "passage", quote, section: OWNER }),
   );
   const opened = openLink(reading, link).model;
   assert(opened.reader.maybePassage).toEqual(Option.none());

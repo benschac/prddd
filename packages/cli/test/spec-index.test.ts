@@ -503,7 +503,7 @@ it.effect(
         index: () =>
           Effect.succeed({
             ...proseFor("spec.s0", 1),
-            tests: Schema.decodeUnknownSync(Schema.Array(SpecTest))([
+            tests: Schema.decodeSync(Schema.Array(SpecTest))([
               {
                 id: "spec.s0#t1",
                 kind: "example",

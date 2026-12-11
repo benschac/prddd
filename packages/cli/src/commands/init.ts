@@ -20,8 +20,9 @@ const confirmation = Effect.gen(function* () {
   yield* Console.log(`Created ${directory}. Write your PRD in ${path.join(directory, "prd.md")}.`);
 });
 
-export const init = () =>
-  initialize(replaceFile, (_draft, _files, rename) => rename).pipe(Effect.andThen(confirmation));
+export const init = initialize(replaceFile, (_draft, _files, rename) => rename).pipe(
+  Effect.andThen(confirmation),
+);
 
 export const initCommand = Command.make(
   "init",

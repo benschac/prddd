@@ -79,7 +79,7 @@ const running = <A, E>(effect: Effect.Effect<A, E, HttpClient.HttpClient>) =>
 const DOCUMENT = "doc_cccccccccccc";
 
 const revisionOf = (id: string, number: number, markdown: string) =>
-  Schema.decodeUnknownSync(RevisionBody)({
+  Schema.decodeSync(RevisionBody)({
     at: "2026-11-04T10:00:00.000Z",
     author: { name: "Grace", principal: { kind: "user", userId: "u_grace" } },
     bytes: markdown.length,
@@ -263,7 +263,7 @@ it.effect("a revision is read from its own address", () =>
 it.effect("the contract's own StaleRevision is what the viewer reads", () =>
   Effect.sync(() => {
     const current = revisionOf("rev_bbbbbbbbbbbb", 7, "Theirs.\n");
-    const stale = Schema.decodeUnknownSync(StaleRevision)({
+    const stale = Schema.decodeSync(StaleRevision)({
       code: "stale-revision",
       current: encodeRevision(current),
       message: "Someone saved first.",

@@ -58,7 +58,7 @@ it.prop(
       statements: _statements,
       ...old
     } = Schema.encodeSync(TraceDocument)(document);
-    const decoded = Schema.decodeUnknownSync(TraceDocument)(old);
+    const decoded = Schema.decodeSync(TraceDocument)(old);
     expect(decoded.items).toEqual([]);
     expect(decoded.statements).toEqual([]);
   },
@@ -66,7 +66,7 @@ it.prop(
 
 it.prop("a task without statements decodes with none", [TraceTask], ([task]) => {
   const { statements: _statements, ...old } = Schema.encodeSync(TraceTask)(task);
-  expect(Schema.decodeUnknownSync(TraceTask)(old).statements).toEqual([]);
+  expect(Schema.decodeSync(TraceTask)(old).statements).toEqual([]);
 });
 
 it.prop(
@@ -81,7 +81,7 @@ it.prop(
         tests: Array.map(section.tests, ({ proves: _proves, ...test }) => test),
       })),
     };
-    const decoded = Schema.decodeUnknownSync(SpecIndex)(old);
+    const decoded = Schema.decodeSync(SpecIndex)(old);
     expect(decoded.tasks).toEqual([]);
     expect(
       Array.every(decoded.sections, (s) =>
@@ -113,7 +113,7 @@ it("a statement's provedBy refuses an id that is not a test id", () => {
     provedBy: ["spec.a#t1"],
     text: "x",
   };
-  expect(Schema.is(TraceStatement)(Schema.decodeUnknownSync(TraceStatement)(statement))).toBe(true);
+  expect(Schema.is(TraceStatement)(Schema.decodeSync(TraceStatement)(statement))).toBe(true);
   expect(
     Schema.is(Schema.toEncoded(TraceStatement))({ ...statement, provedBy: ["spec.a#r1"] }),
   ).toBe(false);

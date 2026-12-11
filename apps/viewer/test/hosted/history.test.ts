@@ -129,7 +129,7 @@ it.effect(
         serving(() =>
           json(
             Schema.encodeSync(StaleRevision)(
-              Schema.decodeUnknownSync(StaleRevision)({
+              Schema.decodeSync(StaleRevision)({
                 code: "stale-revision",
                 current: Schema.encodeSync(RevisionBody)(current),
                 message: "Someone saved first.",

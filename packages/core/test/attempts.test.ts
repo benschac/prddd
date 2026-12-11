@@ -10,7 +10,7 @@ const status = (
   state: StatusEvent["status"],
   extra: Record<string, unknown> = {},
 ) =>
-  Schema.decodeUnknownSync(StatusEvent)({
+  Schema.decodeSync(StatusEvent)({
     taskId: "t1",
     ts: `2026-01-01T00:00:${second < 10 ? "0" : ""}${second}Z`,
     status: state,
@@ -18,7 +18,7 @@ const status = (
   });
 const t1 = Schema.decodeSync(TaskId)("t1");
 const usage = { input: 100, cachedInput: 20, output: 30, cacheWrite: null, reasoning: 14 };
-const catalog = Schema.decodeUnknownSync(Catalog)({
+const catalog = Schema.decodeSync(Catalog)({
   version: "fixture",
   models: [
     {
@@ -46,7 +46,7 @@ it.prop(
   "each valid running and closing pair produces one attempt in chronological order",
   [Schema.Array(Schema.Boolean).check(Schema.isMaxLength(12))],
   ([outcomes]) => {
-    const config = Schema.decodeUnknownSync(Config)({ attempts: { maxAttempts: 100 } });
+    const config = Schema.decodeSync(Config)({ attempts: { maxAttempts: 100 } });
     const events = Array.flatMap(outcomes, (ok, i) => [
       status(i * 2, "running", { model: "worker", reasoning: "high" }),
       status(i * 2 + 1, ok ? "done" : "failed"),
@@ -91,7 +91,7 @@ it("prices dated usage once, retains failed infrastructure work and keeps subscr
 });
 
 it("applies a task cost override and verifies the gated hand-off without charging an extra attempt", () => {
-  const config = Schema.decodeUnknownSync(Config)({
+  const config = Schema.decodeSync(Config)({
     attempts: { tasks: { t1: { maxCostUsd: 0.3 } } },
   });
   const result = attemptsFor(
@@ -165,7 +165,7 @@ it.prop(
     ).check(Schema.isMaxLength(12)),
   ],
   ([gated, steps]) => {
-    const config = Schema.decodeUnknownSync(Config)({ attempts: { maxAttempts: 100 } });
+    const config = Schema.decodeSync(Config)({ attempts: { maxAttempts: 100 } });
     const events = Array.map(steps, ([state, human], i) =>
       status(i, state, human ? { actor: "human:ann" } : {}),
     );
@@ -208,7 +208,7 @@ it("records the concrete model ID the running event names, and none when it name
 });
 
 it("prices an attempt's aggregate usage at base rates, since long-context rates apply per call", () => {
-  const longContext = Schema.decodeUnknownSync(Catalog)({
+  const longContext = Schema.decodeSync(Catalog)({
     version: "fixture",
     models: [
       {
@@ -247,7 +247,7 @@ it("prices an attempt's aggregate usage at base rates, since long-context rates 
 });
 
 it("reaches a cost limit that the attempts' costs add up to exactly", () => {
-  const config = Schema.decodeUnknownSync(Config)({
+  const config = Schema.decodeSync(Config)({
     attempts: { maxAttempts: 10, maxCostUsd: 0.9 },
   });
   // 0.7 + 0.1 + 0.1 is 0.8999999999999999 in floating point.

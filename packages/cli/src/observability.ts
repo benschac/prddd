@@ -27,7 +27,7 @@ export const CLI_VERSION = "0.0.0";
 
 /** A header value as the environment gives it: percent-encoded, left as it is when it is not valid. */
 const valueOf = (text: string) =>
-  Option.getOrElse(Schema.decodeUnknownOption(Schema.StringFromUriComponent)(text), () => text);
+  Option.getOrElse(Schema.decodeOption(Schema.StringFromUriComponent)(text), () => text);
 
 /** `key=value` pairs separated by commas, as `OTEL_EXPORTER_OTLP_HEADERS` gives them. */
 export const headersOf = (text: string): Record<string, string> =>

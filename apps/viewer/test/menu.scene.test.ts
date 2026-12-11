@@ -135,8 +135,7 @@ it.effect(
         .pipe(focusedMenu)
         .expect(dialog)
         .toExist()
-        .pipe(pressed("Escape"))
-        .pipe(resolved(FocusMenuReturn, Message.CompletedFocusMenuReturn()))
+        .pipe(pressed("Escape"), resolved(FocusMenuReturn, Message.CompletedFocusMenuReturn()))
         .expect(dialog)
         .toBeAbsent()
         .expect(byRole("button", { name: "Search sections and tasks" }))
@@ -188,8 +187,7 @@ it.effect("Search tasks…, then t52 and Enter opens t52 with its stack lit", ()
       .pipe(typed("t52"))
       .expect(data("menu-kind-of", "task"))
       .toExist()
-      .pipe(pressed("Enter"))
-      .pipe(scrolledTargets)
+      .pipe(pressed("Enter"), scrolledTargets)
       .expect(dialog)
       .toBeAbsent()
       // t52 is in a finished trunk, which is folded: its stack's segment is the current one.
@@ -203,9 +201,7 @@ it.effect("Search tasks…, then t52 and Enter opens t52 with its stack lit", ()
 it.effect("Backspace on an empty query goes back to the first page", () =>
   Effect.gen(function* () {
     const s = yield* viewerScene(reading);
-    s.pipe(readerMounted, opened)
-      .pipe(typed("search tasks"))
-      .pipe(pressed("Backspace"))
+    s.pipe(readerMounted, opened, typed("search tasks"), pressed("Backspace"))
       .expectIgnored()
       .expect(data("menu-page"))
       .toBeAbsent();
@@ -250,14 +246,12 @@ it.effect("Up and Down move through the results and wrap at both ends", () =>
           }),
         ),
       ) - 1;
-    s.pipe(readerMounted, opened)
-      .pipe(pressed("ArrowUp"))
+    s.pipe(readerMounted, opened, pressed("ArrowUp"))
       .expectDefaultPrevented(true)
       .pipe(scrolledMenu)
       .expect(optionAt(last))
       .toHaveAttribute("aria-selected", "true")
-      .pipe(pressed("ArrowDown"))
-      .pipe(scrolledMenu)
+      .pipe(pressed("ArrowDown"), scrolledMenu)
       .expect(optionAt(0))
       .toHaveAttribute("aria-selected", "true");
   }),
@@ -266,7 +260,7 @@ it.effect("Up and Down move through the results and wrap at both ends", () =>
 it.effect("Tab stays on the input while the dialog is open", () =>
   Effect.gen(function* () {
     const s = yield* viewerScene(reading);
-    s.pipe(readerMounted, opened).pipe(pressed("Tab")).expectDefaultPrevented(true);
+    s.pipe(readerMounted, opened, pressed("Tab")).expectDefaultPrevented(true);
   }),
 );
 
@@ -299,11 +293,15 @@ it.effect(
         .click(statusLine(PINNED))
         .pipe(pushedUrl)
         .click(trigger)
-        .pipe(focusedMenu, typed("stkorder"))
-        // The result behind the menu is previewed while it is open.
-        .pipe(pressed("ArrowDown"), scrolledMenu)
-        .pipe(pressed("Escape"))
-        .pipe(resolved(FocusMenuReturn, Message.CompletedFocusMenuReturn()))
+        .pipe(
+          focusedMenu,
+          typed("stkorder"),
+          // The result behind the menu is previewed while it is open.
+          pressed("ArrowDown"),
+          scrolledMenu,
+          pressed("Escape"),
+          resolved(FocusMenuReturn, Message.CompletedFocusMenuReturn()),
+        )
         .expect(dialog)
         .toBeAbsent()
         .expect(searched)
@@ -322,9 +320,7 @@ it.effect(
 it.effect("a second Escape, after a result has run, clears the search", () =>
   Effect.gen(function* () {
     const s = yield* viewerScene(reading);
-    s.pipe(readerMounted, opened, typed("stkorder"))
-      .pipe(pressed("Enter"))
-      .pipe(scrolledTargets)
+    s.pipe(readerMounted, opened, typed("stkorder"), pressed("Enter"), scrolledTargets)
       .expect(dialog)
       .toBeAbsent()
       .expect(data("spec", "spec.planning.stack-order"))

@@ -247,8 +247,11 @@ it.effect(
       const s = yield* viewerScene(unfoldedReading);
       s.pipe(mounted(measuredFor(MANIFEST)))
         .click(statusLine(PINNED))
-        .pipe(pushedUrl)
-        .pipe(queriedFor(pinnedIn(unfoldedReading), "stkorder", isNode(STACK_ORDER)), run)
+        .pipe(
+          pushedUrl,
+          queriedFor(pinnedIn(unfoldedReading), "stkorder", isNode(STACK_ORDER)),
+          run,
+        )
         // The chain's first PRD section in document order, not the pin; the pin is untouched.
         .expect(heading(MANIFEST))
         .toHaveAttribute("data-current", "")
@@ -294,8 +297,7 @@ it.effect("a task scrolls its row and its chip, and its chain is the one preview
   Effect.gen(function* () {
     const t20 = taskNode("t20");
     const s = yield* viewerScene(unfoldedReading);
-    s.pipe(mounted(measuredFor(MANIFEST)))
-      .pipe(queriedFor(unfoldedReading, "stkorder", isNode(t20)))
+    s.pipe(mounted(measuredFor(MANIFEST)), queriedFor(unfoldedReading, "stkorder", isNode(t20)))
       // Moving to it previews its chain behind the menu, before it is chosen.
       .expect(heading(MANIFEST))
       .toHaveAttribute("data-current", "")
@@ -325,8 +327,7 @@ it.effect(
       const s = yield* viewerScene(reading);
       s.pipe(mounted(unmeasured))
         .click(statusLine(PINNED))
-        .pipe(pushedUrl)
-        .pipe(queriedFor(pinnedIn(reading), "format", isNode(format)))
+        .pipe(pushedUrl, queriedFor(pinnedIn(reading), "format", isNode(format)))
         // Moving to it only previews: it has no card, so the pin stays current and nothing opens.
         .expect(heading(PINNED))
         .toHaveAttribute("data-current", "")
@@ -458,8 +459,7 @@ it.effect("a query with no match says so and leaves the panes usable and undimme
     const s = yield* viewerScene(reading);
     s.pipe(mounted(unmeasured))
       .click(statusLine(PINNED))
-      .pipe(pushedUrl)
-      .pipe(menuOpened)
+      .pipe(pushedUrl, menuOpened)
       .type(menuInput, "zzzzqqqq")
       .expect(data("menu-empty"))
       .toHaveText('No matches for "zzzzqqqq"')

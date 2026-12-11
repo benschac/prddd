@@ -76,7 +76,7 @@ const DOC = documentOf("doc_cccccccccccc", "Roadmap");
 const PATH = `/w/${PERSONAL.id}/d/doc_cccccccccccc-roadmap`;
 const MARKDOWN = "# Roadmap\n\n## Goal\n\nShip the first version, then the second.\n";
 const QUOTE = "first version";
-const FIRST_SECTION = Option.getOrThrow(Schema.decodeUnknownOption(SectionId)("prd.roadmap"));
+const FIRST_SECTION = Option.getOrThrow(Schema.decodeOption(SectionId)("prd.roadmap"));
 const GOAL = SectionId.make("prd.goal");
 
 const ADA = { name: "Ada", principal: { kind: "user", userId: "u_ada" } };
@@ -210,7 +210,7 @@ const stateSent = (s: ViewerSteps) => {
     liveMessage(
       LiveMessage.SettledLoadState({
         document: DOC.id,
-        result: Result.succeed(Schema.decodeUnknownSync(RoomState)({ revisions: [], seq: 1 })),
+        result: Result.succeed(Schema.decodeSync(RoomState)({ revisions: [], seq: 1 })),
       }),
     ),
   );
@@ -533,7 +533,7 @@ const newerSaved = (s: ViewerSteps, seq: number) => {
       type: "revision",
     }),
   );
-  const newer = Schema.decodeUnknownSync(DocumentView)(
+  const newer = Schema.decodeSync(DocumentView)(
     Struct.assign(
       Schema.encodeSync(DocumentView)(viewOf(DOC, "# Roadmap\n\n## Goal\n\nShip it.\n", "comment")),
       { current: { prd: NEWER_REVISION, spec: null } },
@@ -914,7 +914,7 @@ it.effect("a socket that opens again while the first threads load asks for them 
         liveMessage(
           LiveMessage.SettledLoadState({
             document: DOC.id,
-            result: Result.succeed(Schema.decodeUnknownSync(RoomState)({ revisions: [], seq: 3 })),
+            result: Result.succeed(Schema.decodeSync(RoomState)({ revisions: [], seq: 3 })),
           }),
         ),
       );
@@ -1124,7 +1124,7 @@ it.effect(
               result: Result.succeed({
                 maybeBody: Option.some(earlierBody),
                 revisions: [
-                  Schema.decodeUnknownSync(Revision)(
+                  Schema.decodeSync(Revision)(
                     Struct.omit(Schema.encodeSync(RevisionBody)(earlierBody), ["markdown"]),
                   ),
                 ],

@@ -234,20 +234,19 @@ export const agentToolsPage = (): ReferencePage => ({
   markdown: `# MCP tools\n\n${agentToolsTable()}\n`,
 });
 
-export const referencePages = () =>
-  Effect.gen(function* () {
-    const cli = yield* commandPages(prd);
-    const pages = yield* Effect.forEach(files, ([slug, filename, source]) =>
-      Effect.gen(function* () {
-        const { page, warnings } = filePage(
-          slug,
-          filename,
-          schemaDocuments[source],
-          slug === "config" ? defaultConfig : undefined,
-        );
-        if (Array.isArrayNonEmpty(warnings)) yield* Effect.logWarning(Array.join(warnings, "\n"));
-        return page;
-      }),
-    );
-    return Array.append(Array.appendAll(cli, pages), agentToolsPage());
-  });
+export const referencePages = Effect.gen(function* () {
+  const cli = yield* commandPages(prd);
+  const pages = yield* Effect.forEach(files, ([slug, filename, source]) =>
+    Effect.gen(function* () {
+      const { page, warnings } = filePage(
+        slug,
+        filename,
+        schemaDocuments[source],
+        slug === "config" ? defaultConfig : undefined,
+      );
+      if (Array.isArrayNonEmpty(warnings)) yield* Effect.logWarning(Array.join(warnings, "\n"));
+      return page;
+    }),
+  );
+  return Array.append(Array.appendAll(cli, pages), agentToolsPage());
+});

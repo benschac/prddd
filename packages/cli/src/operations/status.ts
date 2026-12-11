@@ -5,7 +5,10 @@ import { storedNotes } from "../load-trace.ts";
 import { TraceStore } from "../trace-store.ts";
 import { OperationContext } from "./run.ts";
 
-class UnknownTask extends Schema.TaggedError<UnknownTask>()("UnknownStatusTask", { task: TaskId }) {
+class UnknownTask extends Schema.TaggedError<UnknownTask, { readonly brand: unique symbol }>()(
+  "UnknownStatusTask",
+  { task: TaskId },
+) {
   override get message() {
     return `Unknown task ${this.task}.`;
   }

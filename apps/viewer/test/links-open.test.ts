@@ -77,7 +77,7 @@ const { prdSection, quote } = Option.getOrThrow(
 const FILE = "packages/contract/src/events.ts";
 
 /** Lines the fixture patch shows: its first hunk adds lines 1 to 34. */
-const LINES = Schema.decodeUnknownSync(LinesStep)({ end: 3, kind: "lines", side: "new", start: 1 });
+const LINES = Schema.decodeSync(LinesStep)({ end: 3, kind: "lines", side: "new", start: 1 });
 
 const linkTo = (file: string): Link =>
   Array.append(

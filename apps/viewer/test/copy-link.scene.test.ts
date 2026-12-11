@@ -329,7 +329,7 @@ const commit = Option.getOrThrow(
   Array.findFirst(sessioned.commits, (each) => each.session !== null),
 );
 const sessionId = `${commit.session}`;
-const session = Schema.decodeUnknownSync(Session)({
+const session = Schema.decodeSync(Session)({
   format: "claude-code",
   id: sessionId,
   notes: [],

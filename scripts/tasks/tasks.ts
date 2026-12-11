@@ -59,21 +59,27 @@ const LIST_LIMIT = 300;
 const THREAD_LIMIT = 200;
 
 // Each expected failure logs its own message once (see the command below), so the runtime is told not to print it again.
-class UnknownTask extends Schema.TaggedError<UnknownTask>()("UnknownTask", {
-  id: Schema.String,
-}) {
+class UnknownTask extends Schema.TaggedError<UnknownTask, { readonly brand: unique symbol }>()(
+  "UnknownTask",
+  {
+    id: Schema.String,
+  },
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return `${this.id} is not a task in ${MANIFEST}`;
   }
 }
 
-class CommandFailed extends Schema.TaggedError<CommandFailed>()("CommandFailed", {
-  command: Schema.String,
-  args: Schema.Array(Schema.String),
-  exitCode: Schema.Int,
-  stderr: Schema.String,
-}) {
+class CommandFailed extends Schema.TaggedError<CommandFailed, { readonly brand: unique symbol }>()(
+  "CommandFailed",
+  {
+    command: Schema.String,
+    args: Schema.Array(Schema.String),
+    exitCode: Schema.Int,
+    stderr: Schema.String,
+  },
+) {
   override get message() {
     const line = Array.join(Array.prepend(this.args, this.command), " ");
     return `${line} exited with ${this.exitCode}${String.isNonEmpty(this.stderr) ? `: ${this.stderr}` : ""}`;

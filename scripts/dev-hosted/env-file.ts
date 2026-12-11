@@ -71,7 +71,7 @@ export const callbackOf = (origin: string, provider: string) =>
 export const readAuth = (root: string) =>
   FileSystem.FileSystem.use((fs) =>
     fs.readFileString(`${root}/${ENV_FILE}`).pipe(
-      Effect.map(Option.some),
+      Effect.asSome,
       Effect.catchReason("PlatformError", "NotFound", () => Effect.succeedNone),
       Effect.flatMap(authOf),
     ),

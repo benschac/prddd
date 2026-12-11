@@ -204,7 +204,7 @@ export const makeJournal = Effect.fn("operations.journal")(function* (
           // Every lease is judged at the instant this transaction took the write lock: the scan
           // holds it while it probes PIDs and cleans drafts, and so blocks the very renewals that
           // would keep a later row's lease fresh.
-          const now = yield* Clock.currentTimeMillis.pipe(Effect.map(Option.some));
+          const now = yield* Clock.currentTimeMillis.pipe(Effect.asSome);
           const rows = yield* unreported(undefined);
           const warnings = yield* Effect.forEach(rows, (row) =>
             Effect.gen(function* () {
