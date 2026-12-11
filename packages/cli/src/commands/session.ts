@@ -203,7 +203,7 @@ const put = Command.make(
 ).pipe(Command.withDescription("Redact the session JSONL on standard input and store it locally"));
 
 /** `t1=0.6`: a task and its share of the session. */
-const ShareArgument = Schema.TemplateLiteralParser([Schema.String, "=", Schema.NumberFromString]);
+const ShareArgument = Schema.TemplateLiteralParser([Schema.String, "=", Schema.FiniteFromString]);
 
 const allocate = Command.make(
   "allocate",

@@ -131,7 +131,7 @@ export const revokeAgent = Effect.fn("revokeAgent")(function* (
   );
   if (allowed === null) return yield* missing();
   return yield* revoke({ kind: "agent", workspace, agent }, principal.userId).pipe(
-    Effect.catch((e) => (Schema.is(Forbidden)(e) ? Effect.fail(e) : Effect.die(e))),
+    Effect.catchIf(Schema.is(Forbidden), Effect.fail, Effect.die),
     Effect.asVoid,
   );
 });

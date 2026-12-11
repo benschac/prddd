@@ -1223,7 +1223,7 @@ it.effect("sets one model and reasoning at the task review", () =>
         terminal,
       );
       const manifest = yield* text("manifest.json");
-      const written = Schema.decodeSync(Schema.fromJsonString(Manifest))(manifest);
+      const written = yield* Schema.decodeEffect(Schema.fromJsonString(Manifest))(manifest);
       expect(written.tasks[0]).toMatchObject({ id: "t1", model: "opus", reasoning: "high" });
       expect(written.tasks[1]?.model).toBe(other.model);
     }),

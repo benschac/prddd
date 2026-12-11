@@ -176,11 +176,13 @@ it.effect(
       ).pipe(Effect.flatMap(answerOf(Document)));
       const id = created.body.id;
       yield* change(id, owner.cookie, { visibility: "public", acknowledged: true });
+      const context = yield* Effect.context();
+      const runPromise = Effect.runPromiseWith(context);
       let flipped = false;
       const racing = webWith((stub, input, init) => {
         if (flipped) return stub.fetch(input, init);
         flipped = true;
-        return Effect.runPromise(
+        return runPromise(
           Effect.gen(function* () {
             yield* change(id, owner.cookie, { visibility: "private" });
             yield* post(

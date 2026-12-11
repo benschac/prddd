@@ -310,7 +310,7 @@ it.effect("a refused plan fails with the refusal's own code and hint", () =>
     const hasManifest = yield* fs.exists(at("manifest.json"));
     expect(hasManifest).toBe(false);
     const part = yield* Effect.flip(
-      startWith({ ...input, part: [Schema.decodeSync(PrdSectionId)("prd.missing")] }),
+      startWith({ ...input, part: [yield* Schema.decodeEffect(PrdSectionId)("prd.missing")] }),
     );
     expect(part).toMatchObject({ code: "part-refused", hint: "Name a PRD heading or list item." });
   }).pipe(Effect.provide(NodeServices.layer)),

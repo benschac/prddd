@@ -7,7 +7,7 @@ export const FenceState = Schema.Union([
   Schema.Struct({
     delimiter: Schema.String,
     kind: Schema.Literal("mermaid"),
-    start: Schema.Number,
+    start: Schema.Int,
   }),
 ]).pipe(Schema.toTaggedUnion("kind"));
 export type FenceState = typeof FenceState.Type;

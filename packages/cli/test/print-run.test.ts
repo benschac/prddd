@@ -65,7 +65,7 @@ const call = (
   startedAt: at(start),
 });
 
-const step = (name: typeof StepName.Type, start: number, length: number): RunEntry => ({
+const step = (name: StepName, start: number, length: number): RunEntry => ({
   kind: "step",
   seconds: length,
   startedAt: at(start),

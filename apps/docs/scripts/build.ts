@@ -85,10 +85,7 @@ export const buildDocs = Effect.fn("buildDocs")(function* (
   const routes = Array.map(pages, (p) => pageHref(p.slug));
   if (Array.length(Array.dedupe(routes)) !== Array.length(routes))
     return yield* Effect.fail("Duplicate docs page slug");
-  const home = yield* Option.match(Array.head(pages), {
-    onNone: () => Effect.fail("No docs pages"),
-    onSome: Effect.succeed,
-  });
+  const home = yield* Effect.fromOption(Array.head(pages), () => "No docs pages");
   yield* fs.makeDirectory(output, { recursive: true });
   const json = yield* Schema.encodeEffect(Schema.fromJsonString(SearchPages))(searchPagesOf(pages));
   yield* fs.writeFileString(path.join(output, "search.json"), json);

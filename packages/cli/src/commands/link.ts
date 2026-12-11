@@ -67,11 +67,12 @@ const initialized = Effect.gen(function* () {
 
 /** Keep the head used to interpret CLI arguments through the entire operation. */
 export const withLinkSnapshot = <A, E, R>(action: Effect.Effect<A, E, R>) =>
-  Effect.flatMap(
+  Effect.provideServiceEffect(
+    action,
+    LinkSnapshot,
     initialized.pipe(
       Effect.andThen(readPlan.pipe(Effect.mapError((error) => errorOf(linkError(error), [])))),
     ),
-    (snapshot) => Effect.provideService(action, LinkSnapshot, snapshot),
   );
 /** The arguments after the `link` subcommand, in the order they were typed. */
 const tokensAfterLink = Effect.map(

@@ -146,10 +146,11 @@ const readOf = (model: ViewerModel): Seen => ({
 const makeSession = Effect.gen(function* () {
   // The viewer's update from init, on the demo trace with the reader open. Commands are dropped.
   const current = yield* Ref.make(loaded);
+  const context = yield* Effect.context();
+  const runSync = Effect.runSyncWith(context);
   return {
-    read: () => Effect.runSync(Ref.get(current).pipe(Effect.map(readOf))),
-    send: (event) =>
-      Effect.runSync(Ref.update(current, (model) => update(model, sent(event)).model)),
+    read: () => runSync(Ref.get(current).pipe(Effect.map(readOf))),
+    send: (event) => runSync(Ref.update(current, (model) => update(model, sent(event)).model)),
   } satisfies TestSutSession<SnapshotFrom<Machine>, ModelEvent>;
 });
 

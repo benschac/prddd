@@ -264,7 +264,7 @@ it.effect("a NotFound renders its own 404 with its encoded form", () =>
     const response = yield* HttpServerRespondable.toResponse(error);
     expect(response.status).toBe(404);
     const text = yield* Effect.promise(() => HttpServerResponse.toWeb(response).text());
-    const body = Schema.decodeSync(Schema.fromJsonString(HostedError))(text);
+    const body = yield* Schema.decodeEffect(Schema.fromJsonString(HostedError))(text);
     expect(body).toEqual(error);
   }),
 );

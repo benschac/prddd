@@ -13,8 +13,8 @@ class ArchiveTooLarge extends Schema.TaggedError<
   ArchiveTooLarge,
   { readonly brand: unique symbol }
 >()("ArchiveTooLarge", {
-  bytes: Schema.Number,
-  limit: Schema.Number,
+  bytes: Schema.Int,
+  limit: Schema.Int,
 }) {
   override get message() {
     return `A restore takes an archive of at most ${this.limit} bytes (${maxArchiveParts} parts); this one is ${this.bytes} bytes.`;

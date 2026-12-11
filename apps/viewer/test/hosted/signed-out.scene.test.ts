@@ -292,12 +292,13 @@ it.effect("the room telling a visitor their access is gone shows Not available",
         socket,
         liveMessage(LiveMessage.OpenedSocket({ connection: 0, document: PRIVATE.id })),
       );
+      const roomState = yield* Schema.decodeEffect(RoomState)({ revisions: [], seq: 1 });
       s.resolve(
         LoadRoomState.make({ document: PRIVATE.id }),
         liveMessage(
           LiveMessage.SettledLoadState({
             document: PRIVATE.id,
-            result: Result.succeed(Schema.decodeSync(RoomState)({ revisions: [], seq: 1 })),
+            result: Result.succeed(roomState),
           }),
         ),
       );
@@ -308,7 +309,7 @@ it.effect("the room telling a visitor their access is gone shows Not available",
           LiveMessage.ReceivedRoomMessage({
             connection: 0,
             document: PRIVATE.id,
-            message: Schema.decodeSync(RoomMessage)({ access: "none", type: "access" }),
+            message: yield* Schema.decodeEffect(RoomMessage)({ access: "none", type: "access" }),
           }),
         ),
       );
@@ -354,12 +355,13 @@ it.effect("a socket the room closed with 4410 clears the PRD from the visitor's 
         socket,
         liveMessage(LiveMessage.OpenedSocket({ connection: 0, document: PRIVATE.id })),
       );
+      const roomState = yield* Schema.decodeEffect(RoomState)({ revisions: [], seq: 1 });
       s.resolve(
         LoadRoomState.make({ document: PRIVATE.id }),
         liveMessage(
           LiveMessage.SettledLoadState({
             document: PRIVATE.id,
-            result: Result.succeed(Schema.decodeSync(RoomState)({ revisions: [], seq: 1 })),
+            result: Result.succeed(roomState),
           }),
         ),
       );

@@ -21,8 +21,7 @@ import { Principals, currentPrincipal } from "../principal.ts";
 
 const managed = Effect.gen(function* () {
   const config = yield* PlanSettings;
-  if (config.billing === "off")
-    return yield* Effect.fail(new NotFound({ message: "No such route." }));
+  if (config.billing === "off") return yield* new NotFound({ message: "No such route." });
   return config.plans;
 });
 const owner = Effect.fn("billing.owner")(function* (workspace: WorkspaceId) {
@@ -50,14 +49,15 @@ const paidPlan = Effect.fn("billing.paidPlan")(function* (
   const sql = yield* D1Client.D1Client;
   const plan = Array.findFirst(plans.paid, (p) => p.name === payload.plan);
   if (Option.isNone(plan))
-    return yield* Effect.fail(new InvalidInput({ field: "plan", message: "Unknown paid plan." }));
+    return yield* new InvalidInput({ field: "plan", message: "Unknown paid plan." });
   const [usage] = yield* sql<{
     members: number;
   }>`select members from usage where workspace_id=${id}`.pipe(Effect.orDie);
   if (usage === undefined || usage.members > payload.seats)
-    return yield* Effect.fail(
-      new InvalidInput({ field: "seats", message: "Seats must cover the current members." }),
-    );
+    return yield* new InvalidInput({
+      field: "seats",
+      message: "Seats must cover the current members.",
+    });
   return plan.value;
 });
 
@@ -84,9 +84,9 @@ export const BillingLive = HttpApiBuilder.group(HostedApi, "billing", (handlers)
           }
           const stripe = provider.client();
           if (sub !== undefined && sub.status !== "canceled" && sub.status !== "incomplete_expired")
-            return yield* Effect.fail(
-              new InvalidInput({ message: "Manage the existing subscription in the portal." }),
-            );
+            return yield* new InvalidInput({
+              message: "Manage the existing subscription in the portal.",
+            });
           const plan = yield* paidPlan(id, plans, payload);
           // Persist the attempt before contacting Stripe so concurrent requests and retries
           // use one idempotency key even if the Worker stops after Stripe creates the session.
@@ -104,8 +104,7 @@ export const BillingLive = HttpApiBuilder.group(HostedApi, "billing", (handlers)
           }>`select attempt,price,seats,customer,session from billing_checkouts where workspace_id=${id}`.pipe(
             Effect.orDie,
           );
-          if (pending === undefined)
-            return yield* Effect.fail(new InvalidInput({ message: "Retry checkout." }));
+          if (pending === undefined) return yield* new InvalidInput({ message: "Retry checkout." });
           const sessionId = pending.session;
           const session =
             sessionId === null
@@ -133,12 +132,10 @@ export const BillingLive = HttpApiBuilder.group(HostedApi, "billing", (handlers)
                     return sql`delete from billing_checkouts where workspace_id=${id} and attempt=${pending.attempt} and session is null`.pipe(
                       Effect.orDie,
                       Effect.andThen(
-                        Effect.fail(
-                          new InvalidInput({
-                            message:
-                              "Stripe refused the checkout parameters. Check the price and seat count before retrying.",
-                          }),
-                        ),
+                        new InvalidInput({
+                          message:
+                            "Stripe refused the checkout parameters. Check the price and seat count before retrying.",
+                        }),
                       ),
                     );
                   }),
@@ -157,16 +154,14 @@ export const BillingLive = HttpApiBuilder.group(HostedApi, "billing", (handlers)
             yield* sql`delete from billing_checkouts where workspace_id=${id} and attempt=${pending.attempt}`.pipe(
               Effect.orDie,
             );
-            return yield* Effect.fail(
-              new InvalidInput({ message: "The previous checkout has ended. Retry checkout." }),
-            );
+            return yield* new InvalidInput({
+              message: "The previous checkout has ended. Retry checkout.",
+            });
           }
           if (session.status !== "open" || session.url === null)
-            return yield* Effect.fail(
-              new InvalidInput({
-                message: "Checkout is complete. Waiting for subscription confirmation.",
-              }),
-            );
+            return yield* new InvalidInput({
+              message: "Checkout is complete. Waiting for subscription confirmation.",
+            });
           if (pending.price !== plan.priceId || pending.seats !== payload.seats) {
             // A returned checkout page can still be paid. Expire it before allowing a replacement.
             yield* Effect.promise(() => stripe.checkout.sessions.expire(session.id));
@@ -186,9 +181,7 @@ export const BillingLive = HttpApiBuilder.group(HostedApi, "billing", (handlers)
           if (provider.fixture === true) return { url: returnUrl };
           const stripe = provider.client();
           if (sub === undefined)
-            return yield* Effect.fail(
-              new InvalidInput({ message: "This workspace has no billing customer." }),
-            );
+            return yield* new InvalidInput({ message: "This workspace has no billing customer." });
           const portal = yield* Effect.promise(() =>
             stripe.billingPortal.sessions.create({ customer: sub.customer, return_url: returnUrl }),
           );

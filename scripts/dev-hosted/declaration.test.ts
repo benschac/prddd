@@ -73,7 +73,7 @@ await test("a bucket added to the declaration is bound locally, with nothing tol
         // Closing the scope stopped the child: nothing answers at the address any more.
         const after = yield* Effect.isFailure(HttpClient.get(`http://localhost:${port}`));
         return {
-          answer: Schema.decodeUnknownSync(Answer)(body),
+          answer: yield* Schema.decodeUnknownEffect(Answer)(body),
           stopped: after,
         };
       }).pipe(Effect.provide([NodeServices.layer, FetchHttpClient.layer])),

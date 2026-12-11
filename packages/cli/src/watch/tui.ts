@@ -6,7 +6,7 @@ import { RGBA } from "@opentui/core";
 import { Array, Match, Number, Record, Schema } from "effect";
 
 /** Spike: `prd watch`'s top line and stack tree drawn with Effect UI on OpenTUI. */
-export const WatchModel = Schema.Struct({ trace: Trace, selected: Schema.Number });
+export const WatchModel = Schema.Struct({ trace: Trace, selected: Schema.Int });
 export type WatchModel = typeof WatchModel.Type;
 
 export const WatchMessage = UiSchema.TaggedEnum({

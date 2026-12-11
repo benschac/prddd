@@ -195,9 +195,11 @@ const sent = Match.type<ModelEvent>().pipe(
 const makeSession = Effect.gen(function* () {
   // The viewer's update from init, on the demo trace. Commands are dropped.
   const current = yield* Ref.make(loaded);
+  const context = yield* Effect.context();
+  const runSync = Effect.runSyncWith(context);
   return {
     read: () =>
-      Effect.runSync(
+      runSync(
         Ref.get(current).pipe(
           Effect.map(({ resize, widths }): Seen => ({
             press: Resize.guards.Resizing(resize)
@@ -208,8 +210,7 @@ const makeSession = Effect.gen(function* () {
           })),
         ),
       ),
-    send: (event) =>
-      Effect.runSync(Ref.update(current, (model) => update(model, sent(event)).model)),
+    send: (event) => runSync(Ref.update(current, (model) => update(model, sent(event)).model)),
   } satisfies TestSutSession<SnapshotFrom<Machine>, ModelEvent>;
 });
 

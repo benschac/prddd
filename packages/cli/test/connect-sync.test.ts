@@ -593,7 +593,9 @@ it.live("a document edited while the hosted text is read is kept, and holds the 
     Effect.gen(function* () {
       fake.add("prd", "# Launch plan\n\nTheirs.\n");
       const edit = "# Launch plan\n\nEdited during the sync.\n";
-      fake.hosted.beforeRead = () => Effect.runPromise(write("prd.md", edit));
+      const context = yield* Effect.context();
+      const runPromise = Effect.runPromiseWith(context);
+      fake.hosted.beforeRead = () => runPromise(write("prd.md", edit));
       yield* sync;
       // The trace carries the unsaved local text, so no plan goes up in this sync.
       expect(fake.hosted.uploads).toBe(0);
@@ -609,7 +611,9 @@ it.live("a document edited again during its save is kept, and holds the plan", (
       const newer = "# Launch plan\n\nEdited again during the save.\n";
       yield* write("prd.md", "# Launch plan\n\nLocal edit.\n");
       // The Worker stored the text as sent, so no replacement is tried and the file is not compared.
-      fake.hosted.beforeSave = () => Effect.runPromise(write("prd.md", newer));
+      const context = yield* Effect.context();
+      const runPromise = Effect.runPromiseWith(context);
+      fake.hosted.beforeSave = () => runPromise(write("prd.md", newer));
       const first = yield* sync;
       expect(first.prd.revision).toBe("rev_000000000002");
       expect(fake.hosted.uploads).toBe(0);
@@ -637,7 +641,9 @@ it.live(
         const file = path.join(root, ".prddd", "prd.md");
         yield* write("prd.md", "# Launch plan\n\nLocal edit.\n");
         // The Worker stored the text as sent, so the file is read again to see whether it was edited.
-        fake.hosted.beforeSave = () => Effect.runPromise(fs.chmod(file, 0o000));
+        const context = yield* Effect.context();
+        const runPromise = Effect.runPromiseWith(context);
+        fake.hosted.beforeSave = () => runPromise(fs.chmod(file, 0o000));
         const first = yield* Effect.ensuring(sync, Effect.orDie(fs.chmod(file, 0o644)));
         expect(first.prd.revision).toBe("rev_000000000002");
         expect(fake.hosted.uploads).toBe(0);
@@ -655,7 +661,9 @@ it.live(
         const newer = "# Launch plan\n\nEdited again during the save.\n";
         yield* write("prd.md", "# Launch plan\n\nLocal edit.\n");
         fake.hosted.stored = (markdown) => markdown + "\nSection IDs added.\n";
-        fake.hosted.beforeSave = () => Effect.runPromise(write("prd.md", newer));
+        const context = yield* Effect.context();
+        const runPromise = Effect.runPromiseWith(context);
+        fake.hosted.beforeSave = () => runPromise(write("prd.md", newer));
         yield* sync;
         expect(fake.hosted.uploads).toBe(0);
         const after = yield* read("prd.md");
