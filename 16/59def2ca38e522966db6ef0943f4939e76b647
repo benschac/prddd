@@ -1,0 +1,125 @@
+packages/cli/test/spec-index.test.ts
+  s_5b13ae9ec9dd29::t_86dc4fbd15b257 566-568
+  s_5b13ae9ec9dd29::t_3d170eb07b0e89 571
+  s_5b13ae9ec9dd29::t_8dc021594d1cd6 573
+packages/cli/test/plan-decisions.test.ts
+  s_5b13ae9ec9dd29::t_abf3f602af8a4c 313
+apps/hosted/test/documents.test.ts
+  s_5b13ae9ec9dd29::t_ac450ac7c5a583 304
+  s_5b13ae9ec9dd29::t_2de0477123bb01 310
+  s_5b13ae9ec9dd29::t_bf1d7e745c2e5c 291
+  s_5b13ae9ec9dd29::t_f31029e454d7d4 315
+  s_5b13ae9ec9dd29::t_664a39c606a3ea 292-293
+packages/cli/test/orchestrator-contract.test.ts
+  s_5b13ae9ec9dd29::t_902bf8cb6a25eb 55
+packages/cli/test/connect-sync.test.ts
+  s_5b13ae9ec9dd29::t_4cccf1d75fa7be 596,614,644,664
+  s_5b13ae9ec9dd29::t_c42af579e23368 597,615,645,665
+  s_5b13ae9ec9dd29::t_036da8db48c17a 598,616,646,666
+apps/hosted/src/agents.ts
+  s_5b13ae9ec9dd29::t_5807d7d33e4775 134
+packages/core/src/plan-prompt-machines.ts
+  s_5b13ae9ec9dd29::t_c9e892bc419ffb 54
+apps/hosted/test/room.test.ts
+  s_5b13ae9ec9dd29::t_d7ea672f7adf0f 561
+  s_5b13ae9ec9dd29::t_ecd23407b2b272 422,550
+  s_5b13ae9ec9dd29::t_9e5ff2a9de029c 426
+  s_5b13ae9ec9dd29::t_6673761fc979e4 144
+  s_5b13ae9ec9dd29::t_6fd8a057e22ffb 423,551
+packages/cli/src/commands/admin.ts
+  s_5b13ae9ec9dd29::t_1b24f5b381bbee 16-17
+packages/cli/src/watch/tui.ts
+  s_5b13ae9ec9dd29::t_5b6666bc264fda 9
+packages/core/src/markdown-fence.ts
+  s_5b13ae9ec9dd29::t_a21f7ca406263e 10
+scripts/trailers/commit-msg.ts
+  s_5b13ae9ec9dd29::t_d13114d9e37461 51
+apps/hosted/src/http/progress.ts
+  s_5b13ae9ec9dd29::t_3aec6ce11487ad 11
+packages/cli/test/api.test.ts
+  s_5b13ae9ec9dd29::t_ebf1212eb5203e 374-383
+packages/cli/src/notes-snapshot.ts
+  s_5b13ae9ec9dd29::t_3bdaa55c43ca69 85-97
+  s_5b13ae9ec9dd29::t_c1d63ae3d511d8 99-137,139-142
+apps/docs/scripts/build.ts
+  s_5b13ae9ec9dd29::t_c3fa0cefb52b26 88
+apps/hosted/test/entitlements.test.ts
+  s_5b13ae9ec9dd29::t_95e5b462d60597 281-292
+packages/cli/test/print-run.test.ts
+  s_5b13ae9ec9dd29::t_69d9522567886a 68
+packages/core/test/redact.test.ts
+  s_5b13ae9ec9dd29::t_3f718d9c5d20ad 28-29
+  s_5b13ae9ec9dd29::t_018d9c456d0a19 40-41,43
+  s_5b13ae9ec9dd29::t_800f1c6190f864 25
+apps/viewer/test/panes.model.test.ts
+  s_5b13ae9ec9dd29::t_c927ff0277808e 202,213
+  s_5b13ae9ec9dd29::t_2c9d277ace5d3d 198
+  s_5b13ae9ec9dd29::t_8e7ea610359e94 199
+apps/hosted/test/visibility.test.ts
+  s_5b13ae9ec9dd29::t_2cd94e103c4a45 179
+  s_5b13ae9ec9dd29::t_9b9fd2534d0dac 185
+  s_5b13ae9ec9dd29::t_08ac403bfbb749 180
+apps/viewer/test/reader.model.test.ts
+  s_5b13ae9ec9dd29::t_267dfd1c529161 150
+  s_5b13ae9ec9dd29::t_9ca72250595ec2 149
+  s_5b13ae9ec9dd29::t_60d1ebb013a2d6 152-153
+packages/cli/test/workspace.test.ts
+  s_5b13ae9ec9dd29::t_fe0352afc1739f 109
+packages/contract/test/hosted.test.ts
+  s_5b13ae9ec9dd29::t_d3b90ecc499d9d 267
+packages/cli/test/judge-command.test.ts
+  s_5b13ae9ec9dd29::t_97e25024e9d121 539
+packages/cli/src/commands/link.ts
+  s_5b13ae9ec9dd29::t_03ea55cfd39b0e 70-72
+apps/hosted/src/http/members.ts
+  s_5b13ae9ec9dd29::t_d8f58c0d3b5cab 156
+  s_5b13ae9ec9dd29::t_ddf1f609ead2f8 88
+  s_5b13ae9ec9dd29::t_199c0e06424cb7 73
+  s_5b13ae9ec9dd29::t_1a503b8664491a 211-214
+packages/cli/test/note.test.ts
+  s_5b13ae9ec9dd29::t_a59891afe2d8c9 308,441
+apps/viewer/test/hosted/editor.test.ts
+  s_5b13ae9ec9dd29::t_3b3384b4317c44 116
+  s_5b13ae9ec9dd29::t_ba9285b96b23b2 264,266
+apps/viewer/test/hosted/threads.scene.test.ts
+  s_5b13ae9ec9dd29::t_758621a9003090 1131
+  s_5b13ae9ec9dd29::t_5500071b92bfd1 912,918
+  s_5b13ae9ec9dd29::t_a76648f2d2aa33 1119-1122
+packages/cli/test/operation-adapters.test.ts
+  s_5b13ae9ec9dd29::t_3ae7d2a269e628 159-161
+  s_5b13ae9ec9dd29::t_d7fa0f5f8d6541 175-176
+  s_5b13ae9ec9dd29::t_9ff2973f90cae0 269-270
+apps/hosted/src/http/billing.ts
+  s_5b13ae9ec9dd29::t_261d27ea065d07 52,57
+  s_5b13ae9ec9dd29::t_a73878daad59e1 24,58-60,87-89,107,135-138,157-159,162-164,184
+apps/viewer/test/hosted/signed-out.scene.test.ts
+  s_5b13ae9ec9dd29::t_5b75149f64703d 295,301,358,364
+  s_5b13ae9ec9dd29::t_1fa6186d62e88b 312
+packages/cli/src/commands/session.ts
+  s_5b13ae9ec9dd29::t_ff08e7be805eb4 206
+packages/contract/src/plan-prompt-events.ts
+  s_5b13ae9ec9dd29::t_0b8c6a3ba337da 11
+packages/cli/test/plan.test.ts
+  s_5b13ae9ec9dd29::t_380fa33612e4b8 1226
+apps/viewer/test/hosted/history.test.ts
+  s_5b13ae9ec9dd29::t_1d456c8d9733ad 100,111,126
+  s_5b13ae9ec9dd29::t_8c705c80d74bf4 83-84,86
+scripts/dev-hosted/declaration.test.ts
+  s_5b13ae9ec9dd29::t_39f2e36c60ce3b 76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1659def2ca38e522966db6ef0943f4939e76b647",
+  "prompts": {},
+  "sessions": {
+    "s_5b13ae9ec9dd29": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d695239f-8cec-4268-93f3-3ff5b8330628",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "benjamin <benschac@gmail.com>"
+    }
+  }
+}
