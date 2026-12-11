@@ -52,7 +52,7 @@ it.effect(
       const events = path.join(directory, "events.jsonl");
       expect(defaultConfig.verify.command).toBe("pnpm check");
       // The repo's own command: it passes once the agent has left `ok` in the worktree.
-      const config = Schema.decodeUnknownSync(Config)({ verify: { command: "test -f ok" } });
+      const config = Schema.decodeSync(Config)({ verify: { command: "test -f ok" } });
 
       // Run `config.verify.command` in the task's worktree, as the orchestrator does when the
       // agent stops, and write the event its exit code decides.
@@ -112,7 +112,5 @@ it.effect(
 );
 
 it("rejects a verify command that is only whitespace", () => {
-  expect(() => Schema.decodeUnknownSync(Config)({ verify: { command: "  \t " } })).toThrow(
-    /verify/u,
-  );
+  expect(() => Schema.decodeSync(Config)({ verify: { command: "  \t " } })).toThrow(/verify/u);
 });

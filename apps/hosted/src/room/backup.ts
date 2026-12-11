@@ -203,7 +203,7 @@ export const importRoom = (
                     createHash("sha256").update(row.body).digest("hex") !== row.hash
                   )
                     return yield* fail("Invalid revision body or document.");
-                  const hash = yield* Schema.decodeUnknownEffect(Sha256Hex)(row.hash);
+                  const hash = yield* Schema.decodeEffect(Sha256Hex)(row.hash);
                   const markdown = yield* Schema.decodeEffect(WellFormedText)(row.body);
                   if (new TextEncoder().encode(markdown).byteLength > INLINE_LIMIT_BYTES) {
                     const key = restoredBlobKey(document, revision, hash);

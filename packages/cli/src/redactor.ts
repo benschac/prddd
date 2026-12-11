@@ -21,10 +21,10 @@ import { DEFAULT_KEY_VARIABLES, TYPESAFE_API_KEY } from "./models.ts";
 import { loadConfig } from "./workspace.ts";
 
 /** An unreadable or malformed secret source must never be included in a diagnostic. */
-export class RedactionSourceError extends Schema.TaggedError<RedactionSourceError>()(
-  "RedactionSourceError",
-  {},
-) {
+export class RedactionSourceError extends Schema.TaggedError<
+  RedactionSourceError,
+  { readonly brand: unique symbol }
+>()("RedactionSourceError", {}) {
   override get message() {
     return "Cannot safely read the repository's redaction sources.";
   }

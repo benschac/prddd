@@ -53,7 +53,10 @@ const MERGE_WAIT = "2 minutes";
 const MERGE_POLL = "5 seconds";
 
 // Each expected failure logs its own message once (see the command below), so the runtime is told not to print it again.
-class MissingTopBranch extends Schema.TaggedError<MissingTopBranch>()("MissingTopBranch", {
+class MissingTopBranch extends Schema.TaggedError<
+  MissingTopBranch,
+  { readonly brand: unique symbol }
+>()("MissingTopBranch", {
   current: Schema.String,
 }) {
   override readonly [Runtime.errorReported] = false;
@@ -62,7 +65,10 @@ class MissingTopBranch extends Schema.TaggedError<MissingTopBranch>()("MissingTo
   }
 }
 
-class TooManyPullRequests extends Schema.TaggedError<TooManyPullRequests>()("TooManyPullRequests", {
+class TooManyPullRequests extends Schema.TaggedError<
+  TooManyPullRequests,
+  { readonly brand: unique symbol }
+>()("TooManyPullRequests", {
   limit: Schema.Int,
 }) {
   override readonly [Runtime.errorReported] = false;
@@ -71,26 +77,35 @@ class TooManyPullRequests extends Schema.TaggedError<TooManyPullRequests>()("Too
   }
 }
 
-class StackNotFound extends Schema.TaggedError<StackNotFound>()("StackNotFound", {
-  reason: Schema.String,
-}) {
+class StackNotFound extends Schema.TaggedError<StackNotFound, { readonly brand: unique symbol }>()(
+  "StackNotFound",
+  {
+    reason: Schema.String,
+  },
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return `Cannot find the stack: ${this.reason}`;
   }
 }
 
-class StackBlocked extends Schema.TaggedError<StackBlocked>()("StackBlocked", {
-  blocked: Schema.Int,
-  total: Schema.Int,
-}) {
+class StackBlocked extends Schema.TaggedError<StackBlocked, { readonly brand: unique symbol }>()(
+  "StackBlocked",
+  {
+    blocked: Schema.Int,
+    total: Schema.Int,
+  },
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return `${this.blocked} of ${this.total} pull requests are blocked; nothing was changed`;
   }
 }
 
-class MergeNotRecorded extends Schema.TaggedError<MergeNotRecorded>()("MergeNotRecorded", {
+class MergeNotRecorded extends Schema.TaggedError<
+  MergeNotRecorded,
+  { readonly brand: unique symbol }
+>()("MergeNotRecorded", {
   numbers: Schema.Array(Schema.Int),
 }) {
   override readonly [Runtime.errorReported] = false;
@@ -103,12 +118,15 @@ class MergeNotRecorded extends Schema.TaggedError<MergeNotRecorded>()("MergeNotR
   }
 }
 
-class CommandFailed extends Schema.TaggedError<CommandFailed>()("CommandFailed", {
-  command: Schema.String,
-  args: Schema.Array(Schema.String),
-  exitCode: Schema.Int,
-  stderr: Schema.String,
-}) {
+class CommandFailed extends Schema.TaggedError<CommandFailed, { readonly brand: unique symbol }>()(
+  "CommandFailed",
+  {
+    command: Schema.String,
+    args: Schema.Array(Schema.String),
+    exitCode: Schema.Int,
+    stderr: Schema.String,
+  },
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     const line = Array.join(Array.prepend(this.args, this.command), " ");

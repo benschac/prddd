@@ -168,10 +168,8 @@ it.prop(
   [IndexedSection],
   ([entry]) => {
     const encoded = Schema.encodeSync(IndexedSection)(entry);
-    const derived = Schema.decodeUnknownSync(DerivedSection)(encoded);
-    const prose = Schema.decodeUnknownSync(IndexProse)(encoded);
-    expect(Struct.assign(derived, prose)).toStrictEqual(
-      Schema.decodeUnknownSync(IndexedSection)(encoded),
-    );
+    const derived = Schema.decodeSync(DerivedSection)(encoded);
+    const prose = Schema.decodeSync(IndexProse)(encoded);
+    expect(Struct.assign(derived, prose)).toStrictEqual(Schema.decodeSync(IndexedSection)(encoded));
   },
 );

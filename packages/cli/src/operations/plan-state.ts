@@ -34,10 +34,10 @@ export const pending = (
   ...state,
 });
 /** Returning a review suspends this specific running plan without reading a terminal. */
-export class PlanningCheckpoint extends Schema.TaggedError<PlanningCheckpoint>()(
-  "PlanningCheckpoint",
-  { state: PendingPlan },
-) {}
+export class PlanningCheckpoint extends Schema.TaggedError<
+  PlanningCheckpoint,
+  { readonly brand: unique symbol }
+>()("PlanningCheckpoint", { state: PendingPlan }) {}
 export const DecisionPayload = Schema.Struct({ input: PlanInput, state: PendingPlan });
 export type DecisionPayload = typeof DecisionPayload.Type;
 

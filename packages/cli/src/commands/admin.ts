@@ -9,7 +9,10 @@ const originFlag = Flag.String("origin").pipe(Flag.withDescription("The deployme
 /** The size of each part a restore uploads, well under Cloudflare's 100 MB request body limit. */
 const restorePartBytes = 32 * 1024 * 1024;
 /** An archive needs more parts than the Worker accepts in one restore. */
-class ArchiveTooLarge extends Schema.TaggedError<ArchiveTooLarge>()("ArchiveTooLarge", {
+class ArchiveTooLarge extends Schema.TaggedError<
+  ArchiveTooLarge,
+  { readonly brand: unique symbol }
+>()("ArchiveTooLarge", {
   bytes: Schema.Number,
   limit: Schema.Number,
 }) {

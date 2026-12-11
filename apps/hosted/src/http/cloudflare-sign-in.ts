@@ -201,7 +201,7 @@ const confirm = Effect.fn("confirmCloudflareSignIn")(function* (
       DateTime.isLessThan(now, DateTime.fromDateUnsafe(row.expiresAt)),
     ),
   ).pipe(
-    Effect.flatMap((row) => Schema.decodeUnknownEffect(PendingLinkJson)(row.value)),
+    Effect.flatMap((row) => Schema.decodeEffect(PendingLinkJson)(row.value)),
     Effect.catch(invalid),
   );
   const cookie = ctx.context.createAuthCookie(BROWSER_COOKIE, { maxAge: LINK_SECONDS });

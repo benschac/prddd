@@ -361,7 +361,7 @@ export class TraceStore extends Context.Service<
         id: SessionId,
         shares: typeof Shares.Encoded,
       ) {
-        const valid = yield* Schema.decodeUnknownEffect(Shares)(shares);
+        const valid = yield* Schema.decodeEffect(Shares)(shares);
         yield* Effect.gen(function* () {
           const stored = yield* get(id);
           yield* Option.match(Option.fromNullOr(stored.parentId), {

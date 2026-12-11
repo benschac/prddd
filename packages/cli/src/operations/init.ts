@@ -39,7 +39,10 @@ export class AlreadyInitialized extends Schema.TaggedError<
 }
 
 /** `AGENTS.md` has a `prddd:agents` marker without its pair, so init left it alone. */
-class AgentBlockInvalid extends Schema.TaggedError<AgentBlockInvalid>()("AgentBlockInvalid", {
+class AgentBlockInvalid extends Schema.TaggedError<
+  AgentBlockInvalid,
+  { readonly brand: unique symbol }
+>()("AgentBlockInvalid", {
   detail: Schema.String,
 }) {
   override get message() {

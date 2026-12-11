@@ -71,7 +71,7 @@ export const buildDocs = Effect.fn("buildDocs")(function* (
         };
       }),
   );
-  const references = yield* referencePages();
+  const references = yield* referencePages;
   const refs = Array.appendAll(references, generated);
   const pages: ReadonlyArray<Page> = Array.appendAll(guides, refs);
   yield* checkPages(

@@ -23,28 +23,37 @@ import { appendRecord, RECORD_FILE, recordedCommits } from "./checked.ts";
 import { holdCheckLock, LOCK_FILE } from "./lock.ts";
 
 // Each expected failure logs its own message once (see the commands below), so the runtime is told not to print it again.
-class CheckFailed extends Schema.TaggedError<CheckFailed>()("CheckFailed", {
-  exitCode: Schema.Int,
-}) {
+class CheckFailed extends Schema.TaggedError<CheckFailed, { readonly brand: unique symbol }>()(
+  "CheckFailed",
+  {
+    exitCode: Schema.Int,
+  },
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return `The check failed (exit ${this.exitCode}); nothing was recorded`;
   }
 }
 
-class TipUnchecked extends Schema.TaggedError<TipUnchecked>()("TipUnchecked", {
-  tip: Schema.String,
-}) {
+class TipUnchecked extends Schema.TaggedError<TipUnchecked, { readonly brand: unique symbol }>()(
+  "TipUnchecked",
+  {
+    tip: Schema.String,
+  },
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return `No local check covers ${this.tip}. Run pnpm check at the stack tip to record one.`;
   }
 }
 
-class GitFailed extends Schema.TaggedError<GitFailed>()("GitFailed", {
-  args: Schema.Array(Schema.String),
-  exitCode: Schema.Int,
-}) {
+class GitFailed extends Schema.TaggedError<GitFailed, { readonly brand: unique symbol }>()(
+  "GitFailed",
+  {
+    args: Schema.Array(Schema.String),
+    exitCode: Schema.Int,
+  },
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return `git ${Array.join(this.args, " ")} exited with ${this.exitCode}`;

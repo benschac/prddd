@@ -4,7 +4,6 @@ import {
   Context,
   Deferred,
   Effect,
-  Exit,
   Fiber,
   Layer,
   Option,
@@ -18,9 +17,12 @@ import { MainCheckout } from "../main-checkout.ts";
 import { serverFor } from "../serve.ts";
 import { DEFAULT_BASE } from "../commands/link.ts";
 
-class StartFailed extends Schema.TaggedError<StartFailed>()("ViewerStartFailed", {
-  occupied: Schema.Boolean,
-}) {
+class StartFailed extends Schema.TaggedError<StartFailed, { readonly brand: unique symbol }>()(
+  "ViewerStartFailed",
+  {
+    occupied: Schema.Boolean,
+  },
+) {
   override get message() {
     return this.occupied ? "The viewer port is already in use." : "The viewer could not start.";
   }
@@ -84,7 +86,7 @@ export class LocalViewer extends Context.Service<
           );
           const fiber = yield* Effect.forkIn(serve, scope);
           const url = yield* Deferred.await(ready).pipe(
-            Effect.onExit((exit) => (Exit.isFailure(exit) ? Fiber.interrupt(fiber) : Effect.void)),
+            Effect.onError(() => Fiber.interrupt(fiber)),
           );
           return [{ url, alreadyRunning: false as boolean }, Option.some({ url, fiber })] as const;
         }),

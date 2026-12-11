@@ -45,7 +45,7 @@ const printLint = Effect.fn("printLint")(function* ({
   return findings;
 });
 
-export const lintPlan = () => lintOperation.run().pipe(Effect.flatMap(printLint));
+export const lintPlan = lintOperation.run().pipe(Effect.flatMap(printLint));
 
 export const lintCommand = Command.make("lint", {}, () =>
   runOperation(lintOperation, {}).pipe(

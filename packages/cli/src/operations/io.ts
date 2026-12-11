@@ -1,7 +1,10 @@
 import { Schema } from "effect";
 import type { PlatformError } from "effect/PlatformError";
 
-class OperationFileError extends Schema.TaggedError<OperationFileError>()("OperationFileError", {
+class OperationFileError extends Schema.TaggedError<
+  OperationFileError,
+  { readonly brand: unique symbol }
+>()("OperationFileError", {
   detail: Schema.String,
 }) {
   override get message() {

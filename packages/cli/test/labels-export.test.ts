@@ -338,7 +338,7 @@ it.effect(
                 },
                 { status: "done", taskId: "t3", ts: "2099-01-01T00:01:00.000Z" },
               ] as const,
-              (event) => encodeEvent(Schema.decodeUnknownSync(StatusEvent)(event)),
+              (event) => encodeEvent(Schema.decodeSync(StatusEvent)(event)),
             ),
             "\n",
           )}\n`,

@@ -16,7 +16,7 @@ import {
 } from "./fixtures.ts";
 
 const statement = (n: number, human: boolean, draft: boolean, text: string): TraceStatement =>
-  Schema.decodeUnknownSync(TraceStatement)({
+  Schema.decodeSync(TraceStatement)({
     draft,
     human,
     id: `prd.redaction#v${n}`,
@@ -32,7 +32,7 @@ const statements = [
   statement(3, true, false, "The redaction notice reads well."),
 ];
 
-const approval = Schema.decodeUnknownSync(StatusEvent)({
+const approval = Schema.decodeSync(StatusEvent)({
   actor: "human:ben",
   status: "done",
   taskId: "t1",

@@ -29,7 +29,10 @@ import { refusal } from "./check.ts";
 const MANIFEST = ".prddd/manifest.json";
 
 // The refusal is logged once, so the runtime is told not to print it again.
-class TrailersMissing extends Schema.TaggedError<TrailersMissing>()("TrailersMissing", {
+class TrailersMissing extends Schema.TaggedError<
+  TrailersMissing,
+  { readonly brand: unique symbol }
+>()("TrailersMissing", {
   report: Schema.String,
 }) {
   override readonly [Runtime.errorReported] = false;
@@ -41,7 +44,10 @@ class TrailersMissing extends Schema.TaggedError<TrailersMissing>()("TrailersMis
 const decodeManifest = Schema.decodeUnknownEffect(Schema.fromJsonString(Manifest));
 
 // Why git could not read the message's trailers.
-class TrailersUnreadable extends Schema.TaggedError<TrailersUnreadable>()("TrailersUnreadable", {
+class TrailersUnreadable extends Schema.TaggedError<
+  TrailersUnreadable,
+  { readonly brand: unique symbol }
+>()("TrailersUnreadable", {
   exitCode: Schema.Number,
 }) {
   override get message() {

@@ -679,7 +679,7 @@ export const saveRevision = Effect.fn("saveRevision")(function* (
   document: string,
   input: { readonly base: string; readonly kind: RevisionKind; readonly markdown: string },
 ) {
-  const save = yield* Schema.decodeUnknownEffect(SaveInput)(
+  const save = yield* Schema.decodeEffect(SaveInput)(
     Struct.assign(input, { clientId: randomId("cl") }),
   ).pipe(Effect.mapError(refused));
   const request = yield* HttpClientRequest.post(`/api/documents/${document}/revisions`).pipe(
@@ -711,7 +711,7 @@ export const restoreRevision = Effect.fn("restoreRevision")(function* (
   document: string,
   input: { readonly base: string; readonly revision: string },
 ) {
-  const body = yield* Schema.decodeUnknownEffect(RestoreBody)(
+  const body = yield* Schema.decodeEffect(RestoreBody)(
     Struct.assign(input, { clientId: randomId("cl") }),
   ).pipe(Effect.mapError(refused));
   const request = yield* HttpClientRequest.post(`/api/documents/${document}/restore`).pipe(

@@ -3,7 +3,7 @@ import { expect, it } from "@effect/vitest";
 import { Array, Schema, Struct } from "effect";
 import { metricsOf, type MetricTask } from "../src/metrics.ts";
 
-const input = Schema.decodeUnknownSync(Attempt)({
+const input = Schema.decodeSync(Attempt)({
   task: "t1",
   n: 1,
   session: null,
@@ -117,7 +117,7 @@ it("reports unknown cache utilization when an attempt lacks a cache count", () =
 });
 
 it("counts a review session's input in cache utilization and its unknown cost in no attempt", () => {
-  const review = Schema.decodeUnknownSync(UsageEvent)({
+  const review = Schema.decodeSync(UsageEvent)({
     kind: "usage",
     ts: "2026-01-01T01:00:00Z",
     taskId: "t1",

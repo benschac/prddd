@@ -125,7 +125,7 @@ const stateOf = (seq: number, revisions: ReadonlyArray<ReturnType<typeof encoded
   );
 
 /** The PRD as `GET /api/documents/:id` answers once revision b is current. */
-const newerView = Schema.decodeUnknownSync(DocumentView)(
+const newerView = Schema.decodeSync(DocumentView)(
   Struct.assign(Schema.encodeSync(DocumentView)(viewOf(DOC, NEWER)), {
     current: { prd: revisionId("b"), spec: null },
   }),

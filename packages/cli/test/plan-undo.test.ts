@@ -20,7 +20,7 @@ const draft = (
   files: ReadonlyArray<string>,
   dependsOn: ReadonlyArray<string> = [],
 ) =>
-  Schema.decodeUnknownSync(TaskDraft)({
+  Schema.decodeSync(TaskDraft)({
     category: "feature",
     dependsOn,
     files,

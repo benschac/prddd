@@ -272,7 +272,7 @@ it.prop(
 
 /** The backfill that names `entries`' tasks for their shas. */
 const backfillOf = (entries: ReadonlyArray<readonly [Sha, string]>): Backfill =>
-  Schema.decodeUnknownSync(Backfill)({ commits: Record.fromEntries(entries), version: 1 });
+  Schema.decodeSync(Backfill)({ commits: Record.fromEntries(entries), version: 1 });
 
 /** Commits as `Commits` writes them, each with the task a backfill entry names for it, if any. */
 const Backfilled = Schema.Array(

@@ -162,7 +162,7 @@ it.effect(
         expect(stored).toEqual([note]);
         const printed = yield* lastLine;
         expect(printed).toEqual(Option.some(`${note.id} ${DEFAULT_BASE}/note/${note.id}`));
-        const link = yield* Schema.decodeUnknownEffect(LinkFromPath)(`/note/${note.id}`);
+        const link = yield* Schema.decodeEffect(LinkFromPath)(`/note/${note.id}`);
         expect(link).toEqual([{ id: note.id, kind: "note" }]);
       }),
     ),

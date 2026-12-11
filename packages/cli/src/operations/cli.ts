@@ -2,7 +2,10 @@ import { OperationError } from "@prddd/contract";
 import { Console, Effect, Runtime, Schema } from "effect";
 
 /** The human-facing CLI renders the same failure code and recovery hint as the JSON adapter. */
-class CliFailure extends Schema.TaggedError<CliFailure>()("CliFailure", OperationError.fields) {
+class CliFailure extends Schema.TaggedError<CliFailure, { readonly brand: unique symbol }>()(
+  "CliFailure",
+  OperationError.fields,
+) {
   override readonly [Runtime.errorReported] = false;
 }
 

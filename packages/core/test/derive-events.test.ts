@@ -373,7 +373,7 @@ it("the stack above a gated task waits until a human approves it", () => {
 });
 
 it("keeps a terminal task failed and warns when a later start exceeds its limit", () => {
-  const config = Schema.decodeUnknownSync(Config)({ attempts: { maxAttempts: 1 } });
+  const config = Schema.decodeSync(Config)({ attempts: { maxAttempts: 1 } });
   const result = run(
     [line("t2", "running", 1), line("t2", "failed", 2), line("t2", "running", 3)],
     [],

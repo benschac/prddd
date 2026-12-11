@@ -107,7 +107,7 @@ it("prdddDir outside a repository throws", () => {
 });
 
 it("renders a task brief in PRD order and a human-first approval checklist", () => {
-  const prd = Schema.decodeUnknownSync(TraceDocument)({
+  const prd = Schema.decodeSync(TraceDocument)({
     path: "prd.md",
     markdown: "",
     sections: [],

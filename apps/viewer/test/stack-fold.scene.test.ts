@@ -76,9 +76,10 @@ it.effect("Stack 24 is one segment under its branches, and the branches are labe
       .toHaveAttribute("title", "t45–t52 · viewer · 8 done · click to unfold")
       .expect(segment(root))
       .toHaveAttribute("aria-label", "t45–t52 · viewer · 8 done · click to unfold")
-      .pipe(forEachStep(trunk.tasks, (step, id) => step.expect(inViewer(id)).toBeAbsent()))
-      // Row 1 stands on the segment, and each child of the fork is labelled at its foot.
       .pipe(
+        forEachStep(trunk.tasks, (step, id) => step.expect(inViewer(id)).toBeAbsent()),
+        // Row 1 stands on the segment, and each child of the fork is labelled at its foot.
+
         forEachStep(
           [
             ["t69", "stacks"],

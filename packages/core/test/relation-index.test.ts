@@ -321,9 +321,7 @@ it("marking a task's only unfinished dependency done makes it able to start, wit
 });
 
 it("this repo's manifest with t71 made to depend on t73 has the cycle t71, t72, t73 (spec.status.relation-index#t5, prd.relations.index#v1)", () => {
-  const manifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest))(
-    repo(".prddd/manifest.json"),
-  );
+  const manifest = Schema.decodeSync(Schema.fromJsonString(Manifest))(repo(".prddd/manifest.json"));
   const t73 = TaskId.make("t73");
   const broken = Struct.evolve(manifest, {
     tasks: (tasks) =>

@@ -114,7 +114,7 @@ const GUS = personOf("u_gus", "Gus", "guest", "comment", "invited");
 
 /** A guest invitation to this PRD that has not been answered. */
 const invitationOf = (id: string, email: string, access: "comment" | "read") =>
-  Schema.decodeUnknownSync(Invitation)({
+  Schema.decodeSync(Invitation)({
     access,
     documentId: PRIVATE_DOC.id,
     email,

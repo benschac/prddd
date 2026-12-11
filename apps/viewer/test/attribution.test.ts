@@ -226,7 +226,7 @@ it("a real commit of this repository is traced hunk by hunk to the session that 
   // `git show 55a91a2`, and the tool turns of the Claude Code session that made it, read by
   // `sessionOf` from core with its prompts, replies and tool output left out.
   const { files } = Result.getOrThrow(parsePatch(commitPatch));
-  const session = Schema.decodeUnknownSync(Schema.fromJsonString(Session))(commitSession);
+  const session = Schema.decodeSync(Schema.fromJsonString(Session))(commitSession);
   const attribution = attributionOf(files, session);
   expect(Array.length(attribution.hunks)).toBe(6);
   expect(Array.map(attribution.hunks, ({ traced }) => traced)).toEqual(

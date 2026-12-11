@@ -63,11 +63,14 @@ const optionsFor = (input: PlanInput): PlanOptions => ({
   },
 });
 
-class PlanFailure extends Schema.TaggedError<PlanFailure>()("PlanFailure", {
-  code: Schema.String,
-  message: Schema.String,
-  hint: Schema.String,
-}) {
+class PlanFailure extends Schema.TaggedError<PlanFailure, { readonly brand: unique symbol }>()(
+  "PlanFailure",
+  {
+    code: Schema.String,
+    message: Schema.String,
+    hint: Schema.String,
+  },
+) {
   operationError() {
     return { code: this.code, hint: this.hint, field: null };
   }
@@ -495,9 +498,7 @@ const decide = Effect.fn("planDecision.continue")(function* (answer: ContinueInp
 export const planOperation = {
   ...operations.plan,
   run: (input: PlanInput) =>
-    snapshot("")
-      .pipe(Effect.andThen(runStep(input)))
-      .pipe(Effect.mapError(asFailure)),
+    snapshot("").pipe(Effect.andThen(runStep(input)), Effect.mapError(asFailure)),
 };
 export const planContinueOperation = {
   ...operations["plan-continue"],

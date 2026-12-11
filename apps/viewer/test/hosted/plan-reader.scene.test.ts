@@ -315,14 +315,14 @@ const roomOpened = (s: ViewerSteps) => {
     liveMessage(
       LiveMessage.SettledLoadState({
         document: DOCUMENT,
-        result: Result.succeed(Schema.decodeUnknownSync(RoomState)({ revisions: [], seq: 1 })),
+        result: Result.succeed(Schema.decodeSync(RoomState)({ revisions: [], seq: 1 })),
       }),
     ),
   );
 };
 
 /** The room's word that a new trace of the plan was uploaded. */
-const TRACE_CHANGED = Schema.decodeUnknownSync(RoomMessage)({ hash: HASH, seq: 2, type: "trace" });
+const TRACE_CHANGED = Schema.decodeSync(RoomMessage)({ hash: HASH, seq: 2, type: "trace" });
 
 /** A status other than the committed task's, which a new upload of the plan gives it. */
 const NEW_STATUS: TaskStatus = COMMITTED.status === "failed" ? "landed" : "failed";

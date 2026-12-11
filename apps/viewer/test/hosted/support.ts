@@ -131,7 +131,7 @@ export const entitlementsOf = (
 
 /** A PRD of a workspace, as the directory lists it. */
 export const documentOf = (id: string, title: string, workspace: string = PERSONAL.id) =>
-  Schema.decodeUnknownSync(Document)({
+  Schema.decodeSync(Document)({
     createdAt: "2026-11-02T10:00:00.000Z",
     createdBy: "u_ada",
     current: { prd: "rev_aaaaaaaaaaaa", spec: null },

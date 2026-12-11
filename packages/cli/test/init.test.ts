@@ -47,7 +47,7 @@ const rootOf = Effect.gen(function* () {
   return yield* (yield* MainCheckout).root;
 });
 
-const initIn = (root: string) => init().pipe(Effect.provide(MainCheckout.fixed(root)));
+const initIn = (root: string) => init.pipe(Effect.provide(MainCheckout.fixed(root)));
 
 const templateText = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
@@ -418,7 +418,7 @@ it.effect("the main checkout comes from git's common directory, not the worktree
       yield* git(main, ["worktree", "add", "--quiet", "-b", "feature", linked]);
       const fromLinked = yield* rootOf.pipe(Effect.provide(MainCheckout.layer(linked)));
       expect(fromLinked).toBe(main);
-      yield* init().pipe(Effect.provide(MainCheckout.layer(linked)));
+      yield* init.pipe(Effect.provide(MainCheckout.layer(linked)));
       const inMain = yield* fs.exists(path.join(main, ".prddd", "prd.md"));
       const inLinked = yield* fs.exists(path.join(linked, ".prddd"));
       expect(inMain).toBe(true);

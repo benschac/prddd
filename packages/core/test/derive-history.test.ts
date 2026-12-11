@@ -14,13 +14,13 @@ const events = pipe(
   repo(".prddd/events.jsonl"),
   String.split("\n"),
   Array.filter(String.isNonEmpty),
-  Array.map((line) => Schema.decodeUnknownSync(EventJson)(line)),
+  Array.map((line) => Schema.decodeSync(EventJson)(line)),
 );
-const backfill = Schema.decodeUnknownSync(BackfillJson)(repo(".prddd/backfill.json"));
+const backfill = Schema.decodeSync(BackfillJson)(repo(".prddd/backfill.json"));
 
 /** Each backfilled sha as the base branch shows it: no trailer, reached by the base. */
 const backfilled = Array.map(Record.keys(backfill.commits), (sha) =>
-  Schema.decodeUnknownSync(GitCommit)({
+  Schema.decodeSync(GitCommit)({
     branch: null,
     files: [],
     onBase: true,

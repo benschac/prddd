@@ -31,9 +31,12 @@ const INDEX = ".agent_sources/effect/core-index.md";
 const REFRESH = "node scripts/effect-api/index-effect-core.ts";
 
 // The program returns what it did for the command to log. Each failure logs its own message once (see the command below), so the runtime is told not to print it again.
-class IndexFailed extends Schema.TaggedError<IndexFailed>()("IndexFailed", {
-  reason: Schema.String,
-}) {
+class IndexFailed extends Schema.TaggedError<IndexFailed, { readonly brand: unique symbol }>()(
+  "IndexFailed",
+  {
+    reason: Schema.String,
+  },
+) {
   override readonly [Runtime.errorReported] = false;
   override get message() {
     return this.reason;

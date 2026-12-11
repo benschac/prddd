@@ -134,7 +134,7 @@ it.effect(
       ]);
       const logged = yield* last;
       const saved = yield* Schema.decodeUnknownEffect(Schema.String)(logged);
-      const cliId = yield* Schema.decodeUnknownEffect(NoteId)(
+      const cliId = yield* Schema.decodeEffect(NoteId)(
         Option.getOrThrow(Array.head(String.split(saved, " "))),
       );
       const made = yield* call("note_add", {

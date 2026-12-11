@@ -73,7 +73,7 @@ const viewAt = (current: number, hasPlan = true) =>
 
 /** A plan record made from PRD revision `made`, or from a draft no revision has when `null`. */
 const recordFrom = (made: number | null) =>
-  Schema.decodeUnknownSync(PlanRecord)({
+  Schema.decodeSync(PlanRecord)({
     documentId: DOCUMENT,
     id: PLAN,
     manifestHash: HASH,
@@ -88,7 +88,7 @@ const recordFrom = (made: number | null) =>
 
 /** An approval of `task` made against PRD revision `against`. */
 const approvalOf = (task: string, against: number, spec: number | null = null) =>
-  Schema.decodeUnknownSync(GateApproval)({
+  Schema.decodeSync(GateApproval)({
     at: "2026-11-21T10:00:00.000Z",
     by: ADA,
     inputs: {

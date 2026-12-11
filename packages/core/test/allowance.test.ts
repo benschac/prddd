@@ -180,7 +180,7 @@ it("a fall within one window is a missing snapshot, and one snapshot measures no
 });
 
 it("a subscription id is used once in the config", () => {
-  const twice = Schema.decodeUnknownExit(Config)({
+  const twice = Schema.decodeExit(Config)({
     subscriptions: [
       { harness: "claude-code", id: "pro" },
       { harness: "codex", id: "pro" },

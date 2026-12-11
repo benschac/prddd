@@ -167,7 +167,7 @@ await test("no Wrangler file exists anywhere in the repo", () => {
 });
 
 await test("the local runner and the deploy run the same declaration", () => {
-  const scripts = Schema.decodeUnknownSync(
+  const scripts = Schema.decodeSync(
     Schema.fromJsonString(
       Schema.Struct({ scripts: Schema.Struct({ deploy: Schema.String, plan: Schema.String }) }),
     ),
@@ -178,7 +178,7 @@ await test("the local runner and the deploy run the same declaration", () => {
   assert.match(scripts.plan, /alchemy plan( --[a-z-]+| "?\$\{[A-Z_]+:-prod\}"?)+$/);
   // `pnpm dev:hosted` passes its arguments to the command, which starts the runner on the one
   // declaration through `HOSTED_DECLARATION`: no other path to an `alchemy.run.ts` is named.
-  const root = Schema.decodeUnknownSync(
+  const root = Schema.decodeSync(
     Schema.fromJsonString(Schema.Struct({ scripts: Schema.Record(Schema.String, Schema.String) })),
   )(readFileSync(join(REPO, "package.json"), "utf8")).scripts;
   assert.equal(root["dev:hosted"], "node scripts/dev-hosted/dev-hosted.ts");
